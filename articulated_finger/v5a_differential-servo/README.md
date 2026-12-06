@@ -1,0 +1,237 @@
+# v5a: differential knuckle, three SCS0009 (GRIP-9027)
+
+Concept C3 "brick" (`../concepts/v5_3dof`) turned into a print kit (user 2026-12-06: "turn the concept in v5a"). One finger with three independent motions: **rotate** at the knuckle (MCP flexion), **sway** side to side, **close** (PIP with DIP following). Three Feetech SCS0009 stand on edge in one frame behind the palm line; nothing electrical rides on a moving part. The finger, knuckle, rods and pins are the same part numbers as the manual version [v5b](../v5b_differential-manual/README.md).
+
+X1, CAD-checked, **NEEDS PRINT TEST**. Generator `tools/gen_v5.py`, check `tools/verify_v5.py a`, pictures `tools/build_guide_v5.py a`.
+
+![done](docs/build/step12_done.png)
+
+## What changed from concept C3, and why
+
+| C3 | v5a |
+|---|---|
+| Curl crank arm (Q to E) 6 mm: 1.6 … 1.9 N at the tip. | **9 mm**: 2.8 … 2.9 N (stall). The curl horn turns 71° for PIP 90 (C3: 54°). The longer arm moves E ±7 mm across the horn plane, so the curl rod tilts 15° on its horn pin: 0.8 gaps beside its eye, an 18° flare, and the bar is as thin as the eye for 7 mm above it. |
+| 0.044 mm left between a knuckle rod eye and its lug pin. | It was the hourglass waist: a Ø3.1 pin tilted 21.5° fills 3.33 of a Ø3.4 waist. **Waist Ø3.5** on the lug and E pins: 0.08 left. The lug pin heads also stand 1.9 from the eye (C3: 1.4). |
+| No physical stops (joint limits only). | **MCP**: heels on the cheeks (−2°), lug pin shanks on lobe lips (90°). **Sway**: fork underside on two 20° pads. **PIP / DIP**: v3's spurs and creases. All found by `joint.find_limits` and set as the joint limits. |
+| DIP 0.9 × PIP (v3's link). | Unchanged: a ratio of 0.67 … 0.8 needs the D1 pivot about 5.7 mm from the DIP axis, which leaves 0.7 mm of tongue wall. v3's link GRIP-0165 and its pivots are kept. |
+| Fork: two 2 mm strips to the bridge. | Cheeks 2 mm at the knuckle, then **ribs out to y ±11 and in to ±4.5** behind the finger; one flat face (cheeks, ribs, bridge, journal flat) is the bed face. |
+| Frame: massing block. | Spine with three pockets, sway tower, stop pads and the tester dovetail in one part that **prints on its back**: pockets, bores and the dovetail are vertical prisms. A window in the 1.1 mm side wall of each pocket lets the servo lead out. |
+| Knuckle rods: horn eye 2.7 behind the lug eye. | Horn pins at x −7.0 (C3: −4.3) so both eyes and the bars share one face: the rod **prints flat** on it. Upper horn radius 10.5 (C3: 9.8) to keep the transmission angle (worst cos 0.51). |
+| Horns: plain bore. | M2 screw seat (1.2 web over the spline top), lead-in on the pin hole. |
+
+## Spec
+
+| Item | Value |
+|---|---|
+| Finger | v3's phalanges and inner DIP link: proximal 45, middle 25, distal 22 (92 mm), 16 × 18 section; MCP axis 79 mm above the frame bottom (91 above the dovetail bottom). |
+| Rotate (MCP flexion) | **−2 … 90°**. Stops: the proximal's two heels land flat on the fork cheeks at −2.0°; the two lug pins' shanks land on the lips of the fork lobes at 90.0° (CAD first contact −1.9 … 90.0). |
+| Sway (side to side) | **±20°** about X through the MCP centre. Stops: the fork's underside on two 20° pads of the frame. Free of other contacts: ±20° up to MCP 20°, then less (model envelope ±15.7° at 45°, ±8° at 90°; CAD first contact −20.2 … +19.6 at MCP 45 / PIP 38, ±13.9 at MCP 89.5, −8.9 … +13.9 at MCP 89.5 / PIP 90). At MCP 90 a sway is a twist about the finger's axis. |
+| Close (PIP, DIP follows) | **PIP −2 … 92.8°**, DIP −0.6 … 83.4° (v3's spur and crease between middle and proximal; DIP by v3's inner link, 80.8° at PIP 90). Bell crank −1.72 … 59.47° (58.3° for PIP 90). |
+| Differential knuckle | Two rods with ball ends (hourglass bores on straight pins) from horns 0 and 1 to the proximal's lugs (R 7.5 from the flexion axis at 135°, ±8.5 from the centre plane): same way = flexion, opposite = sway. Rod lengths 55.16 / 38.73. |
+| Curl path | Rod (26.50) from horn 2 to pin E of a bell crank on the proximal (pivot Q, E arm **9.0**, C3: 6); E sits on the knuckle centre when the finger is straight, so flexion and sway leave a straight finger straight. Dorsal link 44.44 from the crank's B pin to the middle's ears. |
+| Input angles | Flexion 0 → 90°: inputs 0 / 1 turn -60.8 / +60.9°. Sway +20° (tip toward +Y): +18.6 / +19.1°. PIP 0 → 90°: input 2 turns +70.6°. Joint limits -80.6 … 21.8 / -22.1 … 80.7 / -4.4 … 87.6°. |
+| Coupling | Curl is only decoupled while the finger is straight. With the curl input held, flexing 0 → 90° takes PIP 45 → 36.8°, and from PIP 90 it would push PIP past its stop: at MCP 90 / PIP 90 the curl input is at 59.6° instead of 70.6°. The inverse model corrects this. |
+| Play (drawn fits) | Ball ends 0.15 per side on the horn pins, 0.2 on the lug and E pins (waist Ø3.5: a pin tilted 21.5° still has 0.08). Lost motion from the model at 0.15: flexion 4.6°, sway 4.0°, PIP 9.6°; a little more with the Ø3.5 waists. |
+| Servos | 3 × Feetech SCS0009 (`base/feetech_scs0009`, LIB-0010) on edge, output axis along X, spline tops at x 1.5; pockets 0.25 around the case, tabs on the frame front with Ø1.6 pilots. Outputs at y +6.2 / −6.2 / +6.2, 55 / 38.5 / 22 below the MCP; horn radii 10.5 / 10.5 / 6.5. |
+| Tip force (stall 2.3 kg·cm, model) | Flexion 3.3 / 3.5 / 2.6 N at MCP 0 / 45 / 90 (both knuckle servos). Sway 4.7 / 5.6 N at MCP 0 / 45. Curl 2.8 / 2.9 / 2.9 N at PIP 10 / 45 / 80. Rod force at stall 21.5 N (knuckle), 34.8 N (curl). |
+| Frame | 27 wide (lane pitch 28), x 13.2 … 35.8, 70.5 high + sway tower; tester dovetail (GRIP-0002 numbers) under it. |
+| Envelope | x −9 … 39, y ±13.5 (dovetail ±17), z −30.5 (dovetail bottom) … 152.5 (fingertip). |
+
+## Checks (`python3 articulated_finger/tools/verify_v5.py a`, 18/18 PASS)
+
+| Check | Result |
+|---|---|
+| no feature errors / warnings (vendor STEP tolerance note ignored) | PASS: none; 17 sweep steps cut nothing (v3 slots, by design) |
+| dovetail numbers == GRIP-0002 | PASS: {'dt_len': 40.0, 'dt_bot': 34.0, 'dt_top': 28.0, 'dt_h': 6.0, 'head_h': 4.0} |
+| joints solve: no conflicts, nothing floating; 3 SCS0009 STEPs placed | PASS: {'ball': 6, 'perpendicular': 3, 'revolute': 12, 'rigid': 20, 'printed bodies': 34} |
+| SWAY driven -20.0 .. 20.0 (4 steps), the other two locked: it moved, sway / MCP / PIP / DIP == model (<= 0.5 deg) | PASS: max err 0.000 None; end: SWAY 20.0 MCP 0.0 PIP 0.0 DIP 0.0 |
+| MCP driven 15.0 .. 90.0 (6 steps), the other two locked: it moved, sway / MCP / PIP / DIP == model (<= 0.5 deg) | PASS: max err 0.000 None; end: SWAY 0.0 MCP 90.0 PIP 0.0 DIP 0.0 |
+| CRANK driven 9.7 .. 58.3 (6 steps), the other two locked: it moved, sway / MCP / PIP / DIP == model (<= 0.5 deg) | PASS: max err 0.001 (38.9, 'DIP', 44.73, 44.73); end: SWAY 0.0 MCP 0.0 PIP 90.0 DIP 80.8 |
+| horn angles at 32 driven poses == inverse model (<= 0.5 deg) | PASS: max err 0.002 ((-15.7, 45.0, 90.0), 'HORN2', 82.89, 82.89) |
+| each horn driven alone (12 steps of 6 deg, the other two locked): the finger moved, sway / MCP / crank == forward model (<= 0.5 deg) | PASS: max err 0.000 ((-31.4, 31.9, 49.3), 'CRANK', 33.56, 33.56); largest move 4.6 |
+| MCP range to first contact == (-2.0, 90.0) (<= 0.3 deg), stopped by proximal heels on fork / lug pins on fork lips | PASS: -1.921 .. 90.015; stops ('fork-sway-knuckle', 'phalanx-proximal-diff') / ('fork-sway-knuckle', 'pin-2f-lug-head'); curled (PIP 90): (-1.906, 90.0, ('fork-sway-knuckle', 'phalanx-proximal-diff'), ('fork-sway-knuckle', 'pin-2f-lug-head')) |
+| SWAY stop == (-20.0, 20.0): nothing else touches first (find_limits: fork on frame, within its 0.11 mm mesh tolerance = +1.5 deg), and the fork is free of the frame 0.25 deg inside both stops and overlaps its pad 0.25 deg past them (exact) | PASS: find_limits -21.19 .. 21.20; stops ('fork-sway-knuckle', 'frame-brick-servo') / ('fork-sway-knuckle', 'frame-brick-servo'); (side, offset, angle, overlap mm3, unchecked): [(-1, -0.25, -19.75, 0, 0), (-1, 0.25, -20.25, 0.68, 0), (1, -0.25, 19.75, 0, 0), (1, 0.25, 20.25, 0.68, 0)] |
+| CRANK range to first contact == CRANK_STOP (-1.72, 59.47) (<= 0.3 deg) by the finger's own stops, also at MCP 89.5 | PASS: -1.716 .. 59.468 = PIP -2.0 .. 92.8; stops ('phalanx-middle-ears', 'phalanx-proximal-diff') / ('phalanx-middle-ears', 'phalanx-proximal-diff'); at MCP 89.5: -1.716 .. 59.468 ('phalanx-middle-ears', 'phalanx-proximal-diff') / ('phalanx-middle-ears', 'phalanx-proximal-diff') |
+| sway free when flexed (first contact) >= the sway envelope of the model (MCP 45 / PIP 45, MCP 90, MCP 90 / PIP 90) | PASS: MCP 45.0 PIP 38: -20.176 .. 21.187 (envelope +-15.7) ('phalanx-proximal-diff', 'rod-curl') / ('fork-sway-knuckle', 'frame-brick-servo'); MCP 89.5 PIP 0: -13.964 .. 13.875 (envelope +-8.1) ('fork-sway-knuckle', 'rod-knuckle-short') / ('fork-sway-knuckle', 'rod-knuckle-long'); MCP 89.5 PIP 90: -8.914 .. 13.875 (envelope +-8.1) ('c … |
+| a drive 10 deg past each limit stops at the limit | PASS: [('SWAY', -30.0, -20.0), ('SWAY', 30.0, 20.0), ('MCP', -12.0, -2.0), ('MCP', 100.0, 90.0), ('CRANK', -11.72, -1.72), ('CRANK', 69.47, 59.47)] |
+| 16 poses (0.5 deg inside the MCP stops, 1.0 inside the sway stops; sway +-19.0 up to MCP 20, +-15.7 at 45, +-8.1 at 89.5) reached by the inverse model: sway / MCP / PIP / DIP == wanted (<= 0.5 deg) | PASS: max err 0.001 ((0.0, 45.0, 45.0), 'DIP', 36.59, 36.59) |
+| printed parts at those 16 poses (1.0 deg inside the sway stop): no overlap (clearance + exact interference), 0 unchecked, closest >= 0.04 (pin mouths by interference) | PASS: closest (0.05, 'pin-2f-knuckle-stub_PIPn', 'phalanx-middle-ears_M', (15.7, 45.0, 90.0)); fails [] |
+| 3 servos vs printed parts at those 16 poses: no overlap (exact interference), none unchecked | PASS: none |
+| 3 servos vs printed parts (straight): no overlap, none unchecked, seats / splines read their drawn gaps (>= 0.04) | PASS: closest [(0.05, 'OUTPUT (2)', 'horn-knuckle-high_S'), (0.05, 'OUTPUT (3)', 'horn-curl_S'), (0.05, 'OUTPUT6_37', 'horn-knuckle-low_S'), (0.05, 'TOPCAS (2)', 'frame-brick-servo_G'), (0.05, 'TOPCAS (3)', 'frame-brick-servo_G')]; overlaps [] unchecked [] |
+| 24 exported STLs: volume == body volume (<= 0.5 %) | PASS: 24 files, worst 0.033 % GRIP-0170 |
+
+`joint.find_limits` reads a pair that already touches at the start with its 0.11 mm mesh tolerance, so the sway pads are proved by exact interference just inside and just past ±20° instead. Clearance poses sit 0.5° inside the MCP stops and 1.0° inside the sway stops, where the stop faces are still apart.
+
+## Parts
+
+| Part | Name | Size x × y × z (mm, model frame) | How to tell it apart |
+|---|---|---|---|
+| GRIP-0165 | link-dip-inner | 10.7 × 2.4 × 30.3 | P1 to D1 link, as v3 |
+| GRIP-0169 | pin-2f-knuckle-stub | 2.6 × 5.9 × 3.1 | stub pin, PIP / DIP (4) |
+| GRIP-0170 | pin-2f-tongue-pivot | 2.6 × 11.2 × 3.1 | M1 and D1 pins (2) |
+| GRIP-0171 | pin-2f-cheek-pivot | 2.6 × 17.8 × 3.1 | P1 pin (1, the longest) |
+| GRIP-0200 | phalanx-proximal-diff | 16.0 × 18.0 × 56.4 | MCP stub holes to lug holes R 7.5 at 135°, lugs ±8.5 from the centre plane; Q holes at (−3.37, +8.34) from the MCP |
+| GRIP-0201 | phalanx-middle-ears | 18.8 × 18.0 × 43.4 | two ears on the back with the M1 hole |
+| GRIP-0202 | phalanx-distal-curl90 | 16.0 × 18.0 × 32.4 | as v3 GRIP-0163, slots for PIP 0 … 90 |
+| GRIP-0203 | fork-sway-knuckle | 43.7 × 22.0 × 11.2 | cheek holes ±6.5 … 8.5, Ø8 journal with two flats, two lobes with a thin lip under the cheeks |
+| GRIP-0204 | cap-journal-d8 | 3.0 × 12.0 × 12.0 | ring Ø12, hole Ø8.1 |
+| GRIP-0205 | crank-plate-curl-up1 | 14.2 × 1.7 × 18.8 | collar toward −Y; holes Q (turning), E and B (press) |
+| GRIP-0206 | crank-plate-curl-up2 | 14.2 × 1.7 × 18.8 | mirror of GRIP-0205 |
+| GRIP-0207 | link-dorsal-curl | 9.3 × 2.4 × 51.2 | pin to pin 44.44 |
+| GRIP-0208 | rod-knuckle-long | 5.8 × 9.1 × 60.3 | pin to pin 55.16 (the long rod) |
+| GRIP-0209 | rod-knuckle-short | 5.8 × 9.2 × 43.8 | pin to pin 38.73 |
+| GRIP-0210 | rod-curl | 6.0 × 5.3 × 32.1 | pin to pin 26.50, eyes bored at 90° to each other |
+| GRIP-0211 | pin-2f-crank-pivot | 2.6 × 3.2 × 3.1 | the shortest pin (2) |
+| GRIP-0212 | pin-2f-crank-tie | 2.6 × 7.9 × 3.1 | plain pin 7.9 long (2) |
+| GRIP-0213 | pin-2f-lug-head | 2.6 × 7.2 × 5.0 | headed pin along Y, 6.7 under the head (2) |
+| GRIP-0214 | pin-2f-mcp-stub | 2.6 × 3.9 × 3.1 | plain pin 3.9 long (2) |
+| GRIP-0215 | pin-2f-horn-head | 6.4 × 5.0 × 2.6 | headed pin, 5.9 under the head (3) |
+| GRIP-0216 | frame-brick-servo | 40.0 × 34.0 × 97.5 | three pockets 12.5 × 23.7, Ø1.6 tab pilots, sway bore Ø8.2 |
+| GRIP-0217 | horn-knuckle-low | 9.2 × 15.8 × 12.3 | spline bore to pin 10.5; long hub |
+| GRIP-0218 | horn-knuckle-high | 9.2 × 15.7 × 12.3 | spline bore to pin 10.5; long hub (same as GRIP-0217 mirrored in use: see the picture) |
+| GRIP-0219 | horn-curl | 3.7 × 11.5 × 11.3 | spline bore to pin 6.5; flat |
+
+The two crank plates are mirror parts with their own numbers (UP1 on the +Y side, UP2 on −Y); they cannot be fitted the wrong way round, because the collar round the E hole must face the curl rod. Joint coordinates at the straight pose (x, z from the MCP centre): lugs (−5.30, +5.30) at y ±8.5; Q (−3.37, +8.34); E (0, 0); B (5.10, -4.71); M1 (7.62, 39.67).
+
+## Print list
+
+<!-- printlist:start -->
+<!-- generated by tools/printlist.py; do not edit by hand -->
+**34 prints from 24 STL files.** Quantities counted from the assembly `cad/GRIP-9027_assy-finger-differential-servo.json` (purchased parts left out). The `.3mf` and `.step` of each part are next to the STL.
+
+| Qty | File (`exports/`) | Part | Material |
+|---|---|---|---|
+| 1 | `GRIP-0165_link-dip-inner_X1.stl` | LINK, INNER, P1 TO D1 (DIP FOLLOWS PIP), 2.4 THICK, ARTICULATED FINGER V3 | PETG, FDM |
+| 4 | `GRIP-0169_pin-2f-knuckle-stub_X1.stl` | PIN, PRINTED, D3.1 X 5.95, 2 FLATS, PRESS IN TONGUE, TURNS IN CHEEK | PETG, FDM |
+| 2 | `GRIP-0170_pin-2f-tongue-pivot_X1.stl` | PIN, PRINTED, D3.1 X 11.2, 2 FLATS, PRESS IN TWIN TONGUES (M1, D1, L) | PETG, FDM |
+| 1 | `GRIP-0171_pin-2f-cheek-pivot_X1.stl` | PIN, PRINTED, D3.1 X 17.8, 2 FLATS, PRESS IN -Y CHEEK (B0, P1) | PETG, FDM |
+| 1 | `GRIP-0200_phalanx-proximal-diff_X1.stl` | PHALANX, PROXIMAL 45, DIFFERENTIAL KNUCKLE ROOT (LUGS, CRANK ROOM, STOP HEELS), ARTICULATED FINGER V5 | PETG, FDM |
+| 1 | `GRIP-0201_phalanx-middle-ears_X1.stl` | PHALANX, MIDDLE 25, TWIN TONGUES + DORSAL EARS (M1), PIP 0-90, ARTICULATED FINGER V5 | PETG, FDM |
+| 1 | `GRIP-0202_phalanx-distal-curl90_X1.stl` | PHALANX, DISTAL 22, AS GRIP-0163 WITH LINK SLOTS FOR PIP 0-90, ARTICULATED FINGER V5 | PETG, FDM |
+| 1 | `GRIP-0203_fork-sway-knuckle_X1.stl` | FORK, SWAY, MCP CHEEKS + RIBS, D8 JOURNAL WITH 2 FLATS, FLEX STOP LOBES, ARTICULATED FINGER V5 | PETG, FDM |
+| 1 | `GRIP-0204_cap-journal-d8_X1.stl` | CAP, RETAINING, PRESS ON D8 JOURNAL END | PETG, FDM |
+| 1 | `GRIP-0205_crank-plate-curl-up1_X1.stl` | PLATE, BELL CRANK, CURL, +Y SIDE (UP1), E ARM 9, COLLAR TOWARD -Y | PETG, FDM |
+| 1 | `GRIP-0206_crank-plate-curl-up2_X1.stl` | PLATE, BELL CRANK, CURL, -Y SIDE (UP2, MIRROR OF GRIP-0205), COLLAR TOWARD +Y | PETG, FDM |
+| 1 | `GRIP-0207_link-dorsal-curl_X1.stl` | LINK, DORSAL, BELL CRANK TO MIDDLE EARS, 2.4 THICK | PETG, FDM |
+| 1 | `GRIP-0208_rod-knuckle-long_X1.stl` | ROD, KNUCKLE, 55 LONG, BALL ENDS (HOURGLASS), LOWER HORN TO -Y LUG | PETG, FDM |
+| 1 | `GRIP-0209_rod-knuckle-short_X1.stl` | ROD, KNUCKLE, 39 LONG, BALL ENDS (HOURGLASS), UPPER HORN TO +Y LUG | PETG, FDM |
+| 1 | `GRIP-0210_rod-curl_X1.stl` | ROD, CURL, 26.5 LONG, BALL ENDS (HOURGLASS), CURL HORN TO BELL CRANK E | PETG, FDM |
+| 2 | `GRIP-0211_pin-2f-crank-pivot_X1.stl` | PIN, PRINTED, D3.1 X 3.25, 2 FLATS, PRESS IN PROXIMAL ARM, CRANK PLATE TURNS ON IT (Q) | PETG, FDM |
+| 2 | `GRIP-0212_pin-2f-crank-tie_X1.stl` | PIN, PRINTED, D3.1 X 7.9, 2 FLATS, PRESS IN BOTH CRANK PLATES (E, B) | PETG, FDM |
+| 2 | `GRIP-0213_pin-2f-lug-head_X1.stl` | PIN, PRINTED, D3.1, HEAD D5, 2 FLATS, PRESS IN PROXIMAL LUG, KNUCKLE ROD BALL END ON IT | PETG, FDM |
+| 2 | `GRIP-0214_pin-2f-mcp-stub_X1.stl` | PIN, PRINTED, D3.1 X 3.9, 2 FLATS, PRESS IN PROXIMAL ARM, TURNS IN FORK CHEEK (MCP) | PETG, FDM |
+| 3 | `GRIP-0215_pin-2f-horn-head_X1.stl` | PIN, PRINTED, D3.1 X 5.9, HEAD D5, 2 FLATS, ALONG X, PRESS IN HORN, ROD BALL END ON IT | PETG, FDM |
+| 1 | `GRIP-0216_frame-brick-servo_X1.stl` | FRAME, 3 X SCS0009 POCKETS (BRICK) WITH CABLE WINDOWS, SWAY TOWER + STOP PADS, TESTER DOVETAIL, ARTICULATED FINGER V5A | PETG, FDM |
+| 1 | `GRIP-0217_horn-knuckle-low_X1.stl` | HORN, SCS0009 SPLINE, R 10.5, LOWER KNUCKLE SERVO, M2 SCREW SEAT | PETG, FDM |
+| 1 | `GRIP-0218_horn-knuckle-high_X1.stl` | HORN, SCS0009 SPLINE, R 10.5, UPPER KNUCKLE SERVO, M2 SCREW SEAT | PETG, FDM |
+| 1 | `GRIP-0219_horn-curl_X1.stl` | HORN, SCS0009 SPLINE, R 6.5, CURL SERVO, M2 SCREW SEAT | PETG, FDM |
+<!-- printlist:end -->
+
+<!-- fasteners:start -->
+<!-- generated by tools/printlist.py from fasteners.json; edit that file -->
+Joints and pivots use printed D3.1 pins (pressed into D3.2 holes, turning in D3.4 holes; glue a press fit that is loose). Screws only at the three SCS0009 servos: the horn screw on each spline and the tab screws into the frame (D1.6 pilots).
+
+**Shopping list**
+
+| Qty | Item |
+|---|---|
+| 3 | M2×4 pan head machine screw (supplied with the SCS0009; NEEDS CHECK: head must be <= D3.9 to enter the knuckle horns' D4.1 bore) |
+| 6 | M2×6 self-tapping screw (supplied with the SCS0009; NEEDS CHECK) |
+
+**Where they go**
+
+| Qty | Fasteners (each) | Where |
+|---|---|---|
+| 3 | M2×4 pan head machine screw (supplied with the SCS0009; NEEDS CHECK: head must be <= D3.9 to enter the knuckle horns' D4.1 bore) | each horn (GRIP-0217 / 0218 / 0219) onto its SCS0009 spline, from the front (-X); 1.2 mm web under the head |
+| 6 | M2×6 self-tapping screw (supplied with the SCS0009; NEEDS CHECK) | SCS0009 tabs onto the frame front (GRIP-0216), 2 per servo, D1.6 pilot holes 7 deep |
+<!-- fasteners:end -->
+
+## Print plate
+
+`exports/plates/GRIP-9027_assy-finger-differential-servo_plate1-petg_X1.3mf` holds all 34 parts on one PETG plate (X2D, Textured PEI). Bambu Studio estimates **~40 g, ~106 min**, and its slice gave no warnings. Orientation (`print_orient.json`):
+- frame on its back (pockets and bores vertical); fork on its top face (stop lobes up);
+- proximal and middle on their palm, distal on its back (as v3, the middle turned over because of its ears);
+- links, curl rod and crank plates flat; knuckle rods on their front face;
+- knuckle horns on their front face (hub up), curl horn on its back face;
+- pins lying on a flat.
+
+## Build plan
+
+Sorting sheet with 1:1 outlines: [docs/GRIP-9027_assy-finger-differential-servo_sort-sheet_A4.pdf](docs/GRIP-9027_assy-finger-differential-servo_sort-sheet_A4.pdf). Press fits: push straight with a flat tool or a small vice; a loose one gets a drop of CA glue on the press end.
+
+[![Sorting sheet](docs/GRIP-9027_assy-finger-differential-servo_sort-sheet_A4_p1.png)](docs/GRIP-9027_assy-finger-differential-servo_sort-sheet_A4.pdf)
+
+*Sorting sheet (click for the PDF; print at 100 % and lay each part on its outline before you start).*
+
+**Directions** (every picture shows them in its bottom-left corner, seen from the same side as the picture: red +X, green +Y, blue +Z):
+- **+Z** is up, toward the fingertip; the frame stands dovetail down.
+- **−X** is the palm side: the front of the frame, where the horns and the three rods are. **+X** is the back of the finger.
+- **+Y / −Y** are the two sides. The lowest and the top servo sit on the +Y side, the middle one on −Y.
+
+Each picture colours the parts that step adds and names them on the right (part number, name, which one). Arrows show which way a part is pushed. Grey parts are already in place. Steps 1 to 4b build the finger in the hand, steps 5 to 8 the frame, steps 9 to 11 join them; no loose stack waits for a pin.
+
+**1. Bench: the curl crank.** Lay crank plate UP2 (GRIP-0206) down with its collar up. Put the curl rod (GRIP-0210) on the collar by its big eye (the one bored across the bar) and the dorsal link (GRIP-0207) beside it, lay crank plate UP1 (GRIP-0205) on top, collar down. Press the two crank tie pins (GRIP-0212) through from +Y: one through the E holes and the rod eye, one through the B holes and the link. Rod and link must swing freely. The plates cannot be swapped: the collars only fit facing each other.
+
+![step1_crank-bench](docs/build/step1_crank-bench.png)
+
+**2. Bench: crank into the proximal.** Slide the crank between the two root arms of the proximal (GRIP-0200) from the back (+X side), curl rod hanging down between the arms, dorsal link up inside the phalanx. Press one crank pivot pin (GRIP-0211, the shortest pin) from each side through the arm into the plate's Q hole (it is a press fit in the arm, the plate turns on it).
+
+![step2_proximal-bench](docs/build/step2_proximal-bench.png)
+
+**3. Bench: middle.** Set the middle (GRIP-0201, ears to the back, +X) into the proximal's fork from above (−Z) and press a knuckle stub pin (GRIP-0169) in from each side. Then press the M1 pin (GRIP-0170) through the two ears and the dorsal link's top eye, from +Y.
+
+![step3_middle-bench](docs/build/step3_middle-bench.png)
+
+**4a. Bench: DIP link on the distal.** Put the DIP link (GRIP-0165) between the distal's (GRIP-0202) tongues and press the D1 pin (GRIP-0170) through, from +Y.
+
+![step4a_distal-bench](docs/build/step4a_distal-bench.png)
+
+**4b. Bench: distal.** Set the distal into the middle's fork from above (−Z), the DIP link running down inside the middle into the proximal. Press a knuckle stub pin (GRIP-0169) in from each side. Then press the P1 pin (GRIP-0171, the longest pin) from +Y through the proximal's cheeks and the DIP link's lower eye. The finger is now complete; closing the crank by hand curls PIP and DIP.
+
+![step4b_distal](docs/build/step4b_distal.png)
+
+**5. Frame.** Slide the frame (GRIP-0216) onto the tester's dovetail (it slides along X), or stand it on the bench.
+
+![step5_frame](docs/build/step5_frame.png)
+
+**6. Servos.** Push the three SCS0009 into the pockets from the front (toward +X), output shaft at the top of each pocket as shown, lead out through the side window. Two tab screws each into the Ø1.6 pilots (see the fastener list).
+
+![step6_servos](docs/build/step6_servos.png)
+
+**7. Horns.** Centre each servo (mid position), then push the horns onto the splines so the arms point as shown (finger straight): the low knuckle horn (GRIP-0217) and the high knuckle horn (GRIP-0218) have a long hub that reaches back over the spline, the curl horn (GRIP-0219) is flat. One M2 × 4 screw into each spline from the front.
+
+![step7_horns](docs/build/step7_horns.png)
+
+**8. Fork.** Push the fork's (GRIP-0203) journal into the sway bore at the top of the frame from the front (toward +X), stop lobes down. Press the cap (GRIP-0204) onto the journal's end from behind (toward −X) until it is 0.2 from the tower: the fork must still turn freely between the two stop pads.
+
+![step8_fork](docs/build/step8_fork.png)
+
+**9. Finger into the fork.** Lower the finger (from 4b) between the fork cheeks, curl rod hanging down in front of the frame, and press an MCP stub pin (GRIP-0214) in from each side through the cheek into the proximal's arm (press fit in the arm, it turns in the cheek).
+
+![step9_finger](docs/build/step9_finger.png)
+
+**10. Knuckle rods on the lugs.** Hold the long rod (GRIP-0208) with its small cross-bored eye against the proximal's −Y lug and press a headed lug pin (GRIP-0213) through the eye into the lug from −Y (toward +Y). Same with the short rod (GRIP-0209) on the +Y lug, pin from +Y. Press the lug pins in with their flats facing front and back, as drawn (the round side of the shank is the flexion stop). The rods hang down and cross toward the middle.
+
+![step10_lug-rods](docs/build/step10_lug-rods.png)
+
+**11. Rods onto the horns.** Lay each rod's lower eye on its horn arm and press a headed K pin (GRIP-0215) through the eye into the arm from the front (toward +X): long rod on the lowest horn, short rod on the middle one, curl rod on the top one.
+
+![step11_horn-pins](docs/build/step11_horn-pins.png)
+
+**12. Done.** Sweep each servo slowly through its range before powering the three together; use the inverse model (`gen_v5.M.inverse` / `M.horns`) for the horn angles.
+
+![step12_done](docs/build/step12_done.png)
+
+
+## Not checked
+
+- Nothing is printed yet: every fit (press Ø3.2 for Ø3.1 pins, turning Ø3.4, ball ends, journal Ø8 in Ø8.2, cap press) is the CLAUDE.md default and **NEEDS PRINT TEST**.
+- Strength and stiffness: no FEA. The flexion stop is two Ø3.1 printed pins in shear against 0.7 mm lips; the curl rod is 2.0 × 2.4 near its horn eye (Euler load of the whole rod about 80 N against 35 N at stall).
+- The model is rigid: play, bending of the rods and the fork, and friction in the ball ends are not in the angles above. Lost motion is an estimate from the drawn clearances.
+- Sway beyond the model's envelope at high flexion is only known as the first-contact values in the checks table, at three poses.
+- The lug pins can be pressed in with a flat toward the stop lip: the flexion stop then comes about 2° later.
+- Bambu Studio sliced the plate without warnings; overhang quality (rod eyes standing on a 2.4 mm foot, the fork's round cheek noses on the bed, the horn pins' heads) was not judged beyond that and the island scan (`tools/islands.py`: none).
+- Servo side: the SCS0009's lead exit (which end of the case) is not in the vendor model: the side windows span the pocket's length, **NEEDS CHECK** on a real servo. Horn screw length and head diameter (the knuckle horns' screw sits 5.5 deep in a Ø4.1 bore) and the tab screws are from the listing, **NEEDS CHECK**. Spline fit Ø4.1 plain bore on a 20T Ø3.95 spline: NEEDS PRINT TEST (the screw holds it; no torque test).
+- Servo travel: the horns need −80.6 … +21.8 / −22.1 … +80.7 / −4.4 … +87.6° from the straight pose; fit the horns near mid travel. No software, no calibration.
+- Tip forces are model values at stall torque without friction.
+- A hand: neighbours at pitch 28 were checked for the concept (C3), not again for this kit (the frame is the same 27 wide, the cable windows open into the 1 mm gap).

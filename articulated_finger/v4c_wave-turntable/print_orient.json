@@ -1,0 +1,78 @@
+{
+ "_note": "model direction that faces the bed (tools/plates.py, tools/sortsheet.py). Proximal on its palm (-X): its MCP lever grows up from the back. Middle and distal on their back (+X). Knuckle / pivot holes in those are horizontal teardrops pointing up. Links, rod, horn flat (Y down: holes print vertical; horn hub up). Dummy servo on its back face, stub up. Pins on a flat (flat normals +-X). Carrier bottom down (the plinth grown down to z 3; the -Y bottom edge is a 45 deg chamfer). Frame dovetail down. Wave axles on a flat (flat normals +-Y).",
+ "GRIP-0161": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0162": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0163": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0164": [
+  0,
+  1,
+  0
+ ],
+ "GRIP-0165": [
+  0,
+  1,
+  0
+ ],
+ "GRIP-0166": [
+  0,
+  1,
+  0
+ ],
+ "GRIP-0167": [
+  0,
+  1,
+  0
+ ],
+ "GRIP-0168": [
+  0,
+  -1,
+  0
+ ],
+ "GRIP-0169": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0170": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0171": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0172": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0177": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0178": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0179": [
+  0,
+  1,
+  0
+ ]
+}

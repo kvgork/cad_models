@@ -1,0 +1,88 @@
+{
+ "_note": "model direction that faces the bed (tools/plates.py, tools/sortsheet.py). Frame dovetail down. Knuckle bottom down (tail, rear boss and back post all start on its bed plane). Proximal on its palm (-X). Middle and distal on their back (+X). Links and rod flat (Y down: holes / hourglass bores print vertical). Horn on its -Y face (hub + arm slab on the bed, shaft and hex up). Hand lever on its -Y face (knob up). Dummy servo on its back face, stub up. Pins on a flat (normals +-X); wave axles on a flat (normals +-Y).",
+ "GRIP-0162": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0163": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0164": [
+  0,
+  1,
+  0
+ ],
+ "GRIP-0165": [
+  0,
+  1,
+  0
+ ],
+ "GRIP-0168": [
+  0,
+  -1,
+  0
+ ],
+ "GRIP-0169": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0170": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0171": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0180": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0181": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0182": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0183": [
+  0,
+  1,
+  0
+ ],
+ "GRIP-0184": [
+  0,
+  -1,
+  0
+ ],
+ "GRIP-0185": [
+  0,
+  -1,
+  0
+ ],
+ "GRIP-0186": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0175": [
+  0,
+  1,
+  0
+ ],
+ "GRIP-0176": [
+  0,
+  1,
+  0
+ ]
+}

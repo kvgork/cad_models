@@ -4,7 +4,8 @@ Writes cad/GRIP-9021_assy-finger-rod-fourbar.verify.json and runs it on the buil
   - no feature errors (vendor STEP note ignored); dovetail parameters == GRIP-0002;
   - joints solve (the SCS0009 import is placed, not jointed); the horn alone drives the finger: driven over its
     stroke in 10 steps every joint moved and MCP / PIP / DIP match fingerlinks.py within 0.5 deg;
-  - range of the horn to first contact (joint.find_limits, every printed part, the finger linkage following):
+  - range of the horn to first contact (joint.find_limits, every printed part, the finger linkage following, the
+    finger joint limits cleared for it); it equals the horn joint limits (HORN_STOP); a drive past the ends stops there;
     it reaches the full stroke; straight end within 3 deg of horn 0 (extension stop);
   - printed parts vs printed parts at 4 horn angles: clearance + exact interference, nothing unchecked;
   - SCS0009 (lifted 0.05): tab seat 0.05, horn bore on the spline >= 0.05, else >= 0.3; the servo slides in
@@ -48,7 +49,11 @@ def main():
         cm += [{"command": "joint.drive", "params": {"joint": "HORN", "value": round(a, 4)}},
                {"command": "joint.list", "params": {}}]
     cm.append({"command": "joint.drive", "params": {"joint": "HORN", "value": 0}})
+    # find_limits ignores the horn's own limits but stops at the finger joints' limits: clear those, put them back after
+    lim = dict(zip(("MCP", "PIP", "DIP"), g.finger_limits()))
+    cm += [{"command": "joint.limits", "params": {"joint": j}} for j in lim]
     cm.append({"command": "joint.find_limits", "params": {"joint": "HORN", "refine": 0.05, "step": 1.0, "occurrences": occ_all}})
+    cm += [{"command": "joint.limits", "params": {"joint": j, "min": round(lo, 2), "max": round(hi, 2)}} for j, (lo, hi) in lim.items()]
     for a in poses:
         cm += [{"command": "joint.drive", "params": {"joint": "HORN", "value": round(a, 4)}},
                {"command": "inspect.clearance", "params": {"bodies": printed, "nearest": 2}},
@@ -67,6 +72,9 @@ def main():
                                                      "matrix": [[1, 0, 0, -60.0], [0, 1, 0, 0], [0, 0, 1, 0]]}},
            {"command": "inspect.clearance", "params": {"bodies": [dummy], "against": [base, horn], "nearest": 3}},
            {"command": "inspect.interference", "params": {"bodies": [dummy, base, horn]}}]
+    # joint limits: a drive past either end stops at the horn stop (as a drag in the GUI does), the finger following
+    for a in (-20.0, 150.0):
+        cm += [{"command": "joint.drive", "params": {"joint": "HORN", "value": a}}, {"command": "joint.list", "params": {}}]
     with open(script, 'w') as fh:
         fh.write('[\n' + ',\n'.join(' ' + json.dumps(x, separators=(',', ':')) for x in cm) + '\n]\n')
     with tempfile.TemporaryDirectory() as td:
@@ -108,14 +116,17 @@ def main():
         ends = v
     check(f'horn driven 0 .. {stroke:.1f} deg (10 steps): moved, nothing held; MCP / PIP / DIP == fingerlinks.py (<= 0.5 deg)',
           moved and err <= 0.5, f"max err {err:.3f} deg {worst}; end MCP {ends['MCP']:.1f} PIP {ends['PIP']:.1f} DIP {ends['DIP']:.1f}")
-    k = 2 + 2 * len(steps)
+    k = 2 + 2 * len(steps) + 3
     v = r[k]['values'][0]
     lo, hi = v['min'], v['max']
     mb = lambda x: f"{x.get('a')} / {x.get('b')}" if isinstance(x, dict) else x  # noqa: E731
     check(f'horn range to first contact (all printed parts, linkage following): reaches {stroke:.1f}, stops within 3 deg below 0',
           lo is not None and hi is not None and -3.0 <= lo <= 0.0 and hi >= stroke,
           f"{lo:.1f} .. {hi:.1f} deg; stops {mb(v.get('min_by'))} | {mb(v.get('max_by'))}")
-    k += 1
+    check('horn joint limits (gen_v2.HORN_STOP) == range to first contact (<= 0.2 deg)',
+          lo is not None and hi is not None and abs(lo - g.HORN_STOP[0]) <= 0.2 and abs(hi - g.HORN_STOP[1]) <= 0.2,
+          f'limits {g.HORN_STOP}, contact {lo:.2f} .. {hi:.2f}')
+    k += 1 + 3
     for i, a in enumerate(poses):
         x, xi = r[k + 3 * i + 1], r[k + 3 * i + 2]
         # as in v1: the kernel reads 0 where the MCP pin's flat edge passes the cheek face (hole mouth); the pin is
@@ -153,6 +164,13 @@ def main():
           and hb and hb[0][0] >= 0.15)
     check('dummy servo in the pocket (0.1 per side; mouth-edge 0 reading exempted): exact interference none, '
           'stub in the horn bore >= 0.15', ok, [(round(d, 3), a, b) for d, a, b in near[:4]] + [f"interference {xi.get('count')}"])
+    got = []
+    for a, jl3 in ((-20.0, r[-3]), (150.0, r[-1])):
+        vv = {j['name']: j['values'][0]['value'] for j in jl3['joints'] if j['name'] in ('HORN', 'MCP', 'PIP', 'DIP')}
+        got.append((a, {n: round(x, 1) for n, x in vv.items()}))
+    ok = (abs(got[0][1]['HORN'] - g.HORN_STOP[0]) < 0.05 and abs(got[1][1]['HORN'] - g.HORN_STOP[1]) < 0.05
+          and all(lo - 0.05 <= got[i][1][j] <= hi + 0.05 for i in (0, 1) for j, (lo, hi) in lim.items()))
+    check('drive past the ends (horn -20 / 150): stops at the horn limits, finger joints inside theirs', ok, got)
     print(f'== v2 {g.ASSY}')
     w = max(len(n) for n, _, _ in res)
     for n, ok, v in res:

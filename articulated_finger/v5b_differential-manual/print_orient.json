@@ -1,0 +1,88 @@
+{
+ "_note": "model direction that faces the bed (tools/plates.py, tools/sortsheet.py). Frame on its back (+X: pockets / bores vertical, dovetail a vertical prism). Fork on its +Z face (cheeks, ribs, bridge, journal flat on one plane; stop lobes up). Proximal and middle on their palm (-X). Distal on its back (+X). Links and curl rod flat (Y down). Crank plates on their outer face (collar up). Knuckle rods on their front face (-X). Cap flat. Pins on a flat. Hand shafts standing on the arm's front face (-X: drum and square up). Levers flat.",
+ "GRIP-0200": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0201": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0202": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0203": [
+  0,
+  0,
+  1
+ ],
+ "GRIP-0204": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0205": [
+  0,
+  1,
+  0
+ ],
+ "GRIP-0206": [
+  0,
+  -1,
+  0
+ ],
+ "GRIP-0207": [
+  0,
+  1,
+  0
+ ],
+ "GRIP-0208": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0209": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0210": [
+  0,
+  -1,
+  0
+ ],
+ "GRIP-0165": [
+  0,
+  1,
+  0
+ ],
+ "GRIP-0220": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0221": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0222": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0223": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0224": [
+  1,
+  0,
+  0
+ ]
+}

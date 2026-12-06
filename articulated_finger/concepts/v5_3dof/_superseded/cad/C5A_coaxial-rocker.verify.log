@@ -1,0 +1,11 @@
+PASS  no feature errors / warnings (vendor STEP tolerance note ignored)  none; 12 sweep steps cut nothing (v3 slots, by design)
+PASS  dovetail numbers == GRIP-0002  {'dt_len': 40.0, 'dt_bot': 34.0, 'dt_top': 28.0, 'dt_h': 6.0, 'head_h': 4.0}
+PASS  joints solve: no conflicts, nothing floating; 3 SCS0009 STEPs placed  {'revolute': 13, 'rigid': 16, 'links': 1}
+PASS  SWAY driven -20.0 .. 20.0 (4 steps), the other two locked: it moved, sway / MCP / PIP / DIP == model (<= 0.5 deg)  max err 0.000 None; end: SWAY 20.0 MCP 0.0 PIP 0.0 DIP 0.0
+PASS  HORN driven 17.4 .. 104.4 (6 steps), the other two locked: it moved, sway / MCP / PIP / DIP == model (<= 0.5 deg)  max err 0.002 (104.4, 'DIP', 76.18, 76.18); end: SWAY 0.0 MCP 90.0 PIP 85.1 DIP 76.2
+PASS  CURL driven 15.5 .. 92.8 (6 steps), the other two locked: it moved, sway / MCP / PIP / DIP == model (<= 0.5 deg)  max err 0.002 (92.8, 'DIP', 80.78, 80.78); end: SWAY 0.0 MCP -0.0 PIP 90.0 DIP 80.8
+PASS  12 poses (straight, MCP 0/90 x PIP 0/90 x sway -20/+20, MCP 45 / PIP 45 x sway -20/0/+20) reached by the inverse model: sway / MCP / PIP / DIP == wanted (<= 0.5 deg)  max err 0.002 ((-20.0, 90.0, 90.0), 'DIP', 80.78, 80.78)
+PASS  printed parts at those 12 poses: no overlap (clearance + exact interference), 0 unchecked, closest >= 0.04 (pin mouths by interference)  closest (0.05, 'middle_M', 'pin_tongue_M1', (20.0, 45.0, 45.0)); fails []
+PASS  3 servos vs printed parts at those 12 poses: no overlap (exact interference), none unchecked  none
+PASS  3 servos vs printed parts (straight): no overlap, none unchecked, seats / splines read their drawn gaps (>= 0.04)  closest [(0.05, 'TOPCAS (2)', 'yoke_Y'), (0.05, 'TOPCAS (3)', 'yoke_Y'), (0.05, 'TOPCAS41_1', 'frame_G'), (0.075, 'OUTPUT (2)', 'horn_S'), (0.075, 'OUTPUT (3)', 'pinion_C'), (0.075, 'OUTPUT6_37', 'yoke_Y')]; overlaps [] unchecked []
+10/10 PASS

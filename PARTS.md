@@ -169,6 +169,33 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | GRIP-0157 | snap-pin-2f-link-ear | X1 | PIN, SNAP, PRINTED, D3, 2 FLATS, SHANK 6.2, LINK EARS + HORN | articulated_finger/v2_rod-fourbar | PETG, FDM |
 | GRIP-0158 | snap-pin-2f-link-base | X1 | PIN, SNAP, PRINTED, D3, 2 FLATS, SHANK 8.1, PIP LINK ON BASE LUG | articulated_finger/v2_rod-fourbar | PETG, FDM |
 | GRIP-0159 | snap-pin-2f-lever | X1 | PIN, SNAP, PRINTED, D3, 2 FLATS, SHANK 14.7, ROD ON MCP LEVER | articulated_finger/v2_rod-fourbar | PETG, FDM |
+| GRIP-0160 | base-finger-inner | X3 | BASE, ARTICULATED FINGER V3, CENTRED DOVETAIL, SCS0009 CRADLE (-Y), MCP CHEEKS, B0 PIVOT, OPEN +Y BACK | articulated_finger/v3_inner-links | PETG, FDM |
+| GRIP-0161 | phalanx-proximal-inner | X1 | PHALANX, PROXIMAL 45, TWIN TONGUES + CHEEKS, INNER LINK SLOTS, MCP LEVER, ARTICULATED FINGER V3 | articulated_finger/v3_inner-links, articulated_finger/v4a_wave-yoke, articulated_finger/v4c_wave-turntable | PETG, FDM |
+| GRIP-0162 | phalanx-middle-inner | X1 | PHALANX, MIDDLE 25, TWIN TONGUES + CHEEKS, INNER LINK SLOTS, M1 PIVOT, ARTICULATED FINGER V3 | articulated_finger/v3_inner-links, articulated_finger/v4a_wave-yoke, articulated_finger/v4b_wave-knuckle, articulated_finger/v4c_wave-turntable | PETG, FDM |
+| GRIP-0163 | phalanx-distal-inner | X1 | PHALANX, DISTAL 22, TWIN TONGUES, ROUND TIP, D1 PIVOT, ARTICULATED FINGER V3 | articulated_finger/v3_inner-links, articulated_finger/v4a_wave-yoke, articulated_finger/v4b_wave-knuckle, articulated_finger/v4c_wave-turntable | PETG, FDM |
+| GRIP-0164 | link-pip-inner | X1 | LINK, INNER, B0 TO M1 (PIP FOLLOWS MCP), 2.4 THICK, ARTICULATED FINGER V3 | articulated_finger/v3_inner-links, articulated_finger/v4a_wave-yoke, articulated_finger/v4b_wave-knuckle, articulated_finger/v4c_wave-turntable | PETG, FDM |
+| GRIP-0165 | link-dip-inner | X1 | LINK, INNER, P1 TO D1 (DIP FOLLOWS PIP), 2.4 THICK, ARTICULATED FINGER V3 | articulated_finger/v3_inner-links, articulated_finger/v4a_wave-yoke, articulated_finger/v4b_wave-knuckle, articulated_finger/v4c_wave-turntable, articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0166 | rod-push-inner | X1 | ROD, PUSH, INNER, HORN TO MCP LEVER, 2.4 THICK, ARTICULATED FINGER V3 | articulated_finger/v3_inner-links, articulated_finger/v4a_wave-yoke, articulated_finger/v4c_wave-turntable | PETG, FDM |
+| GRIP-0167 | horn-inner-scs0009 | X1 | HORN, CENTRE LAYER, ON SCS0009 SPLINE OR DUMMY STUB, BACK HAND PAD | articulated_finger/v3_inner-links, articulated_finger/v4a_wave-yoke, articulated_finger/v4c_wave-turntable | PETG, FDM |
+| GRIP-0168 | dummy-servo-scs0009-v3 | X1 | DUMMY, SCS0009 ENVELOPE (-Y CRADLE), D3.7 STUB, HAND OPERATION BEARING FOR THE HORN | articulated_finger/v3_inner-links, articulated_finger/v4a_wave-yoke, articulated_finger/v4b_wave-knuckle, articulated_finger/v4c_wave-turntable | PETG, FDM |
+| GRIP-0169 | pin-2f-knuckle-stub | X1 | PIN, PRINTED, D3.1 X 5.95, 2 FLATS, PRESS IN TONGUE, TURNS IN CHEEK | articulated_finger/v3_inner-links, articulated_finger/v4a_wave-yoke, articulated_finger/v4b_wave-knuckle, articulated_finger/v4c_wave-turntable, articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0170 | pin-2f-tongue-pivot | X1 | PIN, PRINTED, D3.1 X 11.2, 2 FLATS, PRESS IN TWIN TONGUES (M1, D1, L) | articulated_finger/v3_inner-links, articulated_finger/v4a_wave-yoke, articulated_finger/v4b_wave-knuckle, articulated_finger/v4c_wave-turntable, articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0171 | pin-2f-cheek-pivot | X1 | PIN, PRINTED, D3.1 X 17.8, 2 FLATS, PRESS IN -Y CHEEK (B0, P1) | articulated_finger/v3_inner-links, articulated_finger/v4a_wave-yoke, articulated_finger/v4b_wave-knuckle, articulated_finger/v4c_wave-turntable, articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0172 | pin-2f-horn-rod | X1 | PIN, PRINTED, D3.1, HEAD D5.5, 2 FLATS, PRESS IN HORN, ROD TURNS ON IT | articulated_finger/v3_inner-links, articulated_finger/v4a_wave-yoke, articulated_finger/v4c_wave-turntable | PETG, FDM |
+| GRIP-0173 | yoke-finger-wave | X1 | YOKE, ARTICULATED FINGER V4A, V3 BASE ABOVE THE DOVETAIL (SCS0009 CRADLE, MCP CHEEKS), REAR LEG + TAIL, HAND LEVER | articulated_finger/v4a_wave-yoke | PETG, FDM |
+| GRIP-0174 | frame-finger-wave-yoke | X1 | FRAME, ARTICULATED FINGER V4A, GRIP-0002 DOVETAIL, PALM POST, REAR TOWER, WAVE STOP WINDOW | articulated_finger/v4a_wave-yoke | PETG, FDM |
+| GRIP-0175 | axle-2f-wave-palm | X1 | AXLE, PRINTED, D4 X 9.2, 2 FLATS, PALM WAVE BEARING, PRESS IN FRAME POST | articulated_finger/v4a_wave-yoke, articulated_finger/v4b_wave-knuckle | PETG, FDM |
+| GRIP-0176 | axle-2f-wave-rear | X1 | AXLE, PRINTED, D4 X 10.3, 2 FLATS, REAR WAVE BEARING, PRESS IN FRAME TOWER | articulated_finger/v4a_wave-yoke, articulated_finger/v4b_wave-knuckle | PETG, FDM |
+| GRIP-0177 | carrier-finger-wave | X1 | CARRIER, ARTICULATED FINGER V4C, V3 BASE ON A LOW WAVE AXLE, CORNER STOPS, HAND LEVER | articulated_finger/v4c_wave-turntable | PETG, FDM |
+| GRIP-0178 | frame-finger-wave-turntable | X1 | FRAME, ARTICULATED FINGER V4C, GRIP-0002 DOVETAIL, AXLE LUGS, WAVE STOP PADS | articulated_finger/v4c_wave-turntable | PETG, FDM |
+| GRIP-0179 | axle-2f-wave-low | X1 | AXLE, PRINTED, D4 X 30.6, 2 FLATS, LOW WAVE AXLE, PRESS IN FRAME LUGS | articulated_finger/v4c_wave-turntable | PETG, FDM |
+| GRIP-0180 | frame-finger-wave-knuckle | X1 | FRAME, ARTICULATED FINGER V4B, V3 BASE (SCS0009 CRADLE 2.5 TO -Y) WITH THE KNUCKLE CUT AWAY, PALM POST, REAR TOWER, WAVE STOP EARS | articulated_finger/v4b_wave-knuckle | PETG, FDM |
+| GRIP-0181 | knuckle-finger-wave | X2 | KNUCKLE, ARTICULATED FINGER V4B, MCP CHEEKS + B0 + EXTENSION STOP, +Y TAIL, REAR BOSS, WAVE HANDLE | articulated_finger/v4b_wave-knuckle | PETG, FDM |
+| GRIP-0182 | phalanx-proximal-wave | X1 | PHALANX, PROXIMAL 45, AS GRIP-0161 WITH THE ROD SLOT THROUGH THE WHOLE CENTRE ZONE (CENTRED TILTING ROD) | articulated_finger/v4b_wave-knuckle | PETG, FDM |
+| GRIP-0183 | rod-push-wave | X1 | ROD, PUSH, CENTRED, 3.0 THICK, HOURGLASS BORES (TILTS 18 DEG ON ITS PINS), ARTICULATED FINGER V4B | articulated_finger/v4b_wave-knuckle | PETG, FDM |
+| GRIP-0184 | horn-wave-scs0009 | X1 | HORN, ON SCS0009 SPLINE OR DUMMY STUB, H ARM, SHAFT TO +Y WITH HEX FOR THE HAND LEVER | articulated_finger/v4b_wave-knuckle | PETG, FDM |
+| GRIP-0185 | lever-curl-hand | X1 | LEVER, HAND, CURL, ON THE HORN HEX (+Y SIDE), KNOB | articulated_finger/v4b_wave-knuckle | PETG, FDM |
+| GRIP-0186 | pin-2f-horn-rod-wave | X1 | PIN, PRINTED, D3.1, HEAD D5.5, 2 FLATS, PRESS IN HORN, CENTRED ROD TILTS ON IT | articulated_finger/v4b_wave-knuckle | PETG, FDM |
 | GRIP-0187 | frame-four-bar-so101 | X1 | FRAME, FOUR-BAR, 4 Q COLUMNS, 2 D8 IDLER POSTS, HORN-HUB BEARING, BRACKET TAB, STRANDBEEST V9 SO-101 | strandbeest_gripper/v9_so101-servo | PETG, FDM |
 | GRIP-0188 | top-plate-four-bar-so101 | X1 | PLATE, TOP, CRANK + ROCKER BEARINGS, SLOT WINDOW, STRANDBEEST V9 SO-101 | strandbeest_gripper/v9_so101-servo | PETG, FDM |
 | GRIP-0189 | hub-horn-sts3215-a1 | X1 | HUB, ON THE STS3215 HORN (4 M3), 2 DRIVE PEGS, D4 DOUBLE-D A1 SHAFT WITH SNAP, STRANDBEEST V9 | strandbeest_gripper/v9_so101-servo | PETG, FDM |
@@ -182,6 +209,31 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | GRIP-0197 | jaw-four-bar-so101 | X1 | JAW, PARALLEL, 7 WIDE, HOLE + SHORT SLOT, RJ45 CLAMP GAP 10, STRANDBEEST V9 | strandbeest_gripper/v9_so101-servo | PETG, FDM |
 | GRIP-0198 | shaft-crank-d4-double-d | X1 | SHAFT, CRANK, D4, DOUBLE-D, SNAP, STRANDBEEST V9 | strandbeest_gripper/v9_so101-servo | PETG, FDM |
 | GRIP-0199 | bracket-so101-wall | X1 | BRACKET, L, FRAME TAB TO THE SO-101 GRIPPER -Y WALL (2 M3), STRANDBEEST V9 | strandbeest_gripper/v9_so101-servo | PETG, FDM |
+| GRIP-0200 | phalanx-proximal-diff | X1 | PHALANX, PROXIMAL 45, DIFFERENTIAL KNUCKLE ROOT (LUGS, CRANK ROOM, STOP HEELS), ARTICULATED FINGER V5 | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0201 | phalanx-middle-ears | X1 | PHALANX, MIDDLE 25, TWIN TONGUES + DORSAL EARS (M1), PIP 0-90, ARTICULATED FINGER V5 | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0202 | phalanx-distal-curl90 | X1 | PHALANX, DISTAL 22, AS GRIP-0163 WITH LINK SLOTS FOR PIP 0-90, ARTICULATED FINGER V5 | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0203 | fork-sway-knuckle | X1 | FORK, SWAY, MCP CHEEKS + RIBS, D8 JOURNAL WITH 2 FLATS, FLEX STOP LOBES, ARTICULATED FINGER V5 | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0204 | cap-journal-d8 | X1 | CAP, RETAINING, PRESS ON D8 JOURNAL END | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0205 | crank-plate-curl-up1 | X1 | PLATE, BELL CRANK, CURL, +Y SIDE (UP1), E ARM 9, COLLAR TOWARD -Y | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0206 | crank-plate-curl-up2 | X1 | PLATE, BELL CRANK, CURL, -Y SIDE (UP2, MIRROR OF GRIP-0205), COLLAR TOWARD +Y | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0207 | link-dorsal-curl | X1 | LINK, DORSAL, BELL CRANK TO MIDDLE EARS, 2.4 THICK | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0208 | rod-knuckle-long | X1 | ROD, KNUCKLE, 55 LONG, BALL ENDS (HOURGLASS), LOWER HORN TO -Y LUG | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0209 | rod-knuckle-short | X1 | ROD, KNUCKLE, 39 LONG, BALL ENDS (HOURGLASS), UPPER HORN TO +Y LUG | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0210 | rod-curl | X1 | ROD, CURL, 26.5 LONG, BALL ENDS (HOURGLASS), CURL HORN TO BELL CRANK E | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0211 | pin-2f-crank-pivot | X1 | PIN, PRINTED, D3.1 X 3.25, 2 FLATS, PRESS IN PROXIMAL ARM, CRANK PLATE TURNS ON IT (Q) | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0212 | pin-2f-crank-tie | X1 | PIN, PRINTED, D3.1 X 7.9, 2 FLATS, PRESS IN BOTH CRANK PLATES (E, B) | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0213 | pin-2f-lug-head | X1 | PIN, PRINTED, D3.1, HEAD D5, 2 FLATS, PRESS IN PROXIMAL LUG, KNUCKLE ROD BALL END ON IT | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0214 | pin-2f-mcp-stub | X1 | PIN, PRINTED, D3.1 X 3.9, 2 FLATS, PRESS IN PROXIMAL ARM, TURNS IN FORK CHEEK (MCP) | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0215 | pin-2f-horn-head | X1 | PIN, PRINTED, D3.1 X 5.9, HEAD D5, 2 FLATS, ALONG X, PRESS IN HORN, ROD BALL END ON IT | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0216 | frame-brick-servo | X1 | FRAME, 3 X SCS0009 POCKETS (BRICK) WITH CABLE WINDOWS, SWAY TOWER + STOP PADS, TESTER DOVETAIL, ARTICULATED FINGER V5A | articulated_finger/v5a_differential-servo | PETG, FDM |
+| GRIP-0217 | horn-knuckle-low | X1 | HORN, SCS0009 SPLINE, R 10.5, LOWER KNUCKLE SERVO, M2 SCREW SEAT | articulated_finger/v5a_differential-servo | PETG, FDM |
+| GRIP-0218 | horn-knuckle-high | X1 | HORN, SCS0009 SPLINE, R 10.5, UPPER KNUCKLE SERVO, M2 SCREW SEAT | articulated_finger/v5a_differential-servo | PETG, FDM |
+| GRIP-0219 | horn-curl | X1 | HORN, SCS0009 SPLINE, R 6.5, CURL SERVO, M2 SCREW SEAT | articulated_finger/v5a_differential-servo | PETG, FDM |
+| GRIP-0220 | frame-brick-manual | X1 | FRAME, 3 X D12 SHAFT BORES WITH PRINTED BRAKE SHOES, SWAY TOWER + STOP PADS, TESTER DOVETAIL, ARTICULATED FINGER V5B | articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0221 | crankshaft-knuckle-low | X1 | SHAFT, HAND, D12 DRUM + HORN R 10.5 (LOWER KNUCKLE INPUT), SQUARE 7 END | articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0222 | crankshaft-knuckle-high | X1 | SHAFT, HAND, D12 DRUM + HORN R 10.5 (UPPER KNUCKLE INPUT), SQUARE 7 END | articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0223 | crankshaft-curl | X1 | SHAFT, HAND, D12 DRUM + HORN R 6.5 (CURL INPUT), SQUARE 7 END, 4.5 LONGER | articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0224 | lever-hand-square7 | X1 | LEVER, HAND, 30 LONG, SQUARE 7 PRESS HOLE, THUMB PAD | articulated_finger/v5b_differential-manual | PETG, FDM |
 | GRIP-9001 | assy-tester-fit-check | X1 | ASSY, GRIPPER TESTER, FIT CHECK | gripper_tester | — |
 | GRIP-9002 | assy-single-finger | X1 | ASSY, FINGER, STRANDBEEST (v1: single finger + anvil) | strandbeest_gripper/v1_single-finger | — |
 | GRIP-9003 | assy-dual-finger | X1 | ASSY, GRIPPER, DUAL FINGER, STRANDBEEST V2 (feeder) | strandbeest_gripper/v2_dual-finger | — |
@@ -203,7 +255,13 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | GRIP-9019 | assy-four-bar-idler-posts | X1 | ASSY, GRIPPER, FOUR-BAR LEGS, IDLERS ON FRAME POSTS, STRANDBEEST V8B | strandbeest_gripper/v8b_idler-post | — |
 | GRIP-9020 | assy-finger-raptor-cord | X1 | ASSY, ARTICULATED FINGER V1, RAPTOR CORD + ELASTIC, HAND PULL (SERVO-READY) | articulated_finger/v1_raptor-cord | — |
 | GRIP-9021 | assy-finger-rod-fourbar | X1 | ASSY, ARTICULATED FINGER V2, SERVO HORN ROD + CROSSED FOUR-BAR LINKS (COUPLED), HAND LEVER (SERVO-READY) | articulated_finger/v2_rod-fourbar | — |
+| GRIP-9022 | assy-finger-inner-links | X1 | ASSY, ARTICULATED FINGER V3, LINKS + ROD INSIDE THE FINGER (COUPLED), BACK HAND PAD (SERVO-READY) | articulated_finger/v3_inner-links | — |
+| GRIP-9023 | assy-finger-wave-yoke | X1 | ASSY, ARTICULATED FINGER V4A, WAVE +-20 ON A YOKE UNDER THE KNUCKLE, V3 CURL PARTS, HAND LEVERS | articulated_finger/v4a_wave-yoke | — |
+| GRIP-9024 | assy-finger-wave-knuckle | X1 | ASSY, ARTICULATED FINGER V4B, WAVE +-20 IN A 2-AXIS KNUCKLE, SERVO + HORN FIXED, HAND LEVERS | articulated_finger/v4b_wave-knuckle | — |
+| GRIP-9025 | assy-finger-wave-turntable | X1 | ASSY, ARTICULATED FINGER V4C, WAVE +-20 ON A LOW TURNTABLE AXLE, V3 CURL PARTS, HAND LEVERS | articulated_finger/v4c_wave-turntable | — |
 | GRIP-9026 | assy-strandbeest-so101 | X1 | ASSY, STRANDBEEST V9, SMALL FOUR-BAR ON THE SO-101 GRIPPER, DRIVEN BY ITS STS3215 (RJ45 SIZE) | strandbeest_gripper/v9_so101-servo | — |
+| GRIP-9027 | assy-finger-differential-servo | X1 | ASSY, ARTICULATED FINGER V5A, 3 MOTIONS, DIFFERENTIAL KNUCKLE + CURL CRANK, 3 X SCS0009 (BRICK) | articulated_finger/v5a_differential-servo | — |
+| GRIP-9028 | assy-finger-differential-manual | X1 | ASSY, ARTICULATED FINGER V5B, AS V5A WITH 3 PRINTED HAND SHAFTS + LEVERS, BRAKE SHOES, NO SERVOS, NO FASTENERS | articulated_finger/v5b_differential-manual | — |
 | SO101-0001 | tip-moving-jaw | X1 | TIP, JAW, MOVING, CALIBRATION | gripper_tips/v1_full-cap | red PLA/PETG, FDM |
 | SO101-0002 | tip-fixed-jaw | X1 | TIP, JAW, FIXED, CALIBRATION | gripper_tips/v1_full-cap | red PLA/PETG, FDM |
 | SO101-0003 | tip-moving-jaw-open | X1 | TIP, JAW, MOVING, CALIBRATION, OPEN GRIP FACE | gripper_tips/v2_open-inside | red PLA/PETG, FDM |
@@ -228,4 +286,4 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | LIB-0009 | servo-sts3215 | — | SERVO, STS3215 (vendor STEP) | lib/sts3215, base/feetech_sts3215 (identical copy) | purchased |
 | LIB-0010 | servo-scs0009 | — | SERVO, SCS0009, MICRO SERIAL BUS (vendor STEP) | base/feetech_scs0009 | purchased |
 
-Next free: GRIP-0160, GRIP-9022, SO101-0005, JTNK-0002, JTNK-9002, LIB-0011, STOR-0006, STOR-9003.
+Next free: GRIP-0225, GRIP-9029, SO101-0005, JTNK-0002, JTNK-9002, LIB-0011, STOR-0006, STOR-9003.

@@ -1,0 +1,21 @@
+{
+ "note": "No screws for the hand stage: the wave axles are printed D4 pins pressed into the frame (D4.1 hole, glue if loose) and turning in the knuckle (D4.3); every finger pin is a printed D3.1 pin as in v3; the hand lever presses onto the horn's hex (glue if loose); the dummy servo is a 0.1-per-side slide fit in the cradle. Optional: one M2 screw down the horn shaft's D2.2 bore holds the horn on the dummy's stub (D1.6 pilot) or, at the servo stage, on the SCS0009 spline. Servo stage: the SCS0009 comes with its tab screws.",
+ "lines": [
+  {
+   "qty": 1,
+   "where": "optional: horn onto the dummy stub (hand) or the SCS0009 spline (servo), down the horn shaft from +Y (head on the hex end)",
+   "items": [
+    "M2\u00d720 pan head screw (NEEDS CHECK)",
+    "M2 washer"
+   ],
+   "approx": true
+  },
+  {
+   "qty": 2,
+   "where": "servo stage only: SCS0009 tabs into the cradle face (\u00d81.6 pilot holes)",
+   "items": [
+    "M2\u00d76 self-tapping screw (supplied with the SCS0009)"
+   ]
+  }
+ ]
+}

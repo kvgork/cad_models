@@ -355,11 +355,21 @@ def servo_matrix(off, dy=0.0):
     return [[1, 0, 0, 0], [0, -1, 0, fx(15.35 + off + dy)], [0, 0, -1, fx(ZS - 5.7)]]
 
 
-def rev_y(name, a, b, z, x=0.0):
-    """Revolute about -Y through (x, 0, z): +angle = flexion (turns +Z toward -X)."""
+def rev_y(name, a, b, z, x=0.0, limits=None):
+    """Revolute about -Y through (x, 0, z): +angle = flexion (turns +Z toward -X). limits = (min, max) deg."""
+    kw = {"limits": [[round(limits[0], 2), round(limits[1], 2)]]} if limits else {}
     c("joint.as_built", type="revolute", a=a, b=b, at={"point": [fx(x), 0, fx(z)], "z": [0, -1, 0], "x": [0, 0, 1]},
-      name=name)
+      name=name, **kw)
 
 
 def rigid(a, b):
     c("joint.as_built", type="rigid", a=a, b=b, name=f"fix_{b.split(':')[0]}")
+
+
+NOOP_CUT = 'the cut removes no material'
+
+
+def sweep_noop(t):
+    """SolidCraft >= 0.52 warns on a cut that removes nothing. A swept slot / window is the union of the link cut at
+    small steps, and some steps lie inside the ones before (by design, 0.41 was silent): accepted, but only there."""
+    return (t.get('warning') or '').startswith(NOOP_CUT) and '_sweep_' in t['name'] and not t.get('error')

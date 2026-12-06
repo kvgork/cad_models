@@ -58,6 +58,21 @@ HEAD_CB = 1.85                # pin-head counterbore in the rod (H end): head 1.
 POCKET_HEAD, POCKET_BARB = 6.3, 5.2   # pockets round a knuckle pin end that an ear covers (head D5.5, barb D4)
 HUB_D, HORN_SCREW, HORN_HEAD_D, HORN_HEAD_H, HORN_PLATE = 10.0, 2.4, 4.4, 1.6, 1.0
 HANDLE = dict(r=22.0, w=7.0, pad=10.0, angle=200.0)    # hand lever on the horn (deg at horn 0)
+# horn range to first contact, measured by verify_v2.py (joint.find_limits, all printed parts): the DIP spur at the
+# straight end, the PIP flex stop at the curled end. Joint limits so a drive or drag in the GUI stops where the print does.
+HORN_STOP = (-1.4, 99.0)
+LIMIT_MARGIN = 0.5            # finger joints a little wider than where the horn stop puts them: the horn limit governs
+
+
+def finger_limits():
+    """(MCP, PIP, DIP) limits in deg: the model's joint angles at both horn stops, plus LIMIT_MARGIN."""
+    ends = []
+    for phi in HORN_STOP:
+        g = (0.0, 0.0, 0.0)
+        for k in range(1, 201):                    # continue from straight so the root stays on the built branch
+            g = fl.solve(phi * k / 200, g)
+        ends.append([math.degrees(t) for t in g])
+    return [(lo - LIMIT_MARGIN, hi + LIMIT_MARGIN) for lo, hi in zip(*ends)]
 DUMMY_CLR, STUB_D = 0.1, 3.7
 
 MCP_W = fl.MCP
@@ -241,10 +256,11 @@ def build():
     c("component.activate", component=0)
     o = A.occ
     fr = o('base', 'F')
-    f.rev_y("MCP", fr, o('proximal', 'P'), f.ZJ[0])
-    f.rev_y("PIP", o('proximal', 'P'), o('middle', 'M'), f.ZJ[1])
-    f.rev_y("DIP", o('middle', 'M'), o('distal', 'D'), f.ZJ[2])
-    f.rev_y("HORN", fr, o('horn', 'S'), fl.SERVO[1], x=fl.SERVO[0])
+    lim = finger_limits()
+    f.rev_y("MCP", fr, o('proximal', 'P'), f.ZJ[0], limits=lim[0])
+    f.rev_y("PIP", o('proximal', 'P'), o('middle', 'M'), f.ZJ[1], limits=lim[1])
+    f.rev_y("DIP", o('middle', 'M'), o('distal', 'D'), f.ZJ[2], limits=lim[2])
+    f.rev_y("HORN", fr, o('horn', 'S'), fl.SERVO[1], x=fl.SERVO[0], limits=HORN_STOP)
     f.rev_y("H", o('horn', 'S'), o('rod', 'R'), H[1], x=H[0])
     f.rev_y("L", o('rod', 'R'), o('proximal', 'P'), LW[1], x=LW[0])
     f.rev_y("B0", fr, o('link1', 'L1'), B0[1], x=B0[0])
