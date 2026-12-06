@@ -9,7 +9,31 @@ One human-size finger (92 mm, three joints) that slides onto the gripper tester 
 | Version | Picture | Assembly | What | Plate | Generator / check |
 |---|---|---|---|---|---|
 | [v1_raptor-cord](v1_raptor-cord/README.md) | <img src="v1_raptor-cord/docs/build/step6_done_front.png" width="180" alt="v1"> | GRIP-9020 assy-finger-raptor-cord | C5 made printable: 3 pin joints with stop spurs (−2 … 93° per joint, MCP to 114°), palm cord to a pull ring, elastic on the back. The servo slides in later and drives a spool on its spline. 9 prints. | `plate1-petg` ~35 g, ~108 min | `tools/gen_v1.py` / `tools/verify_v1.py` (14/14) |
-| [v2_rod-fourbar](v2_rod-fourbar/README.md) | <img src="v2_rod-fourbar/docs/build/step11_curled.png" width="180" alt="v2"> | GRIP-9021 assy-finger-rod-fourbar | C6 made printable: one DOF, coupled. Horn → push rod → MCP lever; crossed links make PIP and DIP follow (horn 0 → 96° gives MCP 80°, PIP 90°, DIP 70°). Hand first: a printed dummy servo carries the horn, which has a hand lever. 18 prints. | `plate1-petg` ~42 g, ~126 min | `tools/fingerlinks.py` + `tools/gen_v2.py` / `tools/verify_v2.py` (12/12) |
+| [v2_rod-fourbar](v2_rod-fourbar/README.md) | <img src="v2_rod-fourbar/docs/build/step11_curled.png" width="180" alt="v2"> | GRIP-9021 assy-finger-rod-fourbar | C6 made printable: one DOF, coupled. Horn → push rod → MCP lever; crossed links make PIP and DIP follow (horn 0 → 96° gives MCP 80°, PIP 90°, DIP 70°). Hand first: a printed dummy servo carries the horn, which has a hand lever. 18 prints. | `plate1-petg` ~42 g, ~126 min | `tools/fingerlinks.py` + `tools/gen_v2.py` / `tools/verify_v2.py` (14/14) |
+| [v3_inner-links](v3_inner-links/README.md) | <img src="v3_inner-links/docs/build/step10_curled.png" width="180" alt="v3"> | GRIP-9022 assy-finger-inner-links | v2's coupled drive with **every link inside the finger** (user 2026-11-28: v2's links got in the way of grasping). Twin-tongue knuckles with stub pins leave the centre free for two link layers; pivots ~5 mm from the joints (arc slots). 18 mm wide everywhere, nothing past the palm; only the MCP lever and the horn pad sit behind. Horn 0 → 98°: MCP 86°, PIP 79°, DIP 70°. 21 prints. | `plate1-petg` ~36 g, ~110 min | `tools/fingerlinks3.py` + `tools/gen_v3.py` / `tools/verify_v3.py` (15/15) |
+
+**Both fingers on one plate:** `exports/plates/articulated_finger_v1-v2_plate1-petg_X1.3mf` holds the full v1 kit (bottom block, 9 parts) and the full v2 kit (top block, 18 parts) with 20 mm between the blocks, so the two kits stay apart on the bed. Bambu Studio estimates ~77 g and ~196 min (X2D, PETG HF, Textured PEI), and the slice gave no warnings. Made with `python3 articulated_finger/tools/combo_plate.py`.
+
+### Wave versions (v4, side to side ±20°, X1, CAD-checked, NEEDS PRINT TEST)
+
+User 2026-11-29: "make a version which can wave the finger side to side" (one sub version per wave joint, ±20°, own hand lever), then "I want to print all three and try them". v4a and v4c keep every v3 curl part. Each has a rear bearing or a low axle, because the curl drive fills the centre layers behind the knuckle. `tools/gen_v4.py` / `tools/verify_v4.py` / `tools/build_guide_v4.py`.
+
+| Version | Picture | Assembly | Wave joint | Curl vs wave | Tip swing / height | Plate | Checks |
+|---|---|---|---|---|---|---|---|
+| [v4a_wave-yoke](v4a_wave-yoke/README.md) | <img src="v4a_wave-yoke/docs/build/wave20.png" width="150" alt="v4a"> | GRIP-9023 | whole v3 base (yoke) on an X axis at z 46.5: palm stub axle + rear axle behind the horn pad; rear leg in a stop window; lever on the cradle | independent (0.002°) | ±36 mm / +9.2 mm | 24 prints, ~49 g, ~129 min | 10/10 |
+| [v4b_wave-knuckle](v4b_wave-knuckle/README.md) | <img src="v4b_wave-knuckle/docs/build/wave20.png" width="150" alt="v4b"> | GRIP-9024 | knuckle block only, z 46.5; servo + horn fixed; centred rod with hourglass (ball) bores; curl by a side lever on the horn shaft; handle between ears | slightly coupled: MCP 85.8 → 87.1° at ±20 (both ways alike) | ±36 mm / ±0 | 25 prints, ~46 g, ~129 min | 10/10 (redesign of the clashing study) |
+| [v4c_wave-turntable](v4c_wave-turntable/README.md) | <img src="v4c_wave-turntable/docs/build/wave20.png" width="150" alt="v4c"> | GRIP-9025 | whole v3 base (carrier) on one low X axle at z 7; its bottom corners are the stops; lever on the cradle | independent (0.002°) | ±50 mm / +13 mm | 23 prints, ~41 g, ~122 min | 10/10 |
+
+**v4b was not built: it is superseded by v5 (user 2026-12-06).** Its files stay as they are.
+
+### v5: three motions with a differential knuckle (X1, CAD-checked, NEEDS PRINT TEST)
+
+User 2026-12-06: "Turn the concept in v5a and then make a v5b that is manually controlled (so without servos) and fully 3d printable". Concept C3 "brick" (`concepts/v5_3dof`) as two print kits that share the finger, the sway fork, the rods and the pins (GRIP-0200 … 0215): rotate at the knuckle −2 … 90°, sway ±20°, close PIP −2 … 92.8° (DIP follows), each with printed stops. `tools/gen_v5.py` / `tools/verify_v5.py` / `tools/build_guide_v5.py` / `tools/anim_v5.py`.
+
+| Version | Picture | Assembly | Drive | Holds a pose by | Plate | Checks |
+|---|---|---|---|---|---|---|
+| [v5a_differential-servo](v5a_differential-servo/README.md) | <img src="v5a_differential-servo/docs/build/step12_done.png" width="200" alt="v5a"> | GRIP-9027 | 3 × SCS0009 on edge in one 27 mm frame; two knuckle rods (same way = flex, opposite = sway) and a curl rod to a bell crank (arm 9: 2.8 N at the tip, C3 had 1.6) | the servos | 34 prints, ~40 g, ~106 min | 18/18 |
+| [v5b_differential-manual](v5b_differential-manual/README.md) | <img src="v5b_differential-manual/docs/anim/v5b_all.gif" width="200" alt="v5b"> | GRIP-9028 | 3 printed hand shafts with the same horn arms where the servo outputs are, a lever on each behind the frame (both side levers the same way = flex, opposite = sway, top lever = close); no screws, no bought parts | a printed friction brake on each shaft (leaf + shoe in the frame, ~114 N·mm, estimate) | 37 prints, ~59 g, ~140 min | 17/17 |
 
 ### Concepts
 
@@ -26,3 +50,16 @@ All seven are **concepts** (massing models, no part numbers, no print kit yet); 
 | **C7 Raptor + fin-ray pads** | <img src="concepts/docs/C7_raptor-finray-pads.png" width="180" alt="C7"> | C5 + finray_tests | C5 with a swappable clip-on TPU fin-ray pad on each phalanx (finger flesh). | [`C7_raptor-finray-pads.json`](concepts/cad/C7_raptor-finray-pads.json) |
 
 C5 and C6 were picked (2026-11-22) and are now the printable versions above; the other concepts stay as massing models.
+
+#### v5: three motions (rotate, close, sway), concept stage
+
+**C3 became the print kits v5a (servos) and v5b (manual), see above (2026-12-06).**
+
+A finger with an independent knuckle swing (0 to 90°), curl (PIP 0 to 90°) and sway (±20°), three SCS0009, **in a lane so that fingers fit next to each other** (user, 2026-12-05; servo packing after Pollen Robotics' AmazingHand): C2 at a human pitch of 22 mm with a 118.5 mm palm, C3 at 28 mm with an 85.5 mm palm (after "the palm is now too high"). No part numbers, no print kit. Comparison, lane requirement, four-lane palm sketch and recommendation in [`concepts/v5_3dof/README.md`](concepts/v5_3dof/README.md); research in [`concepts/v5_3dof/RESEARCH.md`](concepts/v5_3dof/RESEARCH.md).
+
+| Concept | Picture | Lane | Palm height | Curl drive | Coupling | Checks |
+|---|---|---|---|---|---|---|
+| **C3 differential knuckle, servos as bricks in two columns** (recommended) | <img src="concepts/v5_3dof/docs/C5C3_differential-brick_hand3_mixed.png" width="220" alt="v5 C3, three fingers"> | 27.0 of 28 mm | 85.5 | as C2, horn radius 6.5 (curl tip force 1.6 to 1.9 N) | as C2 | 17/17 |
+| **C2 differential knuckle, servos in single file** | <img src="concepts/v5_3dof/docs/C5C2_differential-single-file_hand3_mixed.png" width="220" alt="v5 C2, three fingers"> | 21.5 of 22 mm | 118.5 | all servos on edge in the palm; rod through the knuckle centre to a bell crank | none when straight, grows with curl (inverse model) | 17/17 |
+
+The first three concepts were too wide for a hand and are kept for the record: A coaxial rocker (52 mm, `_superseded/`), B servo in the proximal (49 mm, rejected by the user, `_rejected/`), C differential with a ring gimbal (84 mm, `_superseded/`).

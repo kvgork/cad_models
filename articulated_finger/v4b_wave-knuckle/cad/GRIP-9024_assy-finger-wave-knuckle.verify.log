@@ -1,0 +1,10 @@
+PASS  no feature errors / warnings  none
+PASS  dovetail numbers == GRIP-0002  {'dt_len': 40.0, 'dt_bot': 34.0, 'dt_top': 28.0, 'dt_h': 6.0, 'head_h': 4.0}
+PASS  joints solve: no conflicts, nothing floating  {'rigid': 16, 'ball': 2, 'revolute': 9}
+PASS  curl at wave -20 / 0 / +20 (horn 0 .. 98.4): MCP / PIP / DIP == model (<= 0.5 deg)  max err 0.002 (-20.0, 98.4, 'DIP', 71.86, 71.85); at full horn: wave -20: horn 98.4 MCP 87.1 PIP 80.6 DIP 71.9; wave +0: horn 98.4 MCP 85.8 PIP 78.7 DIP 70.1; wave +20: horn 98.4 MCP 87.1 PIP 80.6 DIP 71.9
+PASS  wave range to first contact at horn 0 == +-20 (<= 0.5 deg, the stops)  -19.989005080416053 .. 19.984375; stops GRIP-0181_knuckle-finger-wave_F:1 / GRIP-0180_frame-finger-wave-knuckle_F:1 at [30.5, -9.9, 65.0] | GRIP-0181_knuckle-finger-wave_F:1 / GRIP-0180_frame-finger-wave-knuckle_F:1 at [30.5, 9.9, 65.0]
+PASS  wave range to first contact at horn 98 == +-20 (<= 0.5 deg, the stops)  -19.9450146627566 .. 19.9375; stops GRIP-0181_knuckle-finger-wave_F:1 / GRIP-0180_frame-finger-wave-knuckle_F:1 at [30.5, -9.9, 65.0] | GRIP-0181_knuckle-finger-wave_F:1 / GRIP-0180_frame-finger-wave-knuckle_F:1 at [30.5, 9.9, 65.0]
+PASS  horn range to first contact at wave -20: the finger own stops, at or past the limits (-2.29, 104.5)  -4.18 .. 104.66; stops ('knuckle-finger-wave', 'phalanx-proximal-wave') | ('phalanx-middle-inner', 'pin-2f-cheek-pivot')
+PASS  horn range to first contact at wave +20: the finger own stops, at or past the limits (-2.29, 104.5)  -4.18 .. 104.66; stops ('knuckle-finger-wave', 'phalanx-proximal-wave') | ('phalanx-middle-inner', 'pin-2f-cheek-pivot')
+PASS  9 poses (wave -19.5/0/19.5 x horn 0/half/full): no overlap (clearance + exact interference), none unchecked, >= 0.04 (pin mouths checked by interference)  closest (0.05, 'GRIP-0162_phalanx-middle-inner_M', 'GRIP-0169_pin-2f-knuckle-stub_PIPn', 19.5, 98); fails []
+PASS  drive WAVE to -30 / +30 stops at the limits  [(-30.0, -20.0), (30.0, 20.0)]

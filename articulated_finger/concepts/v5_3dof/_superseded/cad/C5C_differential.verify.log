@@ -1,0 +1,13 @@
+PASS  no feature errors / warnings (vendor STEP tolerance note ignored)  none; 14 sweep steps cut nothing (v3 slots, by design)
+PASS  dovetail numbers == GRIP-0002  {'dt_len': 40.0, 'dt_bot': 34.0, 'dt_top': 28.0, 'dt_h': 6.0, 'head_h': 4.0}
+PASS  joints solve: no conflicts, nothing floating; 3 SCS0009 STEPs placed  {'ball': 3, 'cylindrical': 3, 'revolute': 12, 'rigid': 21, 'links': 0}
+PASS  SWAY driven -20.0 .. 20.0 (4 steps), the other two locked: it moved, sway / MCP / PIP / DIP == model (<= 0.5 deg)  max err 0.000 None; end: SWAY 20.0 MCP 0.0 PIP 0.0 DIP 0.0
+PASS  MCP driven 15.0 .. 90.0 (6 steps), the other two locked: it moved, sway / MCP / PIP / DIP == model (<= 0.5 deg)  max err 0.000 None; end: SWAY 0.0 MCP 90.0 PIP 0.0 DIP 0.0
+PASS  CRANK driven 10.2 .. 60.9 (6 steps), the other two locked: it moved, sway / MCP / PIP / DIP == model (<= 0.5 deg)  max err 0.001 (60.9, 'PIP', 90.0, 90.0); end: SWAY 0.0 MCP 0.0 PIP 90.0 DIP 80.8
+PASS  horn angles at all 28 driven poses == inverse model (<= 0.5 deg)  max err 0.001 ((-20.0, 90.0, 60.9), 'HORN3', 44.3, 44.3)
+PASS  each horn driven alone (12 steps, the other two horns locked): the finger moved, sway / MCP / crank == forward model (<= 0.5 deg)  max err 0.000 ((-33.0, -33.0, 42.9), 'CRANK', 35.42, 35.42); largest move 5.9
+PASS  12 poses (straight, MCP 0/90 x PIP 0/90 x sway -20/+20, MCP 45 / PIP 45 x sway -20/0/+20) reached by the inverse model: sway / MCP / PIP / DIP == wanted (<= 0.5 deg)  max err 0.001 ((-20.0, 0.0, 90.0), 'PIP', 90.0, 90.0)
+PASS  printed parts at those 12 poses: no overlap (clearance + exact interference), 0 unchecked, closest >= 0.04 (pin mouths by interference)  closest (0.047, 'pin_rod_L2', 'rod_knuckle_R2', (-20.0, 0.0, 0.0)); fails []
+PASS  3 servos vs printed parts at those 12 poses: no overlap (exact interference), none unchecked  none
+PASS  3 servos vs printed parts (straight): no overlap, none unchecked, seats / splines read their drawn gaps (>= 0.04)  closest [(0.05, 'TOPCAS (2)', 'frame_G'), (0.05, 'TOPCAS (3)', 'frame_G'), (0.05, 'TOPCAS41_1', 'frame_G'), (0.075, 'OUTPUT (2)', 'horn_knuckle_S2'), (0.075, 'OUTPUT (3)', 'horn_curl_S3'), (0.075, 'OUTPUT6_37', 'horn_knuckle_S1')]; overlaps [] unchecked []
+12/12 PASS

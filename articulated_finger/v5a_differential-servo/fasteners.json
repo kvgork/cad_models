@@ -1,0 +1,19 @@
+{
+ "note": "Joints and pivots use printed D3.1 pins (pressed into D3.2 holes, turning in D3.4 holes; glue a press fit that is loose). Screws only at the three SCS0009 servos: the horn screw on each spline and the tab screws into the frame (D1.6 pilots).",
+ "lines": [
+  {
+   "qty": 3,
+   "where": "each horn (GRIP-0217 / 0218 / 0219) onto its SCS0009 spline, from the front (-X); 1.2 mm web under the head",
+   "items": [
+    "M2×4 pan head machine screw (supplied with the SCS0009; NEEDS CHECK: head must be <= D3.9 to enter the knuckle horns' D4.1 bore)"
+   ]
+  },
+  {
+   "qty": 6,
+   "where": "SCS0009 tabs onto the frame front (GRIP-0216), 2 per servo, D1.6 pilot holes 7 deep",
+   "items": [
+    "M2×6 self-tapping screw (supplied with the SCS0009; NEEDS CHECK)"
+   ]
+  }
+ ]
+}

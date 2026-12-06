@@ -123,7 +123,7 @@ Each part goes on with its own pins straight away, so nothing loose waits for a 
 
 ## Checks (`python3 articulated_finger/tools/verify_v2.py`)
 
-Run on the built `.sc` on 2026-11-22: 12 checks, **12 PASS**. The link model `python3 articulated_finger/tools/fingerlinks.py` asserts its own targets and is also run by the generator.
+Run on the built `.sc` on 2026-11-25: 14 checks, **14 PASS**. The link model `python3 articulated_finger/tools/fingerlinks.py` asserts its own targets and is also run by the generator.
 
 | Check | Result |
 |---|---|
@@ -132,10 +132,14 @@ Run on the built `.sc` on 2026-11-22: 12 checks, **12 PASS**. The link model `py
 | Joints solve: no conflicts, nothing floating (the SCS0009 import is placed, not jointed) | PASS: 10 revolute, 18 rigid |
 | Horn driven 0 … 96.3° in 10 steps: everything moved, nothing held, and MCP / PIP / DIP match fingerlinks.py within 0.5° | PASS: max error 0.000°; end MCP 80.0, PIP 89.9, DIP 70.3 |
 | Horn range to first contact (joint.find_limits, every printed part, linkage following) | PASS: −1.4 … 99.0°. The straight end stops at distal/middle (the DIP spur); the curled end stops at middle/proximal (the PIP flex stop). |
+| Horn joint limits (`gen_v2.HORN_STOP`) == that range, within 0.2° | PASS: limits −1.4 … 99.0, contact −1.39 … 98.95 |
 | Printed parts at horn 0 / 32 / 64 / 96°: clearance plus exact boolean interference, nothing unchecked, ≥ 0.09 | PASS ×4: closest 0.100 each time (pin heads 0.1 off their faces); interference 0 |
 | SCS0009, lifted 0.05: tab seat 0.05; horn ≥ 0.05 (bore on the spline); everything else ≥ 0.3 | PASS: seat 0.050, spline in horn 0.075, horn face to collar 0.25 |
 | Servo slides in and out along Y between the fork posts with the horn off (50 mm, 25 steps): no overlap, ≥ 0.3 to the base | PASS: closest 0.499 |
 | Dummy servo in the pocket (0.1 per side): exact interference none; stub in the horn bore ≥ 0.15 | PASS: interference 0, stub 0.20 |
+| Drive past the ends (horn −20° / 150°): stops at the horn limits, finger joints inside theirs | PASS: stops at −1.4° (MCP −0.6, PIP −1.4, DIP −2.0) and 99.0° (MCP 83.9, PIP 92.8, DIP 71.2) |
+
+**Joint limits (2026-11-25).** The assembly had no joint limits, so a drive or drag in SolidCraft went past the stops: the finger bent backwards through the spurs (DIP −52° at horn −20°) or folded through itself until the loop could not close (horn 112°). The horn now has limits at its contact range (−1.4 … 99.0°), and MCP / PIP / DIP have limits from `fingerlinks.py` at those horn angles, plus 0.5°. The printed parts did not change. **Moving it in SolidCraft:** drive `HORN`, or drag the horn lever or any phalanx; the whole finger follows.
 
 **Two clearance readings are exempted, each proven another way.** The kernel reads 0 at two cut mouths: the MCP pin's flat edge where it passes the cheek face, and the dummy's case corner at the pocket mouth on the cradle face. In both places the parts are 0.15 / 0.1 apart by construction, and the exact `inspect.interference` check at the same poses finds no overlap (the CLAUDE.md mouth-edge lesson).
 
