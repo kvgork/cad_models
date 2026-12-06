@@ -129,9 +129,9 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | GRIP-0117 | jaw-four-bar | X1 | JAW, PARALLEL, HOLE + SHORT SLOT, STRANDBEEST V8 | strandbeest_gripper/v8_four-bar | PETG, FDM |
 | GRIP-0118 | shaft-crank-double-d | X1 | SHAFT, CRANK, D5, DOUBLE-D, SNAP, STRANDBEEST V8 | strandbeest_gripper/v8_four-bar | PETG, FDM |
 | GRIP-0119 | shaft-crank-knob | X1 | SHAFT, CRANK, D5, DOUBLE-D, SNAP, KNOB LENGTH, STRANDBEEST V8 | strandbeest_gripper/v8_four-bar | PETG, FDM |
-| GRIP-0120 | snap-pin-2f-q-column | X1 | PIN, SNAP, PRINTED, D3, 2 FLATS, Q COLUMN + TOP PLATE | strandbeest_gripper/v8_four-bar | PETG, FDM |
-| GRIP-0121 | pin-press-head-b | X1 | PIN, PRESS, HEADED, D3, 2 FLATS, B (COUPLER-ROCKER) | strandbeest_gripper/v8_four-bar | PETG, FDM |
-| GRIP-0122 | pin-press-head-p | X1 | PIN, PRESS, HEADED, D3, 2 FLATS, P (COUPLER-JAW) | strandbeest_gripper/v8_four-bar | PETG, FDM |
+| GRIP-0120 | snap-pin-2f-q-column | X1 | PIN, SNAP, PRINTED, D3, 2 FLATS, Q COLUMN + TOP PLATE | strandbeest_gripper/v8_four-bar, strandbeest_gripper/v9_so101-servo | PETG, FDM |
+| GRIP-0121 | pin-press-head-b | X1 | PIN, PRESS, HEADED, D3, 2 FLATS, B (COUPLER-ROCKER) | strandbeest_gripper/v8_four-bar, strandbeest_gripper/v9_so101-servo | PETG, FDM |
+| GRIP-0122 | pin-press-head-p | X1 | PIN, PRESS, HEADED, D3, 2 FLATS, P (COUPLER-JAW) | strandbeest_gripper/v8_four-bar, strandbeest_gripper/v9_so101-servo | PETG, FDM |
 | GRIP-0123 | snap-pin-2f-idler-down | X1 | PIN, SNAP, PRINTED, D3, 2 FLATS, Z24 IDLER, HEAD IN GEAR | strandbeest_gripper/v8_four-bar | PETG, FDM |
 | GRIP-0124 | base-plate-modules | X1 | BASE, FINRAY GRIPPER V2, RAIL + SCREW WALL + PINION POST + MODULE NUT POCKETS | finray_tests/v2_multi-actuation | PETG, FDM |
 | GRIP-0125 | carriage-a-modules | X1 | CARRIAGE, JAW A, NUT TRAP + RACK, 2 INSERTS FOR MODULES, FINRAY V2 | finray_tests/v2_multi-actuation | PETG, FDM |
@@ -148,7 +148,7 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | GRIP-0136 | holder-c-socket | X1 | HOLDER, PARALLEL, 2 C-SOCKETS, FINGER SLIDES IN FROM TOP (C-SOCKET TEST) | finray_tests/v2b_c-socket | PETG, FDM |
 | GRIP-0137 | frame-four-bar-idler-posts | X1 | FRAME, FOUR-BAR, 4 Q COLUMNS, 2 D8 IDLER POSTS, STRANDBEEST V8B | strandbeest_gripper/v8b_idler-post | PETG, FDM |
 | GRIP-0138 | gear-idler-z24-post | X1 | GEAR, IDLER, Z24 M1, D8.3 BORE ON FRAME POST, FINGER SYNC | strandbeest_gripper/v8b_idler-post | PETG, FDM |
-| GRIP-0139 | snap-pin-2f-idler-cap | X1 | PIN, SNAP, PRINTED, D3, 2 FLATS, D10 CAP HEAD HOLDS Z24 IDLER ON POST | strandbeest_gripper/v8b_idler-post | PETG, FDM |
+| GRIP-0139 | snap-pin-2f-idler-cap | X1 | PIN, SNAP, PRINTED, D3, 2 FLATS, D10 CAP HEAD HOLDS Z24 IDLER ON POST | strandbeest_gripper/v8b_idler-post, strandbeest_gripper/v9_so101-servo | PETG, FDM |
 | GRIP-0140 | base-finger-raptor | X1 | BASE, ARTICULATED FINGER, GRIP-0002 DOVETAIL, SCS0009 CRADLE, MCP FORK ON POSTS, CORD + ELASTIC BARS | articulated_finger/v1_raptor-cord | PETG, FDM |
 | GRIP-0141 | phalanx-proximal-raptor | X1 | PHALANX, PROXIMAL 45, KNUCKLE FORK, CORD + ELASTIC CHANNELS, ARTICULATED FINGER V1 | articulated_finger/v1_raptor-cord | PETG, FDM |
 | GRIP-0142 | phalanx-middle-raptor | X1 | PHALANX, MIDDLE 25, KNUCKLE TONGUE + FORK, CORD + ELASTIC CHANNELS, ARTICULATED FINGER V1 | articulated_finger/v1_raptor-cord | PETG, FDM |
@@ -169,6 +169,19 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | GRIP-0157 | snap-pin-2f-link-ear | X1 | PIN, SNAP, PRINTED, D3, 2 FLATS, SHANK 6.2, LINK EARS + HORN | articulated_finger/v2_rod-fourbar | PETG, FDM |
 | GRIP-0158 | snap-pin-2f-link-base | X1 | PIN, SNAP, PRINTED, D3, 2 FLATS, SHANK 8.1, PIP LINK ON BASE LUG | articulated_finger/v2_rod-fourbar | PETG, FDM |
 | GRIP-0159 | snap-pin-2f-lever | X1 | PIN, SNAP, PRINTED, D3, 2 FLATS, SHANK 14.7, ROD ON MCP LEVER | articulated_finger/v2_rod-fourbar | PETG, FDM |
+| GRIP-0187 | frame-four-bar-so101 | X1 | FRAME, FOUR-BAR, 4 Q COLUMNS, 2 D8 IDLER POSTS, HORN-HUB BEARING, BRACKET TAB, STRANDBEEST V9 SO-101 | strandbeest_gripper/v9_so101-servo | PETG, FDM |
+| GRIP-0188 | top-plate-four-bar-so101 | X1 | PLATE, TOP, CRANK + ROCKER BEARINGS, SLOT WINDOW, STRANDBEEST V9 SO-101 | strandbeest_gripper/v9_so101-servo | PETG, FDM |
+| GRIP-0189 | hub-horn-sts3215-a1 | X1 | HUB, ON THE STS3215 HORN (4 M3), 2 DRIVE PEGS, D4 DOUBLE-D A1 SHAFT WITH SNAP, STRANDBEEST V9 | strandbeest_gripper/v9_so101-servo | PETG, FDM |
+| GRIP-0190 | gear-crank-a1-z33-pegs | X1 | GEAR, CRANK, A1, Z33 M0.8, ECCENTRIC BOSS, 2 PEG HOLES FOR THE HORN HUB, STRANDBEEST V9 | strandbeest_gripper/v9_so101-servo | PETG, FDM |
+| GRIP-0191 | gear-crank-b1-z33 | X1 | GEAR, CRANK, B1, Z33 M0.8, ECCENTRIC BOSS, STRANDBEEST V9 | strandbeest_gripper/v9_so101-servo | PETG, FDM |
+| GRIP-0192 | gear-crank-a2-z33 | X1 | GEAR, CRANK, A2, Z33 M0.8, ECCENTRIC BOSS, STRANDBEEST V9 | strandbeest_gripper/v9_so101-servo | PETG, FDM |
+| GRIP-0193 | gear-crank-b2-z33 | X1 | GEAR, CRANK, B2, Z33 M0.8, ECCENTRIC BOSS, STRANDBEEST V9 | strandbeest_gripper/v9_so101-servo | PETG, FDM |
+| GRIP-0194 | gear-idler-z19-post | X1 | GEAR, IDLER, Z19 M0.8, D8.3 BORE ON FRAME POST, FINGER SYNC, STRANDBEEST V9 | strandbeest_gripper/v9_so101-servo | PETG, FDM |
+| GRIP-0195 | coupler-eccentric-so101 | X1 | COUPLER, ECCENTRIC RING, FOUR-BAR, 6 WIDE (FINGER 2 FLIPPED), STRANDBEEST V9 | strandbeest_gripper/v9_so101-servo | PETG, FDM |
+| GRIP-0196 | rocker-q-b-so101 | X1 | ROCKER, Q-B, FOUR-BAR, 6 WIDE, D10 EYE, STRANDBEEST V9 | strandbeest_gripper/v9_so101-servo | PETG, FDM |
+| GRIP-0197 | jaw-four-bar-so101 | X1 | JAW, PARALLEL, 7 WIDE, HOLE + SHORT SLOT, RJ45 CLAMP GAP 10, STRANDBEEST V9 | strandbeest_gripper/v9_so101-servo | PETG, FDM |
+| GRIP-0198 | shaft-crank-d4-double-d | X1 | SHAFT, CRANK, D4, DOUBLE-D, SNAP, STRANDBEEST V9 | strandbeest_gripper/v9_so101-servo | PETG, FDM |
+| GRIP-0199 | bracket-so101-wall | X1 | BRACKET, L, FRAME TAB TO THE SO-101 GRIPPER -Y WALL (2 M3), STRANDBEEST V9 | strandbeest_gripper/v9_so101-servo | PETG, FDM |
 | GRIP-9001 | assy-tester-fit-check | X1 | ASSY, GRIPPER TESTER, FIT CHECK | gripper_tester | — |
 | GRIP-9002 | assy-single-finger | X1 | ASSY, FINGER, STRANDBEEST (v1: single finger + anvil) | strandbeest_gripper/v1_single-finger | — |
 | GRIP-9003 | assy-dual-finger | X1 | ASSY, GRIPPER, DUAL FINGER, STRANDBEEST V2 (feeder) | strandbeest_gripper/v2_dual-finger | — |
@@ -190,6 +203,7 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | GRIP-9019 | assy-four-bar-idler-posts | X1 | ASSY, GRIPPER, FOUR-BAR LEGS, IDLERS ON FRAME POSTS, STRANDBEEST V8B | strandbeest_gripper/v8b_idler-post | — |
 | GRIP-9020 | assy-finger-raptor-cord | X1 | ASSY, ARTICULATED FINGER V1, RAPTOR CORD + ELASTIC, HAND PULL (SERVO-READY) | articulated_finger/v1_raptor-cord | — |
 | GRIP-9021 | assy-finger-rod-fourbar | X1 | ASSY, ARTICULATED FINGER V2, SERVO HORN ROD + CROSSED FOUR-BAR LINKS (COUPLED), HAND LEVER (SERVO-READY) | articulated_finger/v2_rod-fourbar | — |
+| GRIP-9026 | assy-strandbeest-so101 | X1 | ASSY, STRANDBEEST V9, SMALL FOUR-BAR ON THE SO-101 GRIPPER, DRIVEN BY ITS STS3215 (RJ45 SIZE) | strandbeest_gripper/v9_so101-servo | — |
 | SO101-0001 | tip-moving-jaw | X1 | TIP, JAW, MOVING, CALIBRATION | gripper_tips/v1_full-cap | red PLA/PETG, FDM |
 | SO101-0002 | tip-fixed-jaw | X1 | TIP, JAW, FIXED, CALIBRATION | gripper_tips/v1_full-cap | red PLA/PETG, FDM |
 | SO101-0003 | tip-moving-jaw-open | X1 | TIP, JAW, MOVING, CALIBRATION, OPEN GRIP FACE | gripper_tips/v2_open-inside | red PLA/PETG, FDM |

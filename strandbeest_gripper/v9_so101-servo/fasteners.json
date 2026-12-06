@@ -1,0 +1,8 @@
+{
+ "note": "The mechanism is fully printed as v8b (snap pins, press pins, double-D crank shafts). Screws only where it meets the SO-101: the horn hub on the gripper's STS3215 horn, and the L bracket on the frame and on the follower's -Y wall (the two existing D3.2 holes at the wall, nuts inside the servo pocket between wall and servo). Horn screw length: hub seat to horn top 7.5 + 2.5 into the horn; wall screw: bracket 4 + wall 6.8 + nut 2.4 (wall thickness from the vendor STEP, NEEDS CHECK on the printed follower).",
+ "lines": [
+  {"qty": 4, "where": "horn hub (GRIP-0189) onto the STS3215 horn, D14 circle, heads in the hub counterbores", "items": ["M3×10 socket head screw (ISO 4762)"]},
+  {"qty": 2, "where": "L bracket flange under the frame tab (2 x D3.4)", "items": ["M3×12 socket head screw (ISO 4762)", "M3 hex nut (ISO 4032)"]},
+  {"qty": 2, "where": "L bracket arm on the follower -Y wall, nut inside the servo pocket (NEEDS CHECK: wall 6.8 thick)", "items": ["M3×14 socket head screw (ISO 4762)", "M3 hex nut (ISO 4032)"]}
+ ]
+}
