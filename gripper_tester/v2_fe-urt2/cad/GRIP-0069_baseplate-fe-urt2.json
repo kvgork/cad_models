@@ -5,7 +5,7 @@
    "values": {
     "part_number": "GRIP-0069",
     "description": "BASEPLATE, GRIPPER TESTER, FE-URT-2",
-    "revision": "X1",
+    "revision": "X2",
     "project": "gripper_tester"
    }
   }
@@ -171,8 +171,8 @@
   "command": "parameters.add",
   "params": {
    "name": "insert_d",
-   "expression": "4.0 mm",
-   "comment": "M3 heat-set insert hole (CLAUDE.md 4.0-4.2)"
+   "expression": "2.7 mm",
+   "comment": "X2 (user 2026-11-29): pilot for an M3 screw cutting its own thread in the boss, no insert; vertical holes print 0.1-0.2 small, so it comes out ~2.5-2.6 (M3 tap drill 2.5). NEEDS PRINT TEST"
   }
  },
  {
@@ -180,7 +180,7 @@
   "params": {
    "name": "insert_depth",
    "expression": "7 mm",
-   "comment": "blind, >= 1 mm deeper than a 5.7 mm M3 insert"
+   "comment": "blind, an M3x8 through the 1.6 mm PCB threads 6.4 mm into the boss"
   }
  },
  {
@@ -464,7 +464,7 @@
  {
   "command": "file.export_step",
   "params": {
-   "path": "gripper_tester/v2_fe-urt2/exports/GRIP-0069_baseplate-fe-urt2_X1.step",
+   "path": "gripper_tester/v2_fe-urt2/exports/GRIP-0069_baseplate-fe-urt2_X2.step",
    "bodies": [
     "baseplate"
    ]
@@ -473,7 +473,7 @@
  {
   "command": "file.export_stl",
   "params": {
-   "path": "gripper_tester/v2_fe-urt2/exports/GRIP-0069_baseplate-fe-urt2_X1.stl",
+   "path": "gripper_tester/v2_fe-urt2/exports/GRIP-0069_baseplate-fe-urt2_X2.stl",
    "bodies": [
     "baseplate"
    ],
@@ -483,7 +483,7 @@
  {
   "command": "file.export_3mf",
   "params": {
-   "path": "gripper_tester/v2_fe-urt2/exports/GRIP-0069_baseplate-fe-urt2_X1.3mf",
+   "path": "gripper_tester/v2_fe-urt2/exports/GRIP-0069_baseplate-fe-urt2_X2.3mf",
    "bodies": [
     "baseplate"
    ],

@@ -78,7 +78,7 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | GRIP-0066 | jaw-long-slot | X1 | JAW, LONG SLOT, MIRRORED TWIN LEGS, STRANDBEEST V6 | strandbeest_gripper/v6_mirror-legs, strandbeest_gripper/v7_sandwich | PETG, FDM |
 | GRIP-0067 | finray-a-plus15 | X1 | FINGER, FIN RAY, A ANGLE-ONLY, 6 RIBS +15 DEG | finray_tests/v1_parallel | TPU 90A, FDM |
 | GRIP-0068 | finray-a-minus15 | X1 | FINGER, FIN RAY, A ANGLE-ONLY, 6 RIBS -15 DEG | finray_tests/v1_parallel | TPU 90A, FDM |
-| GRIP-0069 | baseplate-fe-urt2 | X1 | BASEPLATE, GRIPPER TESTER, FE-URT-2 | gripper_tester/v2_fe-urt2 | PETG, FDM |
+| GRIP-0069 | baseplate-fe-urt2 | X2 | BASEPLATE, GRIPPER TESTER, FE-URT-2 | gripper_tester/v2_fe-urt2 | PETG, FDM |
 | GRIP-0070 | frame-sandwich | X2 | FRAME, SANDWICH, 8 PILLARS, HAND DRIVE, STRANDBEEST V7 | strandbeest_gripper/v7_sandwich | PETG, FDM |
 | GRIP-0071 | top-plate | X1 | PLATE, TOP, CRANK ARM + G + HUB BEARINGS, STRANDBEEST V7 | strandbeest_gripper/v7_sandwich | PETG, FDM |
 | GRIP-0072 | arm-crank-top | X1 | ARM, CRANK, TOP, J1 PRESS HOLE, STRANDBEEST V7 | strandbeest_gripper/v7_sandwich | PETG, FDM |
