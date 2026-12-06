@@ -4,7 +4,8 @@ Print it at 100 % (no "fit to page"), lay the printed parts on their outlines, a
 
     python3 tools/sortsheet.py strandbeest_gripper/v6_mirror-legs     (one or more folders)
 
-Output: <folder>/docs/<ASSY-PN>_<name>_sort-sheet_A4.pdf (several pages if needed). Each part is shown
+Output: <folder>/docs/<ASSY-PN>_<name>_sort-sheet_A4.pdf (several pages if needed), plus one PNG per page
+(<...>_sort-sheet_A4_p<k>.png) to show in the README's build plan. Each part is shown
 lying in its print orientation (the same as the plate file), seen from above: grey = the part's
 outline, dark line = the face that lies on the table. Mirror parts (UP1/UP2) show as mirror images,
 so they can't be mixed up. A 50 mm bar on every page checks the print scale.
@@ -159,6 +160,8 @@ def render(folder, stem, pages, title):
                 ax.text(x, oy - 1.5, it['lines'][0], fontsize=7, weight='bold', va='top')
                 ax.text(x, oy - 5.2, it['lines'][1], fontsize=7, va='top')
             pdf.savefig(fig)
+            # PNG of the page for the README's build plan (user 2026-11-30: a picture of the sorting sheet there)
+            fig.savefig(out[:-4] + f'_p{k}.png', dpi=110, facecolor='white')
             plt.close(fig)
     return out
 
