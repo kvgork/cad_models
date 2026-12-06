@@ -172,10 +172,10 @@ def frame_dovetail(body, z_h, dt_y):
     z0 = z_h - f.Z_HEAD
     pts = [(dt_y - d['dt_bot'] / 2, z0), (dt_y + d['dt_bot'] / 2, z0), (dt_y + d['dt_top'] / 2, z0 + d['dt_h']),
            (dt_y + d['dt_top'] / 2, z_h), (dt_y - d['dt_top'] / 2, z_h), (dt_y - d['dt_top'] / 2, z0 + d['dt_h'])]
-    prism_yz(pts, -d['dt_len'] / 2, d['dt_len'] / 2, "new", body, "Dovetail")
+    prism_yz(pts, -d['dt_len'] / 2, d['dt_len'] / 2, "new", body, "FrameDovetail")   # own names: 0.55 refuses a second "Dovetail" (v3 base)
 
 
-def frame_undersides(body, z_h, dt_y, x_end=True, sides=(-1, 1), tag=""):
+def frame_undersides(body, z_h, dt_y, x_end=True, sides=(-1, 1), tag="Frame", no_cut=()):
     """Past the dovetail head (beyond x = +dt_len/2, and beyond its side faces) nothing may hang flat: cut what lies
     under the 45 deg planes that start 0.2 above the tester rails at the head edges, and fill under the head-top
     level up those planes (the v3 base's HeadFillet45)."""
@@ -187,7 +187,8 @@ def frame_undersides(body, z_h, dt_y, x_end=True, sides=(-1, 1), tag=""):
     for s in sides:
         yh = dt_y + s * DT_HW
         nm = 'p' if s > 0 else 'n'
-        prism_yz([(yh, zr), (yh + s * big, zr + big), (yh + s * big, zr)], -big, big, "cut", body, f"{tag}Underside45_{nm}")
+        if s not in no_cut:   # no_cut: sides where nothing hangs past the head (0.55 warns on a cut that removes nothing)
+            prism_yz([(yh, zr), (yh + s * big, zr + big), (yh + s * big, zr)], -big, big, "cut", body, f"{tag}Underside45_{nm}")
         prism_yz([(yh - s * 0.3, zr - 0.3), (yh + s * (z_h - zr), z_h), (yh - s * 0.3, z_h)],
                  -f.DT['dt_len'] / 2, f.DT['dt_len'] / 2, "join", body, f"{tag}HeadFillet45_{nm}")
 
@@ -571,7 +572,8 @@ def build_b(A, v):
     for s_, yr in (("p", (sy, ty)), ("n", (-ty, -sy))):
         prism_xz([(TOWER[0] + 0.3, EARS_Z[0] - (TOWER[0] + 0.3 - REAR[0] + 0.2)), (REAR[0] - 0.2, EARS_Z[0]),
                   (REAR[0] - 0.2, EARS_Z[1]), (TOWER[0] + 0.3, EARS_Z[1])], *yr, "join", fr, f"Ear_{s_}")
-    frame_undersides(fr, f.Z_HEAD, bi['dt_y'], tag='F_')
+    # -Y side: nothing hangs past the head there (0.55 warned: the cut removed no material); its fillet stays
+    frame_undersides(fr, f.Z_HEAD, bi['dt_y'], tag='F_', no_cut=(-1,))
     teardrop_x(AXLE_PRESS, 0, z_w, PALM_POST[0] - 0.5, PALM_POST[1] + 0.01, fr, "PalmAxlePress")
     teardrop_x(AXLE_PRESS, 0, z_w, TOWER[0] - 0.01, TOWER[1] + 0.5, fr, "RearAxlePress")
     # knuckle: a second v3 base (feature names prefixed, parameters not added again), cut to the knuckle

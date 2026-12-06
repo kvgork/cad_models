@@ -9,7 +9,7 @@
  {"command":"parameters.add","params":{"name":"mcp_stop_ext","expression":"-2.0 deg","comment":"extension stop: proximal heels on the fork cheeks"}},
  {"command":"parameters.add","params":{"name":"mcp_stop_flex","expression":"90.0 deg","comment":"flexion stop: lug pin shanks on the lips of the fork lobes"}},
  {"command":"parameters.add","params":{"name":"sway_stop","expression":"20.0 deg","comment":"sway stop: the fork's underside on the frame pads"}},
- {"command":"parameters.add","params":{"name":"brake_squeeze","expression":"0.4 mm","comment":"brake shoe drawn this far into the D12 drum: leaf 79 N/mm -> 32 N, ~114 N mm of hold (estimate)"}},
+ {"command":"parameters.add","params":{"name":"brake_squeeze","expression":"0.4 mm","comment":"brake shoe drawn this far into the D12 drum (minus 0.15 bore play = 0.25 leaf bend): leaf 79 N/mm -> 20 N, ~71 N mm of hold (estimate)"}},
  {"command":"component.activate","params":{"component":0}},
  {"command":"component.create","params":{"name":"GRIP-0220_frame-brick-manual_G","activate":true,"grounded":true}},
  {"command":"parameters.add","params":{"name":"dt_len","expression":"40.0 mm","comment":"copied from GRIP-0002 (tester dovetail)"}},

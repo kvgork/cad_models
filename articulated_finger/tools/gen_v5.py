@@ -108,11 +108,24 @@ ZTOP_B = ZM - 11.5             # v5b: the block in front of the tower is lower (
 
 
 def brake_numbers():
-    """Leaf stiffness, shoe force and holding torque of one brake (PETG E 2100 MPa, mu 0.3: estimates)."""
+    """Leaf stiffness, shoe force and holding torque of one brake (PETG E 2100 MPa, mu 0.3: estimates).
+
+    The shoe is drawn `squeeze` into the drum, but the drum has (BORE_D - DRUM_D) / 2 of play: the shoe first pushes
+    it onto the far wall of the bore, so the leaf bends only squeeze - play (cad-checker 2026-12-06: 0.25, not 0.4).
+    Friction acts at the shoe and at the far wall (reaction N there too): torque = mu N r x 2 = mu N D.
+    Holding forces at the tip: the model's stall forces scaled by brake torque / stall torque (both linear in torque;
+    flexion and sway are held by both knuckle brakes, curl by its own)."""
     w = XB - XFB
     k = 3 * 2100.0 * (w * BRAKE['t'] ** 3 / 12) / BRAKE['L'] ** 3
-    n = k * BRAKE['squeeze']
-    return dict(k=k, force=n, torque_nmm=0.3 * n * DRUM_D, strain=1.5 * BRAKE['t'] * BRAKE['squeeze'] / BRAKE['L'] ** 2)
+    defl = BRAKE['squeeze'] - (BORE_D - DRUM_D) / 2
+    n = k * defl
+    torque = 0.3 * n * DRUM_D
+    rep = M.report()
+    scale = torque / (m5.STALL * 1000.0)
+    pick = lambda key: [round(v * scale, 1) for v in next(v for kk, v in rep.items() if kk.startswith(key))]
+    return dict(k=k, deflection=defl, force=n, torque_nmm=torque, strain=1.5 * BRAKE['t'] * defl / BRAKE['L'] ** 2,
+                pad_force=torque / LEVER_L,
+                hold_flex=pick('tip force MCP'), hold_sway=pick('tip force sway'), hold_curl=pick('tip force curl'))
 
 
 def wp(q):
@@ -462,7 +475,7 @@ def build(key):
     if key == 'b':
         bn = brake_numbers()
         c("parameters.add", name="brake_squeeze", expression=f"{BRAKE['squeeze']} mm",
-          comment=f"brake shoe drawn this far into the D12 drum: leaf {bn['k']:.0f} N/mm -> {bn['force']:.0f} N, ~{bn['torque_nmm']:.0f} N mm of hold (estimate)")
+          comment=f"brake shoe drawn this far into the D12 drum (minus 0.15 bore play = {bn['deflection']:.2f} leaf bend): leaf {bn['k']:.0f} N/mm -> {bn['force']:.0f} N, ~{bn['torque_nmm']:.0f} N mm of hold (estimate)")
     K = [wp(M.horn_pin(i, 0.0)) for i in range(3)]
     LUG = [wp(M.lug(i)) for i in range(2)]
     Qw, E0, B0 = w2(M.Q), w2(M.e_pt(0)), w2(M.b_pt(0))
