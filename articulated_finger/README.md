@@ -33,7 +33,7 @@ User 2026-12-06: "Turn the concept in v5a and then make a v5b that is manually c
 | Version | Picture | Assembly | Drive | Holds a pose by | Plate | Checks |
 |---|---|---|---|---|---|---|
 | [v5a_differential-servo](v5a_differential-servo/README.md) | <img src="v5a_differential-servo/docs/build/step12_done.png" width="200" alt="v5a"> | GRIP-9027 | 3 × SCS0009 on edge in one 27 mm frame; two knuckle rods (same way = flex, opposite = sway) and a curl rod to a bell crank (arm 9: 2.8 N at the tip, C3 had 1.6) | the servos | 34 prints, ~40 g, ~106 min | 18/18 |
-| [v5b_differential-manual](v5b_differential-manual/README.md) | <img src="v5b_differential-manual/docs/anim/v5b_all.gif" width="200" alt="v5b"> | GRIP-9028 | 3 printed hand shafts with the same horn arms where the servo outputs are, a lever on each behind the frame (both side levers the same way = flex, opposite = sway, top lever = close); no screws, no bought parts | a printed friction brake on each shaft (leaf + shoe in the frame, ~114 N·mm, estimate) | 37 prints, ~59 g, ~140 min | 17/17 |
+| [v5b_differential-manual](v5b_differential-manual/README.md) | <img src="v5b_differential-manual/docs/anim/v5b_all.gif" width="200" alt="v5b"> | GRIP-9028 | 3 printed hand shafts with the same horn arms where the servo outputs are, a lever on each behind the frame (both side levers the same way = flex, opposite = sway, top lever = close); no screws, no bought parts | a printed friction brake on each shaft (leaf + shoe in the frame, ~71 N·mm, ~1 N at the tip, estimate) | 37 prints, ~59 g, ~140 min | 17/17 |
 
 ### Concepts
 
