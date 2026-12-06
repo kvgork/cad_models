@@ -1,0 +1,12 @@
+{
+ "_note": "model direction that faces the bed (tools/plates.py, tools/sortsheet.py). Frame base down (posts up). Top plate on its top face (stubs up). Horn hub on its horn end (recess bridged, pegs and D4 shaft up). Crank gears gear-face down (flange and eccentric boss up). Bracket on the outer face of its arm (flange up). Couplers, rockers, jaws, idlers flat as built; pins and shafts on a flat (lay-flat guess, as v8).",
+ "GRIP-0187": [0, 0, -1],
+ "GRIP-0188": [0, 0, 1],
+ "GRIP-0189": [0, 0, -1],
+ "GRIP-0190": [0, 0, -1],
+ "GRIP-0191": [0, 0, -1],
+ "GRIP-0192": [0, 0, -1],
+ "GRIP-0193": [0, 0, -1],
+ "GRIP-0194": [0, 0, -1],
+ "GRIP-0199": [0, 1, 0]
+}

@@ -21,6 +21,7 @@ Each version folder holds its own `cad/` (generated command script + built `.sc`
 | [v7_sandwich](v7_sandwich/README.md) | <img src="v7_sandwich/docs/build/step10_done_iso.png" width="180" alt="v7_sandwich"> | GRIP-9014 assy-sandwich | v6 with **every fixed axis held top and bottom** (v6's axes bent): two top plates on pillars, crank arms on top (J1 pressed into gear and arm), G split into a base post (b-d-e) and a top-plate stub (C), knob on the top plate; links re-layered (6 + arm layer), all pins with 2 flats; 96 prints, 2 plates | `tools/gen_v7.py` / `tools/verify_v3.py 7` |
 | [v8_four-bar](v8_four-bar/README.md) | <img src="v8_four-bar/docs/build/step9_done_iso.png" width="180" alt="v8_four-bar"> | GRIP-9016 assy-four-bar | v7 **simplified**: each Jansen leg replaced by a robust-fit **four-bar** (eccentric crank gear, coupler, rocker) with the same jaw opening, clamp gap and flat clamp stroke; 6 gears instead of 9, one top plate on the 4 rocker columns, double-D crank shafts held in base and plate; **37 prints** (v7: 96), 97 × 135 × 37 mm | `tools/fourbar.py` + `tools/gen_v8.py` / `tools/verify_v8.py` |
 | [v8b_idler-post](v8b_idler-post/README.md) | <img src="v8b_idler-post/docs/build/step9_done_iso.png" width="180" alt="v8b_idler-post"> | GRIP-9019 assy-four-bar-idler-posts | v8 with the **Z24 idlers on solid Ø8 frame posts** and a Ø10 cap-head snap pin (v8 build: an idler lifted off its D3 pin and jumped teeth, so one finger stopped); 3 new parts (frame, idler, cap pin), everything else v8 | `tools/gen_v8.py b` / `tools/verify_v8.py b` |
+| [v9_so101-servo](v9_so101-servo/README.md) | <img src="v9_so101-servo/docs/build/done_iso.png" width="180" alt="v9_so101-servo"> | GRIP-9026 assy-strandbeest-so101 | v8b made **small enough for the SO-101 wrist** and **driven by the SO-101 gripper's own STS3215** (hub on the horn = crank A1, L bracket on the follower wall); new four-bar fit with the real part sizes, Z33/Z19 m0.8 gears, D4 shafts; sized for RJ45 plugs: jaw gap 10 … 17.25 mm, 10.6 mm pull stroke; frame 60 × 96 (−56 %), 37 prints | `tools/fourbar9.py` + `tools/gen_v9.py` / `tools/verify_v9.py` |
 
 **File names.** Files are `<part number>_<name>`, for example `exports/GRIP-0015_link-j-hub_X1.stl`, and the names come from `PARTS.md`. Components in the GUI browser carry the same name plus `_F1`/`_F2` for the finger (and `B` for v3b's second leg).
 
@@ -43,10 +44,11 @@ Here S is the link scale, D the crank-to-crank distance and w the jaw width. The
 `tools/` is shared by all versions:
 - `jansen.py`: kinematics; asserts the published reference.
 - `fourbar.py`: v8's four-bar leg; asserts it keeps the v7 jaw motion (opening, stroke, flatness, and flatness with ±0.1 mm length errors).
+- `fourbar9.py`: v9's small leg (fit with the hardware sizes as constraints); asserts opening, stroke, flatness, transmission angle and the servo range.
 - `layers.py`: works out the layer stack.
 - `gen_*.py` / `verify_*.py`: one generator and one check script per version.
 
-**Moving it in SolidCraft.** Open the version's `cad/*.sc`, then drive `O_crank` (v1), `O1_crank` (v2/v3) or `W_wheel` (v4, v4a, v4b, v5, v6, v7) or `O_A1` (v8), or drag the crank or wheel.
+**Moving it in SolidCraft.** Open the version's `cad/*.sc`, then drive `O_crank` (v1), `O1_crank` (v2/v3) or `W_wheel` (v4, v4a, v4b, v5, v6, v7) or `O_A1` (v8, v9), or drag the crank or wheel.
 
 ## v3: long jaws in +x (three variants). X1, not printed yet — NEEDS PRINT TEST
 
