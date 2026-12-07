@@ -15,4 +15,5 @@ PASS  16 poses (0.5 deg inside the MCP stops, 1.0 inside the sway stops; sway +-
 PASS  printed parts at those 16 poses (1.0 deg inside the sway stop): no overlap (clearance + exact interference), 0 unchecked, closest >= 0.04 (pin mouths by interference); brake shoe / shaft pairs left out: checked below  closest (0.05, 'GRIP-0222_crankshaft-knuckle-high_S', 'GRIP-0224_lever-hand-square7_V1', (15.7, 45.0, 90.0)); fails []
 PASS  brake: each shoe overlaps its shaft by the drawn 0.4 mm squeeze at all 16 poses (lens x length = 16.36 mm3, +-15 %): the leaf bends by that much in the print  16.08 .. 16.36 mm3
 PASS  25 exported STLs: volume == body volume (<= 0.5 %)  25 files, worst 0.033 % GRIP-0170
-17/17 PASS
+PASS  23 pin pieces (shanks + heads) can be pushed in from outside along their axis: swept path free in the parts already there at its build step (tools/insertion.py, straight pose; M1 at PIP 40)  23 free
+18/18 PASS

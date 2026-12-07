@@ -37,7 +37,7 @@ X1, CAD-checked, **NEEDS PRINT TEST**. Generator `tools/gen_v5.py`, check `tools
 | Frame | 27 wide (lane pitch 28), x 13.2 … 35.8, 70.5 high + sway tower; tester dovetail (GRIP-0002 numbers) under it. |
 | Envelope | x −9 … 39, y ±13.5 (dovetail ±17), z −30.5 (dovetail bottom) … 152.5 (fingertip). |
 
-## Checks (`python3 articulated_finger/tools/verify_v5.py a`, 18/18 PASS)
+## Checks (`python3 articulated_finger/tools/verify_v5.py a`, 19/19 PASS)
 
 | Check | Result |
 |---|---|
@@ -58,6 +58,7 @@ X1, CAD-checked, **NEEDS PRINT TEST**. Generator `tools/gen_v5.py`, check `tools
 | printed parts at those 16 poses (1.0 deg inside the sway stop): no overlap (clearance + exact interference), 0 unchecked, closest >= 0.04 (pin mouths by interference) | PASS: closest (0.05, 'pin-2f-knuckle-stub_PIPn', 'phalanx-middle-ears_M', (15.7, 45.0, 90.0)); fails [] |
 | 3 servos vs printed parts at those 16 poses: no overlap (exact interference), none unchecked | PASS: none |
 | 3 servos vs printed parts (straight): no overlap, none unchecked, seats / splines read their drawn gaps (>= 0.04) | PASS: closest [(0.05, 'OUTPUT (2)', 'horn-knuckle-high_S'), (0.05, 'OUTPUT (3)', 'horn-curl_S'), (0.05, 'OUTPUT6_37', 'horn-knuckle-low_S'), (0.05, 'TOPCAS (2)', 'frame-brick-servo_G'), (0.05, 'TOPCAS (3)', 'frame-brick-servo_G')]; overlaps [] unchecked [] |
+| every printed pin can be pushed in from outside along its axis (`tools/insertion.py`; added 2026-12-07 after the user found the step 2 Q pins blocked on GRIP-0200 X1): swept path free in the parts already there at its build step, M1 with the middle at PIP 40 | PASS: 23 pin pieces (shanks + heads) free; GRIP-0200 X1 fails exactly the two Q pins (wall 2.5 mm deep in the path) |
 | 24 exported STLs: volume == body volume (<= 0.5 %) | PASS: 24 files, worst 0.033 % GRIP-0170 |
 
 `joint.find_limits` reads a pair that already touches at the start with its 0.11 mm mesh tolerance, so the sway pads are proved by exact interference just inside and just past ±20° instead. Clearance poses sit 0.5° inside the MCP stops and 1.0° inside the sway stops, where the stop faces are still apart.
@@ -70,7 +71,7 @@ X1, CAD-checked, **NEEDS PRINT TEST**. Generator `tools/gen_v5.py`, check `tools
 | GRIP-0169 | pin-2f-knuckle-stub | 2.6 × 5.9 × 3.1 | stub pin, PIP / DIP (4) |
 | GRIP-0170 | pin-2f-tongue-pivot | 2.6 × 11.2 × 3.1 | M1 and D1 pins (2) |
 | GRIP-0171 | pin-2f-cheek-pivot | 2.6 × 17.8 × 3.1 | P1 pin (1, the longest) |
-| GRIP-0200 | phalanx-proximal-diff | 16.0 × 18.0 × 56.4 | MCP stub holes to lug holes R 7.5 at 135°, lugs ±8.5 from the centre plane; Q holes at (−3.37, +8.34) from the MCP |
+| GRIP-0200 | phalanx-proximal-diff | 16.0 × 18.0 × 56.4 | **X2**: round Q-pin access hole through each outer wall (X1 had none, see build step 2); MCP stub holes to lug holes R 7.5 at 135°, lugs ±8.5 from the centre plane; Q holes at (−3.37, +8.34) from the MCP |
 | GRIP-0201 | phalanx-middle-ears | 18.8 × 18.0 × 43.4 | two ears on the back with the M1 hole |
 | GRIP-0202 | phalanx-distal-curl90 | 16.0 × 18.0 × 32.4 | as v3 GRIP-0163, slots for PIP 0 … 90 |
 | GRIP-0203 | fork-sway-knuckle | 43.7 × 22.0 × 11.2 | cheek holes ±6.5 … 8.5, Ø8 journal with two flats, two lobes with a thin lip under the cheeks |
@@ -105,7 +106,7 @@ The two crank plates are mirror parts with their own numbers (UP1 on the +Y side
 | 4 | `GRIP-0169_pin-2f-knuckle-stub_X1.stl` | PIN, PRINTED, D3.1 X 5.95, 2 FLATS, PRESS IN TONGUE, TURNS IN CHEEK | PETG, FDM |
 | 2 | `GRIP-0170_pin-2f-tongue-pivot_X1.stl` | PIN, PRINTED, D3.1 X 11.2, 2 FLATS, PRESS IN TWIN TONGUES (M1, D1, L) | PETG, FDM |
 | 1 | `GRIP-0171_pin-2f-cheek-pivot_X1.stl` | PIN, PRINTED, D3.1 X 17.8, 2 FLATS, PRESS IN -Y CHEEK (B0, P1) | PETG, FDM |
-| 1 | `GRIP-0200_phalanx-proximal-diff_X1.stl` | PHALANX, PROXIMAL 45, DIFFERENTIAL KNUCKLE ROOT (LUGS, CRANK ROOM, STOP HEELS), ARTICULATED FINGER V5 | PETG, FDM |
+| 1 | `GRIP-0200_phalanx-proximal-diff_X2.stl` | PHALANX, PROXIMAL 45, DIFFERENTIAL KNUCKLE ROOT (LUGS, CRANK ROOM, STOP HEELS), ARTICULATED FINGER V5 | PETG, FDM |
 | 1 | `GRIP-0201_phalanx-middle-ears_X1.stl` | PHALANX, MIDDLE 25, TWIN TONGUES + DORSAL EARS (M1), PIP 0-90, ARTICULATED FINGER V5 | PETG, FDM |
 | 1 | `GRIP-0202_phalanx-distal-curl90_X1.stl` | PHALANX, DISTAL 22, AS GRIP-0163 WITH LINK SLOTS FOR PIP 0-90, ARTICULATED FINGER V5 | PETG, FDM |
 | 1 | `GRIP-0203_fork-sway-knuckle_X1.stl` | FORK, SWAY, MCP CHEEKS + RIBS, D8 JOURNAL WITH 2 FLATS, FLEX STOP LOBES, ARTICULATED FINGER V5 | PETG, FDM |
@@ -174,11 +175,11 @@ Each picture colours the parts that step adds and names them on the right (part 
 
 ![step1_crank-bench](docs/build/step1_crank-bench.png)
 
-**2. Bench: crank into the proximal.** Slide the crank between the two root arms of the proximal (GRIP-0200) from the back (+X side), curl rod hanging down between the arms, dorsal link up inside the phalanx. Press one crank pivot pin (GRIP-0211, the shortest pin) from each side through the arm into the plate's Q hole (it is a press fit in the arm, the plate turns on it).
+**2. Bench: crank into the proximal.** Slide the crank between the two root arms of the proximal (GRIP-0200) from the back (+X side), curl rod hanging down between the arms, dorsal link up inside the phalanx. Press one crank pivot pin (GRIP-0211, the shortest pin) from each side through the arm into the plate's Q hole (it is a press fit in the arm, the plate turns on it): push it in through the round hole in the outer wall, on the Q axis (GRIP-0200 X2). **A printed X1** has no hole there: its wall comes down to 0.7 mm above the Q axis and covers the top 0.9 mm of the pin's path. Cut a small notch, about 3.5 mm wide and 1 mm high, into the wall's lower edge above each Q hole (knife or needle file) until the pin slides past; do not drill through, the hole in the arm behind the wall is the press fit.
 
 ![step2_proximal-bench](docs/build/step2_proximal-bench.png)
 
-**3. Bench: middle.** Set the middle (GRIP-0201, ears to the back, +X) into the proximal's fork from above (−Z) and press a knuckle stub pin (GRIP-0169) in from each side. Then press the M1 pin (GRIP-0170) through the two ears and the dorsal link's top eye, from +Y.
+**3. Bench: middle.** Set the middle (GRIP-0201, ears to the back, +X) into the proximal's fork from above (−Z) and press a knuckle stub pin (GRIP-0169) in from each side. Then curl the middle about 40° (PIP 30 … 50°: straight, the proximal's walls beside the ears close the way in from both sides) and press the M1 pin (GRIP-0170) through the two ears and the dorsal link's top eye, from +Y.
 
 ![step3_middle-bench](docs/build/step3_middle-bench.png)
 
@@ -214,7 +215,7 @@ Each picture colours the parts that step adds and names them on the right (part 
 
 ![step10_lug-rods](docs/build/step10_lug-rods.png)
 
-**11. Rods onto the horns.** Lay each rod's lower eye on its horn arm and press a headed K pin (GRIP-0215) through the eye into the arm from the front (toward +X): long rod on the lowest horn, short rod on the middle one, curl rod on the top one.
+**11. Rods onto the horns.** Lay each rod's lower eye on its horn arm and press a headed K pin (GRIP-0215) through the eye into the arm from the front (toward +X): curl rod on the top one **first** (once the short rod is pinned to its horn it hangs in front of that pin), then the long rod on the lowest horn and the short rod on the middle one.
 
 ![step11_horn-pins](docs/build/step11_horn-pins.png)
 

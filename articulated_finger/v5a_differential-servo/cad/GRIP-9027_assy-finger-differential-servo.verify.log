@@ -16,4 +16,5 @@ PASS  printed parts at those 16 poses (1.0 deg inside the sway stop): no overlap
 PASS  3 servos vs printed parts at those 16 poses: no overlap (exact interference), none unchecked  none
 PASS  3 servos vs printed parts (straight): no overlap, none unchecked, seats / splines read their drawn gaps (>= 0.04)  closest [(0.05, 'OUTPUT (2)', 'GRIP-0218_horn-knuckle-high_S'), (0.05, 'OUTPUT (3)', 'GRIP-0219_horn-curl_S'), (0.05, 'OUTPUT6_37', 'GRIP-0217_horn-knuckle-low_S'), (0.05, 'TOPCAS (2)', 'GRIP-0216_frame-brick-servo_G'), (0.05, 'TOPCAS (3)', 'GRIP-0216_frame-brick-servo_G')]; overlaps [] unchecked []
 PASS  24 exported STLs: volume == body volume (<= 0.5 %)  24 files, worst 0.033 % GRIP-0170
-18/18 PASS
+PASS  23 pin pieces (shanks + heads) can be pushed in from outside along their axis: swept path free in the parts already there at its build step (tools/insertion.py, straight pose; M1 at PIP 40)  23 free
+19/19 PASS
