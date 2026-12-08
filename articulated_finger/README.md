@@ -63,3 +63,28 @@ A finger with an independent knuckle swing (0 to 90°), curl (PIP 0 to 90°) and
 | **C2 differential knuckle, servos in single file** | <img src="concepts/v5_3dof/docs/C5C2_differential-single-file_hand3_mixed.png" width="220" alt="v5 C2, three fingers"> | 21.5 of 22 mm | 118.5 | all servos on edge in the palm; rod through the knuckle centre to a bell crank | none when straight, grows with curl (inverse model) | 17/17 |
 
 The first three concepts were too wide for a hand and are kept for the record: A coaxial rocker (52 mm, `_superseded/`), B servo in the proximal (49 mm, rejected by the user, `_rejected/`), C differential with a ring gimbal (84 mm, `_superseded/`).
+
+#### v5 hand: thumb + 2- and 3-finger hands, concept stage
+
+User 2026-12-07: "Now based on v5b create a concept for a thumb to use with a hand consisting of v5b fingers. Then create a concept of a complete hand that can be attached to the gripper tester and my so-101 arm" (drive "Manual now, servo-ready"; "Start with a 2+thumb and then a 3+thumb"). Massing models on the v5 finger (fingertip parts = GRIP-0200 X2 … unchanged), no part numbers, no print kit. Overview, comparison, limits and recommendation in [`concepts/v5_hand/README.md`](concepts/v5_hand/README.md); thumb details in [`concepts/v5_hand/THUMB.md`](concepts/v5_hand/THUMB.md).
+
+| Concept | Picture | Width × height | Mass (est.) | Inputs | Pinch / tripod | Mount | Checks |
+|---|---|---|---|---|---|---|---|
+| **T1 thumb, 3 DOF, fixed angled base** (recommended) / **T2, + turning base** | <img src="concepts/v5_hand/docs/T1_pinch-index.png" width="180" alt="T1 thumb"> | module | – | 3 / 4 knobs | both pinches, normals 17.8° / 11.7° (T1) | thumb base on the palm side | 37/37 |
+| **H2: index + middle + thumb** (recommended first, with T1) | <img src="concepts/v5_hand/docs/H2_T1_open.png" width="180" alt="H2 hand"> | 110.8 × 182.1 (T1) | 198 g (T1), 211 g (T2) | 9 / 10 knobs | pinches + tripod reached | STS3215 horn (GRIP-0002 numbers): SO-101 wrist roll in place of the follower, or GRIP-0002 on the tester | see log |
+| **H3: index + middle + ring + thumb** | <img src="concepts/v5_hand/docs/H3_T1_open.png" width="180" alt="H3 hand"> | 138.8 × 182.1 (T1) | 262 g (T1), 274 g (T2) | 12 / 13 knobs | pinches + tripod reached | same | see log |
+
+Hand checks: [`concepts/v5_hand/cad/hand.verify.log`](concepts/v5_hand/cad/hand.verify.log). Neighbouring fingers touch when swayed toward each other by more than ~2–6°: in a hand, sway is a spread one way (details in the concept README).
+
+#### v5 TPU grip pads: slide-in inserts for v5b, concept stage
+
+User 2026-12-08: "I want an concept based on v5b that has finray inserts for each finger section, this should slide in from the side so they can be easily swapped for different designs. These finray sections are used to increase surface area and grip on the item that is too be grabbed." (lock "TPU snap bump", coverage "Palm side + fingertip wrap"; depth "Do both, also check if fingers can be thinner to allow for thicker pads"; hand swap "Concept of both bending and two part"). Each v5b phalanx gets a dovetail slot along Y and a snap dimple in its palm face (every v5 interface kept, checked by volume and bbox); TPU inserts slide in from the side, the distal one wraps the fingertip. Massing models, no part numbers, no print kit. Comparison, depth study, hand swap and recommendation in [`concepts/v5_pads/README.md`](concepts/v5_pads/README.md); research in [`concepts/v5_pads/RESEARCH.md`](concepts/v5_pads/RESEARCH.md); depth in [`concepts/v5_pads/DEPTH.md`](concepts/v5_pads/DEPTH.md).
+
+| Set | Picture | Depth P / M / D (mm) | Notes | Checks |
+|---|---|---|---|---|
+| **P1 fin-ray** (reference) | <img src="concepts/v5_pads/docs/P1_finray_straight.png" width="160" alt="P1"> | 4.5 / 5 / 4 (full curl) | fist sets the depth; middle insert has 0 ribs | 17/17 |
+| **P2a–e: lattice A (slicer gyroid), lattice B (2.5D sheet core), chevron, pillars, domes** | <img src="concepts/v5_pads/docs/P2b_lattice-sheet_straight.png" width="160" alt="P2b"> | 4.5 / 5 / 4 | same slots; RESEARCH.md numbers adapted to 4–5 mm | 5 × 17 |
+| **P3: 6 mm fin-ray + lattice B, PIP capped at 85°** | <img src="concepts/v5_pads/docs/P3_finray-deep6_curled.png" width="160" alt="P3"> | 6 / 6 / 6 | thinner phalanges instead: 6.5 / 5 / 6 at full curl (DEPTH.md) | 2 × 17 |
+| **P4: two-part fin-ray** (hand at pitch 28) | <img src="concepts/v5_pads/docs/P4_finray-split_straight.png" width="160" alt="P4"> | 4.5 / 5 / 4 | halves slide out to each side; a one-piece bend-out strains ~45 % (no for the distal) | 17 |
+
+Checks: [`concepts/v5_pads/cad/pads.verify.log`](concepts/v5_pads/cad/pads.verify.log). All fits, snaps and grip numbers: NEEDS PRINT TEST.
