@@ -209,7 +209,7 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | GRIP-0197 | jaw-four-bar-so101 | X1 | JAW, PARALLEL, 7 WIDE, HOLE + SHORT SLOT, RJ45 CLAMP GAP 10, STRANDBEEST V9 | strandbeest_gripper/v9_so101-servo | PETG, FDM |
 | GRIP-0198 | shaft-crank-d4-double-d | X1 | SHAFT, CRANK, D4, DOUBLE-D, SNAP, STRANDBEEST V9 | strandbeest_gripper/v9_so101-servo | PETG, FDM |
 | GRIP-0199 | bracket-so101-wall | X1 | BRACKET, L, FRAME TAB TO THE SO-101 GRIPPER -Y WALL (2 M3), STRANDBEEST V9 | strandbeest_gripper/v9_so101-servo | PETG, FDM |
-| GRIP-0200 | phalanx-proximal-diff | X1 | PHALANX, PROXIMAL 45, DIFFERENTIAL KNUCKLE ROOT (LUGS, CRANK ROOM, STOP HEELS), ARTICULATED FINGER V5 | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0200 | phalanx-proximal-diff | X2 | PHALANX, PROXIMAL 45, DIFFERENTIAL KNUCKLE ROOT (LUGS, CRANK ROOM, STOP HEELS), ARTICULATED FINGER V5 | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
 | GRIP-0201 | phalanx-middle-ears | X1 | PHALANX, MIDDLE 25, TWIN TONGUES + DORSAL EARS (M1), PIP 0-90, ARTICULATED FINGER V5 | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
 | GRIP-0202 | phalanx-distal-curl90 | X1 | PHALANX, DISTAL 22, AS GRIP-0163 WITH LINK SLOTS FOR PIP 0-90, ARTICULATED FINGER V5 | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
 | GRIP-0203 | fork-sway-knuckle | X1 | FORK, SWAY, MCP CHEEKS + RIBS, D8 JOURNAL WITH 2 FLATS, FLEX STOP LOBES, ARTICULATED FINGER V5 | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |

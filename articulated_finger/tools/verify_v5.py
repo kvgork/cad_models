@@ -17,7 +17,10 @@ the .sc and writes cad/<ASSY>_*.verify.log:
     v5b: each brake shoe overlaps its shaft by the drawn squeeze (the leaf bends in the print; a rigid model cannot),
     so those three pairs are left out there and checked by their overlap volume instead;
   - v5a: the servos against all printed parts at those poses and (clearance) at the straight pose;
-  - every export: STL volume == the body's volume (<= 0.5 %).
+  - every export: STL volume == the body's volume (<= 0.5 %);
+  - every printed pin can be pushed in from outside along its axis (tools/insertion.py; user 2026-12-07: the Q pins
+    of GRIP-0200 X1 could not): its swept path from the seat outward is free in the finger's parts (frame, lever and
+    cap left out: fitted after the finger), straight pose.
 """
 import json
 import math
@@ -31,6 +34,110 @@ sys.path.insert(0, HERE)
 import finger_common as f  # noqa: E402
 import fingerv5 as m5  # noqa: E402
 import gen_v5 as v5  # noqa: E402
+sys.path.insert(0, os.path.join(f.ROOT, 'tools'))
+import insertion  # noqa: E402
+
+PINS = []                       # (key, inst, axis, c, lo, hi, side, head (r, lo, hi) or None), recorded by the build
+_c5, _g = v5.c5, v5.g
+
+
+def _rec(fn, kind):
+    def w(*a, **kw):
+        n = fn(*a, **kw)
+        if kind == 'c5y':                                            # pin_y(A, key, inst, x, z, y0, y1, head=, hd_d=, hd_t=)
+            _, key, inst, x, z, y0, y1 = a[:7]
+            head = kw.get('head')
+            hd_d, hd_t = kw.get('hd_d') or _g.H_HEAD[0], kw.get('hd_t') or _c5.C_HEAD
+            hd = (hd_d / 2, y1, y1 + hd_t) if head == 'hi' else (hd_d / 2, y0 - hd_t, y0) if head == 'lo' else None
+            PINS.append((key, inst, 'y', (x, z), y0, y1, {'hi': 1, 'lo': -1}.get(head, 0), hd))
+        elif kind == 'c5xh':                                         # pin_xh(A, key, inst, y, z, x0, x1, head=(d, t))
+            _, key, inst, y, z, x0, x1 = a[:7]
+            head = kw.get('head')
+            PINS.append((key, inst, 'x', (y, z), x0, x1, -1 if head else 0, (head[0] / 2, x0 - head[1], x0) if head else None))
+        else:                                                        # gen_v3 pin(key, inst, x, z, y0, y1, head=(d, h))
+            key, inst, x, z, y0, y1 = a[:6]
+            head = kw.get('head')
+            PINS.append((key, inst, 'y', (x, z), y0, y1, 1 if head else 0, (head[0] / 2, y1, y1 + head[1]) if head else None))
+        return n
+    return w
+
+
+_c5.pin_y, _c5.pin_xh, _g.pin = _rec(_c5.pin_y, 'c5y'), _rec(_c5.pin_xh, 'c5xh'), _rec(_g.pin, 'g')
+
+
+def insertion_pins():
+    """insertion.Pin list from PINS: shank (flats bound the coordinate across the axis that is not z for Y pins,
+    z for X pins) plus the head as its own round piece; off-centre pins go in from their own side."""
+    out = []
+    e = f.PIN_R - f.FLAT
+    for key, inst, ax, c, lo, hi, side, hd in PINS:
+        if not side and abs((lo + hi) / 2) > 1.0 and ax == 'y':
+            side = 1 if (lo + hi) > 0 else -1
+        out.append(insertion.Pin(f'{key}:{inst}', ax, c, lo, hi, f.PIN_R, e, 'x' if ax == 'y' else 'z', side))
+        if hd:
+            out.append(insertion.Pin(f'{key}:{inst} head', ax, c, hd[1], hd[2], hd[0], None, None, side))
+    return out
+
+
+def insertion_check(A):
+    """Hosts = the finger parts present when the pin goes in (build plan order, README steps), straight pose unless
+    ORDER gives a PIP angle for the pin (then the pin is turned with the middle about the PIP axis)."""
+    hosts = {}
+    for k_, pn in A.pn.items():
+        if k_.startswith('pin') or k_ in ('frame', 'lever', 'cap'):
+            continue
+        hosts[k_] = os.path.join(ROOT, A.vdir, 'exports', f.parts.export(pn, f.REV(pn), 'stl'))
+    meshes = {k_: insertion.load(p) for k_, p in hosts.items()}
+    res = []
+    for pin in insertion_pins():
+        key = pin.name.split(' ')[0]
+        o = INS_ORDER.get(key, {})
+        st = pin_step(pin.name)
+        use = {k_: m for k_, m in meshes.items() if PART_STEP[k_] <= st and k_ in o.get('only', meshes) and k_ not in o.get('without', ())}
+        pp = pin
+        if 'pip' in o:                                                 # turn the pin with the middle (flexion +)
+            t = math.radians(-o['pip'])
+            x, z = pin.c
+            dx, dz = x, z - f.ZJ[1]
+            pp = insertion.Pin(pin.name, pin.axis, (math.cos(t) * dx + math.sin(t) * dz, f.ZJ[1] - math.sin(t) * dx + math.cos(t) * dz),
+                               pin.lo, pin.hi, pin.r, pin.flat_e, pin.flat_dir, pin.side)
+        sides = (pin.side,) if pin.side else (1, -1)
+        best = None
+        for sd in sides:
+            h = insertion.blocked(pp, use, sd)
+            if not h:
+                best = (True, sd, [])
+                break
+            best = best or (False, sd, h)
+        res.append((pin, *best))
+    return res
+
+
+# build plan order for the insertion check (README build plan; user 2026-12-07 found the step 2 pins blocked): the
+# step each part arrives at and the step each pin goes in at; a pin is checked against the parts already there.
+#   D1 (4a) is fitted on the bench to the distal and the DIP link only (bench step 4 < 4b).
+#   M1 (3): with the middle curled ~40 deg (PIP): straight, the proximal's walls beside the ear pocket close the path
+#       from both sides; PIP 30 .. 50 is free (insertion.py sweep, 2026-12-07). The middle and the dorsal link turn
+#       with the pin, so only the proximal is checked there.
+#   K2 (curl horn pin) goes in first in step 11, while the knuckle rods' lower ends are still free (the short rod
+#       hangs in front of it once it is pinned to its shaft).
+PART_STEP = {'crank_p': 1, 'crank_n': 1, 'rod_curl': 1, 'link_dorsal': 1, 'proximal': 2, 'middle': 3, 'distal': 4.5,
+             'link2': 4.5, 'fork': 8, 'rod_k0': 10, 'rod_k1': 10, 'drive_k0': 6, 'drive_k1': 6, 'drive_curl': 6}
+PIN_STEP = {'pin_eb': 1, 'pin_q': 2, 'pin_stub:PIP': 3, 'pin_tongue:M1': 3, 'pin_tongue:D1': 4, 'pin_stub:DIP': 4.5,
+            'pin_cheek': 4.5, 'pin_flex': 9, 'pin_lug': 10, 'pin_k': 11}
+INS_ORDER = {
+    'pin_tongue:D1': {'only': ('distal', 'link2')},
+    'pin_tongue:M1': {'only': ('proximal',), 'pip': 40.0},
+    'pin_k:K2': {'without': ('rod_k0', 'rod_k1')},
+}
+
+
+def pin_step(name):
+    for k_ in sorted(PIN_STEP, key=len, reverse=True):
+        if name.startswith(k_):
+            return PIN_STEP[k_]
+    raise KeyError(f'insertion check: no build step for pin {name}')
+
 
 ROOT = f.ROOT
 GAP = 0.04
@@ -60,6 +167,7 @@ def stl_volume(path):
 
 
 def main(key, measure=False):
+    PINS.clear()
     A, info = v5.build(key)
     js = A.write()
     sc = os.path.join(ROOT, js[:-5] + '.sc')
@@ -358,6 +466,10 @@ def main(key, measure=False):
                 worst_e = (e, pn)
     check(f'{len(set(A.pn.values()))} exported STLs: volume == body volume (<= 0.5 %)', n_e == len(set(A.pn.values())) and worst_e[0] <= 0.005,
           f"{n_e} files, worst {worst_e[0] * 100:.3f} % {worst_e[1]}")
+    ins = insertion_check(A)
+    bad_i = [(p.name, sd, h[:2]) for p, ok, sd, h in ins if not ok]
+    check(f'{len(ins)} pin pieces (shanks + heads) can be pushed in from outside along their axis: swept path free in the parts already there at its build '
+          f'step (tools/insertion.py, straight pose; M1 at PIP 40)', not bad_i, bad_i or f"{len(ins)} free")
     print(f'== v5{key} {A.assy}  {len(printed)} printed bodies')
     for n, ok, val in res:
         print(f"{'PASS' if ok else 'FAIL'}  {n}\n        {val}")

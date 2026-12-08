@@ -78,6 +78,7 @@ XB = c5.L_TOWER[1]             # frame back = tower back = bed face (35.8)
 DT_Z0 = ZBOT - 12.0            # dovetail bottom
 DT_LEN_X = (XB - f.DT['dt_len'], XB)
 # ---- stops (design values; verify_v5 measures the contact range and compares)
+Q_ACCESS_X2 = True             # GRIP-0200 X2: Q pin access hole through the proximal's outer wall (see proximal())
 MCP_STOP = (-2.0, 90.0)
 SWAY_STOP = (-20.0, 20.0)
 CRANK_STOP = (-1.72, 59.47)    # crank range to first contact (verify_v5.py, joint.find_limits; PIP -2.0 .. 92.8:
@@ -235,6 +236,12 @@ def proximal(A, LUG, Qw, M1):
     for s, sg in (("n", -1), ("p", 1)):                          # press holes, one arm at a time
         yr = tuple(sorted((sg * (L_ARM[0] - 0.3), sg * (L_ARM[1] + 0.3))))
         f.teardrop_y(PRESS, Qw[0], Qw[1], *yr, n, f"{n}_Q_press_{s}", apex=apex)
+        if Q_ACCESS_X2:
+            # X2 (user 2026-12-07, building v5b: "at step 2 there is no way to put the pins from the outside"): the
+            # outer wall (|y| 6.5 .. 9) came down to z ZM + 9.0, 0.66 above the Q axis, so it covered the top 0.9 mm
+            # of the pin's path. A clearance hole on the Q axis through the wall lets the pin go straight in.
+            yo = tuple(sorted((sg * (L_ARM[1] - 0.05), sg * (W2 + 0.5))))
+            f.teardrop_y(TURN, Qw[0], Qw[1], *yo, n, f"{n}_Q_access_{s}", apex=apex)
         f.teardrop_y(PRESS, lug2[0], lug2[1], *yr, n, f"{n}_lug_press_{s}", apex=apex)
         f.teardrop_y(PRESS, 0, ZM, *yr, n, f"{n}_stub_press_{s}", apex=apex)
     return n
