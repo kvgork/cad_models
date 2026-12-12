@@ -1,0 +1,580 @@
+[
+ {
+  "command": "document.metadata.set",
+  "params": {
+   "values": {
+    "part_number": "GRIP-0232",
+    "description": "COUPON, FIT, SHAFT PRESS, D6 6.0/6.1/6.2, VERTICAL + HORIZONTAL",
+    "revision": "X1",
+    "project": "fit_coupons"
+   }
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "sh_a",
+   "expression": "6.0 mm",
+   "comment": "\u00d86 shaft pressed in 3.4 deep (v5m SHAFT_PRESS = 6.1); one vertical, one horizontal each. NEEDS PRINT TEST"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "sh_b",
+   "expression": "6.1 mm",
+   "comment": "\u00d86 shaft pressed in 3.4 deep (v5m SHAFT_PRESS = 6.1); one vertical, one horizontal each. NEEDS PRINT TEST"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "sh_c",
+   "expression": "6.2 mm",
+   "comment": "\u00d86 shaft pressed in 3.4 deep (v5m SHAFT_PRESS = 6.1); one vertical, one horizontal each. NEEDS PRINT TEST"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "press_l",
+   "expression": "3.4 mm",
+   "comment": "press length (v5m fork bridge 3.4)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bed_chamfer",
+   "expression": "0.3 mm",
+   "comment": "bed-side 0.3 x 45 deg on the vertical holes (elephant foot)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "block_l",
+   "expression": "35.35 mm",
+   "comment": "coupon length (x): ID column + one column per size"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "block_w",
+   "expression": "22.5 mm",
+   "comment": "coupon width (y): label strip + hole per row + edge wall"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "block_h",
+   "expression": "3.4 mm",
+   "comment": "base thickness = vertical press length 3.4"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "block_l",
+   "width": "block_w",
+   "height": "block_h",
+   "center": [
+    17.675,
+    11.25,
+    1.7
+   ],
+   "operation": "new",
+   "name": "Block",
+   "body_name": "GRIP-0232_fit-coupon-shaft-press"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "wall_h",
+   "expression": "12.6 mm",
+   "comment": "wall with the horizontal holes: axis 1 mm + r over the base, 2 mm over the hole"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "35.35 mm",
+   "width": "3.4 mm",
+   "height": "wall_h",
+   "center": [
+    17.675,
+    20.8,
+    6.3
+   ],
+   "operation": "join",
+   "name": "Wall",
+   "targets": [
+    "GRIP-0232_fit-coupon-shaft-press"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "sh_a",
+   "height": "3.6 mm",
+   "base": [
+    11.05,
+    8.9,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "HoleV_a",
+   "targets": [
+    "GRIP-0232_fit-coupon-shaft-press"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "sh_a + 0.7 mm",
+   "top_diameter": "sh_a",
+   "height": "0.35 mm",
+   "base": [
+    11.05,
+    8.9,
+    -0.05
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "HoleV_a_bed_chamfer",
+   "targets": [
+    "GRIP-0232_fit-coupon-shaft-press"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "2.8 mm",
+   "name": "LabelV_a_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text_expression": "number(sh_a, 1)",
+   "at": [
+    11.05,
+    2.95
+   ],
+   "height": "3.5 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "LabelV_a",
+   "targets": [
+    "GRIP-0232_fit-coupon-shaft-press"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "sh_a",
+   "height": "3.6 mm",
+   "base": [
+    11.05,
+    19.0,
+    7.5
+   ],
+   "axis": "Y",
+   "operation": "cut",
+   "name": "HoleH_a",
+   "targets": [
+    "GRIP-0232_fit-coupon-shaft-press"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "2.8 mm",
+   "name": "LabelH_a_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text_expression": "number(sh_a, 1)",
+   "at": [
+    11.05,
+    16.55
+   ],
+   "height": "3.5 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "LabelH_a",
+   "targets": [
+    "GRIP-0232_fit-coupon-shaft-press"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "sh_b",
+   "height": "3.6 mm",
+   "base": [
+    20.2,
+    8.9,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "HoleV_b",
+   "targets": [
+    "GRIP-0232_fit-coupon-shaft-press"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "sh_b + 0.7 mm",
+   "top_diameter": "sh_b",
+   "height": "0.35 mm",
+   "base": [
+    20.2,
+    8.9,
+    -0.05
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "HoleV_b_bed_chamfer",
+   "targets": [
+    "GRIP-0232_fit-coupon-shaft-press"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "2.8 mm",
+   "name": "LabelV_b_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text_expression": "number(sh_b, 1)",
+   "at": [
+    20.2,
+    2.95
+   ],
+   "height": "3.5 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "LabelV_b",
+   "targets": [
+    "GRIP-0232_fit-coupon-shaft-press"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "sh_b",
+   "height": "3.6 mm",
+   "base": [
+    20.2,
+    19.0,
+    7.5
+   ],
+   "axis": "Y",
+   "operation": "cut",
+   "name": "HoleH_b",
+   "targets": [
+    "GRIP-0232_fit-coupon-shaft-press"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "2.8 mm",
+   "name": "LabelH_b_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text_expression": "number(sh_b, 1)",
+   "at": [
+    20.2,
+    16.55
+   ],
+   "height": "3.5 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "LabelH_b",
+   "targets": [
+    "GRIP-0232_fit-coupon-shaft-press"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "sh_c",
+   "height": "3.6 mm",
+   "base": [
+    29.45,
+    8.9,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "HoleV_c",
+   "targets": [
+    "GRIP-0232_fit-coupon-shaft-press"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "sh_c + 0.7 mm",
+   "top_diameter": "sh_c",
+   "height": "0.35 mm",
+   "base": [
+    29.45,
+    8.9,
+    -0.05
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "HoleV_c_bed_chamfer",
+   "targets": [
+    "GRIP-0232_fit-coupon-shaft-press"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "2.8 mm",
+   "name": "LabelV_c_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text_expression": "number(sh_c, 1)",
+   "at": [
+    29.45,
+    2.95
+   ],
+   "height": "3.5 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "LabelV_c",
+   "targets": [
+    "GRIP-0232_fit-coupon-shaft-press"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "sh_c",
+   "height": "3.6 mm",
+   "base": [
+    29.45,
+    19.0,
+    7.5
+   ],
+   "axis": "Y",
+   "operation": "cut",
+   "name": "HoleH_c",
+   "targets": [
+    "GRIP-0232_fit-coupon-shaft-press"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "2.8 mm",
+   "name": "LabelH_c_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text_expression": "number(sh_c, 1)",
+   "at": [
+    29.45,
+    16.55
+   ],
+   "height": "3.5 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "LabelH_c",
+   "targets": [
+    "GRIP-0232_fit-coupon-shaft-press"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "2.8 mm",
+   "name": "LabelID_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text_expression": "'C6'",
+   "at": [
+    3.25,
+    9.55
+   ],
+   "height": "4.0 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true,
+   "angle": 90.0
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "LabelID",
+   "targets": [
+    "GRIP-0232_fit-coupon-shaft-press"
+   ]
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "fit_coupons/v1_metal-hardware/exports/GRIP-0232_fit-coupon-shaft-press_X1.step",
+   "bodies": [
+    "GRIP-0232_fit-coupon-shaft-press"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "fit_coupons/v1_metal-hardware/exports/GRIP-0232_fit-coupon-shaft-press_X1.stl",
+   "bodies": [
+    "GRIP-0232_fit-coupon-shaft-press"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_3mf",
+  "params": {
+   "path": "fit_coupons/v1_metal-hardware/exports/GRIP-0232_fit-coupon-shaft-press_X1.3mf",
+   "bodies": [
+    "GRIP-0232_fit-coupon-shaft-press"
+   ],
+   "quality": "fine"
+  }
+ }
+]

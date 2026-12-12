@@ -1,0 +1,741 @@
+[
+ {
+  "command": "document.metadata.set",
+  "params": {
+   "values": {
+    "part_number": "GRIP-0227",
+    "description": "COUPON, FIT, DOWEL PRESS, D3 2.9/3.0/3.1, D2 1.9/2.0/2.1",
+    "revision": "X1",
+    "project": "fit_coupons"
+   }
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "d2_a",
+   "expression": "1.9 mm",
+   "comment": "\u00d82 m6 dowel pressed in, drawn hole (v5m PRESS2 = 2.1). NEEDS PRINT TEST"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "d2_b",
+   "expression": "2.0 mm",
+   "comment": "\u00d82 m6 dowel pressed in, drawn hole (v5m PRESS2 = 2.1). NEEDS PRINT TEST"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "d2_c",
+   "expression": "2.1 mm",
+   "comment": "\u00d82 m6 dowel pressed in, drawn hole (v5m PRESS2 = 2.1). NEEDS PRINT TEST"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "d3_a",
+   "expression": "2.9 mm",
+   "comment": "\u00d83 m6 dowel pressed in, drawn hole (v5m PRESS3 = 3.1). NEEDS PRINT TEST"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "d3_b",
+   "expression": "3.0 mm",
+   "comment": "\u00d83 m6 dowel pressed in, drawn hole (v5m PRESS3 = 3.1). NEEDS PRINT TEST"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "d3_c",
+   "expression": "3.1 mm",
+   "comment": "\u00d83 m6 dowel pressed in, drawn hole (v5m PRESS3 = 3.1). NEEDS PRINT TEST"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "lead_in",
+   "expression": "0.3 mm",
+   "comment": "lead-in 45 deg at both ends (cad-print-kit, small vertical press holes)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "block_l",
+   "expression": "34.6 mm",
+   "comment": "coupon length (x): ID column + one column per size"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "block_w",
+   "expression": "21.2 mm",
+   "comment": "coupon width (y): label strip + hole per row + edge wall"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "block_h",
+   "expression": "6.0 mm",
+   "comment": "coupon height = press depth (through, >= 6 asked)"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "block_l",
+   "width": "block_w",
+   "height": "block_h",
+   "center": [
+    17.3,
+    10.6,
+    3.0
+   ],
+   "operation": "new",
+   "name": "Block",
+   "body_name": "GRIP-0227_fit-coupon-dowel-press"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "d2_a",
+   "height": "6.2 mm",
+   "base": [
+    10.975,
+    6.85,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "HoleD2_a",
+   "targets": [
+    "GRIP-0227_fit-coupon-dowel-press"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "d2_a + 0.7 mm",
+   "top_diameter": "d2_a",
+   "height": "0.35 mm",
+   "base": [
+    10.975,
+    6.85,
+    -0.05
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "HoleD2_a_bed_chamfer",
+   "targets": [
+    "GRIP-0227_fit-coupon-dowel-press"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "d2_a + 0.7 mm",
+   "top_diameter": "d2_a",
+   "height": "-0.35 mm",
+   "base": [
+    10.975,
+    6.85,
+    6.05
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "HoleD2_a_top_lead_in",
+   "targets": [
+    "GRIP-0227_fit-coupon-dowel-press"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "5.4 mm",
+   "name": "LabelD2_a_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text_expression": "number(d2_a, 1)",
+   "at": [
+    10.975,
+    2.95
+   ],
+   "height": "3.5 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "LabelD2_a",
+   "targets": [
+    "GRIP-0227_fit-coupon-dowel-press"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "d2_b",
+   "height": "6.2 mm",
+   "base": [
+    19.925,
+    6.85,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "HoleD2_b",
+   "targets": [
+    "GRIP-0227_fit-coupon-dowel-press"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "d2_b + 0.7 mm",
+   "top_diameter": "d2_b",
+   "height": "0.35 mm",
+   "base": [
+    19.925,
+    6.85,
+    -0.05
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "HoleD2_b_bed_chamfer",
+   "targets": [
+    "GRIP-0227_fit-coupon-dowel-press"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "d2_b + 0.7 mm",
+   "top_diameter": "d2_b",
+   "height": "-0.35 mm",
+   "base": [
+    19.925,
+    6.85,
+    6.05
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "HoleD2_b_top_lead_in",
+   "targets": [
+    "GRIP-0227_fit-coupon-dowel-press"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "5.4 mm",
+   "name": "LabelD2_b_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text_expression": "number(d2_b, 1)",
+   "at": [
+    19.925,
+    2.95
+   ],
+   "height": "3.5 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "LabelD2_b",
+   "targets": [
+    "GRIP-0227_fit-coupon-dowel-press"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "d2_c",
+   "height": "6.2 mm",
+   "base": [
+    28.875,
+    6.85,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "HoleD2_c",
+   "targets": [
+    "GRIP-0227_fit-coupon-dowel-press"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "d2_c + 0.7 mm",
+   "top_diameter": "d2_c",
+   "height": "0.35 mm",
+   "base": [
+    28.875,
+    6.85,
+    -0.05
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "HoleD2_c_bed_chamfer",
+   "targets": [
+    "GRIP-0227_fit-coupon-dowel-press"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "d2_c + 0.7 mm",
+   "top_diameter": "d2_c",
+   "height": "-0.35 mm",
+   "base": [
+    28.875,
+    6.85,
+    6.05
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "HoleD2_c_top_lead_in",
+   "targets": [
+    "GRIP-0227_fit-coupon-dowel-press"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "5.4 mm",
+   "name": "LabelD2_c_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text_expression": "number(d2_c, 1)",
+   "at": [
+    28.875,
+    2.95
+   ],
+   "height": "3.5 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "LabelD2_c",
+   "targets": [
+    "GRIP-0227_fit-coupon-dowel-press"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "d3_a",
+   "height": "6.2 mm",
+   "base": [
+    10.975,
+    16.85,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "HoleD3_a",
+   "targets": [
+    "GRIP-0227_fit-coupon-dowel-press"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "d3_a + 0.7 mm",
+   "top_diameter": "d3_a",
+   "height": "0.35 mm",
+   "base": [
+    10.975,
+    16.85,
+    -0.05
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "HoleD3_a_bed_chamfer",
+   "targets": [
+    "GRIP-0227_fit-coupon-dowel-press"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "d3_a + 0.7 mm",
+   "top_diameter": "d3_a",
+   "height": "-0.35 mm",
+   "base": [
+    10.975,
+    16.85,
+    6.05
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "HoleD3_a_top_lead_in",
+   "targets": [
+    "GRIP-0227_fit-coupon-dowel-press"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "5.4 mm",
+   "name": "LabelD3_a_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text_expression": "number(d3_a, 1)",
+   "at": [
+    10.975,
+    12.45
+   ],
+   "height": "3.5 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "LabelD3_a",
+   "targets": [
+    "GRIP-0227_fit-coupon-dowel-press"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "d3_b",
+   "height": "6.2 mm",
+   "base": [
+    19.925,
+    16.85,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "HoleD3_b",
+   "targets": [
+    "GRIP-0227_fit-coupon-dowel-press"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "d3_b + 0.7 mm",
+   "top_diameter": "d3_b",
+   "height": "0.35 mm",
+   "base": [
+    19.925,
+    16.85,
+    -0.05
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "HoleD3_b_bed_chamfer",
+   "targets": [
+    "GRIP-0227_fit-coupon-dowel-press"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "d3_b + 0.7 mm",
+   "top_diameter": "d3_b",
+   "height": "-0.35 mm",
+   "base": [
+    19.925,
+    16.85,
+    6.05
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "HoleD3_b_top_lead_in",
+   "targets": [
+    "GRIP-0227_fit-coupon-dowel-press"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "5.4 mm",
+   "name": "LabelD3_b_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text_expression": "number(d3_b, 1)",
+   "at": [
+    19.925,
+    12.45
+   ],
+   "height": "3.5 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "LabelD3_b",
+   "targets": [
+    "GRIP-0227_fit-coupon-dowel-press"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "d3_c",
+   "height": "6.2 mm",
+   "base": [
+    28.875,
+    16.85,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "HoleD3_c",
+   "targets": [
+    "GRIP-0227_fit-coupon-dowel-press"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "d3_c + 0.7 mm",
+   "top_diameter": "d3_c",
+   "height": "0.35 mm",
+   "base": [
+    28.875,
+    16.85,
+    -0.05
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "HoleD3_c_bed_chamfer",
+   "targets": [
+    "GRIP-0227_fit-coupon-dowel-press"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "d3_c + 0.7 mm",
+   "top_diameter": "d3_c",
+   "height": "-0.35 mm",
+   "base": [
+    28.875,
+    16.85,
+    6.05
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "HoleD3_c_top_lead_in",
+   "targets": [
+    "GRIP-0227_fit-coupon-dowel-press"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "5.4 mm",
+   "name": "LabelD3_c_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text_expression": "number(d3_c, 1)",
+   "at": [
+    28.875,
+    12.45
+   ],
+   "height": "3.5 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "LabelD3_c",
+   "targets": [
+    "GRIP-0227_fit-coupon-dowel-press"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "5.4 mm",
+   "name": "LabelID_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text_expression": "'C1'",
+   "at": [
+    3.25,
+    10.6
+   ],
+   "height": "4.0 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true,
+   "angle": 90.0
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "LabelID",
+   "targets": [
+    "GRIP-0227_fit-coupon-dowel-press"
+   ]
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "fit_coupons/v1_metal-hardware/exports/GRIP-0227_fit-coupon-dowel-press_X1.step",
+   "bodies": [
+    "GRIP-0227_fit-coupon-dowel-press"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "fit_coupons/v1_metal-hardware/exports/GRIP-0227_fit-coupon-dowel-press_X1.stl",
+   "bodies": [
+    "GRIP-0227_fit-coupon-dowel-press"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_3mf",
+  "params": {
+   "path": "fit_coupons/v1_metal-hardware/exports/GRIP-0227_fit-coupon-dowel-press_X1.3mf",
+   "bodies": [
+    "GRIP-0227_fit-coupon-dowel-press"
+   ],
+   "quality": "fine"
+  }
+ }
+]

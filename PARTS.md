@@ -236,6 +236,15 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | GRIP-0224 | lever-hand-square7 | X1 | LEVER, HAND, 30 LONG, SQUARE 7 PRESS HOLE, THUMB PAD | articulated_finger/v5b_differential-manual | PETG, FDM |
 | GRIP-0225 | pin-2f-crank-axle | X1 | PIN, PRINTED, D3.1 X 12.2, 2 FLATS, THROUGH BOTH PROXIMAL ARMS AND CRANK PLATES (Q), REPLACES 2 X GRIP-0211 | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
 | GRIP-0226 | pin-snap-mcp | X1 | PIN, SNAP, PRINTED, D3.1, HEAD D5 X 0.8, BARB IN PROXIMAL ARM COUNTERBORE, TURNS IN FORK CHEEK (MCP), REPLACES GRIP-0214 | articulated_finger/v5a_differential-servo | PETG, FDM |
+| GRIP-0227 | fit-coupon-dowel-press | X1 | COUPON, FIT, DOWEL PRESS, D3 2.9/3.0/3.1, D2 1.9/2.0/2.1 (C1) | fit_coupons/v1_metal-hardware | PETG, FDM |
+| GRIP-0228 | fit-coupon-dowel-turn | X1 | COUPON, FIT, DOWEL TURNING, D3 3.00/3.02/3.05 + HORIZONTAL 3.02 (C2) | fit_coupons/v1_metal-hardware | PETG, FDM |
+| GRIP-0229 | fit-coupon-m2-thread | X1 | COUPON, FIT, M2 THREAD, PILOT 1.6 L1.75 / L4, HEAT-SET INSERT M2X3 (C3) | fit_coupons/v1_metal-hardware | PETG, FDM |
+| GRIP-0230 | fit-coupon-pt-screw | X1 | COUPON, FIT, PT SCREW 2.5, PILOT 1.8/1.9/2.0 (C4) | fit_coupons/v1_metal-hardware | PETG, FDM |
+| GRIP-0231 | fit-coupon-bushing-bore | X1 | COUPON, FIT, BUSHING BORE, GFM-0608-04, 8.0/8.1/8.2 (C5) | fit_coupons/v1_metal-hardware | PETG, FDM |
+| GRIP-0232 | fit-coupon-shaft-press | X1 | COUPON, FIT, SHAFT PRESS, D6 6.0/6.1/6.2, VERTICAL + HORIZONTAL (C6) | fit_coupons/v1_metal-hardware | PETG, FDM |
+| GRIP-0233 | fit-coupon-bed-edge | X1 | COUPON, FIT, BED EDGE, 3.1 AND 8.1 WITH / WITHOUT 0.3 CHAMFER (C7) | fit_coupons/v1_metal-hardware | PETG, FDM |
+| GRIP-0234 | fit-coupon-pad-slot | X1 | COUPON, FIT, PAD SLOT, V5 PROXIMAL DOVETAIL + DIMPLE (C8) | fit_coupons/v1_metal-hardware | PETG, FDM |
+| GRIP-0235 | fit-coupon-pad-insert | X1 | COUPON, FIT, PAD INSERT, V5 PROXIMAL TONGUE + BUMP, FLAT (C8) | fit_coupons/v1_metal-hardware | TPU 95A, FDM |
 | GRIP-0236 | lever-hand-curl-hub | X1 | LEVER, HAND, CURL, SQUARE 7 PRESS HOLE, D14.2 HUB SLEEVE OVER THE DRUM TO 0.5 FROM THE FRAME (CURL SHAFT RETENTION), THUMB PAD, REPLACES ONE GRIP-0224 | articulated_finger/v5b_differential-manual | PETG, FDM |
 | GRIP-0237 | pin-2f-mcp-glue | X1 | PIN, PRINTED, D3.1 X 4.15, HEAD D5 X 0.8, 2 FLATS, ELEPHANT-FOOT CHAMFERS, GLUED (CA) IN PROXIMAL ARM, TURNS IN FORK CHEEK D3.3 (MCP), REPLACES GRIP-0226 | articulated_finger/v5b_differential-manual | PETG, FDM |
 | GRIP-0238 | phalanx-proximal-diff-glue | X1 | PHALANX, PROXIMAL 45, DIFFERENTIAL KNUCKLE ROOT, AS GRIP-0200 X3 WITHOUT MCP SNAP COUNTERBORES (GLUED MCP PINS GRIP-0237), ARTICULATED FINGER V5B | articulated_finger/v5b_differential-manual | PETG, FDM |
@@ -311,4 +320,4 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | LIB-0029 | screw-pt-k25x6 | — | SCREW, THERMOPLASTICS, 2.5 X 6, PAN WASHER HEAD, WN 1411 | base/ejot_pt-screw-k25 | steel, zinc plated, purchased |
 | LIB-0030 | washer-large-m2-5 | — | WASHER, LARGE, M2.5, OD 8, DIN 9021 | base/din9021_washer-m2-5 | steel / A2, purchased |
 
-Next free: GRIP-0225, GRIP-9029, SO101-0005, JTNK-0002, JTNK-9002, LIB-0011, STOR-0006, STOR-9003.
+Next free: GRIP-0239, GRIP-9029, SO101-0005, JTNK-0002, JTNK-9002, LIB-0031, STOR-0006, STOR-9003.

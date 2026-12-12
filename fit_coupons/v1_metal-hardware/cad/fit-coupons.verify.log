@@ -1,0 +1,200 @@
+fit coupons verify (fit_coupons/tools/verify_fit_coupons.py)
+
+== C1 GRIP-0227_fit-coupon-dowel-press
+PASS  C1: verify build runs ()
+PASS  C1: 26 measures for 26 solid features
+PASS  C1: block Block volume 4401.1200 = analytic 4401.1200
+PASS  C1: 18 features each change the volume by their analytic amount
+PASS  C1: 7 labels each remove material (0.5 mm3 < drop < text box x depth)
+PASS  C1: final volume 4170.282 = block + features (4170.282)
+PASS  C1: bbox [0.0, 0.0, -0.0] .. [34.6, 21.2, 6.0] = generator
+PASS  C1: 6 holes found by body_topology with drawn Ø (1e-6) on their axis (1e-4)
+PASS  C1: vertical hole edge to block edge min 2.50 >= 2.0
+PASS  C1: wall between vertical holes min 5.30 >= 2.5
+PASS  C1: 7 label boxes >= 0.4 from every vertical hole edge
+PASS  C1: saved .sc volume 4170.281713135757 = verify build
+PASS  C1: STEP / STL / 3MF exported, newer than the script
+PASS  C1: STL bbox [0.0, 0.0, -0.0] .. [34.6, 21.2, 6.0] = generator
+PASS  C1: rebuilds with 6 diameter parameters + 0.05 (volume 4170.28 -> 4163.19)
+
+== C2 GRIP-0228_fit-coupon-dowel-turn
+PASS  C2: verify build runs ()
+PASS  C2: 15 measures for 15 solid features
+PASS  C2: block Block volume 2547.6220 = analytic 2547.6220
+PASS  C2: 9 features each change the volume by their analytic amount
+PASS  C2: 5 labels each remove material (0.5 mm3 < drop < text box x depth)
+PASS  C2: final volume 2954.399 = block + features (2954.398)
+PASS  C2: bbox [0.0, -0.0, -0.0] .. [54.67, 11.65, 8.15] = generator
+PASS  C2: 4 holes found by body_topology with drawn Ø (1e-6) on their axis (1e-4)
+PASS  C2: vertical hole edge to block edge min 2.50 >= 2.0
+PASS  C2: wall between vertical holes min 8.10 >= 2.5
+PASS  C2: wall under the horizontal hole 2.50 >= 2.0
+PASS  C2: wall over the teardrop point 2.00 >= 2.0
+PASS  C2: 5 label boxes >= 0.4 from every vertical hole edge
+PASS  C2: saved .sc volume 2954.3986205999554 = verify build
+PASS  C2: STEP / STL / 3MF exported, newer than the script
+PASS  C2: STL bbox [0.0, -0.0, -0.0] .. [54.67, 11.65, 8.15] = generator
+PASS  C2: rebuilds with 4 diameter parameters + 0.05 (volume 2954.40 -> 2951.59)
+
+== C3 GRIP-0229_fit-coupon-m2-thread
+PASS  C3: verify build runs ()
+PASS  C3: 10 measures for 10 solid features
+PASS  C3: block Block volume 3202.7520 = analytic 3202.7520
+PASS  C3: 5 features each change the volume by their analytic amount
+PASS  C3: 4 labels each remove material (0.5 mm3 < drop < text box x depth)
+PASS  C3: final volume 3078.506 = block + features (3078.506)
+PASS  C3: bbox [0.0, 0.0, 0.0] .. [47.66, 11.2, 6.0] = generator
+PASS  C3: 5 holes found by body_topology with drawn Ø (1e-6) on their axis (1e-4)
+PASS  C3: vertical hole edge to block edge min 2.50 >= 2.0
+PASS  C3: wall between vertical holes min 9.46 >= 2.5
+PASS  C3: 4 label boxes >= 0.4 from every vertical hole edge
+PASS  C3: saved .sc volume 3078.5061163151786 = verify build
+PASS  C3: STEP / STL / 3MF exported, newer than the script
+PASS  C3: STL bbox [0.0, 0.0, 0.0] .. [47.66, 11.2, 6.0] = generator
+PASS  C3: rebuilds with 4 diameter parameters + 0.05 (volume 3078.51 -> 3075.27)
+
+== C4 GRIP-0230_fit-coupon-pt-screw
+PASS  C4: verify build runs ()
+PASS  C4: 8 measures for 8 solid features
+PASS  C4: block Block volume 2076.0000 = analytic 2076.0000
+PASS  C4: 3 features each change the volume by their analytic amount
+PASS  C4: 4 labels each remove material (0.5 mm3 < drop < text box x depth)
+PASS  C4: final volume 1999.383 = block + features (1999.383)
+PASS  C4: bbox [0.0, 0.0, 0.0] .. [34.6, 10.0, 6.0] = generator
+PASS  C4: 3 holes found by body_topology with drawn Ø (1e-6) on their axis (1e-4)
+PASS  C4: vertical hole edge to block edge min 2.50 >= 2.0
+PASS  C4: wall between vertical holes min 7.00 >= 2.5
+PASS  C4: 4 label boxes >= 0.4 from every vertical hole edge
+PASS  C4: saved .sc volume 1999.3834211297124 = verify build
+PASS  C4: STEP / STL / 3MF exported, newer than the script
+PASS  C4: STL bbox [0.0, 0.0, 0.0] .. [34.6, 10.0, 6.0] = generator
+PASS  C4: rebuilds with 3 diameter parameters + 0.05 (volume 1999.38 -> 1996.8)
+
+== C5 GRIP-0231_fit-coupon-bushing-bore
+PASS  C5: verify build runs ()
+PASS  C5: 14 measures for 14 solid features
+PASS  C5: block Block volume 5403.3990 = analytic 5403.3990
+PASS  C5: 9 features each change the volume by their analytic amount
+PASS  C5: 4 labels each remove material (0.5 mm3 < drop < text box x depth)
+PASS  C5: final volume 4373.956 = block + features (4373.956)
+PASS  C5: bbox [0.0, 0.0, -0.0] .. [52.45, 20.4, 5.05] = generator
+PASS  C5: 6 holes found by body_topology with drawn Ø (1e-6) on their axis (1e-4)
+PASS  C5: vertical hole edge to block edge min 2.50 >= 2.0
+PASS  C5: wall between vertical holes min 2.50 >= 2.5
+PASS  C5: 4 label boxes >= 0.4 from every vertical hole edge
+PASS  C5: saved .sc volume 4373.955826403636 = verify build
+PASS  C5: STEP / STL / 3MF exported, newer than the script
+PASS  C5: STL bbox [0.0, 0.0, -0.0] .. [52.45, 20.4, 5.05] = generator
+PASS  C5: rebuilds with 5 diameter parameters + 0.05 (volume 4373.96 -> 4363.45)
+
+== C6 GRIP-0232_fit-coupon-shaft-press
+PASS  C6: verify build runs ()
+PASS  C6: 18 measures for 18 solid features
+PASS  C6: block Block volume 2704.2750 = analytic 2704.2750
+PASS  C6: 10 features each change the volume by their analytic amount
+PASS  C6: 7 labels each remove material (0.5 mm3 < drop < text box x depth)
+PASS  C6: final volume 3165.864 = block + features (3165.864)
+PASS  C6: bbox [0.0, 0.0, -0.0] .. [35.35, 22.5, 12.6] = generator
+PASS  C6: 6 holes found by body_topology with drawn Ø (1e-6) on their axis (1e-4)
+PASS  C6: vertical hole edge to block edge min 2.50 >= 2.0
+PASS  C6: wall between vertical holes min 2.50 >= 2.5
+PASS  C6: horizontal holes clear the base top by 1.00 >= 1.0 (shaft goes in from either side)
+PASS  C6: wall over the horizontal holes 2.00 >= 2.0
+PASS  C6: walls beside the horizontal holes min 2.80 >= 2.0
+PASS  C6: 7 label boxes >= 0.4 from every vertical hole edge
+PASS  C6: saved .sc volume 3165.8640012376186 = verify build
+PASS  C6: STEP / STL / 3MF exported, newer than the script
+PASS  C6: STL bbox [0.0, 0.0, -0.0] .. [35.35, 22.5, 12.6] = generator
+PASS  C6: rebuilds with 3 diameter parameters + 0.05 (volume 3165.86 -> 3154.98)
+
+== C7 GRIP-0233_fit-coupon-bed-edge
+PASS  C7: verify build runs ()
+PASS  C7: 12 measures for 12 solid features
+PASS  C7: block Block volume 3541.7360 = analytic 3541.7360
+PASS  C7: 6 features each change the volume by their analytic amount
+PASS  C7: 5 labels each remove material (0.5 mm3 < drop < text box x depth)
+PASS  C7: final volume 3031.900 = block + features (3031.900)
+PASS  C7: bbox [0.0, 0.0, -0.0] .. [53.02, 16.7, 4.0] = generator
+PASS  C7: 4 holes found by body_topology with drawn Ø (1e-6) on their axis (1e-4)
+PASS  C7: vertical hole edge to block edge min 2.50 >= 2.0
+PASS  C7: wall between vertical holes min 3.48 >= 2.5
+PASS  C7: 5 label boxes >= 0.4 from every vertical hole edge
+PASS  C7: saved .sc volume 3031.90009622273 = verify build
+PASS  C7: STEP / STL / 3MF exported, newer than the script
+PASS  C7: STL bbox [0.0, 0.0, -0.0] .. [53.02, 16.7, 4.0] = generator
+PASS  C7: rebuilds with 2 diameter parameters + 0.05 (volume 3031.90 -> 3023.77)
+
+== C8 GRIP-0234_fit-coupon-pad-slot
+PASS  C8: verify build runs ()
+PASS  C8: 5 measures for 5 solid features
+PASS  C8: block Block volume 1935.0000 = analytic 1935.0000
+PASS  C8: 2 features each change the volume by their analytic amount
+PASS  C8: 2 labels each remove material (0.5 mm3 < drop < text box x depth)
+PASS  C8: final volume 1726.752 = block + features (1726.753)
+PASS  C8: bbox [-9.0, -10.5, -0.0] .. [9.0, 11.0, 5.0] = generator
+PASS  C8: 0 holes found by body_topology with drawn Ø (1e-6) on their axis (1e-4)
+PASS  C8: 2 label boxes >= 0.4 from every vertical hole edge
+PASS  C8: saved .sc volume 1726.7523793972264 = verify build
+PASS  C8: STEP / STL / 3MF exported, newer than the script
+PASS  C8: STL bbox [-9.0, -10.5, -0.0] .. [9.0, 11.0, 5.0] = generator
+PASS  C8: rebuilds with 1 diameter parameters + 0.05 (volume 1726.75 -> 1726.68)
+
+== C8 GRIP-0235_fit-coupon-pad-insert
+PASS  C8: verify build runs ()
+PASS  C8: 4 measures for 4 solid features
+PASS  C8: block Slab volume 729.8000 = analytic 729.8000
+PASS  C8: 2 features each change the volume by their analytic amount
+PASS  C8: 1 labels each remove material (0.5 mm3 < drop < text box x depth)
+PASS  C8: final volume 904.026 = block + features (904.025)
+PASS  C8: bbox [-8.9, -10.0, 0.0] .. [8.9, 10.5, 3.8] = generator
+PASS  C8: 0 holes found by body_topology with drawn Ø (1e-6) on their axis (1e-4)
+PASS  C8: 1 label boxes >= 0.4 from every vertical hole edge
+PASS  C8: saved .sc volume 904.0255186683919 = verify build
+PASS  C8: STEP / STL / 3MF exported, newer than the script
+PASS  C8: STL bbox [-8.9, -10.0, 0.0] .. [8.9, 10.5, 3.8] = generator
+PASS  C8: rebuilds with 1 diameter parameters + 0.05 (volume 904.03 -> 904.07)
+
+== C8 2D fits
+PASS  C8: tongue floor to slot floor 0.1000 = FIT 0.1
+PASS  C8: tongue flanks to slot flanks [0.1, 0.1, 0.1, 0.1] = FIT 0.1 (square to the flank)
+PASS  C8: slot = v5 proximal: bottom 7.0, mouth 4.9215, depth 1.8, flank 30 deg
+PASS  C8: bump tip 0.35 into the 0.6 deep dimple (rides 0.35 over the palm surface on the way in)
+PASS  C8: bump flank to dimple flank 0.30 radial (45 deg both: the bump seats without bottoming)
+
+Measured holes (body_topology): coupon, hole, drawn Ø, measured Ø, axis, position (x, y | x, z), axis offset
+  C1 HoleD2_a                 1.900 1.900000 Z (10.975, 6.850) 1.8e-15
+  C1 HoleD2_b                 2.000 2.000000 Z (19.925, 6.850) 8.9e-16
+  C1 HoleD2_c                 2.100 2.100000 Z (28.875, 6.850) 1.3e-14
+  C1 HoleD3_a                 2.900 2.900000 Z (10.975, 16.850) 3.6e-15
+  C1 HoleD3_b                 3.000 3.000000 Z (19.925, 16.850) 0.0e+00
+  C1 HoleD3_c                 3.100 3.100000 Z (28.875, 16.850) 3.6e-15
+  C2 HoleV_a                  3.000 3.000000 Z (12.365, 7.325) 1.8e-15
+  C2 HoleV_b                  3.020 3.020000 Z (24.095, 7.325) 7.2e-15
+  C2 HoleV_c                  3.050 3.050000 Z (35.825, 7.325) 8.4e-15
+  C2 HoleH                    3.020 3.020000 Y (47.555, 4.010) 8.9e-15
+  C3 Pilot_a                  1.600 1.600000 Z (13.893, 7.100) 1.8e-15
+  C3 Counterbore_a            3.000 3.000000 Z (13.893, 7.100) 8.9e-16
+  C3 Pilot_b                  1.600 1.600000 Z (28.678, 7.100) 1.1e-14
+  C3 Counterbore_b            3.000 3.000000 Z (28.678, 7.100) 7.2e-15
+  C3 InsertHole               3.200 3.200000 Z (41.240, 7.100) 1.5e-14
+  C4 Pilot_a                  1.800 1.800000 Z (10.975, 6.500) 8.9e-16
+  C4 Pilot_b                  1.900 1.900000 Z (19.925, 6.500) 4.4e-15
+  C4 Pilot_c                  2.000 2.000000 Z (28.875, 6.500) 4.0e-15
+  C5 Bore_a                   8.000 8.000000 Z (13.950, 11.700) 0.0e+00
+  C5 Seat_a                   12.400 12.400000 Z (13.950, 11.700) 6.4e-15
+  C5 Bore_b                   8.100 8.100000 Z (28.850, 11.700) 3.6e-15
+  C5 Seat_b                   12.400 12.400000 Z (28.850, 11.700) 7.1e-15
+  C5 Bore_c                   8.200 8.200000 Z (43.750, 11.700) 0.0e+00
+  C5 Seat_c                   12.400 12.400000 Z (43.750, 11.700) 0.0e+00
+  C6 HoleV_a                  6.000 6.000000 Z (11.050, 8.900) 0.0e+00
+  C6 HoleH_a                  6.000 6.000000 Y (11.050, 7.500) 1.8e-15
+  C6 HoleV_b                  6.100 6.100000 Z (20.200, 8.900) 0.0e+00
+  C6 HoleH_b                  6.100 6.100000 Y (20.200, 7.500) 0.0e+00
+  C6 HoleV_c                  6.200 6.200000 Z (29.450, 8.900) 4.0e-15
+  C6 HoleH_c                  6.200 6.200000 Y (29.450, 7.500) 3.6e-15
+  C7 HolePress_plain          3.100 3.100000 Z (10.975, 9.850) 2.5e-15
+  C7 HolePress_chamfer        3.100 3.100000 Z (21.730, 9.850) 5.0e-15
+  C7 HoleBore_plain           8.100 8.100000 Z (33.610, 9.850) 5.3e-15
+  C7 HoleBore_chamfer         8.100 8.100000 Z (45.490, 9.850) 3.6e-15
+
+141/141 PASS

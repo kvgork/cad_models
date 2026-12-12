@@ -1,0 +1,248 @@
+[
+ {
+  "command": "document.metadata.set",
+  "params": {
+   "values": {
+    "part_number": "GRIP-0234",
+    "description": "COUPON, FIT, PAD SLOT, V5 PROXIMAL DOVETAIL + DIMPLE",
+    "revision": "X1",
+    "project": "fit_coupons"
+   }
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "pad_w",
+   "expression": "18.0 mm",
+   "comment": "finger width: the slot is open at both ends as in the v5 proximal"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "pad_h",
+   "expression": "5.0 mm",
+   "comment": "block height: slot floor (1.8) + 3.2"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "pad_t",
+   "expression": "21.5 mm",
+   "comment": "block across the slot: the insert envelope (padsv5 ENV_Z proximal zb) + 0.5 each side"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "dimple_d",
+   "expression": "2.2 mm",
+   "comment": "snap dimple cone, base diameter (padsv5 DIMPLE)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "dimple_h",
+   "expression": "0.6 mm",
+   "comment": "snap dimple depth, 45 deg (padsv5 DIMPLE)"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "pad_w",
+   "width": "pad_t",
+   "height": "pad_h",
+   "center": [
+    0.0,
+    0.25,
+    2.5
+   ],
+   "operation": "new",
+   "name": "Block",
+   "body_name": "GRIP-0234_fit-coupon-pad-slot"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "-9.1 mm",
+   "name": "PadSlot_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -3.5,
+     1.8
+    ],
+    [
+     3.5,
+     1.8
+    ],
+    [
+     2.4608,
+     0.0
+    ],
+    [
+     2.4608,
+     -0.6
+    ],
+    [
+     -2.4608,
+     -0.6
+    ],
+    [
+     -2.4608,
+     0.0
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "18.2 mm",
+   "operation": "cut",
+   "name": "PadSlot",
+   "targets": [
+    "GRIP-0234_fit-coupon-pad-slot"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "dimple_d + 0.2 mm",
+   "top_diameter": "dimple_d - 2 * dimple_h",
+   "height": "0.7 mm",
+   "base": [
+    6.8,
+    7.5,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "Dimple",
+   "targets": [
+    "GRIP-0234_fit-coupon-pad-slot"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "4.4 mm",
+   "name": "LabelID_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text_expression": "'C8'",
+   "at": [
+    -4.0,
+    7.8
+   ],
+   "height": "4.0 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "LabelID",
+   "targets": [
+    "GRIP-0234_fit-coupon-pad-slot"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "4.4 mm",
+   "name": "LabelIn_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text_expression": "'IN'",
+   "at": [
+    5.3,
+    7.8
+   ],
+   "height": "3.5 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "LabelIn",
+   "targets": [
+    "GRIP-0234_fit-coupon-pad-slot"
+   ]
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "fit_coupons/v1_metal-hardware/exports/GRIP-0234_fit-coupon-pad-slot_X1.step",
+   "bodies": [
+    "GRIP-0234_fit-coupon-pad-slot"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "fit_coupons/v1_metal-hardware/exports/GRIP-0234_fit-coupon-pad-slot_X1.stl",
+   "bodies": [
+    "GRIP-0234_fit-coupon-pad-slot"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_3mf",
+  "params": {
+   "path": "fit_coupons/v1_metal-hardware/exports/GRIP-0234_fit-coupon-pad-slot_X1.3mf",
+   "bodies": [
+    "GRIP-0234_fit-coupon-pad-slot"
+   ],
+   "quality": "fine"
+  }
+ }
+]

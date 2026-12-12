@@ -1,0 +1,12 @@
+{
+ "_note": "model direction that faces the bed (tools/plates.py, tools/sortsheet.py). Every coupon prints on its z = 0 face: C1-C7 bottom face down (vertical holes along Z, labels on top); C8 slot block palm face (slot mouth) down, as the v5 proximal prints on its palm; C8 TPU insert grip (front) face down, tongue and bump up.",
+ "GRIP-0227": [0, 0, -1],
+ "GRIP-0228": [0, 0, -1],
+ "GRIP-0229": [0, 0, -1],
+ "GRIP-0230": [0, 0, -1],
+ "GRIP-0231": [0, 0, -1],
+ "GRIP-0232": [0, 0, -1],
+ "GRIP-0233": [0, 0, -1],
+ "GRIP-0234": [0, 0, -1],
+ "GRIP-0235": [0, 0, -1]
+}
