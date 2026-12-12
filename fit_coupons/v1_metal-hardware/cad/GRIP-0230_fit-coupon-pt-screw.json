@@ -1,0 +1,313 @@
+[
+ {
+  "command": "document.metadata.set",
+  "params": {
+   "values": {
+    "part_number": "GRIP-0230",
+    "description": "COUPON, FIT, PT SCREW 2.5, PILOT 1.8/1.9/2.0",
+    "revision": "X1",
+    "project": "fit_coupons"
+   }
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "pt_a",
+   "expression": "1.8 mm",
+   "comment": "2.5 PT / WN 1411 screw pilot (v5m PT_PILOT = 1.9). NEEDS PRINT TEST"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "pt_b",
+   "expression": "1.9 mm",
+   "comment": "2.5 PT / WN 1411 screw pilot (v5m PT_PILOT = 1.9). NEEDS PRINT TEST"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "pt_c",
+   "expression": "2.0 mm",
+   "comment": "2.5 PT / WN 1411 screw pilot (v5m PT_PILOT = 1.9). NEEDS PRINT TEST"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "block_l",
+   "expression": "34.6 mm",
+   "comment": "coupon length (x): ID column + one column per size"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "block_w",
+   "expression": "10.0 mm",
+   "comment": "coupon width (y): label strip + hole per row + edge wall"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "block_h",
+   "expression": "6.0 mm",
+   "comment": "coupon height = pilot depth (6, through)"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "block_l",
+   "width": "block_w",
+   "height": "block_h",
+   "center": [
+    17.3,
+    5.0,
+    3.0
+   ],
+   "operation": "new",
+   "name": "Block",
+   "body_name": "GRIP-0230_fit-coupon-pt-screw"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "pt_a",
+   "height": "6.2 mm",
+   "base": [
+    10.975,
+    6.5,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "Pilot_a",
+   "targets": [
+    "GRIP-0230_fit-coupon-pt-screw"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "5.4 mm",
+   "name": "Label_a_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text_expression": "number(pt_a, 1)",
+   "at": [
+    10.975,
+    2.95
+   ],
+   "height": "3.5 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "Label_a",
+   "targets": [
+    "GRIP-0230_fit-coupon-pt-screw"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "pt_b",
+   "height": "6.2 mm",
+   "base": [
+    19.925,
+    6.5,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "Pilot_b",
+   "targets": [
+    "GRIP-0230_fit-coupon-pt-screw"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "5.4 mm",
+   "name": "Label_b_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text_expression": "number(pt_b, 1)",
+   "at": [
+    19.925,
+    2.95
+   ],
+   "height": "3.5 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "Label_b",
+   "targets": [
+    "GRIP-0230_fit-coupon-pt-screw"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "pt_c",
+   "height": "6.2 mm",
+   "base": [
+    28.875,
+    6.5,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "Pilot_c",
+   "targets": [
+    "GRIP-0230_fit-coupon-pt-screw"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "5.4 mm",
+   "name": "Label_c_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text_expression": "number(pt_c, 1)",
+   "at": [
+    28.875,
+    2.95
+   ],
+   "height": "3.5 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "Label_c",
+   "targets": [
+    "GRIP-0230_fit-coupon-pt-screw"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "5.4 mm",
+   "name": "LabelID_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text_expression": "'C4'",
+   "at": [
+    3.25,
+    5.0
+   ],
+   "height": "4.0 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true,
+   "angle": 90.0
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "LabelID",
+   "targets": [
+    "GRIP-0230_fit-coupon-pt-screw"
+   ]
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "fit_coupons/v1_metal-hardware/exports/GRIP-0230_fit-coupon-pt-screw_X1.step",
+   "bodies": [
+    "GRIP-0230_fit-coupon-pt-screw"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "fit_coupons/v1_metal-hardware/exports/GRIP-0230_fit-coupon-pt-screw_X1.stl",
+   "bodies": [
+    "GRIP-0230_fit-coupon-pt-screw"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_3mf",
+  "params": {
+   "path": "fit_coupons/v1_metal-hardware/exports/GRIP-0230_fit-coupon-pt-screw_X1.3mf",
+   "bodies": [
+    "GRIP-0230_fit-coupon-pt-screw"
+   ],
+   "quality": "fine"
+  }
+ }
+]

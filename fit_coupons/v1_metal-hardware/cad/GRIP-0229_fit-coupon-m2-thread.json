@@ -1,0 +1,373 @@
+[
+ {
+  "command": "document.metadata.set",
+  "params": {
+   "values": {
+    "part_number": "GRIP-0229",
+    "description": "COUPON, FIT, M2 THREAD, PILOT 1.6 L1.75 / L4, HEAT-SET INSERT M2X3",
+    "revision": "X1",
+    "project": "fit_coupons"
+   }
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "pilot",
+   "expression": "1.6 mm",
+   "comment": "M2 tap / self-tap pilot (v5m TAP_M2 = 1.6). NEEDS PRINT TEST"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "eng_a",
+   "expression": "1.75 mm",
+   "comment": "thread engagement as the finger lugs (1.74 / 1.76)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "eng_b",
+   "expression": "4.0 mm",
+   "comment": "longer thread engagement"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "cb_d",
+   "expression": "3.0 mm",
+   "comment": "counterbore over the pilot: sets the engagement, an M2 thread passes freely"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ins_d",
+   "expression": "3.2 mm",
+   "comment": "Ruthex / CNC Kitchen M2 x 3 (OD 3.6): hole \u00d83.2, depth >= insert + 1 (cad-print-kit). NEEDS CHECK on the insert bag"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ins_depth",
+   "expression": "4.0 mm",
+   "comment": "insert hole depth: M2 x 3 insert + 1"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "block_l",
+   "expression": "47.66 mm",
+   "comment": "coupon length (x): ID column + one column per size"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "block_w",
+   "expression": "11.2 mm",
+   "comment": "coupon width (y): label strip + hole per row + edge wall"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "block_h",
+   "expression": "6.0 mm",
+   "comment": "coupon height (>= the 4 mm engagement + counterbore)"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "block_l",
+   "width": "block_w",
+   "height": "block_h",
+   "center": [
+    23.83,
+    5.6,
+    3.0
+   ],
+   "operation": "new",
+   "name": "Block",
+   "body_name": "GRIP-0229_fit-coupon-m2-thread"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "pilot",
+   "height": "6.2 mm",
+   "base": [
+    13.8925,
+    7.1,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "Pilot_a",
+   "targets": [
+    "GRIP-0229_fit-coupon-m2-thread"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "cb_d",
+   "height": "4.35 mm",
+   "base": [
+    13.8925,
+    7.1,
+    1.75
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "Counterbore_a",
+   "targets": [
+    "GRIP-0229_fit-coupon-m2-thread"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "5.4 mm",
+   "name": "Label_a_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text_expression": "'L' + number(eng_a, 2)",
+   "at": [
+    13.8925,
+    2.95
+   ],
+   "height": "3.5 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "Label_a",
+   "targets": [
+    "GRIP-0229_fit-coupon-m2-thread"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "pilot",
+   "height": "6.2 mm",
+   "base": [
+    28.6775,
+    7.1,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "Pilot_b",
+   "targets": [
+    "GRIP-0229_fit-coupon-m2-thread"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "cb_d",
+   "height": "2.1 mm",
+   "base": [
+    28.6775,
+    7.1,
+    4.0
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "Counterbore_b",
+   "targets": [
+    "GRIP-0229_fit-coupon-m2-thread"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "5.4 mm",
+   "name": "Label_b_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text_expression": "'L' + number(eng_b, 2)",
+   "at": [
+    28.6775,
+    2.95
+   ],
+   "height": "3.5 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "Label_b",
+   "targets": [
+    "GRIP-0229_fit-coupon-m2-thread"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "ins_d",
+   "height": "4.1 mm",
+   "base": [
+    41.24,
+    7.1,
+    2.0
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "InsertHole",
+   "targets": [
+    "GRIP-0229_fit-coupon-m2-thread"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "5.4 mm",
+   "name": "Label_ins_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text_expression": "'I' + number(ins_d, 1)",
+   "at": [
+    41.24,
+    2.95
+   ],
+   "height": "3.5 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "Label_ins",
+   "targets": [
+    "GRIP-0229_fit-coupon-m2-thread"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "5.4 mm",
+   "name": "LabelID_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text_expression": "'C3'",
+   "at": [
+    3.25,
+    5.6
+   ],
+   "height": "4.0 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true,
+   "angle": 90.0
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "LabelID",
+   "targets": [
+    "GRIP-0229_fit-coupon-m2-thread"
+   ]
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "fit_coupons/v1_metal-hardware/exports/GRIP-0229_fit-coupon-m2-thread_X1.step",
+   "bodies": [
+    "GRIP-0229_fit-coupon-m2-thread"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "fit_coupons/v1_metal-hardware/exports/GRIP-0229_fit-coupon-m2-thread_X1.stl",
+   "bodies": [
+    "GRIP-0229_fit-coupon-m2-thread"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_3mf",
+  "params": {
+   "path": "fit_coupons/v1_metal-hardware/exports/GRIP-0229_fit-coupon-m2-thread_X1.3mf",
+   "bodies": [
+    "GRIP-0229_fit-coupon-m2-thread"
+   ],
+   "quality": "fine"
+  }
+ }
+]

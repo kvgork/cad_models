@@ -1,0 +1,210 @@
+[
+ {
+  "command": "document.metadata.set",
+  "params": {
+   "values": {
+    "part_number": "GRIP-0235",
+    "description": "COUPON, FIT, PAD INSERT, V5 PROXIMAL TONGUE + BUMP, FLAT",
+    "revision": "X1",
+    "project": "fit_coupons"
+   }
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ins_len",
+   "expression": "17.8 mm",
+   "comment": "insert length along the slot: finger width - 0.1 per side (padsv5 YI)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ins_t",
+   "expression": "20.5 mm",
+   "comment": "insert across the slot: the proximal envelope back face (padsv5 ENV_Z zb)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "back_t",
+   "expression": "2.0 mm",
+   "comment": "flat slab thickness (assumption, see README)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bump_d",
+   "expression": "1.8 mm",
+   "comment": "snap bump cone base (padsv5 BUMP)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bump_h",
+   "expression": "0.45 mm",
+   "comment": "snap bump height, 45 deg (padsv5 BUMP)"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "ins_len",
+   "width": "ins_t",
+   "height": "back_t",
+   "center": [
+    0.0,
+    0.25,
+    1.0
+   ],
+   "operation": "new",
+   "name": "Slab",
+   "body_name": "GRIP-0235_fit-coupon-pad-insert"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "-8.9 mm",
+   "name": "Tongue_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -3.3268,
+     3.8
+    ],
+    [
+     3.3268,
+     3.8
+    ],
+    [
+     2.3453,
+     2.1
+    ],
+    [
+     2.3453,
+     1.6
+    ],
+    [
+     -2.3453,
+     1.6
+    ],
+    [
+     -2.3453,
+     2.1
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "17.8 mm",
+   "operation": "join",
+   "name": "Tongue",
+   "targets": [
+    "GRIP-0235_fit-coupon-pad-insert"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "bump_d + 0.4 mm",
+   "top_diameter": "bump_d - 2 * bump_h",
+   "height": "0.65 mm",
+   "base": [
+    6.8,
+    7.5,
+    1.8
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "Bump",
+   "targets": [
+    "GRIP-0235_fit-coupon-pad-insert"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "1.4 mm",
+   "name": "LabelID_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text_expression": "'C8'",
+   "at": [
+    0.0,
+    -7.05
+   ],
+   "height": "3.5 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "LabelID",
+   "targets": [
+    "GRIP-0235_fit-coupon-pad-insert"
+   ]
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "fit_coupons/v1_metal-hardware/exports/GRIP-0235_fit-coupon-pad-insert_X1.step",
+   "bodies": [
+    "GRIP-0235_fit-coupon-pad-insert"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "fit_coupons/v1_metal-hardware/exports/GRIP-0235_fit-coupon-pad-insert_X1.stl",
+   "bodies": [
+    "GRIP-0235_fit-coupon-pad-insert"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_3mf",
+  "params": {
+   "path": "fit_coupons/v1_metal-hardware/exports/GRIP-0235_fit-coupon-pad-insert_X1.3mf",
+   "bodies": [
+    "GRIP-0235_fit-coupon-pad-insert"
+   ],
+   "quality": "fine"
+  }
+ }
+]

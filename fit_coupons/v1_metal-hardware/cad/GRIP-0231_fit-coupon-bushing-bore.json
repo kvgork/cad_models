@@ -1,0 +1,456 @@
+[
+ {
+  "command": "document.metadata.set",
+  "params": {
+   "values": {
+    "part_number": "GRIP-0231",
+    "description": "COUPON, FIT, BUSHING BORE, GFM-0608-04, 8.0/8.1/8.2",
+    "revision": "X1",
+    "project": "fit_coupons"
+   }
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bore_a",
+   "expression": "8.0 mm",
+   "comment": "igus GFM-0608-04 (OD 8) press bore, vertical in print (v5m BUSH_BORE = 8.1). NEEDS PRINT TEST"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bore_b",
+   "expression": "8.1 mm",
+   "comment": "igus GFM-0608-04 (OD 8) press bore, vertical in print (v5m BUSH_BORE = 8.1). NEEDS PRINT TEST"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bore_c",
+   "expression": "8.2 mm",
+   "comment": "igus GFM-0608-04 (OD 8) press bore, vertical in print (v5m BUSH_BORE = 8.1). NEEDS PRINT TEST"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "cb_d",
+   "expression": "12.4 mm",
+   "comment": "flange seat (v5m BUSH_CB): flange d3 12 + 0.4"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "cb_h",
+   "expression": "1.05 mm",
+   "comment": "flange seat depth (v5m BUSH_CB): flange b2 1.0 + 0.05"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bore_l",
+   "expression": "4.0 mm",
+   "comment": "bore length under the seat"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bed_chamfer",
+   "expression": "0.3 mm",
+   "comment": "bed-side 0.3 x 45 deg (elephant foot, cad-print-kit)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "block_l",
+   "expression": "52.45 mm",
+   "comment": "coupon length (x): ID column + one column per size"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "block_w",
+   "expression": "20.4 mm",
+   "comment": "coupon width (y): label strip + hole per row + edge wall"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "block_h",
+   "expression": "5.05 mm",
+   "comment": "coupon height = flange seat + bore length"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "block_l",
+   "width": "block_w",
+   "height": "block_h",
+   "center": [
+    26.225,
+    10.2,
+    2.525
+   ],
+   "operation": "new",
+   "name": "Block",
+   "body_name": "GRIP-0231_fit-coupon-bushing-bore"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "bore_a",
+   "height": "5.25 mm",
+   "base": [
+    13.95,
+    11.7,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "Bore_a",
+   "targets": [
+    "GRIP-0231_fit-coupon-bushing-bore"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "bore_a + 0.7 mm",
+   "top_diameter": "bore_a",
+   "height": "0.35 mm",
+   "base": [
+    13.95,
+    11.7,
+    -0.05
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "Bore_a_bed_chamfer",
+   "targets": [
+    "GRIP-0231_fit-coupon-bushing-bore"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "cb_d",
+   "height": "1.15 mm",
+   "base": [
+    13.95,
+    11.7,
+    4.0
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "Seat_a",
+   "targets": [
+    "GRIP-0231_fit-coupon-bushing-bore"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "4.45 mm",
+   "name": "Label_a_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text_expression": "number(bore_a, 1)",
+   "at": [
+    13.95,
+    2.95
+   ],
+   "height": "3.5 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "Label_a",
+   "targets": [
+    "GRIP-0231_fit-coupon-bushing-bore"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "bore_b",
+   "height": "5.25 mm",
+   "base": [
+    28.85,
+    11.7,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "Bore_b",
+   "targets": [
+    "GRIP-0231_fit-coupon-bushing-bore"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "bore_b + 0.7 mm",
+   "top_diameter": "bore_b",
+   "height": "0.35 mm",
+   "base": [
+    28.85,
+    11.7,
+    -0.05
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "Bore_b_bed_chamfer",
+   "targets": [
+    "GRIP-0231_fit-coupon-bushing-bore"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "cb_d",
+   "height": "1.15 mm",
+   "base": [
+    28.85,
+    11.7,
+    4.0
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "Seat_b",
+   "targets": [
+    "GRIP-0231_fit-coupon-bushing-bore"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "4.45 mm",
+   "name": "Label_b_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text_expression": "number(bore_b, 1)",
+   "at": [
+    28.85,
+    2.95
+   ],
+   "height": "3.5 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "Label_b",
+   "targets": [
+    "GRIP-0231_fit-coupon-bushing-bore"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "bore_c",
+   "height": "5.25 mm",
+   "base": [
+    43.75,
+    11.7,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "Bore_c",
+   "targets": [
+    "GRIP-0231_fit-coupon-bushing-bore"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "bore_c + 0.7 mm",
+   "top_diameter": "bore_c",
+   "height": "0.35 mm",
+   "base": [
+    43.75,
+    11.7,
+    -0.05
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "Bore_c_bed_chamfer",
+   "targets": [
+    "GRIP-0231_fit-coupon-bushing-bore"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "cb_d",
+   "height": "1.15 mm",
+   "base": [
+    43.75,
+    11.7,
+    4.0
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "Seat_c",
+   "targets": [
+    "GRIP-0231_fit-coupon-bushing-bore"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "4.45 mm",
+   "name": "Label_c_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text_expression": "number(bore_c, 1)",
+   "at": [
+    43.75,
+    2.95
+   ],
+   "height": "3.5 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "Label_c",
+   "targets": [
+    "GRIP-0231_fit-coupon-bushing-bore"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "4.45 mm",
+   "name": "LabelID_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text_expression": "'C5'",
+   "at": [
+    3.25,
+    10.2
+   ],
+   "height": "4.0 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true,
+   "angle": 90.0
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "LabelID",
+   "targets": [
+    "GRIP-0231_fit-coupon-bushing-bore"
+   ]
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "fit_coupons/v1_metal-hardware/exports/GRIP-0231_fit-coupon-bushing-bore_X1.step",
+   "bodies": [
+    "GRIP-0231_fit-coupon-bushing-bore"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "fit_coupons/v1_metal-hardware/exports/GRIP-0231_fit-coupon-bushing-bore_X1.stl",
+   "bodies": [
+    "GRIP-0231_fit-coupon-bushing-bore"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_3mf",
+  "params": {
+   "path": "fit_coupons/v1_metal-hardware/exports/GRIP-0231_fit-coupon-bushing-bore_X1.3mf",
+   "bodies": [
+    "GRIP-0231_fit-coupon-bushing-bore"
+   ],
+   "quality": "fine"
+  }
+ }
+]
