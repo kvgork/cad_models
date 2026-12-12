@@ -33,6 +33,7 @@ class Pin:
     flat_e: float = None  # half width across the flats (None: round)
     flat_dir: str = None  # coordinate the flats bound ('x' / 'z' ...)
     side: int = 0
+    r_in: float = 0.0     # ring section: material only outside this radius (a lever hub over its shaft)
 
 
 def load(path):
@@ -61,11 +62,12 @@ def samples(pin, margin=0.05, n_r=4, n_a=24):
     """Points of the pin's cross-section (shrunk by margin, so a drawn hole 0.05 bigger reads free)."""
     o = [k for k in 'xyz' if k != pin.axis]
     r = pin.r - margin
-    pts = [tuple(pin.c)]
+    pts = [tuple(pin.c)] if not pin.r_in else []
     for i in range(1, n_r + 1):
         for j in range(n_a):
             a = 2 * math.pi * j / n_a
-            d = (r * i / n_r * math.cos(a), r * i / n_r * math.sin(a))
+            rr = r * i / n_r if not pin.r_in else pin.r_in + margin + (r - pin.r_in - margin) * (i - 1) / max(1, n_r - 1)
+            d = (rr * math.cos(a), rr * math.sin(a))
             if pin.flat_e is not None and abs(d[o.index(pin.flat_dir)]) > pin.flat_e - margin:
                 continue
             pts.append((pin.c[0] + d[0], pin.c[1] + d[1]))
