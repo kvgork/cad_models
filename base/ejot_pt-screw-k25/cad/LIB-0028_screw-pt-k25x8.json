@@ -1,0 +1,11 @@
+[
+ {"command":"document.metadata.set","params":{"values":{"part_number":"LIB-0028","description":"SCREW, THERMOPLASTICS, 2.5 X 8, PAN WASHER HEAD, WN 1411","revision":"-","project":"base"}}},
+ {"command":"parameters.add","params":{"name":"d_nominal","expression":"2.5 mm","comment":"nominal (major) diameter: thread not modelled"}},
+ {"command":"parameters.add","params":{"name":"length","expression":"8.0 mm","comment":"length under the head"}},
+ {"command":"parameters.add","params":{"name":"dk","expression":"5.0 mm","comment":"head diameter"}},
+ {"command":"parameters.add","params":{"name":"head_height","expression":"1.8 mm","comment":"head height"}},
+ {"command":"solid.cylinder","params":{"diameter":"5.0 mm","height":"1.8 mm","operation":"new","name":"Head","base":[0.0,0.0,0],"axis":[0,0,1],"body_name":"LIB-0028_screw-pt-k25x8"}},
+ {"command":"solid.cylinder","params":{"diameter":"2.5 mm","height":"8.01 mm","operation":"join","name":"Shank","base":[0.0,0.0,-8.0],"axis":[0,0,1],"targets":["LIB-0028_screw-pt-k25x8"]}},
+ {"command":"file.export_step","params":{"path":"base/ejot_pt-screw-k25/LIB-0028_screw-pt-k25x8.step","bodies":["LIB-0028_screw-pt-k25x8"]}},
+ {"command":"file.export_stl","params":{"path":"base/ejot_pt-screw-k25/LIB-0028_screw-pt-k25x8.stl","bodies":["LIB-0028_screw-pt-k25x8"],"quality":"fine"}}
+]

@@ -1,0 +1,11 @@
+[
+ {"command":"document.metadata.set","params":{"values":{"part_number":"LIB-0027","description":"SHAFT, D6 X 22, STEEL, H6 / M6","revision":"-","project":"base"}}},
+ {"command":"parameters.add","params":{"name":"d_nominal","expression":"6.0 mm","comment":"nominal diameter"}},
+ {"command":"parameters.add","params":{"name":"length","expression":"22.0 mm","comment":"nominal length"}},
+ {"command":"parameters.add","params":{"name":"chamfer","expression":"0.8 mm","comment":"45 deg end chamfer (simplified end shape)"}},
+ {"command":"solid.cylinder","params":{"diameter":"6.0 mm","height":"20.4 mm","operation":"new","name":"Body","base":[0.0,0.0,-10.2],"axis":[0,0,1],"body_name":"LIB-0027_shaft-d6x22"}},
+ {"command":"solid.cone","params":{"diameter":"6.0 mm","top_diameter":"4.4 mm","height":"0.8 mm","base":[0,0,-10.2],"axis":[0,0,-1],"operation":"join","targets":["LIB-0027_shaft-d6x22"],"name":"ChamferLo"}},
+ {"command":"solid.cone","params":{"diameter":"6.0 mm","top_diameter":"4.4 mm","height":"0.8 mm","base":[0,0,10.2],"axis":[0,0,1],"operation":"join","targets":["LIB-0027_shaft-d6x22"],"name":"ChamferHi"}},
+ {"command":"file.export_step","params":{"path":"base/shaft_d6/LIB-0027_shaft-d6x22.step","bodies":["LIB-0027_shaft-d6x22"]}},
+ {"command":"file.export_stl","params":{"path":"base/shaft_d6/LIB-0027_shaft-d6x22.stl","bodies":["LIB-0027_shaft-d6x22"],"quality":"fine"}}
+]

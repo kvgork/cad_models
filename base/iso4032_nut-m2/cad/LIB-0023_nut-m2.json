@@ -1,0 +1,12 @@
+[
+ {"command":"document.metadata.set","params":{"values":{"part_number":"LIB-0023","description":"NUT, HEX, M2, ISO 4032 / DIN 934","revision":"-","project":"base"}}},
+ {"command":"parameters.add","params":{"name":"across_flats","expression":"4.0 mm","comment":"width across flats"}},
+ {"command":"parameters.add","params":{"name":"nut_height","expression":"1.6 mm","comment":"height"}},
+ {"command":"sketch.create","params":{"plane":"XY","offset":"-0.8 mm","name":"Hex_sk"}},
+ {"command":"sketch.line","params":{"points":[[2.3094,0.0],[1.1547,2.0],[-1.1547,2.0],[-2.3094,0.0],[-1.1547,-2.0],[1.1547,-2.0]],"closed":true}},
+ {"command":"sketch.finish","params":{}},
+ {"command":"solid.extrude","params":{"distance":"1.6 mm","operation":"new","body_name":"LIB-0023_nut-m2","name":"Hex"}},
+ {"command":"solid.cylinder","params":{"diameter":"2.0 mm","height":"2.6 mm","operation":"cut","name":"Bore","base":[0.0,0.0,-1.3],"axis":[0,0,1],"targets":["LIB-0023_nut-m2"]}},
+ {"command":"file.export_step","params":{"path":"base/iso4032_nut-m2/LIB-0023_nut-m2.step","bodies":["LIB-0023_nut-m2"]}},
+ {"command":"file.export_stl","params":{"path":"base/iso4032_nut-m2/LIB-0023_nut-m2.stl","bodies":["LIB-0023_nut-m2"],"quality":"fine"}}
+]
