@@ -8,6 +8,9 @@ quantity, laid flat in its print orientation and packed onto the bed. One Bambu 
     python3 tools/plates.py strandbeest_gripper/v4b_snap-pins --bed 180  # other square bed (implies no nozzle limits)
     python3 tools/plates.py strandbeest_gripper/v8_four-bar --only GRIP-0107,GRIP-0115 --tag reprint
                                      # only those parts (assembly qty): <ASSY>_<name>_reprint_plate<N>-..., full plates kept
+    python3 tools/plates.py <folder> --only ... --tag reprint-pla --material PLA
+                                     # print the chosen parts in another rigid material than PARTS.md says (test prints:
+                                     # the user prints finger bodies in PLA, pins in PETG); TPU parts keep their own
 
 Output: <folder>/exports/plates/<ASSY-PN>_<name>_plate<N>-<material>_<REV>.3mf
 Normal (rigid) prints and TPU prints always go on separate plates (material from PARTS.md).
@@ -346,14 +349,18 @@ def main(argv):
         b = float(argv[i + 1])
         area = [0.0, 0.0, b, b]
         argv = argv[:i] + argv[i + 2:]
-    only, tag = None, None
-    for flag in ('--only', '--tag'):
+    only, tag, mat_over = None, None, None
+    for flag in ('--only', '--tag', '--material'):
         if flag in argv:
             i = argv.index(flag)
             if flag == '--only':
                 only = set(argv[i + 1].split(','))
-            else:
+            elif flag == '--tag':
                 tag = argv[i + 1]
+            else:
+                mat_over = argv[i + 1]
+                if mat_over not in PRINTER['filaments']:
+                    sys.exit(f'--material {mat_over}: not in tools/printer.json filaments {sorted(PRINTER["filaments"])}')
             argv = argv[:i] + argv[i + 2:]
     if only and not tag:
         tag = 'partial'
@@ -393,6 +400,8 @@ def main(argv):
         groups = {}                               # material -> items: one material per plate
         for pn in sorted(stls):
             mat = plate_material(reg.get(pn, {}).get('Material / process', '?'))
+            if mat_over and 'TPU' not in mat and 'TPE' not in mat:
+                mat = mat_over
             flat = lay_flat(read_stl(stls[pn]), orient.get(pn))
             base = os.path.basename(stls[pn])[:-4]
             groups.setdefault(mat, []).extend((f'{base}#{k + 1}', flat) for k in range(n[pn]))
