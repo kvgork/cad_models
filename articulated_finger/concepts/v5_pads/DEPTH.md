@@ -37,7 +37,7 @@ Built and checked: `P3_finray-deep6` and `P3_lattice-sheet-deep6`, numbers in [R
 
 ## (b) Thinner phalanges
 
-Method: [`tools/depth_v5_pads.py`](../../tools/depth_v5_pads.py) ray-casts the v5b phalanx STLs (GRIP-0200 X2,
+Method: [`tools/depth_v5_pads.py`](../../tools/depth_v5_pads.py) ray-casts the v5b phalanx STLs (GRIP-0200 X3 (re-run 2026-12-10; X2 before),
 GRIP-0201 X1, GRIP-0202 X1, design frame, no slot). It uses rays along +X over y −8.8 … 8.8 × z across the insert band,
 and on the distal tip round, rays toward the tip centre. The wall from the palm face to the first void (pin hole, link
 slot, crank room, sweep channel) gives the possible recess:
@@ -49,25 +49,31 @@ minimum over y along the band: [docs/DEPTH_recess.png](docs/DEPTH_recess.png).
 
 | Phalanx | x depth now | Insert band | Smallest wall to a void | Limited by | Possible recess s | Insert depth: thin → with recess |
 |---|---|---|---|---|---|---|
-| proximal | 16 | z 71 … 92 | 1.78 at z 71 … 75 (y −3.9) | crank room (the crank plates swing inside the proximal, x > −6.2) | **0.43** over the whole band; **6.7** above z 75 | 4.5 → 4.9 (whole band) or up to 11 above z 75 |
+| proximal | 16 | z 71 … 92 | 1.78 at z 71 … 75 (y −3.9) | crank room (the crank plates swing inside the proximal, x > −6.2; its top face at z 74.84) | **0.43** over the whole band; 8.3 above z 75 along X, but see the note below | 4.5 → 4.9 (whole band) or 6.5 above z 76.2 |
 | middle | 16 | z 114.5 … 123.5 | 2.85 under the slot at z 120 (1.56 beside it) | DIP-link sweep void (x −4.2 … −5.8) | **0.15** | 5.0 → 5.15 (nothing) |
-| distal | 16 | tip round 45 … 180°, straight palm z 138.9 … 144.5 | 13.6 (solid tip) | no v5 feature; the limit is the tip's own size and stiffness | 12 (geometry only) | 4.0 → limited by judgement, see below |
+| distal | 16 | tip round 45 … 180°, straight palm z 138.9 … 144.5 | 13.6 (solid tip) | no v5 feature; the limit is the tip's own size and stiffness | 11.7 (geometry only; one distal slot, re-run 2026-12-11) | 4.0 → limited by judgement, see below |
 
 What this means:
 
 - **Middle: no.** The DIP-link sweep runs 1.5 mm behind the slot floor. Its insert stays at 5.0 (6.0 needs the cap).
-- **Proximal: yes, above z 75.** Below z 75 the crank room leaves 1.78 of palm wall. The proximal could step its palm
-  face in by 2 mm from z 75 to 92, with the insert's back face stepping with it. The insert then gets 6.5 mm in its
-  upper three quarters and keeps 4.5 at the bottom end. The slot (z 77.3 … 84.7) sits in the deep part: wall behind
-  its floor 9.85 − 2 − 1.8 = 6.05.
+- **Proximal: yes, above z 76.2.** Below z 75 the crank room leaves 1.78 of palm wall. Rays along X miss the crank
+  room's **top face** (z 74.84, for x > −6.22): a face recessed from z 75 would sit 0.16 over it. The step is
+  therefore at **z 76.2** (1.35 over the room top; user approved 2026-12-10). The proximal steps its palm face in by
+  2 mm from z 76.2 to 92, with the insert's back face stepping with it. The insert then gets 6.5 mm above the step and
+  keeps 4.5 at the bottom end. Both slots (floors at z 78.65 and 84.8) sit in the deep part.
 - **Distal: yes.** The tip is solid. A 2 mm recess of the palm half of the tip round and the straight palm part
   (tip x depth 16 → 14) gives a 6.0 mm insert. The 2 mm is my choice (assumption): it keeps the tip at 14 mm, close
   to the proximal's 14 there. More is geometrically possible.
 
-So with **proximal −2 (above z 75), distal −2, middle unchanged**, the inserts become **6.5 / 5.0 / 6.0 mm at the full
+So with **proximal −2 (above z 76.2), distal −2, middle unchanged**, the inserts become **6.5 / 5.0 / 6.0 mm at the full
 v5 curl (PIP 92.8)**. That is research's 6 mm on the two big pads without a cap. The cost is new proximal and distal
 phalanges (new part numbers, a new version). Only the band is recessed; the joints, pins, link slots, crank room and
-stops are not touched. Not modelled: the stiffness of the thinner phalanges, the step's stress, and a CAD build of it.
+stops are not touched. Not modelled: the stiffness of the thinner phalanges and the step's stress.
+
+**Built as a concept (2026-12-10): [`../v5_pads_thin/`](../v5_pads_thin/README.md)** (F1 fin-ray, F2b lattice sheet,
+F4 fin-ray two-part; CAD check in [`../v5_pads_thin/cad/pads_thin.verify.log`](../v5_pads_thin/cad/pads_thin.verify.log)).
+There, as in v5_pads, the distal keeps one slot (printability, user decision 2026-12-10). It sits at 118° on the
+recessed R 6 round: island-free from about 115°, slot to dimple 1.50.
 
 ## Recommendation (mine)
 

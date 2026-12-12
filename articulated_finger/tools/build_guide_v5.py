@@ -8,7 +8,7 @@ Order (CLAUDE.md: nothing loose waits for a pin; a/b = on the bench, then fit):
                         3 middle (PIP stubs, M1 pin)   4a DIP link on the distal   4b distal (DIP stubs, P1 pin)
   frame                 5 frame on the tester   6 servos (a) / hand shafts (b)   7 horns (a) / levers (b)
                         8 fork into the sway bore, cap from behind
-  together              9 finger into the fork (MCP stubs)   10 knuckle rods on the lugs   11 the three rods on the
+  together              9 finger into the fork (MCP snap pins)   10 knuckle rods on the lugs   11 the three rods on the
                         horn pins   12 done
 """
 import math
@@ -29,17 +29,19 @@ def steps(key):
     """(file, title, group, new [(part key, instance, label)], pushes [(part key, instance, axis)], yaw, pitch).
     group: 'F' finger on the bench, 'D' distal on the bench, 'G' frame, 'A' everything."""
     a = key == 'a'
+    x2 = not a and v5.B_X2                   # v5b X2: curl lever GRIP-0236, glued MCP pins GRIP-0237
+    cl = 'lever_curl' if x2 else 'lever'
     drive = 'horn' if a else 'hand shaft'
     dn = [('knuckle ' + drive + ', low (K0)'), ('knuckle ' + drive + ', high (K1)'), ('curl ' + drive + ' (top)')]
     s = [
         ('step1_crank-bench', '1. Bench: curl rod + dorsal link between the crank plates', 'F',
-         [('crank_n', 'C', 'crank plate UP2 (-Y side)'), ('crank_p', 'C', 'crank plate UP1 (+Y side)'),
+         [('crank_n', 'C', 'crank plate UP2 (-Y side)'), ('crank_p', 'C', 'crank plate UP1 (+Y side, B collar: X2)'),
           ('rod_curl', 'R', 'curl rod (eye bored across, on E)'), ('link_dorsal', 'L1', 'dorsal link (on B)'),
           ('pin_eb', 'E', 'E pin (rod)'), ('pin_eb', 'B', 'B pin (link)')],
          [('pin_eb', 'E', MY), ('pin_eb', 'B', MY)], 150, 20),
-        ('step2_proximal-bench', '2. Bench: crank into the proximal, 2 Q pins from outside (through the wall holes, GRIP-0200 X2)', 'F',
-         [('proximal', 'P', 'proximal'), ('pin_q', 'Qp', 'Q pin, +Y side'), ('pin_q', 'Qn', 'Q pin, -Y side')],
-         [('pin_q', 'Qp', MY), ('pin_q', 'Qn', PY)], 200, 20),
+        ('step2_proximal-bench', '2. Bench: crank into the proximal, the long Q axle from +Y through the wall hole, arms and plates', 'F',
+         [('proximal', 'P', 'proximal'), ('pin_q', 'Q', 'Q axle (GRIP-0225, through both arms + plates)')],
+         [('pin_q', 'Q', MY)], 200, 20),
         ('step3_middle-bench', '3. Bench: middle into the proximal, 2 PIP stubs; curl it ~40 deg, then the M1 pin', 'F',
          [('middle', 'M', 'middle (ears to the back, +X)'), ('pin_stub', 'PIPp', 'PIP stub pin, +Y side'),
           ('pin_stub', 'PIPn', 'PIP stub pin, -Y side'), ('pin_tongue', 'M1', 'M1 pin (ears + dorsal link)')],
@@ -64,17 +66,19 @@ def steps(key):
     else:
         s += [('step6_shafts', '6. Three hand shafts into the bores from the front (past the brake shoes)', 'G',
                [(d, 'S', dn[i]) for i, d in enumerate(v5.DRIVE)], [(d, 'S', PX) for d in v5.DRIVE], 125, 20),
-              ('step7_levers', '7. Levers onto the square ends from behind (press fit)', 'G',
+              ('step7_levers', '7. Levers onto the square ends from behind (press fit; the curl lever\'s sleeve goes over the drum)', 'G',
                [('lever', 'V0', 'lever of K0 (points +Y)'), ('lever', 'V1', 'lever of K1 (points -Y)'),
-                ('lever', 'V2', 'curl lever (points up)')],
-               [('lever', 'V0', MX), ('lever', 'V1', MX), ('lever', 'V2', MX)], -60, 20)]
+                (cl, 'V2', 'curl lever with hub sleeve (points up)' if x2 else 'curl lever (points up)')],
+               [('lever', 'V0', MX), ('lever', 'V1', MX), (cl, 'V2', MX)], -60, 20)]
     s += [
         ('step8_fork', '8. Fork: journal into the sway bore from the front, cap on from behind', 'G',
          [('fork', 'U', 'sway fork (stop lobes down)'), ('cap', 'U', 'journal cap (press fit)')],
          [('fork', 'U', PX), ('cap', 'U', MX)], -150, 30),
-        ('step9_finger', '9. Finger between the fork cheeks, 2 MCP stub pins', 'A',
-         [('proximal', 'P', 'finger (from 4b); curl rod hangs down'), ('pin_flex', 'p', 'MCP stub pin, +Y side'),
-          ('pin_flex', 'n', 'MCP stub pin, -Y side')],
+        ('step9_finger', '9. Gel CA in the two arm bores, finger between the fork cheeks, 2 MCP pins (GRIP-0237) pushed in at once' if x2 else
+         '9. Finger between the fork cheeks, 2 MCP snap pins (GRIP-0226, click in)', 'A',
+         [('proximal', 'P', 'finger (from 4b); curl rod hangs down'),
+          ('pin_flex', 'p', 'MCP pin GRIP-0237, +Y side (head on the cheek; glued in the arm)' if x2 else 'MCP snap pin GRIP-0226, +Y side (head outside the cheek)'),
+          ('pin_flex', 'n', 'MCP pin GRIP-0237, -Y side (glued in the arm)' if x2 else 'MCP snap pin GRIP-0226, -Y side')],
          [('pin_flex', 'p', MY), ('pin_flex', 'n', PY)], 160, 25),
         ('step10_lug-rods', '10. Knuckle rods on the lugs: headed lug pins from outside', 'A',
          [('rod_k0', 'R', 'knuckle rod, long (to K0, -Y lug)'), ('rod_k1', 'R', 'knuckle rod, short (to K1, +Y lug)'),
@@ -106,7 +110,7 @@ def sizes(A):
     import plates
     rows = []
     for pn in sorted(set(A.pn[k] for k, _ in A.comps)):
-        stl = os.path.join(f.ROOT, A.vdir, 'exports', f.parts.export(pn, f.REV(pn), 'stl'))
+        stl = os.path.join(f.ROOT, A.vdir, 'exports', f.parts.export(pn, A.rev(pn), 'stl'))
         t = plates.read_stl(stl).reshape(-1, 3)
         d = t.max(0) - t.min(0)
         rows.append((pn, f.parts.name(pn), f"{d[0]:.1f} × {d[1]:.1f} × {d[2]:.1f}"))

@@ -84,9 +84,9 @@ def insertion_check(A):
     ORDER gives a PIP angle for the pin (then the pin is turned with the middle about the PIP axis)."""
     hosts = {}
     for k_, pn in A.pn.items():
-        if k_.startswith('pin') or k_ in ('frame', 'lever', 'cap'):
+        if k_.startswith('pin') or k_ in ('frame', 'lever', 'lever_curl', 'cap'):
             continue
-        hosts[k_] = os.path.join(ROOT, A.vdir, 'exports', f.parts.export(pn, f.REV(pn), 'stl'))
+        hosts[k_] = os.path.join(ROOT, A.vdir, 'exports', f.parts.export(pn, A.rev(pn), 'stl'))
     meshes = {k_: insertion.load(p) for k_, p in hosts.items()}
     res = []
     for pin in insertion_pins():
@@ -111,6 +111,35 @@ def insertion_check(A):
             best = best or (False, sd, h)
         res.append((pin, *best))
     return res
+
+
+def lever_pieces(A):
+    """v5b: each lever slides onto its square from behind (toward -X) at build step 7. Its section as insertion pieces:
+    the hub ring outside the square (and the curl lever's sleeve ring outside the drum), discs along the arm, the pad.
+    The shaft's square / drum sit inside the rings (r_in), so only material outside them can block."""
+    out = []
+    for i in range(3):
+        sv = M.S[i]
+        ax = (sv['y'], v5.ZM + sv['z'])
+        lx = v5.LEVER_X[i]
+        d = math.radians(v5.lever_dir(i))
+        u = (math.cos(d), math.sin(d))
+        nm = f"{'lever_curl' if (i == 2 and v5.b_x2(A)) else 'lever'}:V{i}"
+        out.append(insertion.Pin(f'{nm} hub ring', 'x', ax, lx[0], lx[1], v5.HUB_R, None, None, 1, r_in=v5.SQ_HOLE / math.sqrt(2)))
+        if i == 2 and v5.b_x2(A):
+            out.append(insertion.Pin(f'{nm} sleeve', 'x', ax, v5.XB + v5.CURL_HUB['gap'], lx[0], v5.CURL_HUB['d'] / 2, None, None, 1,
+                                     r_in=v5.CURL_HUB['bore'] / 2))
+        for t in (9.0, 13.0, 17.0, 21.0):
+            out.append(insertion.Pin(f'{nm} arm {t:.0f}', 'x', (ax[0] + t * u[0], ax[1] + t * u[1]), lx[0], lx[1], v5.LEVER_W / 2, None, None, 1))
+        out.append(insertion.Pin(f'{nm} pad', 'x', (ax[0] + v5.LEVER_L * u[0], ax[1] + v5.LEVER_L * u[1]), lx[0], lx[1], v5.PAD_R, None, None, 1))
+    return out
+
+
+def lever_check(A):
+    """Levers against the parts present at step 7 (frame, the three shafts), straight pose."""
+    keys = ['frame'] + list(v5.DRIVE)
+    meshes = {k_: insertion.load(os.path.join(ROOT, A.vdir, 'exports', f.parts.export(A.pn[k_], A.rev(A.pn[k_]), 'stl'))) for k_ in keys}
+    return [(pc, not insertion.blocked(pc, meshes, 1), insertion.blocked(pc, meshes, 1)) for pc in lever_pieces(A)]
 
 
 # build plan order for the insertion check (README build plan; user 2026-12-07 found the step 2 pins blocked): the
@@ -167,8 +196,10 @@ def stl_volume(path):
 
 
 def main(key, measure=False):
+    global M
     PINS.clear()
     A, info = v5.build(key)
+    M = v5.model(key)
     js = A.write()
     sc = os.path.join(ROOT, js[:-5] + '.sc')
     script = os.path.join(ROOT, js[:-5] + '.verify.json')
@@ -458,7 +489,7 @@ def main(key, measure=False):
     worst_e, n_e = (0.0, None), 0
     for pn in sorted(set(A.pn.values())):
         comp = next(A.cname(k_, i_) for k_, i_ in A.comps if A.pn[k_] == pn)
-        p = os.path.join(ROOT, A.vdir, 'exports', f.parts.export(pn, f.REV(pn), 'stl'))
+        p = os.path.join(ROOT, A.vdir, 'exports', f.parts.export(pn, A.rev(pn), 'stl'))
         if os.path.exists(p):
             n_e += 1
             e = abs(stl_volume(p) / vol[comp] - 1)
@@ -470,6 +501,11 @@ def main(key, measure=False):
     bad_i = [(p.name, sd, h[:2]) for p, ok, sd, h in ins if not ok]
     check(f'{len(ins)} pin pieces (shanks + heads) can be pushed in from outside along their axis: swept path free in the parts already there at its build '
           f'step (tools/insertion.py, straight pose; M1 at PIP 40)', not bad_i, bad_i or f"{len(ins)} free")
+    if key == 'b':
+        lv = lever_check(A)
+        bad_l = [(p.name, h[:2]) for p, ok, h in lv if not ok]
+        check(f'{len(lv)} lever pieces (hub rings outside the square, curl sleeve outside the drum, arm discs, pads) slide on from behind (-X) at step 7: '
+              'path free in the frame and the three shafts (tools/insertion.py, straight pose)', not bad_l, bad_l or f"{len(lv)} free")
     print(f'== v5{key} {A.assy}  {len(printed)} printed bodies')
     for n, ok, val in res:
         print(f"{'PASS' if ok else 'FAIL'}  {n}\n        {val}")

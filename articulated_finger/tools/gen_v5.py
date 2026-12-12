@@ -51,6 +51,9 @@ PN_COMMON = {'proximal': 'GRIP-0200', 'middle': 'GRIP-0201', 'distal': 'GRIP-020
 PN_V = {'a': {'frame': 'GRIP-0216', 'drive_k0': 'GRIP-0217', 'drive_k1': 'GRIP-0218', 'drive_curl': 'GRIP-0219'},
         'b': {'frame': 'GRIP-0220', 'drive_k0': 'GRIP-0221', 'drive_k1': 'GRIP-0222', 'drive_curl': 'GRIP-0223',
               'lever': 'GRIP-0224'}}
+PN_B_X2 = {'lever_curl': 'GRIP-0236', 'pin_flex': 'GRIP-0237', 'proximal': 'GRIP-0238'}   # v5b X2 (see B_X2 below)
+REV_KEEP = {'a': {'GRIP-0203': 'X1'}}
+EXPORT_INST = {'pin_k': 'K2'}           # v5b X2: export the K pin from the curl shaft (it did not move: same file as before)    # v5a keeps these revisions (the fork's X2 is v5b's; v5a unchanged)
 DRIVE = ('drive_k0', 'drive_k1', 'drive_curl')          # the part on input i: horn (a) or hand shaft (b)
 RODS = ('rod_k0', 'rod_k1', 'rod_curl')
 SNAME = ('servo_k0', 'servo_k1', 'servo_curl')
@@ -79,6 +82,44 @@ DT_Z0 = ZBOT - 12.0            # dovetail bottom
 DT_LEN_X = (XB - f.DT['dt_len'], XB)
 # ---- stops (design values; verify_v5 measures the contact range and compares)
 Q_ACCESS_X2 = True             # GRIP-0200 X2: Q pin access hole through the proximal's outer wall (see proximal())
+# Crank X2 (user 2026-12-08, building v5b with GRIP-0200 X2: "way too much play inside GRIP-0200 so it continuously falls
+# out"; measured 8 mm inside, crank 6 mm). The crank collapsed sideways on its tie pins: the curl rod's eye on E is only
+# y +-1.2 between collars ending at +-2.3 (they cannot come closer: the rod tilts 21 deg on E), and the dorsal link sits
+# in one layer (LA, y -2.65 .. -0.25), leaving the +Y plate 3.05 free at B. Fix (both kits):
+#   - GRIP-0205 X2: a collar on B from the +Y plate to 0.15 off the dorsal link: the stack -plate | link | collar is
+#     solid at B, so the crank keeps its 8.0 width (plates' outer faces unchanged: a wider crank would not fit the
+#     printed 8 mm space).
+#   - GRIP-0225: one Q axle through both arms and both plates (D3.1 x 12.2, press in both arms) instead of 2 x GRIP-0211
+#     (3.25 long, 1.15 into the plate, free to walk out through the X2 access hole).
+CRANK_X2 = True
+B_COLLAR_D = 5.0               # B collar diameter: 0.9 wall around the D3.2 press hole, inside the plate's r 3.2 B round
+if CRANK_X2:
+    PN_COMMON['pin_q'] = 'GRIP-0225'
+# MCP X2 (user 2026-12-09, building v5b: "the connection between 0200 and 0203 is way too weak, make more robust"; it
+# fails by "Pins work out, Joint wobbles"; user picked the mini snap pin). The MCP stubs GRIP-0214 sat 1.7 mm in the
+# arm's D3.2 hole with the cheek's turn hole open outside, so they walked out; the arms had 0.3 per side of axial play
+# in the cheeks. A through-axle is impossible: the curl rod's pin E sits on the MCP axis when straight, and the crank
+# plates pass 0.4 inside the arms, so each side is held within its own arm + cheek:
+#   - GRIP-0226 snap pin (replaces GRIP-0214): head D5 x 0.8 drawn 0.1 off the cheek's outer face (stops it going in),
+#     shank D3.1 turning in the cheek, a small barb (0.25 catch per side, slot 0.8 to |y| 8.0) that snaps into a D3.9 counterbore in
+#     the arm's inner face (stops it walking out). Its tip stays 0.1 inside the arm's inner face (crank plates 0.4 away).
+#   - GRIP-0200 X3: that counterbore + a D5 x 0.15 thrust ring on each arm's outer face (axial play 0.3 -> 0.15 per side).
+#   - GRIP-0203 fork: unchanged (the head bears on the cheek's outer face inside its r 3.2 round).
+# Off in builds with another Kit (gen_v5m's HwKit replaces these pins with steel dowels).
+MCP_X2 = True
+MCP_HEAD = (5.0, 0.8)          # snap pin head: diameter, thickness
+MCP_CB = (3.9, 1.2)            # arm counterbore (inner face): diameter, depth -> 0.6 of the D3.2 bore stays in the arm
+MCP_BARB = (3.6, 3.0)          # barb shoulder / tip diameter: 0.25 catch per side over the D3.1 shank, 0.2 over the D3.2 bore
+MCP_SLOT_END = 8.0             # slot root |y| (0.6 below the head face): flexing length 2.6 behind the shoulder, insertion
+#                                strain ~ 3 d c / L^2 = 3 x 0.2 x 0.55 / 2.6^2 ~ 5 % (cad-checker 2026-12-09: a 1.8 slot gave ~13 %)
+MCP_RING = (5.0, 0.15)         # thrust ring on the arm's outer face: diameter, height
+if MCP_X2:
+    PN_COMMON['pin_flex'] = 'GRIP-0226'
+
+
+def mcp_x2(A):
+    """MCP X2 applies to v5a / v5b's own Kit only (not to subclasses such as gen_v5m's HwKit)."""
+    return MCP_X2 and type(A) is _KIT_V5
 MCP_STOP = (-2.0, 90.0)
 SWAY_STOP = (-20.0, 20.0)
 CRANK_STOP = (-1.72, 59.47)    # crank range to first contact (verify_v5.py, joint.find_limits; PIP -2.0 .. 92.8:
@@ -106,6 +147,60 @@ LEVER_X = ((XB + 0.5, XB + 0.5 + LEVER_T), (XB + 0.5, XB + 0.5 + LEVER_T), (XB +
 LEVER_MID = (0.0, 180.0, 90.0)  # lever direction at the horn's mid stroke (deg from +Y toward +Z): K0 +Y, K1 -Y, curl up
 BRAKE = dict(t=1.35, L=8.0, gap=0.6, slot=1.0, nose_r=1.6, squeeze=0.4)   # L 10 left 0.8 mm between a window and the bore below
 ZTOP_B = ZM - 11.5             # v5b: the block in front of the tower is lower (the crank's B boss swings over it)
+
+# ---- v5b X2 (2026-12-11). Building v5b the user hit two collisions: the curl horn pin head (GRIP-0215 K2) on the
+# upper knuckle shaft's arm (GRIP-0222) / short rod (GRIP-0209), and the curl lever on the journal cap (GRIP-0204).
+# A dense scan with play (tools/scan_v5.py) found the cause: the curl shaft GRIP-0223 could slide 5.0 mm toward the palm
+# (its lever sat 5.0 behind the frame back, the flange stops only +0.1); the knuckle shafts' levers sit 0.5 behind it.
+# User decisions (2026-12-11), v5b only (v5a unchanged):
+#   1 curl lever GRIP-0236: a D14 hub sleeve over the drum reaching to 0.5 from the frame back -> curl shaft play
+#     -0.5 / +0.1 like the knuckle shafts. GRIP-0224 stays for the two knuckle levers.
+#   2 the knuckle shafts' arm layer 1.0 toward the palm (GRIP-0221 X2, GRIP-0222 X2); K0 / K1 pins and the rods' lower
+#     eyes move with it. The rods GRIP-0208 / 0209 stay X1: their length is kept (M_B below) and the horns take up the
+#     change (~0.3 deg); in the CAD the X1 rods are drawn at the old pose, exported, then moved onto the new one.
+#   3 MCP pin GRIP-0237: solid D3.1, head D5 x 0.8, 2 flats, no slot / barb, glued (CA) in the proximal arm over its
+#     whole grip; proximal GRIP-0238 = GRIP-0200 X3 without the snap counterbores; fork GRIP-0203 X2: cheek holes D3.3
+#     (0.10 per side) + elephant-foot chamfers on its bed-face fit edges (journal, cheek inner faces).
+#   4 no sway stop (README).
+B_X2 = True
+ARM_SHIFT_B = 1.0               # knuckle shafts' arm layer toward the palm (-X)
+ARM_A = ARM
+ARM_B = tuple(((a - ARM_SHIFT_B, b - ARM_SHIFT_B) if i < 2 else (a, b)) for i, (a, b) in enumerate(ARM_A)) if B_X2 else ARM_A
+M_A = M
+
+
+def _keep_lengths(Mx, lens):
+    """Rod lengths fixed to `lens` (the printed rods), the straight-pose horn angles solved again as Lane.__init__ does."""
+    Mx._len = list(lens)
+    a = [0.0, 0.0, 0.0]
+    for j in range(1, 16):
+        u = 1 - j / 15
+        for i in range(3):
+            r = Mx._solve(i, Mx.target(i, 0.0, Mx.MID[1] * u, Mx.MID[2] * u), a[i])
+            assert r is not None, (Mx.name, i, j)
+            a[i] = r
+    Mx._a0 = a
+    return Mx
+
+
+M_B = _keep_lengths(m5.Lane('V5B', [dict(y=6.2, z=-55.0, r=10.5, mid=180.0, xe=XE_K - ARM_SHIFT_B),
+                                    dict(y=-6.2, z=-38.5, r=10.5, mid=0.0, xe=XE_K - ARM_SHIFT_B),
+                                    dict(y=6.2, z=-22.0, r=6.5, mid=180.0, xe=-0.3)], Y_L=8.5, pitch=28.0, R_E=R_E),
+                    M_A._len) if B_X2 else M_A
+LEVER_A0 = list(M_A._a0)        # levers and the shafts' squares keep v5a's clocking: GRIP-0224 stays X1
+CURL_HUB = dict(d=14.2, bore=12.4, gap=0.5)   # curl lever hub sleeve: OD (0.9 wall), bore over the D12 drum, gap to the frame back
+MCP_GLUE_HOLE = 3.3             # v5b X2 fork cheek hole for the glued MCP pin (0.10 per side)
+EF = 0.3                        # elephant-foot chamfer legs on bed-face fit edges (cad-print-kit; printer.json has no compensation)
+SHAFT_PLAY = {'a': None, 'b': ((-0.5, 0.1), (-0.5, 0.1), (-0.5, 0.1))}   # axial play of each input (x): lever hub / flange
+
+
+def model(key):
+    """The analytic model a kit is built from (v5b X2: knuckle horn pins 1.0 toward the palm, rod lengths kept)."""
+    return M_B if key == 'b' else M_A
+
+
+def b_x2(A):
+    return B_X2 and type(A) is _KIT_V5 and A.key == 'b'
 
 
 def brake_numbers():
@@ -187,7 +282,7 @@ def middle(A, M1):
 
 
 def proximal(A, LUG, Qw, M1):
-    """Root = two arms (MCP stubs, crank pivot Q, lugs) with the centre open for the crank; v3's PIP end.
+    """Root = two arms (MCP pins, crank pivot Q, lugs) with the centre open for the crank; v3's PIP end.
     Prints on its palm."""
     n = A.new('proximal', 'P')
     apex = (1, 0)
@@ -244,6 +339,60 @@ def proximal(A, LUG, Qw, M1):
             f.teardrop_y(TURN, Qw[0], Qw[1], *yo, n, f"{n}_Q_access_{s}", apex=apex)
         f.teardrop_y(PRESS, lug2[0], lug2[1], *yr, n, f"{n}_lug_press_{s}", apex=apex)
         f.teardrop_y(PRESS, 0, ZM, *yr, n, f"{n}_stub_press_{s}", apex=apex)
+    if mcp_x2(A):
+        for s, sg in (("n", -1), ("p", 1)):
+            ys = lambda a, b: tuple(sorted((sg * a, sg * b)))          # noqa: E731
+            cyl_y(MCP_RING[0], 0, ZM, *ys(L_ARM[1] - 0.01, L_ARM[1] + MCP_RING[1]), "join", n, f"{n}_mcp_ring_{s}")
+            f.teardrop_y(PRESS, 0, ZM, *ys(L_ARM[1] - 0.3, L_ARM[1] + MCP_RING[1] + 0.3), n, f"{n}_mcp_ring_bore_{s}", apex=apex)
+            if not b_x2(A):             # v5b X2 (GRIP-0238): glued pins, the D3.2 bore runs through the whole arm
+                f.teardrop_y(MCP_CB[0], 0, ZM, *ys(L_ARM[0] - 0.3, L_ARM[0] + MCP_CB[1]), n, f"{n}_mcp_snap_cb_{s}", apex=apex)
+    return n
+
+
+def mcp_snap_pin(A, inst, sg):
+    """GRIP-0226: MCP snap pin on side sg (head outside the fork cheek, barb in the arm's counterbore)."""
+    L_ARM = c5.L_ARM
+    seat = CHK[1] + f.HEAD_GAP                       # head face, drawn 0.1 off the cheek's outer face
+    step = L_ARM[0] + MCP_CB[1]                      # counterbore floor = the barb's catch face
+    sh = step - f.BARB_UP                            # barb shoulder 0.2 past it (axial play of the snap)
+    tip = L_ARM[0] + 0.1                             # tip 0.1 inside the arm's inner face
+    lo, hi = sorted((sg * sh, sg * seat))
+    n = c5.pin_y(A, 'pin_flex', inst, 0.0, ZM, lo, hi, head='hi' if sg > 0 else 'lo', hd_d=MCP_HEAD[0], hd_t=MCP_HEAD[1])
+    c("solid.cone", diameter=f"{MCP_BARB[0]} mm", top_diameter=f"{MCP_BARB[1]} mm", height=f"{fx(sh - tip)} mm",
+      base=[0.0, fx(sg * sh), fx(ZM)], axis=[0, -sg, 0], operation="join", targets=[n], name=f"{n}_barb")
+    e = f.PIN_R - f.FLAT
+    yb = sorted((sg * (tip - 0.5), sg * (sh + 0.01)))
+    box((e, 3.0), yb, (ZM - 3.0, ZM + 3.0), "cut", n, f"{n}_barb_flat_p")
+    box((-3.0, -e), yb, (ZM - 3.0, ZM + 3.0), "cut", n, f"{n}_barb_flat_n")
+    box((-3.0, 3.0), sorted((sg * (tip - 0.5), sg * MCP_SLOT_END)), (ZM - f.SLOT_W / 2, ZM + f.SLOT_W / 2), "cut", n, f"{n}_slot")
+    return n
+
+
+def flat_edge_chamfers(n, x, z, y0, y1, tag):
+    """Elephant-foot chamfers on a D3.1 two-flat pin along Y at (x, z): each flat may face the bed, so its two edges
+    are cut back EF on the flat and EF along the round (the first layer's squish then stays inside the D3.1)."""
+    e = f.PIN_R - f.FLAT
+    a0 = math.atan2(math.sqrt(f.PIN_R ** 2 - e ** 2), e)               # flat edge, from +X
+    a1 = a0 + EF / f.PIN_R
+    zf = math.sqrt(f.PIN_R ** 2 - e ** 2) - EF
+    pc = (f.PIN_R * math.cos(a1), f.PIN_R * math.sin(a1))
+    for sx in (1, -1):
+        for sz in (1, -1):
+            pts = [(e, zf), pc, (pc[0], f.PIN_R + 0.5), (e + 0.5, f.PIN_R + 0.5), (e + 0.5, zf)]
+            pts = [(x + sx * u, z + sz * v) for u, v in pts]
+            prism_xz(pts if sx * sz > 0 else pts[::-1], y0, y1, "cut", n, f"{n}_ef_{tag}{'p' if sx > 0 else 'n'}{'u' if sz > 0 else 'd'}")
+
+
+def mcp_glue_pin(A, inst, sg):
+    """GRIP-0237 (v5b X2): MCP pin on side sg. Solid D3.1 with two flats, head D5 x 0.8 drawn 0.1 off the cheek's
+    outer face, turning in the fork cheek's D3.3 hole, glued with CA in the proximal arm's D3.2 bore (arm 1.8 + thrust
+    ring 0.15); its tip 0.05 inside the arm's inner face (the crank plates are 0.4 further in)."""
+    L_ARM = c5.L_ARM
+    seat = CHK[1] + f.HEAD_GAP
+    tip = L_ARM[0] + 0.05
+    lo, hi = sorted((sg * tip, sg * seat))
+    n = c5.pin_y(A, 'pin_flex', inst, 0.0, ZM, lo, hi, head='hi' if sg > 0 else 'lo', hd_d=MCP_HEAD[0], hd_t=MCP_HEAD[1])
+    flat_edge_chamfers(n, 0.0, ZM, lo if sg < 0 else lo - 0.5, hi + 0.5 if sg < 0 else hi, 'sh')    # shank only
     return n
 
 
@@ -270,8 +419,24 @@ def fork(A):
     cyl_x(c5.L_JOURNAL_D, 0, ZM, br[1] - 0.3, c5.L_CAP[1], "join", n, f"{n}_journal")
     for s, zz in (("top", (zr[1], ZM + 5.0)), ("bot", (ZM - 5.0, zr[0]))):
         box((br[1] + 0.01, c5.L_CAP[1] + 0.5), (-5.0, 5.0), zz, "cut", n, f"{n}_journal_flat_{s}")
+    hole = MCP_GLUE_HOLE if b_x2(A) else TURN
     for s, sg in (("n", -1), ("p", 1)):
-        f.teardrop_y(TURN, 0, ZM, *sorted((sg * (CHK[0] - 0.3), sg * (CHK[1] + 0.3))), n, f"{n}_stub_turn_{s}", apex=(0, -1))
+        f.teardrop_y(hole, 0, ZM, *sorted((sg * (CHK[0] - 0.3), sg * (CHK[1] + 0.3))), n, f"{n}_stub_turn_{s}", apex=(0, -1))
+    if b_x2(A):
+        # X2 elephant-foot chamfers on the bed face (z MCP + 3.2), user build 2026-12-09: the journal's first layer did
+        # not go into the D8.2 sway bore. Journal: the flat's two edges, EF on the flat and EF along the round.
+        rj = c5.L_JOURNAL_D / 2
+        ye = math.sqrt(rj ** 2 - CHK_R ** 2)
+        a1 = math.atan2(CHK_R, ye) - EF / rj
+        pc = (rj * math.cos(a1), rj * math.sin(a1))
+        for s, sg in (("n", -1), ("p", 1)):
+            pts = [(ye - EF, CHK_R + 0.5), (ye - EF, CHK_R), pc, (rj + 0.5, pc[1]), (rj + 0.5, CHK_R + 0.5)]
+            pts = [(sg * y, ZM + z) for y, z in pts]
+            prism_yz(pts if sg > 0 else pts[::-1], br[1] + 0.01, c5.L_CAP[1] + 0.5, "cut", n, f"{n}_journal_ef_{s}")
+            # cheek inner faces (0.3 from the proximal's arms): 45 deg, EF x EF, from the round to the inner rib
+            pc2 = [(CHK[0] - 0.5, CHK_R - EF), (CHK[0], CHK_R - EF), (CHK[0] + EF, CHK_R), (CHK[0] + EF, CHK_R + 0.5), (CHK[0] - 0.5, CHK_R + 0.5)]
+            pc2 = [(sg * y, ZM + z) for y, z in pc2]
+            prism_yz(pc2 if sg > 0 else pc2[::-1], -0.5, RIB_IN_X0 - 0.1, "cut", n, f"{n}_cheek_ef_{s}")
     cp = A.new('cap', 'U')
     cyl_x(12.0, 0, ZM, *c5.L_CAP, "new", cp, f"{cp}_ring")
     cyl_x(c5.L_JOURNAL_D + 0.1, 0, ZM, c5.L_CAP[0] - 0.5, c5.L_CAP[1] + 0.5, "cut", cp, f"{cp}_press")
@@ -372,8 +537,11 @@ def horn_a(A, i, K):
     return n
 
 
+_A0_LEVER = None                # v5b X2: the levers' clocking from LEVER_A0 (set by build)
+
+
 def lever_dir(i):
-    return LEVER_MID[i] - M._a0[i]          # at the built (straight) pose; the CAD horn joint turns the same way
+    return LEVER_MID[i] - (_A0_LEVER or M._a0)[i]   # at the built (straight) pose; the CAD horn joint turns the same way
 
 
 def square(axis, side, a):
@@ -411,15 +579,47 @@ def shaft_b(A, i, K):
     c("solid.cone", diameter=f"{PRESS + 0.6} mm", top_diameter=f"{PRESS} mm", height="0.3 mm",
       base=[fx(xa[0] - 0.01), fx(K[1]), fx(K[2])], axis=[1, 0, 0], operation="cut", targets=[n], name=f"{n}_K_leadin")
     # lever
-    lv = A.new('lever', f'V{i}')
+    hub = i == 2 and b_x2(A)                   # v5b X2 curl lever GRIP-0236: hub sleeve forward to 0.5 off the frame
+    lv = A.new('lever_curl' if hub else 'lever', f'V{i}')
     d = lever_dir(i)
     u = (math.cos(math.radians(d)), math.sin(math.radians(d)))
     tip = (axis[0] + LEVER_L * u[0], axis[1] + LEVER_L * u[1])
     prism_yz(g.stadium(axis, tip, LEVER_W), *lx, "new", lv, f"{lv}_arm")
     cyl_x(2 * HUB_R, *axis, *lx, "join", lv, f"{lv}_hub")
     cyl_x(2 * PAD_R, *tip, *lx, "join", lv, f"{lv}_pad")
+    if hub:
+        # the sleeve runs over the drum (same shaft: no relative motion) to CURL_HUB gap behind the frame back, so the
+        # shaft can slide only that far toward the palm (the lever sits on the drum end, drawn 0.2 off it as before)
+        cyl_x(CURL_HUB['d'], *axis, XB + CURL_HUB['gap'], lx[0] + 0.3, "join", lv, f"{lv}_sleeve")
+        cyl_x(CURL_HUB['bore'], *axis, XB + CURL_HUB['gap'] - 0.5, lx[0], "cut", lv, f"{lv}_drum_bore")
     prism_yz(square(axis, SQ_HOLE, d), lx[0] - 0.5, lx[1] + 0.5, "cut", lv, f"{lv}_square_hole")
     return n
+
+
+def rod_move(ka, kb, lug):
+    """3x4 rigid move of an X1 knuckle rod drawn from ka to the lug onto kb (same length): turn its line onto the new
+    one, then spin it about that line so its Y stays square to X (the horn pin's axis), the smallest such spin (as the
+    CAD's perpendicular joint and kin_v5)."""
+    import numpy as np
+    a0, a1 = np.subtract(lug, ka), np.subtract(lug, kb)
+    assert abs(np.linalg.norm(a0) - np.linalg.norm(a1)) < 1e-6, (np.linalg.norm(a0), np.linalg.norm(a1))
+
+    def raxis(ax, th):
+        ax = ax / np.linalg.norm(ax)
+        K_ = np.array([[0, -ax[2], ax[1]], [ax[2], 0, -ax[0]], [-ax[1], ax[0], 0]])
+        return np.eye(3) + math.sin(th) * K_ + (1 - math.cos(th)) * K_ @ K_
+    v = np.cross(a0, a1)
+    R0 = raxis(v, math.atan2(np.linalg.norm(v), float(np.dot(a0, a1)))) if np.linalg.norm(v) > 1e-12 else np.eye(3)
+    y = R0 @ np.array([0.0, 1.0, 0.0])
+    th = 0.0
+    for _ in range(50):                         # Newton on (Raxis(a1, th) y)_x = 0 from 0
+        fv = (raxis(a1, th) @ y)[0]
+        df = ((raxis(a1, th + 1e-7) @ y)[0] - fv) / 1e-7
+        th -= fv / df
+    R = raxis(a1, th) @ R0
+    assert abs((R @ np.array([0.0, 1.0, 0.0]))[0]) < 1e-9
+    t = np.asarray(kb) - R @ np.asarray(ka)
+    return [[round(float(R[r][k]), 12) for k in range(3)] + [round(float(t[r]), 12)] for r in range(3)]
 
 
 def hourglass_y(n, p, yr, tag, tilt, d, ext=0.6):
@@ -457,12 +657,57 @@ def rod_knuckle(A, i, p0, p1, xr, yr):
 # ---------------------------------------------------------------- build
 class Kit(f.Assy):
     def __init__(self, key):
-        super().__init__(VDIRS[key], ASSYS[key], dict(PN_COMMON, **PN_V[key]))
+        super().__init__(VDIRS[key], ASSYS[key], dict(PN_COMMON, **PN_V[key], **(PN_B_X2 if B_X2 and key == 'b' else {})))
         self.key = key
+        self.early = set()      # part numbers exported before a move (finish() skips them)
+
+    def rev(self, pn):
+        return REV_KEEP.get(self.key, {}).get(pn) or f.REV(pn)
+
+    def export_now(self, key, i):
+        """Export a part where it was drawn, before it is moved onto its pose (the v5b X2 rods keep their X1 shape)."""
+        p = self.pn[key]
+        c("component.activate", component=0)
+        c("component.metadata.set", component=self.cname(key, i), part_number=p,
+          description=f.parts.register()[p]['Description'], revision=self.rev(p), bom_type="normal")
+        for ext, cmd in (('step', 'file.export_step'), ('stl', 'file.export_stl'), ('3mf', 'file.export_3mf')):
+            pr = dict(path=f"{self.vdir}/exports/{f.parts.export(p, self.rev(p), ext)}", bodies=[self.cname(key, i)])
+            if ext != 'step':
+                pr["quality"] = "fine"
+            c(cmd, **pr)
+        self.early.add(p)
+
+    def finish(self):
+        """f.Assy.finish with per-kit revisions and the early exports left out (same commands otherwise)."""
+        for key, i in self.comps:
+            p = self.pn[key]
+            c("component.metadata.set", component=self.cname(key, i), part_number=p,
+              description=f.parts.register()[p]['Description'], revision=self.rev(p), bom_type="normal")
+        done = set(self.early)
+        pref = EXPORT_INST if b_x2(self) else {}
+        for key, i in sorted(self.comps, key=lambda ki: ki[1] != pref.get(ki[0])):     # stable: preferred instance first
+            p = self.pn[key]
+            if p in done:
+                continue
+            done.add(p)
+            for ext, cmd in (('step', 'file.export_step'), ('stl', 'file.export_stl'), ('3mf', 'file.export_3mf')):
+                pr = dict(path=f"{self.vdir}/exports/{f.parts.export(p, self.rev(p), ext)}", bodies=[self.cname(key, i)])
+                if ext != 'step':
+                    pr["quality"] = "fine"
+                c(cmd, **pr)
+
+
+_KIT_V5 = Kit      # v5a / v5b's own Kit, captured at import: gen_v5m patches the module's Kit, so `type(A) is Kit`
+#                   would be true for its HwKit too (it leaked once, 2026-12-09)
 
 
 def build(key):
+    global M, ARM, _A0_LEVER
     A = Kit(key)
+    if type(A) is _KIT_V5:          # gen_v5m patches M with its own model: leave it then
+        M = model(key)
+    ARM = ARM_B if b_x2(A) else ARM_A
+    _A0_LEVER = LEVER_A0 if b_x2(A) else None
     g.A = A
     A.comps.clear()
     A.header()
@@ -508,10 +753,15 @@ def build(key):
         cyl_y(TURN, Qw[0], Qw[1], yr[0] - 0.5, yr[1] + 0.5, "cut", ck, f"{ck}_Q_turn")
         ycl = (c5.L_COLLAR, yr[0] + 0.3) if s == "p" else (yr[1] - 0.3, -c5.L_COLLAR)
         cyl_y(2 * 2.2, E0[0], E0[1], *ycl, "join", ck, f"{ck}_E_collar")
+        if CRANK_X2 and s == "p":
+            cyl_y(B_COLLAR_D, B0[0], B0[1], LA[1] + 0.15, yr[0] + 0.3, "join", ck, f"{ck}_B_collar")
         for t_, q_ in (("E", E0), ("B", B0)):
             cyl_y(PRESS, q_[0], q_[1], -L_PLATE[1] - 0.5, L_PLATE[1] + 0.5, "cut", ck, f"{ck}_{t_}_press")
-    c5.pin_y(A, 'pin_q', 'Qp', Qw[0], Qw[1], L_PLATE[0] + 0.05, L_ARM[1] - 0.1)
-    c5.pin_y(A, 'pin_q', 'Qn', Qw[0], Qw[1], -L_ARM[1] + 0.1, -L_PLATE[0] - 0.05)
+    if CRANK_X2:
+        c5.pin_y(A, 'pin_q', 'Q', Qw[0], Qw[1], -L_ARM[1] + 0.1, L_ARM[1] - 0.1)
+    else:
+        c5.pin_y(A, 'pin_q', 'Qp', Qw[0], Qw[1], L_PLATE[0] + 0.05, L_ARM[1] - 0.1)
+        c5.pin_y(A, 'pin_q', 'Qn', Qw[0], Qw[1], -L_ARM[1] + 0.1, -L_PLATE[0] - 0.05)
     c5.pin_y(A, 'pin_eb', 'E', E0[0], E0[1], -L_PLATE[1] + 0.05, L_PLATE[1] - 0.05)
     c5.pin_y(A, 'pin_eb', 'B', B0[0], B0[1], -L_PLATE[1] + 0.05, L_PLATE[1] - 0.05)
     c5.flat_bar(A, 'link_dorsal', 'L1', B0, M1, LA, c5.C_DLINK_W)
@@ -525,12 +775,25 @@ def build(key):
         if i < 2:
             sg = (-1, 1)[i]
             yr = tuple(sorted((sg * EYE[0], sg * EYE[1])))
-            rod_knuckle(A, i, K[i], LUG[i], xe, yr)
+            if b_x2(A):
+                # X1 rod drawn where v5a's horn pin is, exported there, then moved onto v5b X2's pin (same length)
+                ka = wp(M_A.horn_pin(i, 0.0))
+                rd = rod_knuckle(A, i, ka, LUG[i], (ka[0] - et / 2, ka[0] + et / 2), yr)
+                A.export_now(RODS[i], 'R')
+                c("component.activate", component=0)
+                c("occurrence.move", occurrence=f"{rd}:1", matrix=rod_move(ka, K[i], LUG[i]), tolerance=1e-6)
+            else:
+                rod_knuckle(A, i, K[i], LUG[i], xe, yr)
             ya, yb = sg * (L_ARM[0] + 0.1), sg * (EYE[1] + HGAP)
             c5.pin_y(A, 'pin_lug', f'L{i}', LUG[i][0], LUG[i][2], min(ya, yb), max(ya, yb), head='hi' if sg > 0 else 'lo',
                      hd_d=c5.L_HEAD[0], hd_t=c5.L_HEAD[1])
-            ya, yb = sg * (L_ARM[0] + 0.1), sg * (CHK[1] - 0.1)
-            c5.pin_y(A, 'pin_flex', 'np'[i], 0.0, ZM, min(ya, yb), max(ya, yb))
+            if b_x2(A):
+                mcp_glue_pin(A, 'np'[i], sg)
+            elif mcp_x2(A):
+                mcp_snap_pin(A, 'np'[i], sg)
+            else:
+                ya, yb = sg * (L_ARM[0] + 0.1), sg * (CHK[1] - 0.1)
+                c5.pin_y(A, 'pin_flex', 'np'[i], 0.0, ZM, min(ya, yb), max(ya, yb))
         else:
             n = c5.twist_rod(A, RODS[i], 'R', K[i], (E0[0], 0.0, E0[1]), xe, c5.L_ROD3, c5.L_ROD3_W, c5.L_EYE_RL, 3.0,
                              TILT_LO_C, TILT_CURL)
@@ -566,7 +829,7 @@ def build(key):
             c5.ball(f"L{i}", rd, pr, LUG[i])
         else:
             c5.ball("E", rd, ckn, (E0[0], 0.0, E0[1]))
-    rig = [(fo, o('cap', 'U')), (ckn, o('crank_p', 'C')), (pr, o('pin_q', 'Qp')), (pr, o('pin_q', 'Qn')),
+    rig = [(fo, o('cap', 'U')), (ckn, o('crank_p', 'C')), *([(pr, o('pin_q', 'Q'))] if CRANK_X2 else [(pr, o('pin_q', 'Qp')), (pr, o('pin_q', 'Qn'))]),
            (ckn, o('pin_eb', 'E')), (ckn, o('pin_eb', 'B')), (pr, o('pin_lug', 'L0')), (pr, o('pin_lug', 'L1')),
            (pr, o('pin_flex', 'n')), (pr, o('pin_flex', 'p')),
            (o('middle', 'M'), o('pin_stub', 'PIPp')), (o('middle', 'M'), o('pin_stub', 'PIPn')),
@@ -574,7 +837,7 @@ def build(key):
            (o('distal', 'D'), o('pin_tongue', 'D1')), (o('middle', 'M'), o('pin_tongue', 'M1')), (pr, o('pin_cheek', 'P1'))]
     rig += [(o(DRIVE[i], 'S'), o('pin_k', f'K{i}')) for i in range(3)]
     if key == 'b':
-        rig += [(o(DRIVE[i], 'S'), o('lever', f'V{i}')) for i in range(3)]
+        rig += [(o(DRIVE[i], 'S'), o('lever_curl' if (i == 2 and b_x2(A)) else 'lever', f'V{i}')) for i in range(3)]
     for a_, b_ in rig:
         f.rigid(a_, b_)
     A.finish()

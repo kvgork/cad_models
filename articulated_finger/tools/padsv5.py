@@ -49,6 +49,43 @@ SEAT = 0.1          # insert back face to the palm surface (drawn gap: the clear
 FIT = 0.1           # tongue to slot, per face (flanks and floor)
 YI = 8.9            # insert half width (finger y +-9: 0.1 inside each side face)
 GAP = 0.4           # design gap between inserts / insert and other phalanges at the stops (2D fist model)
+BUMP_ON_SOLID = ('middle',)   # user 2026-12-10 (option A): the middle bump may sit on solid TPU (D4 waived there only)
+WALL_USER = 1.2     # user floor (2026-12-10) for the walls the second slot creates (ridge, slot to dimple, second floor)
+
+# ---------------------------------------------------------------- slot sets (the interface cut into each phalanx)
+# Per phalanx a LIST of slots (two-slot interface, user 2026-12-10: two dovetails on the proximal and distal, one on the
+# middle, each slot with its own snap dimple). A slot: z (straight: centre on the palm surface) or phi (distal: radial in
+# the tip round, deg from +X toward +Z), depth, bottom (floor width), bump_at (its dimple / bump: z on the palm surface or
+# phi on the tip round). The x / r of the surface comes from surf_x / surf_r (a recessed set moves it).
+# Layout (layout_report() prints every wall): proximal slots z 78.65 / 84.8 (floors 4.9: two 7.0 floors do not fit),
+# dimples z 74.75 (below slot 0: the crank room top is at z 74.84 but only for |y| < 4.3, the dimple at y 6.8 is in the
+# solid cheek layer) and 88.75 (above slot 1): bump spacing 14.0 = 3 fin-ray cells apart / 2 lattice periods of 7.
+# Slot 0's floor starts at z 76.25: 1.41 above the crank room top (x > -6.22).
+# Distal: ONE slot (user decision 2026-12-10, printability). The distal prints on its back (+X down, build -X): a
+# dovetail with flank angle a cut radially into the tip round at phi leaves the tip of its +phi mouth lip as the lowest
+# point of its own material (an island: round tangent and flank both run toward -X) unless phi >= 90 + a (>= 120 for
+# 30 deg flanks; R 6 recessed: >= 115 by the 2D layer scan). The printable arc (120 .. 180 on R 8) takes one 5.0 floor
+# (47.5 deg at r 6.2), not two; a second slot at 58 deg made the island (islands.py, Bambu "floating regions").
+# Slot at 135 deg, dimple 169 (deep6: 170, its own cells); thin finger: 118 deg on R 6, dimple 170.
+SLOTSETS = {
+    'v5b': {'proximal': [dict(z=78.65, depth=1.8, bottom=4.9, bump_at=74.7),
+                         dict(z=84.8, depth=1.8, bottom=4.9, bump_at=88.7)],
+            'middle': [dict(z=117.65, depth=1.35, bottom=4.7, bump_at=121.75)],  # floor 1.4 above the crease, 1.5 to the DIP-link sweep;
+            # dimple ABOVE the slot (user 2026-12-10, option A): 1.27 to the slot mouth (was 120.4: 0.10); the bump sits on solid TPU
+            'distal': [dict(phi=135.0, depth=1.8, bottom=5.0, bump_at=169.0)]},   # one slot: printability (see above)
+    # thin finger (palm faces recessed, RECESS below): the proximal slots on the recessed face x -6 at the same z; the
+    # dimple of slot 0 stays on the x -8 face below the recess step (z 73.75); the distal keeps ONE slot at 118 deg on
+    # the recessed R 6 face (island-free from 115; walls 1.52 incl. the recess step at 90), dimple 170
+    'thinfinger': {'proximal': [dict(z=78.65, depth=1.8, bottom=4.9, bump_at=73.8),
+                                dict(z=84.8, depth=1.8, bottom=4.9, bump_at=88.7)],
+                   'middle': [dict(z=117.65, depth=1.35, bottom=4.7, bump_at=121.75)],
+                   'distal': [dict(phi=118.0, depth=1.8, bottom=5.0, bump_at=170.0)]},
+}
+# Palm-side recess of the thin-finger set (DEPTH.md (b)): proximal palm face x -8 -> -6 for z 76.2 .. 92 (the step at
+# 76.2, not 75: the crank room top (z 74.84, x > -6.22) must keep 1.35 below the recessed face), distal tip round
+# R 8 -> 6 over 90 .. 180 deg plus the straight palm part z 143 .. 144.5 (x -8 -> -6). Middle unchanged.
+RECESSES = {'thinfinger': {'proximal': dict(x=-6.0, z=(76.2, 92.0)),
+                           'distal': dict(r=6.0, a=(90.0, 180.0), z=(143.0, 144.5))}}
 
 # ---------------------------------------------------------------- envelope per phalanx (sets)
 # depth of the insert section; the fist sets it (see the module doc); research (RESEARCH.md 3.1) starts from 6.
@@ -56,23 +93,28 @@ GAP = 0.4           # design gap between inserts / insert and other phalanges at
 # distal: palm face from z tip.zb (back) / tip.zf (front), round the tip to a_end (deg from +X toward +Z).
 # cap: None = the full v5 curl (PIP 92.8); a number = a reduced-curl sub-version (PIP stop at `cap`, concept: the stop
 # itself is not modelled, the CRANK joint limit is set there).
+# recessed set: depth is measured from the recessed back face (the front face stays where the thin set has it).
 ENVSETS = {
     'thin': dict(depth={'proximal': 4.5, 'middle': 5.0, 'distal': 4.0},
                  env_z={'proximal': dict(zb=(71.0, 91.5), zf=(73.0, 89.5)),     # bottom 10.5 above the MCP (crease ends 68.9)
                         'middle': dict(zb=(114.5, 123.0), zf=(115.5, 121.0))},  # crease ends 113.9; top: distal at the DIP stop
-                 tip=dict(zb=143.0, zf=144.5, a_end=45.0), cap=None),
+                 tip=dict(zb=143.0, zf=144.5, a_end=45.0), cap=None, slots='v5b'),
     'deep6': dict(depth={'proximal': 6.0, 'middle': 6.0, 'distal': 6.0},          # fist model: clear up to PIP 86 + 0.5
                   env_z={'proximal': dict(zb=(71.0, 92.0), zf=(73.0, 90.0)),
                          'middle': dict(zb=(114.5, 123.5), zf=(115.5, 121.5))},
-                  tip=dict(zb=142.0, zf=143.5, a_end=45.0), cap=85.0,
-                  bump_at={'distal': 105.0}),                 # deeper ribs: a rib at 115, the bump moves to the cell at 95 .. 115
+                  tip=dict(zb=142.0, zf=143.5, a_end=45.0), cap=85.0, slots='v5b',
+                  bump_at={'distal': [170.0]}),               # deeper ribs (6 cells): the distal bump moves to the cell at 168..172
+    'thinfinger': dict(depth={'proximal': 6.5, 'middle': 5.0, 'distal': 6.0},    # = thin + the 2 mm recess (proximal 4.5 below the step)
+                       env_z={'proximal': dict(zb=(71.0, 91.5), zf=(73.0, 89.5)),
+                              'middle': dict(zb=(114.5, 123.0), zf=(115.5, 121.0))},
+                       tip=dict(zb=143.0, zf=144.5, a_end=45.0), cap=None, slots='thinfinger', recess='thinfinger'),
 }
-DEPTH, ENV_Z, TIP = {}, {}, {}      # the set in use (use()); every function below reads these
+DEPTH, ENV_Z, TIP, SLOT, RECESS = {}, {}, {}, {}, {}   # the set in use (use()); every function below reads these
 CUR = {'es': None, 'cap': None}
 
 
 def use(es):
-    """Switch the envelope set (module state: DEPTH, ENV_Z, TIP, CUR)."""
+    """Switch the envelope set (module state: DEPTH, ENV_Z, TIP, SLOT, RECESS, CUR)."""
     e = ENVSETS[es]
     DEPTH.clear()
     DEPTH.update(e['depth'])
@@ -80,35 +122,64 @@ def use(es):
     ENV_Z.update({k: dict(v) for k, v in e['env_z'].items()})
     TIP.clear()
     TIP.update(e['tip'])
-    BUMP_AT.clear()
-    BUMP_AT.update(BUMP_AT0, **e.get('bump_at', {}))
+    SLOT.clear()
+    for ph, lst in SLOTSETS[e['slots']].items():
+        SLOT[ph] = [dict(s) for s in lst]
+        for k, b in enumerate(e.get('bump_at', {}).get(ph, [])):
+            if b is not None:
+                SLOT[ph][k]['bump_at'] = b
+    RECESS.clear()
+    RECESS.update({k: dict(v) for k, v in RECESSES.get(e.get('recess'), {}).items()})
     CUR.update(es=es, cap=e['cap'])
 
 
 # ---------------------------------------------------------------- slot + snap
 DT_ANG = 30.0       # dovetail flank angle from the slot axis (undercut = depth x tan 30)
-SLOT = {'proximal': dict(phi=None, c=(-R, 81.0), depth=1.8, bottom=7.0),
-        'middle': dict(phi=None, c=(-R, 117.65), depth=1.35, bottom=4.7),     # floor 1.4 above the crease, 1.5 to the DIP-link sweep
-        'distal': dict(phi=150.0, depth=1.8, bottom=5.0)}                       # radial in the tip round
 BUMP_Y = 6.8        # bump / dimple at y +6.8 (solid phalanx there: outer cheek layer |y| 5.95 .. 9)
 BUMP = dict(d=1.8, h=0.45)                    # cone base on the back face, 45 deg flanks (tip d - 2h)
 DIMPLE = dict(d=2.2, h=0.6)                   # cone recess in the palm surface, 45 deg (bottom d - 2h)
 SPLIT_GAP = 0.2     # two-part inserts (P4): the halves end 0.1 either side of y 0
 PIECES = {'one': [dict(y=(-YI, YI), bump=BUMP_Y, out=1)],
           'split': [dict(y=(SPLIT_GAP / 2, YI), bump=BUMP_Y, out=1, sfx='a'), dict(y=(-YI, -SPLIT_GAP / 2), bump=-BUMP_Y, out=-1, sfx='b')]}
-BUMP_AT0 = {'proximal': 88.5, 'middle': 120.4, 'distal': 115.0}
-BUMP_AT = dict(BUMP_AT0)   # z on the palm face (straight) / phi (deg, distal):
-#                                                                   each over the middle of a fin-ray cell (bump_numbers asserts it)
 
 use('thin')
 
-# ---------------------------------------------------------------- fin-ray P1 (RESEARCH.md 3.1, C7)
-FR = dict(flank=1.0, rib=0.9, pitch=4.5, lean=15.0, fillet=0.5, end_wall=1.0)
-# lean: + = the rib leans toward the tip on its way from the grip face to the back face (finray_tests convention)
 
-# TPU numbers (estimates, NEEDS PRINT TEST): tensile modulus and friction on PETG
-E_TPU = {'90A': 12.0, '95A': 26.0}           # MPa (generic datasheet range 90A ~ 10-15, 95A ~ 25-30: estimate)
-MU_TPU_PETG = 0.4                            # estimate
+def slots(ph):
+    return range(len(SLOT[ph]))
+
+
+def surf_x(z, ph='proximal'):
+    """x of the palm surface of a straight phalanx at height z (-R, or the recessed face)."""
+    rc = RECESS.get(ph)
+    if rc and 'x' in rc and rc['z'][0] <= z <= rc['z'][1]:
+        return rc['x']
+    return -R
+
+
+def surf_r(phi):
+    """Radius of the distal tip round at angle phi (deg): R, or the recessed R."""
+    rc = RECESS.get('distal')
+    if rc and rc['a'][0] <= phi <= rc['a'][1]:
+        return rc['r']
+    return R
+
+
+def deep_back(ph):
+    """Back face of the insert where it is deepest: x (straight) or r (distal) = the (recessed) surface + SEAT."""
+    rc = RECESS.get(ph)
+    if ph == 'distal':
+        return (rc['r'] if rc else R) + SEAT
+    return (rc['x'] if rc else -R) - SEAT
+
+
+def xfront(ph):
+    """x of a straight insert's front face (fixed: the recess only moves the back face)."""
+    return deep_back(ph) - DEPTH[ph]
+
+
+def rfront():
+    return deep_back('distal') + DEPTH['distal']
 
 
 # ---------------------------------------------------------------- 2D helpers
@@ -223,84 +294,146 @@ def samples(poly, h=0.15):
     return np.r_[g, np.array(b)]
 
 
-# ---------------------------------------------------------------- envelope, slot, tongue, bump
+# ---------------------------------------------------------------- envelope, recess, slot, tongue, bump
+def _arc(r, a0, a1, n):
+    return [polar(r, a0 + (a1 - a0) * k / n) for k in range(n + 1)]
+
+
 def envelope(ph, depth=None):
-    """Largest insert section (x, z) for phalanx ph, counter-clockwise."""
+    """Largest insert section (x, z) for phalanx ph, counter-clockwise. A recessed set steps the back face into the
+    recess (SEAT off every recess face); the front face does not move. depth (front features' base) is measured from
+    the deepest back face."""
     d = DEPTH[ph] if depth is None else depth
-    x0 = -R - SEAT
+    rc = RECESS.get(ph)
     if ph != 'distal':
         e = ENV_Z[ph]
-        return [(x0, e['zb'][0]), (x0 - d, e['zf'][0]), (x0 - d, e['zf'][1]), (x0, e['zb'][1])][::-1]
-    r0, r1 = R + SEAT, R + SEAT + d
+        xf = deep_back(ph) - d
+        bx = [surf_x(z, ph) - SEAT for z in e['zb']]
+        pts = [(bx[0], e['zb'][0]), (xf, e['zf'][0]), (xf, e['zf'][1]), (bx[1], e['zb'][1])]
+        if rc:                                          # back face from the top down: steps into / out of the recess
+            z0, z1 = rc['z']
+            if e['zb'][0] < z1 - SEAT < e['zb'][1]:
+                pts += [(rc['x'] - SEAT, z1 - SEAT), (-R - SEAT, z1 - SEAT)]
+            if e['zb'][0] < z0 + SEAT < e['zb'][1]:
+                pts += [(rc['x'] - SEAT, z0 + SEAT), (-R - SEAT, z0 + SEAT)]
+        return pts[::-1]
+    r1 = deep_back(ph) + d
+    r0 = R + SEAT
     n = 28
-    pts = [(-r0, TIP['zb'])]
-    pts += [polar(r0, 180.0 - (180.0 - TIP['a_end']) * k / n) for k in range(n + 1)]
-    pts += [polar(r1, TIP['a_end'] + (180.0 - TIP['a_end']) * k / n) for k in range(n + 1)]
+    if not rc:
+        pts = [(-r0, TIP['zb'])]
+        pts += _arc(r0, 180.0, TIP['a_end'], n)
+    else:                                               # palm end on the recessed straight part, R 6.1 arc, step at a0
+        rr, (a0, a1), (zr0, zr1) = rc['r'] + SEAT, rc['a'], rc['z']
+        assert a1 == 180.0 and abs(zr1 - TIP_C[1]) < 1e-9
+        pts = [(-r0, zr0 + SEAT), (-rr, zr0 + SEAT)]
+        sa = a0 + math.degrees(math.asin(SEAT / rr))    # step face = the radial line at a0, offset SEAT square to it
+        sb = a0 + math.degrees(math.asin(SEAT / r0))
+        pts += _arc(rr, 180.0, sa, n)
+        pts += _arc(r0, sb, TIP['a_end'], max(4, int(n * (sb - TIP['a_end']) / 135)))
+    pts += _arc(r1, TIP['a_end'], 180.0, n)
     pts += [(-r1, TIP['zf'])]
     return pts[::-1]
 
 
-def slot_frame(ph):
-    """(c, n, t): slot centre on the palm surface, outward normal, tangent (x, z)."""
-    s = SLOT[ph]
-    if s['phi'] is None:
-        return s['c'], (-1.0, 0.0), (0.0, 1.0)
+def recess_poly(ph, out=0.5):
+    """The recess cut (x, z) (None for an unrecessed phalanx): square step faces, carried `out` past the R 8 surface."""
+    rc = RECESS.get(ph)
+    if not rc:
+        return None
+    if ph != 'distal':
+        z0, z1 = rc['z']
+        return [(-R - out, z0), (rc['x'], z0), (rc['x'], z1), (-R - out, z1)]
+    rr, (a0, a1), (zr0, zr1) = rc['r'], rc['a'], rc['z']
+    ro = R + out
+    pts = _arc(rr, a0, a1, 40) + [(-rr, zr0), (-ro, zr0)] + _arc(ro, a1, a0, 40)
+    return pts
+
+
+def slot_frame(ph, k=0):
+    """(c, n, t): slot k's centre on the palm surface, outward normal, tangent (x, z)."""
+    s = SLOT[ph][k]
+    if ph != 'distal':
+        return (surf_x(s['z'], ph), s['z']), (-1.0, 0.0), (0.0, 1.0)
     a = math.radians(s['phi'])
-    return polar(R, s['phi']), (math.cos(a), math.sin(a)), (-math.sin(a), math.cos(a))
+    return polar(surf_r(s['phi']), s['phi']), (math.cos(a), math.sin(a)), (-math.sin(a), math.cos(a))
 
 
-def slot_dims(ph):
-    s = SLOT[ph]
+def slot_dims(ph, k=0):
+    s = SLOT[ph][k]
     u = s['depth'] * math.tan(math.radians(DT_ANG))
     return dict(depth=s['depth'], bottom=s['bottom'], mouth=s['bottom'] - 2 * u, undercut=u)
 
 
-def _frame_poly(ph, pts):
-    c, n, t = slot_frame(ph)
+def _frame_poly(ph, k, pts):
+    c, n, t = slot_frame(ph, k)
     return [(c[0] + a * t[0] + b * n[0], c[1] + a * t[1] + b * n[1]) for a, b in pts]   # a along t, b along n (out)
 
 
-def slot_poly(ph, out=0.6):
-    """Dovetail cut (x, z): mouth on the surface, floor `depth` in; carried `out` past the surface along n (a curved
+def slot_poly(ph, k=0, out=0.6):
+    """Dovetail cut k (x, z): mouth on the surface, floor `depth` in; carried `out` past the surface along n (a curved
     surface leaves no sliver at the mouth corners)."""
-    d = slot_dims(ph)
+    d = slot_dims(ph, k)
     m, bt = d['mouth'] / 2, d['bottom'] / 2
-    return _frame_poly(ph, [(-bt, -d['depth']), (bt, -d['depth']), (m, 0.0), (m, out), (-m, out), (-m, 0.0)])
+    return _frame_poly(ph, k, [(-bt, -d['depth']), (bt, -d['depth']), (m, 0.0), (m, out), (-m, out), (-m, 0.0)])
 
 
-def tongue_poly(ph):
-    """The insert's key: the slot shrunk by FIT on the flanks and floor, from inside the insert's back wall (0.4 past
+def tongue_poly(ph, k=0):
+    """The insert's key k: the slot shrunk by FIT on the flanks and floor, from inside the insert's back wall (0.4 past
     its back face, so the join overlaps) down into the slot."""
-    d = slot_dims(ph)
-    k = FIT / math.cos(math.radians(DT_ANG))          # flank offset FIT measured square to the flank
-    # flank half width at depth z (from the mouth) = mouth / 2 + z tan(DT_ANG); the tongue's flank is k inside it
-    m, bt = d['mouth'] / 2 - k, d['mouth'] / 2 + (d['depth'] - FIT) * math.tan(math.radians(DT_ANG)) - k
+    d = slot_dims(ph, k)
+    kk = FIT / math.cos(math.radians(DT_ANG))         # flank offset FIT measured square to the flank
+    # flank half width at depth z (from the mouth) = mouth / 2 + z tan(DT_ANG); the tongue's flank is kk inside it
+    m, bt = d['mouth'] / 2 - kk, d['mouth'] / 2 + (d['depth'] - FIT) * math.tan(math.radians(DT_ANG)) - kk
     top = SEAT + 0.4                                  # straight neck from the mouth out into the insert's back wall
-    return _frame_poly(ph, [(-bt, -d['depth'] + FIT), (bt, -d['depth'] + FIT), (m, 0.0), (m, top), (-m, top), (-m, 0.0)])
+    return _frame_poly(ph, k, [(-bt, -d['depth'] + FIT), (bt, -d['depth'] + FIT), (m, 0.0), (m, top), (-m, top), (-m, 0.0)])
 
 
-def bump_axis(ph):
-    """(p, n): point of the bump / dimple axis on the palm surface and the outward normal (x, z)."""
+def bump_axis(ph, k=0):
+    """(p, n): point of slot k's bump / dimple axis on the palm surface and the outward normal (x, z)."""
+    b = SLOT[ph][k]['bump_at']
     if ph == 'distal':
-        a = math.radians(BUMP_AT[ph])
-        return polar(R, BUMP_AT[ph]), (math.cos(a), math.sin(a))
-    return (-R, BUMP_AT[ph]), (-1.0, 0.0)
+        a = math.radians(b)
+        return polar(surf_r(b), b), (math.cos(a), math.sin(a))
+    return (surf_x(b, ph), b), (-1.0, 0.0)
+
+
+def dimple_poly(ph, k=0, out=0.3):
+    """Axial section (x, z) of slot k's dimple cone (also the section at y = the dimple's y), carried `out` past the
+    surface."""
+    p, n = bump_axis(ph, k)
+    t = (-n[1], n[0])
+    r0, r1, h = DIMPLE['d'] / 2, DIMPLE['d'] / 2 - DIMPLE['h'], DIMPLE['h']
+    loc = [(-r0, out), (-r0, 0.0), (-r1, -h), (r1, -h), (r0, 0.0), (r0, out)]
+    return [(p[0] + a * t[0] + b * n[0], p[1] + a * t[1] + b * n[1]) for a, b in loc]
+
+
+# ---------------------------------------------------------------- fin-ray P1 (RESEARCH.md 3.1, C7)
+FR = dict(flank=1.0, rib=0.9, pitch=4.5, lean=15.0, fillet=0.5, end_wall=1.0)
+# lean: + = the rib leans toward the tip on its way from the grip face to the back face (finray_tests convention)
+
+# TPU numbers (estimates, NEEDS PRINT TEST): tensile modulus and friction on PETG
+E_TPU = {'90A': 12.0, '95A': 26.0}           # MPa (generic datasheet range 90A ~ 10-15, 95A ~ 25-30: estimate)
+MU_TPU_PETG = 0.4                            # estimate
 
 
 # ---------------------------------------------------------------- fin-ray section in the envelope
 def finray(ph):
     """Fin-ray section: back and front flanks, end walls along the envelope's ends, ribs leaning FR['lean'] toward the
     tip at FR['pitch']; cells = convex pieces between them with FR['fillet'] corners. Returns dict(outline, cells,
-    ribs) with ribs = rib count."""
+    ribs) with ribs = rib count. A recessed set: the ribs are laid out on the deep section; a cell that reaches the
+    shallow part (below the proximal step / on the distal's dorsal R 8 part) keeps the flank off the shallow back face
+    and off the step face (conservative: the whole cell)."""
     fl, rb, pitch, lean, wall = FR['flank'], FR['rib'], FR['pitch'], FR['lean'], FR['end_wall']
     env = envelope(ph)
+    rc = RECESS.get(ph)
     if ph != 'distal':
         e, d = ENV_Z[ph], DEPTH[ph]
-        x0 = -R - SEAT
-        xb, xf = x0 - fl, x0 - d + fl                 # inner faces of the back / front flanks
+        x0 = deep_back(ph)
+        xb, xf = x0 - fl, xfront(ph) + fl              # inner faces of the back / front flanks
         ins = ((xb + xf) / 2, (e['zb'][0] + e['zb'][1]) / 2)
-        lo_end = hp_line((x0, e['zb'][0]), (-d, e['zf'][0] - e['zb'][0]), ins)
-        hi_end = hp_line((x0, e['zb'][1]), (-d, e['zf'][1] - e['zb'][1]), ins)
+        lo_end = hp_line((surf_x(e['zb'][0], ph) - SEAT, e['zb'][0]), (xfront(ph) - surf_x(e['zb'][0], ph) + SEAT, e['zf'][0] - e['zb'][0]), ins)
+        hi_end = hp_line((surf_x(e['zb'][1], ph) - SEAT, e['zb'][1]), (xfront(ph) - surf_x(e['zb'][1], ph) + SEAT, e['zf'][1] - e['zb'][1]), ins)
         base = [((1.0, 0.0), xb), ((-1.0, 0.0), -xf)]
         for (n, cv) in (lo_end, hi_end):
             base.append((n, cv - wall * math.hypot(*n)))   # end wall thickness
@@ -322,62 +455,88 @@ def finray(ph):
                 p = (xm, bounds[k + 1] - rb / 2 / math.cos(math.radians(lean)))
                 hp.append(hp_line(p, dirv, (xm, bounds[k + 1] - 10)))
             cell = halfplanes(hp)
+            if rc and cell and min(q[1] for q in cell) < rc['z'][0] + SEAT + fl:
+                hp.append(((1.0, 0.0), -R - SEAT - fl))  # reaches below the step: the shallow back flank
+                cell = halfplanes(hp)
             if len(cell) >= 3 and area(cell) > 1.0:
                 cells.append(round_convex(cell, FR['fillet']))
         return dict(outline=env, cells=cells, ribs=nr, pitch=round(span / (nr + 1), 2))
     # distal tip wrap: polar about the tip centre; chords keep the cells convex (flanks >= FR['flank'] everywhere)
-    d = DEPTH[ph]
-    r0, r1 = R + SEAT, R + SEAT + d
+    r0, r1 = deep_back(ph), rfront()
     ri, ro = r0 + fl, r1 - fl
+    ri_sh = R + SEAT + fl                              # shallow inner flank (dorsal R 8 part of a recessed tip)
     rm = (ri + ro) / 2
-    a0 = TIP['a_end'] + math.degrees(wall / ri)        # end wall at the back end (>= wall at the inner flank)
+    a0 = TIP['a_end'] + math.degrees(wall / (ri_sh if rc else ri))   # end wall at the back end (>= wall at the inner flank)
     a1 = 180.0                                         # palm end: the straight part below z 144.5 is the end wall
     arc = math.radians(a1 - a0) * rm
     nr = max(0, int(round(arc / pitch)) - 1)
     phis = [a0 + (a1 - a0) * (k + 1) / (nr + 1) for k in range(nr)]
     bnd = [a0] + phis + [a1]
+    pe = envelope(ph)
+    end_a, end_b = pe[-1], pe[-2]                      # the palm end edge: (-r0 or recessed, zb) .. (-r1, zf) (reversed list)
+    end_a, end_b = (-(R + SEAT), (rc['z'][0] + SEAT) if rc else TIP['zb']), (-r1, TIP['zf'])
     cells = []
     for k in range(nr + 1):
         p0, p1 = bnd[k], bnd[k + 1]
-        hp = []
         mid = (p0 + p1) / 2
         pm = polar(rm, mid)
-        # inner chord square to the mid radius at ri (cell side), outer chord at ro
         u = (math.cos(math.radians(mid)), math.sin(math.radians(mid)))
-        hp.append(((-u[0], -u[1]), -(u[0] * TIP_C[0] + u[1] * TIP_C[1] + ri)))
-        hp.append(((u[0], u[1]), u[0] * TIP_C[0] + u[1] * TIP_C[1] + ro * math.cos(math.radians((p1 - p0) / 2))))
-        for pa, end in ((p0, k == 0), (p1, k == nr)):
-            if end and pa == a1:                      # palm end: a wall along the envelope's end edge
-                a_, b_ = (-r0, TIP['zb']), (-r1, TIP['zf'])
-                n_, cv = hp_line(a_, (b_[0] - a_[0], b_[1] - a_[1]), pm)
-                hp.append((n_, cv - wall * math.hypot(*n_)))
-                continue
-            if end:                                   # back end: the wall is already in a0 (radial line)
-                ua = (math.cos(math.radians(pa)), math.sin(math.radians(pa)))
-                hp.append(hp_line(TIP_C, ua, pm))
-                continue
-            # rib: centre line through (rm, pa), radial turned by `lean` so its inner end lies tip-ward (smaller phi);
-            # the cell keeps rib / 2 off it
-            ang = math.radians(pa + lean)
-            n_, cv = hp_line(polar(rm, pa), (math.cos(ang), math.sin(ang)), pm)
-            hp.append((n_, cv - rb / 2 * math.hypot(*n_)))
-        cell = halfplanes(hp)
-        if len(cell) >= 3 and area(cell) > 1.0:
+        cell = None
+        for rin in ((ri, ri_sh) if rc else (ri,)):
+            hp = []
+            # inner chord square to the mid radius at rin (cell side), outer chord at ro
+            hp.append(((-u[0], -u[1]), -(u[0] * TIP_C[0] + u[1] * TIP_C[1] + rin)))
+            hp.append(((u[0], u[1]), u[0] * TIP_C[0] + u[1] * TIP_C[1] + ro * math.cos(math.radians((p1 - p0) / 2))))
+            for pa, end in ((p0, k == 0), (p1, k == nr)):
+                if end and pa == a1:                  # palm end: a wall along the envelope's end edge
+                    n_, cv = hp_line(end_a, (end_b[0] - end_a[0], end_b[1] - end_a[1]), pm)
+                    hp.append((n_, cv - wall * math.hypot(*n_)))
+                    if rc:                            # recessed straight part: keep the flank off its step face
+                        hp.append(((0.0, -1.0), -(rc['z'][0] + SEAT + fl)))
+                    continue
+                if end:                               # back end: the wall is already in a0 (radial line)
+                    ua = (math.cos(math.radians(pa)), math.sin(math.radians(pa)))
+                    hp.append(hp_line(TIP_C, ua, pm))
+                    continue
+                # rib: centre line through (rm, pa), radial turned by `lean` so its inner end lies tip-ward (smaller phi);
+                # the cell keeps rib / 2 off it
+                ang = math.radians(pa + lean)
+                n_, cv = hp_line(polar(rm, pa), (math.cos(ang), math.sin(ang)), pm)
+                hp.append((n_, cv - rb / 2 * math.hypot(*n_)))
+            cell = halfplanes(hp)
+            if not rc or not cell:
+                break
+            # deep cell: every vertex >= the flank off the step face (radial line at the recess start angle)
+            aa = [math.degrees(math.atan2(q[1] - TIP_C[1], q[0] - TIP_C[0])) % 360 for q in cell]
+            rr_ = [math.hypot(q[0] - TIP_C[0], q[1] - TIP_C[1]) for q in cell]
+            if all(r_ * math.sin(math.radians(a_ - rc['a'][0])) >= fl - 1e-9 for a_, r_ in zip(aa, rr_)):
+                break
+        if cell and len(cell) >= 3 and area(cell) > 1.0:
             cells.append(round_convex(cell, FR['fillet']))
     return dict(outline=env, cells=cells, ribs=nr, pitch=round(arc / (nr + 1), 2))
 
 
 # ---------------------------------------------------------------- the fist model (2D, plane of flexion)
-def core(i, P, gap):
+def core(i, P, gap, recess=True):
     """Inside phalanx i's palm-side outline (straight frame) grown by gap: block |x| <= 8, rounds R 8 at both ends,
-    the child's crease (x < 0 below z_j + 8.4) open. The dorsal spurs / ears are on +X: not near the inserts."""
+    the child's crease (x < 0 below z_j + 8.4) open. The dorsal spurs / ears are on +X: not near the inserts. A recessed
+    set (recess=True) also leaves the recess open (shrunk by gap; square corners: conservative)."""
     x, z = P[:, 0], P[:, 1]
     z0, z1 = ZJ[i], ZJ[i + 1]
     top = z1 - R if i == 2 else z1
     rect = (np.abs(x) <= R + gap) & (z >= z0 - gap) & (z <= top + gap)
     if i > 0:
         rect &= ~((x < -gap) & (z < z0 + CRE - gap))
-    return rect | (np.hypot(x, z - z0) <= R + gap) | (np.hypot(x, z - top) <= R + gap)
+    out = rect | (np.hypot(x, z - z0) <= R + gap) | (np.hypot(x, z - top) <= R + gap)
+    rc = RECESS.get(PH[i]) if recess else None
+    if rc and i != 2:
+        out &= ~((x < rc['x'] - gap) & (z > rc['z'][0] + gap) & (z < rc['z'][1] - gap))
+    elif rc:
+        rr = np.hypot(x - TIP_C[0], z - TIP_C[1])
+        assert rc['a'] == (90.0, 180.0)
+        out &= ~((x < TIP_C[0] - gap) & (z > TIP_C[1]) & (rr > rc['r'] + gap))
+        out &= ~((x < -rc['r'] - gap) & (z > rc['z'][0] + gap) & (z <= TIP_C[1]))
+    return out
 
 
 def pose(i, P, pip):
@@ -443,10 +602,9 @@ def fist_check(sections=None, gap=GAP, pip_range=None, n=48):
 def face_window(ph, h):
     """Where front-face features of height h go: straight dict(x = base front face, z = (z0, z1)); distal dict(r = base
     front radius, a = (a0, a1)) (deg, about TIP_C)."""
-    d = DEPTH[ph]
     if ph != 'distal':
-        return dict(x=-R - SEAT - (d - h), z=ENV_Z[ph]['zf'])
-    return dict(r=R + SEAT + d - h, a=(TIP['a_end'], 180.0))
+        return dict(x=xfront(ph) + h, z=ENV_Z[ph]['zf'])
+    return dict(r=rfront() - h, a=(TIP['a_end'], 180.0))
 
 
 def _poly_cv(poly):
@@ -474,26 +632,55 @@ def frustum_v(d0, d1, h):
 
 def _ends(ph, wall):
     """Half planes of the straight envelope's two end edges moved `wall` inward (fin-ray end walls)."""
-    e, d = ENV_Z[ph], DEPTH[ph]
-    x0 = -R - SEAT
-    ins = (x0 - d / 2, (e['zb'][0] + e['zb'][1]) / 2)
+    e = ENV_Z[ph]
+    xf = xfront(ph)
+    ins = ((deep_back(ph) + xf) / 2, (e['zb'][0] + e['zb'][1]) / 2)
     out = []
     for k in (0, 1):
-        n, cv = hp_line((x0, e['zb'][k]), (-d, e['zf'][k] - e['zb'][k]), ins)
+        xb = surf_x(e['zb'][k], ph) - SEAT
+        n, cv = hp_line((xb, e['zb'][k]), (xf - xb, e['zf'][k] - e['zb'][k]), ins)
         out.append((n, cv - wall * math.hypot(*n)))
     return out
 
 
 def _distal_ends(ph, wall, ri):
     """Distal end walls: back end a radial line at a_end + wall / ri, palm end the envelope's end edge moved wall in."""
-    d = DEPTH[ph]
-    r0, r1 = R + SEAT, R + SEAT + d
+    rc = RECESS.get(ph)
+    r0, r1 = deep_back(ph), rfront()
     a0 = TIP['a_end'] + math.degrees(wall / ri)
     pm = polar((r0 + r1) / 2, (a0 + 180.0) / 2)
     ua = (math.cos(math.radians(a0)), math.sin(math.radians(a0)))
-    a_, b_ = (-r0, TIP['zb']), (-r1, TIP['zf'])
+    a_, b_ = (-(R + SEAT), (rc['z'][0] + SEAT) if rc else TIP['zb']), (-r1, TIP['zf'])
     n_, cv = hp_line(a_, (b_[0] - a_[0], b_[1] - a_[1]), pm)
     return [hp_line(TIP_C, ua, pm), (n_, cv - wall * math.hypot(*n_))], a0
+
+
+def shallow_clip(ph, cells, skin):
+    """Recessed set: cells that reach the shallow part of the back face keep `skin` off it (and off the step face).
+    Proximal: x <= -R - SEAT - skin for a cell reaching below step + SEAT + skin. Distal: a cell reaching within skin of
+    the step face (radial line at the recess start) or past it gets the chord square to its mean angle at R + SEAT + skin
+    (points beyond a chord at radius r lie at >= r: conservative); every cell keeps skin above the straight part's
+    step face."""
+    rc = RECESS.get(ph)
+    if not rc:
+        return cells
+    out = []
+    for cl in cells:
+        if ph != 'distal':
+            if min(q[1] for q in cl) < rc['z'][0] + SEAT + skin:
+                cl = clip(cl, (1.0, 0.0), -R - SEAT - skin)
+        else:
+            aa = [math.degrees(math.atan2(q[1] - TIP_C[1], q[0] - TIP_C[0])) % 360 for q in cl]
+            rr_ = [math.hypot(q[0] - TIP_C[0], q[1] - TIP_C[1]) for q in cl]
+            if any(r_ * math.sin(math.radians(a_ - rc['a'][0])) < skin for a_, r_ in zip(aa, rr_)):
+                am = math.radians(sum(aa) / len(aa))
+                u = (math.cos(am), math.sin(am))
+                cl = clip(cl, (-u[0], -u[1]), -(u[0] * TIP_C[0] + u[1] * TIP_C[1] + R + SEAT + skin))
+            if len(cl) >= 3:
+                cl = clip(cl, (0.0, -1.0), -(rc['z'][0] + SEAT + skin))
+        if len(cl) >= 3:
+            out.append(cl)
+    return out
 
 
 def finray_d(ph, yr=(-YI, YI)):
@@ -516,7 +703,20 @@ def lattice_a(ph, yr=(-YI, YI)):
 
 
 # ---- lattice B: modelled sheet core, 2.5D (RESEARCH.md 3.2 B): a sinusoidal sheet between a back and a front skin
-LAT_B = dict(back=1.0, front=0.9, wall=0.9, period={'thin': 6.0, 'deep6': 7.0}, over=0.15)
+LAT_B = dict(back=1.0, front=0.9, wall=0.9, period={'thin': 6.0, 'deep6': 7.0, 'thinfinger': 7.0}, over=0.15, prange=(6.0, 8.0))
+
+
+def lat_period(ph, P0, rm=None):
+    """Sheet period for phalanx ph: the set's nominal P0, or with two bumps spacing / n (n = round(spacing / P0)) so
+    that a back cell lies centred under every bump (D4, two-slot interface); asserted inside research's 6 .. 8 (3.2 B).
+    Distal spacing = arc length at the sheet's mid radius rm."""
+    b = [SLOT[ph][k]['bump_at'] for k in slots(ph)]
+    if len(b) < 2:
+        return P0
+    sp = abs(b[1] - b[0]) if ph != 'distal' else abs(math.radians(b[1] - b[0])) * rm
+    P = sp / max(1, round(sp / P0))
+    assert LAT_B['prange'][0] - 1e-9 <= P <= LAT_B['prange'][1] + 1e-9, (ph, sp, P)
+    return P
 
 
 def _sheet_cells(zs, xc, slope, side_x, side, wall):
@@ -546,12 +746,13 @@ def _sheet_cells(zs, xc, slope, side_x, side, wall):
 
 def lattice_b(ph, yr=(-YI, YI)):
     lb = LAT_B
-    P = lb['period'][CUR['es']]
+    P0 = lb['period'][CUR['es']]
     d = DEPTH[ph]
-    x0 = -R - SEAT
     env = envelope(ph)
+    b0 = SLOT[ph][0]['bump_at']                        # phase: a back cell centred under slot 0's bump (and so under all)
     if ph != 'distal':
-        xb, xf = x0 - lb['back'], x0 - d + lb['front']
+        xb, xf = deep_back(ph) - lb['back'], xfront(ph) + lb['front']
+        P = lat_period(ph, P0)
         C = xb - xf
         A = (C - lb['wall']) / 2 + lb['over']
         xm = (xb + xf) / 2
@@ -559,21 +760,22 @@ def lattice_b(ph, yr=(-YI, YI)):
         z_a, z_b = min(e['zb'][0], e['zf'][0]) - P, max(e['zb'][1], e['zf'][1]) + P
         zs = np.linspace(z_a, z_b, int((z_b - z_a) / 0.05))
         k = 2 * math.pi / P
-        xc = xm - A * np.cos(k * (zs - BUMP_AT[ph]))        # back cell centred under the bump
-        sl = A * k * np.sin(k * (zs - BUMP_AT[ph]))
+        xc = xm - A * np.cos(k * (zs - b0))                # back cell centred under the bump
+        sl = A * k * np.sin(k * (zs - b0))
         raw = _sheet_cells(zs, xc, sl, xb, 1, lb['wall']) + _sheet_cells(zs, xc, sl, xf, -1, lb['wall'])
         hps = _ends(ph, FR['end_wall'])
         to_xz = None
     else:
         # tip wrap: the sheet's centre line in (x, z) (radius rm + A cos about TIP_C along the arc), offset square to
         # itself in (x, z) (true normals: an offset in arc-length coordinates thins the wall at the inner radius)
-        r0, r1 = R + SEAT, R + SEAT + d
+        r0, r1 = deep_back(ph), rfront()
         r1 *= math.cos(math.radians((180.0 - TIP['a_end']) / 28 / 2))   # the envelope's outer arc is 28 chords: their sag
         rb, rf = r0 + lb['back'], r1 - lb['front']
         C = rf - rb
         A = (C - lb['wall']) / 2 + lb['over']
         rm = (rb + rf) / 2
-        sb = math.radians(BUMP_AT[ph] - TIP['a_end']) * rm
+        P = lat_period(ph, P0, rm)
+        sb = math.radians(b0 - TIP['a_end']) * rm
         s_end = math.radians(180.0 - TIP['a_end']) * rm
         k = 2 * math.pi / P
         ss = np.linspace(-P, s_end + P, int((s_end + 2 * P) / 0.05))
@@ -606,7 +808,7 @@ def lattice_b(ph, yr=(-YI, YI)):
                             for q in range(n_ + 1)]
                     raw.append(pts)
                 run = []
-        hps, _ = _distal_ends(ph, FR['end_wall'], rb)
+        hps, _ = _distal_ends(ph, FR['end_wall'], R + SEAT + lb['back'] if RECESS.get(ph) else rb)
         to_xz = None
     cells = []
     for cl in raw:
@@ -618,6 +820,7 @@ def lattice_b(ph, yr=(-YI, YI)):
                 break
         if len(cl) >= 3 and area(cl) > 0.6:
             cells.append(cl)
+    cells = [cl for cl in shallow_clip(ph, cells, lb['back']) if area(cl) > 0.6]
     rho = round(3.1 * lb['wall'] / P, 2)
     return dict(outline=env, cells=cells, feats=[], feat_vol=0.0, ribs=None, walls=dict(rib=lb['wall'], flank=lb['front']),
                 push=dict(mode='cell', t=lb['back']), frac=1.0, period=P, amplitude=round(A, 2),
@@ -852,75 +1055,110 @@ def bump_cone_v():
 
 
 def tongue_out_area(ph, res, h=0.005):
-    """Area of the tongue outside the insert's outline (its neck runs 0.4 into the back wall): grid over the tongue."""
-    T = tongue_poly(ph)
-    P = np.asarray(T)
-    lo, hi = P.min(0), P.max(0)
-    g = np.mgrid[lo[0]:hi[0]:h, lo[1]:hi[1]:h].reshape(2, -1).T + h / 2
-    g = g[inpoly(g, T)]
-    return float((~inpoly(g, res['outline'])).sum()) * h * h
+    """Area of the tongues (all slots of ph) outside the insert's outline (each neck runs 0.4 into the back wall): grid
+    over each tongue (the tongues do not overlap: the slots keep >= 1.2 apart)."""
+    tot = 0.0
+    for k in slots(ph):
+        T = tongue_poly(ph, k)
+        P = np.asarray(T)
+        lo, hi = P.min(0), P.max(0)
+        g = np.mgrid[lo[0]:hi[0]:h, lo[1]:hi[1]:h].reshape(2, -1).T + h / 2
+        g = g[inpoly(g, T)]
+        tot += float((~inpoly(g, res['outline'])).sum()) * h * h
+    return tot
 
 
 def insert_volume(ph, res, yr):
-    """Insert volume (mm3) from the design: (section - cells + tongue outside it) x width + bump (outside the back face)
-    + front features (outside the base)."""
+    """Insert volume (mm3) from the design: (section - cells + tongues outside it) x width + one bump per slot (outside
+    the back face) + front features (outside the base)."""
     w = yr[1] - yr[0]
-    return (section_area(res) + tongue_out_area(ph, res)) * w + bump_cone_v() + res['feat_vol']
+    return (section_area(res) + tongue_out_area(ph, res)) * w + len(SLOT[ph]) * bump_cone_v() + res['feat_vol']
 
 
 def tpu_grams(vol, rho=1.21):
     return vol * rho / 1000
 
 
-def bump_numbers(ph, res, grade='90A'):
-    """Snap bump estimate (NEEDS PRINT TEST). mode cell: the back skin over the cell under the bump as a fixed-fixed
-    beam (k = 192 E I / span^3); plate: the solid plate as a cantilever from the tongue's mouth edge to the bump
-    (k = 3 E I / a^3); assumed: lattice A, a 1.0 plate over an assumed 5.0 cell. Width 2 x the bump base. Push-out
-    force over a 45 deg bump flank with friction mu."""
+def bump_cell(ph, k, res, margin=0.9):
+    """(cell, ok): the cell under slot k's bump (point 0.3 past the back skin on the bump axis) and whether the bump
+    base (+- margin along the surface tangent) lies over that same cell (D4: >= 0.9 from the cell edge)."""
+    p, n = bump_axis(ph, k)
+    t = res['push']['t']
+    ta = (-n[1], n[0])
+    dd = SEAT + t + 0.3
+    q0 = np.array([[p[0] + dd * n[0], p[1] + dd * n[1]]])
+    cell = next((cl for cl in res['cells'] if inpoly(q0, cl)[0]), None)
+    if cell is None:
+        return None, False
+    if ph == 'distal':                                 # along the arc at the same radius
+        r_ = math.hypot(p[0] - TIP_C[0], p[1] - TIP_C[1]) + dd
+        b = SLOT[ph][k]['bump_at']
+        qs = np.array([polar(r_, b + s_ * math.degrees(margin / r_)) for s_ in (-1, 1)])
+    else:
+        qs = np.array([[q0[0, 0] + s_ * margin * ta[0], q0[0, 1] + s_ * margin * ta[1]] for s_ in (-1, 1)])
+    return cell, bool(inpoly(qs, cell).all())
+
+
+def bump_numbers(ph, res, grade='90A', k=0):
+    """Snap bump estimate for slot k's bump (NEEDS PRINT TEST). mode cell: the back skin over the cell under the bump
+    as a fixed-fixed beam (k = 192 E I / span^3); plate: the solid plate as a cantilever from the nearest tongue's mouth
+    edge to the bump (k = 3 E I / a^3); assumed: lattice A, a 1.0 plate over an assumed 5.0 cell. Width 2 x the bump
+    base. Push-out force over a 45 deg bump flank with friction mu. Asserts (cell modes) that the bump lies over a cell
+    with the bump base >= 0.9 from its edges (D4)."""
     E, mu = E_TPU[grade], MU_TPU_PETG
-    p, n = bump_axis(ph)
-    c0, nn, tt = slot_frame(ph)
+    p, n = bump_axis(ph, k)
     b = 2 * BUMP['d']
     pm = res['push']
     t = pm['t']
+    if pm['mode'] == 'cell' and ph in BUMP_ON_SOLID:
+        cell, ok = bump_cell(ph, k, res)
+        if not ok:                                     # D4 waived (user 2026-12-10): the bump on solid TPU -> plate model
+            pm = dict(mode='plate', t=DEPTH[ph])
+            t = pm['t']
     if pm['mode'] == 'cell':
-        q = np.array([[p[0] + (SEAT + t + 0.3) * n[0], p[1] + (SEAT + t + 0.3) * n[1]]])
-        cell = next((cl for cl in res['cells'] if inpoly(q, cl)[0]), None)
-        assert cell is not None, f'{ph}: the bump is not over a cell'
+        cell, ok = bump_cell(ph, k, res)
+        assert cell is not None, f'{ph}: bump {k} is not over a cell'
+        assert ok, f'{ph}: bump {k} base is not 0.9 inside its cell'
         C = np.asarray(cell)
-        if ph == 'distal':                             # extent along the local tangent at the bump
-            ta = (-n[1], n[0])
-        else:
-            ta = (0.0, 1.0)
+        ta = (-n[1], n[0]) if ph == 'distal' else (0.0, 1.0)   # extent along the local tangent at the bump
         s = C @ np.array(ta)
         span = float(s.max() - s.min())
-        k = 192 * E * b * t ** 3 / 12 / span ** 3
+        kk = 192 * E * b * t ** 3 / 12 / span ** 3
         model = f'fixed-fixed skin t {t} over span {span:.2f}'
     elif pm['mode'] == 'assumed':
         span = pm['span']
-        k = 192 * E * b * t ** 3 / 12 / span ** 3
+        kk = 192 * E * b * t ** 3 / 12 / span ** 3
         model = f'ASSUMED fixed-fixed plate t {t} over span {span}'
     else:
-        d = slot_dims(ph)
-        # distance along the surface from the tongue's mouth edge to the bump axis
-        if ph == 'distal':
-            span = abs(math.radians(BUMP_AT[ph] - SLOT[ph]['phi'])) * R - d['mouth'] / 2
-        else:
-            span = abs(p[1] - c0[1]) - d['mouth'] / 2
-        k = 3 * E * b * t ** 3 / 12 / span ** 3
+        # distance along the surface from the nearest tongue's mouth edge to the bump axis
+        sp = []
+        for j in slots(ph):
+            d = slot_dims(ph, j)
+            if ph == 'distal':
+                sp.append(abs(math.radians(SLOT[ph][k]['bump_at'] - SLOT[ph][j]['phi'])) * surf_r(SLOT[ph][j]['phi']) - d['mouth'] / 2)
+            else:
+                sp.append(abs(p[1] - slot_frame(ph, j)[0][1]) - d['mouth'] / 2)
+        span = min(sp)
+        kk = 3 * E * b * t ** 3 / 12 / span ** 3
         model = f'cantilever plate t {t:.2f} from the tongue mouth edge, a {span:.2f}'
     # in series: the TPU column under the bump compresses (k = E A / (t + h), A = the bump's mean section); it caps a
     # short stiff plate (the middle's bump sits 1.2 from the tongue)
     ab = math.pi * ((BUMP['d'] - BUMP['h']) / 2) ** 2
     kc = E * ab / (t + BUMP['h'])
-    kb = k
-    k = 1 / (1 / kb + 1 / kc)
+    kb = kk
+    kk = 1 / (1 / kb + 1 / kc)
     defl = BUMP['h'] - SEAT
-    N = k * defl
+    N = kk * defl
     th = math.radians(45.0)
     push = N * (math.tan(th) + mu) / (1 - mu * math.tan(th))
-    return dict(span=round(span, 2), t=round(t, 2), k=round(k, 2), k_bend=round(kb, 2), k_comp=round(kc, 2), deflection=round(defl, 2), N=round(N, 2),
+    return dict(span=round(span, 2), t=round(t, 2), k=round(kk, 2), k_bend=round(kb, 2), k_comp=round(kc, 2), deflection=round(defl, 2), N=round(N, 2),
                 push_out_N=round(push, 1), ride_mm=round(9.0 - BUMP_Y, 2), model=model)
+
+
+def push_out(ph, res, grade='90A'):
+    """(per bump [N], total [N]): all bumps of one insert piece leave their dimples together when it is pushed along Y."""
+    per = [bump_numbers(ph, res, grade, k)['push_out_N'] for k in slots(ph)]
+    return per, round(sum(per), 1)
 
 
 def contact(ph, frac=1.0):
@@ -933,10 +1171,99 @@ def contact(ph, frac=1.0):
         L = ENV_Z[ph]['zf'][1] - ENV_Z[ph]['zf'][0]
         flat, cyl = L * w, min(2 * math.sqrt(2 * Rc * 1.0), L) * w
     else:
-        r1 = R + SEAT + DEPTH[ph]
+        r1 = rfront()
         reff = 1 / (1 / r1 + 1 / Rc)
         flat, cyl = 2 * math.sqrt(2 * r1 * 1.0) * w, 2 * math.sqrt(2 * reff * 1.0) * w
     return dict(flat=round(flat * frac), cyl=round(cyl * frac))
+
+
+# ---------------------------------------------------------------- walls between the cuts (2D, the D5 thresholds)
+def material_pts(i, poly, h=0.02, recess=True):
+    """Grid points (x, z) of poly inside phalanx i's palm-side material (core, the recess open)."""
+    P = np.asarray(poly)
+    lo, hi = P.min(0), P.max(0)
+    g = np.mgrid[lo[0]:hi[0]:h, lo[1]:hi[1]:h].reshape(2, -1).T + h / 2
+    g = g[inpoly(g, poly)]
+    return g[core(i, g, 0.0, recess)]
+
+
+def _mind(A, B, chunk=4000):
+    if not len(A) or not len(B):
+        return 99.0
+    best = 1e9
+    for i in range(0, len(A), chunk):
+        d = np.sqrt(((A[i:i + chunk, None, :] - B[None, :, :]) ** 2).sum(-1)).min()
+        best = min(best, float(d))
+    return best
+
+
+def cut_walls(ph, h=0.03):
+    """Thinnest material between the cuts of phalanx ph in the plane of flexion: slot / slot (the ridge), slot / dimple,
+    dimple / dimple, and each cut / the recess step faces (the material outside the recess is the wall: distance to
+    the region removed by the recess). Distances between the cut regions inside the material (grid h, so the
+    true wall is >= value - h). Returns [(label, value, threshold, tag)]."""
+    i = PH.index(ph)
+    cuts = [(f'slot {k}', material_pts(i, slot_poly(ph, k), h)) for k in slots(ph)]
+    cuts += [(f'dimple {k}', material_pts(i, dimple_poly(ph, k), h)) for k in slots(ph)]
+    out = []
+    for a in range(len(cuts)):
+        for b in range(a + 1, len(cuts)):
+            la, lb_ = cuts[a][0], cuts[b][0]
+            w = _mind(cuts[a][1], cuts[b][1])
+            out.append((f'{la} / {lb_}', round(w, 3), WALL_USER, 'user floor 1.2 (2026-12-10)'))
+    surf = {f'slot {k}': slot_frame(ph, k)[0] for k in slots(ph)} | {f'dimple {k}': bump_axis(ph, k)[0] for k in slots(ph)}
+    for la, A in cuts:
+        if in_recess(ph, surf[la]):
+            continue                                   # a cut on the recessed face opens into the recess: no wall to its steps
+        for lr, seg in step_faces(ph):
+            out.append((f'{la} / {lr}', round(float(dseg(A, np.asarray(seg)).min()) if len(A) else 99.0, 3), WALL_USER,
+                        'user floor 1.2 (2026-12-10)'))
+    return out
+
+
+def in_recess(ph, p):
+    """Is the surface point p (x, z) on the recessed face of phalanx ph?"""
+    rc = RECESS.get(ph)
+    if not rc:
+        return False
+    if ph != 'distal':
+        return abs(p[0] - rc['x']) < 1e-6
+    return abs(math.hypot(p[0] - TIP_C[0], p[1] - TIP_C[1]) - rc['r']) < 1e-6
+
+
+def step_faces(ph):
+    """[(label, (a, b))]: the recess's step faces as segments (x, z) (outside faces next to the cuts)."""
+    rc = RECESS.get(ph)
+    if not rc:
+        return []
+    if ph != 'distal':
+        return [(f'recess step z {z_}', ((-R, z_), (rc['x'], z_))) for z_ in rc['z']]
+    a0 = rc['a'][0]
+    return [(f'recess step {a0:g} deg', (polar(rc['r'], a0), polar(R, a0))),
+            (f'recess step z {rc["z"][0]:g}', ((-R, rc['z'][0]), (-rc['r'], rc['z'][0])))]
+
+
+def layout_report(es=None):
+    """Print the interface layout of the set in use (or es): slots, dimples, walls between the cuts, bumps over cells."""
+    if es:
+        use(es)
+    print(f'== layout {CUR["es"]} (slots {ENVSETS[CUR["es"]]["slots"]})')
+    ok = True
+    for ph in PH:
+        for k in slots(ph):
+            d = slot_dims(ph, k)
+            print(f'  {ph} slot {k}: {SLOT[ph][k]}, mouth {d["mouth"]:.2f}, undercut {d["undercut"]:.2f}')
+        for lab, w, th, tag in cut_walls(ph):
+            flag = 'ok' if w >= th - 0.03 else 'LOW'
+            ok &= flag == 'ok'
+            print(f'    wall {lab}: {w:.2f} (>= {th}, {tag}) {flag}')
+        for key in ('finray', 'lattice-sheet'):
+            res = DESIGN_FNS[key](ph)
+            for k in slots(ph):
+                cell, ok_ = bump_cell(ph, k, res)
+                ok &= ok_ or ph in BUMP_ON_SOLID
+                print(f'    {key} bump {k} at {SLOT[ph][k]["bump_at"]}: over a cell {cell is not None}, base 0.9 inside {ok_}')
+    return ok
 
 
 def report(key, pieces='one'):
@@ -949,15 +1276,21 @@ def report(key, pieces='one'):
         res = DESIGN_FNS[key](ph)
         rows[ph] = dict(depth=DEPTH[ph], vol=round(tot, 1), g=round(tpu_grams(tot), 2), cells=len(res['cells']), feats=len(res['feats']),
                         ribs=res['ribs'], contact=contact(ph, res['frac']),
-                        push90=bump_numbers(ph, res, '90A')['push_out_N'], push95=bump_numbers(ph, res, '95A')['push_out_N'])
+                        push90=push_out(ph, res, '90A'), push95=push_out(ph, res, '95A'))
     return rows
 
 
 if __name__ == '__main__':
+    ok = True
     for es in ENVSETS:
         use(es)
-        print('==', es, 'fist:', fist_check()[:3] or 'clear')
-        for key in DESIGN_FNS:
+        fc = fist_check()
+        ok &= not fc
+        print('==', es, 'fist:', fc[:3] or 'clear')
+        ok &= layout_report()
+        keys = DESIGN_FNS if es != 'thinfinger' else ('finray', 'lattice-sheet')
+        for key in keys:
             for ph, v in report(key).items():
                 print(f'  {key:15s} {ph:8s}', v)
     use('thin')
+    assert ok, 'a fist / wall / bump-over-cell check failed (see above)'
