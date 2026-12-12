@@ -285,5 +285,25 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | LIB-0008 | rplidar-c1 | — | LIDAR, RPLIDAR C1 (vendor STEP) | lib/rplidar_c1 | purchased |
 | LIB-0009 | servo-sts3215 | — | SERVO, STS3215 (vendor STEP) | lib/sts3215, base/feetech_sts3215 (identical copy) | purchased |
 | LIB-0010 | servo-scs0009 | — | SERVO, SCS0009, MICRO SERIAL BUS (vendor STEP) | base/feetech_scs0009 | purchased |
+| LIB-0011 | dowel-pin-d3x4 | — | PIN, DOWEL, D3 X 4, HARDENED, M6 | base/iso8734_dowel-pin-d3 | steel, hardened, purchased |
+| LIB-0012 | dowel-pin-d3x6 | — | PIN, DOWEL, D3 X 6, HARDENED, M6 | base/iso8734_dowel-pin-d3 | steel, hardened, purchased |
+| LIB-0013 | dowel-pin-d3x8 | — | PIN, DOWEL, D3 X 8, HARDENED, M6, ISO 8734 | base/iso8734_dowel-pin-d3 | steel, hardened, purchased |
+| LIB-0014 | dowel-pin-d3x10 | — | PIN, DOWEL, D3 X 10, HARDENED, M6, ISO 8734 | base/iso8734_dowel-pin-d3 | steel, hardened, purchased |
+| LIB-0015 | dowel-pin-d3x12 | — | PIN, DOWEL, D3 X 12, HARDENED, M6, ISO 8734 | base/iso8734_dowel-pin-d3 | steel, hardened, purchased |
+| LIB-0016 | dowel-pin-d3x18 | — | PIN, DOWEL, D3 X 18, HARDENED, M6, ISO 8734 | base/iso8734_dowel-pin-d3 | steel, hardened, purchased |
+| LIB-0017 | dowel-pin-d2x8 | — | PIN, DOWEL, D2 X 8, HARDENED, M6, ISO 8734 | base/iso8734_dowel-pin-d2 | steel, hardened, purchased |
+| LIB-0018 | ball-joint-m2-l19 | — | BALL JOINT, M2, L19, SOCKET + BALL (D5, D2 BORE) | base/m2_ball-joint | POM/PA socket, steel or POM ball, purchased |
+| LIB-0019 | ball-joint-m2-l19-cut12 | — | BALL JOINT, M2, L19, SHANK CUT TO 12 FROM BALL CENTRE | base/m2_ball-joint | L19 ball joint, shank sawn to 12, purchased (modified) |
+| LIB-0020 | threaded-rod-m2x36-7 | — | ROD, THREADED, M2 X 36.7, CUT FROM 300 STOCK | base/m2_threaded-rod | steel, zinc plated (or A2), purchased, cut to length |
+| LIB-0021 | threaded-rod-m2x20-3 | — | ROD, THREADED, M2 X 20.3, CUT FROM 300 STOCK | base/m2_threaded-rod | steel, zinc plated (or A2), purchased, cut to length |
+| LIB-0022 | threaded-rod-m2x11-5 | — | ROD, THREADED, M2 X 11.5, CUT FROM 300 STOCK | base/m2_threaded-rod | steel, zinc plated (or A2), purchased, cut to length |
+| LIB-0023 | nut-m2 | — | NUT, HEX, M2, ISO 4032 / DIN 934 | base/iso4032_nut-m2 | steel 8 / A2, purchased |
+| LIB-0024 | screw-button-m2x8 | — | SCREW, BUTTON HEAD, HEX SOCKET, M2 X 8, ISO 7380 STYLE (CATALOGUE; ISO 7380-1 STARTS AT M3) | base/iso7380_screw-m2 | steel 10.9 / A2, purchased |
+| LIB-0025 | washer-m2 | — | WASHER, PLAIN, M2, ISO 7089 | base/iso7089_washer-m2 | steel / A2, purchased |
+| LIB-0026 | bushing-gfm-0608-04 | — | BUSHING, FLANGED, IGLIDUR G, ID6 OD8 FL12 L4, IGUS GFM-0608-04 | base/igus_gfm-0608-04 | iglidur G, purchased |
+| LIB-0027 | shaft-d6x22 | — | SHAFT, D6 X 22, STEEL, H6 / M6 | base/shaft_d6 | steel (silver steel / ground rod), cut, purchased |
+| LIB-0028 | screw-pt-k25x8 | — | SCREW, THERMOPLASTICS, 2.5 X 8, PAN WASHER HEAD, WN 1411 | base/ejot_pt-screw-k25 | steel, zinc plated, purchased |
+| LIB-0029 | screw-pt-k25x6 | — | SCREW, THERMOPLASTICS, 2.5 X 6, PAN WASHER HEAD, WN 1411 | base/ejot_pt-screw-k25 | steel, zinc plated, purchased |
+| LIB-0030 | washer-large-m2-5 | — | WASHER, LARGE, M2.5, OD 8, DIN 9021 | base/din9021_washer-m2-5 | steel / A2, purchased |
 
 Next free: GRIP-0225, GRIP-9029, SO101-0005, JTNK-0002, JTNK-9002, LIB-0011, STOR-0006, STOR-9003.

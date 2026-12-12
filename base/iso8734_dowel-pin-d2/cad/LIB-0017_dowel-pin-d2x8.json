@@ -1,0 +1,11 @@
+[
+ {"command":"document.metadata.set","params":{"values":{"part_number":"LIB-0017","description":"PIN, DOWEL, D2 X 8, HARDENED, M6, ISO 8734","revision":"-","project":"base"}}},
+ {"command":"parameters.add","params":{"name":"d_nominal","expression":"2.0 mm","comment":"nominal diameter"}},
+ {"command":"parameters.add","params":{"name":"length","expression":"8.0 mm","comment":"nominal length"}},
+ {"command":"parameters.add","params":{"name":"chamfer","expression":"0.35 mm","comment":"45 deg end chamfer (simplified end shape)"}},
+ {"command":"solid.cylinder","params":{"diameter":"2.0 mm","height":"7.3 mm","operation":"new","name":"Body","base":[0.0,0.0,-3.65],"axis":[0,0,1],"body_name":"LIB-0017_dowel-pin-d2x8"}},
+ {"command":"solid.cone","params":{"diameter":"2.0 mm","top_diameter":"1.3 mm","height":"0.35 mm","base":[0,0,-3.65],"axis":[0,0,-1],"operation":"join","targets":["LIB-0017_dowel-pin-d2x8"],"name":"ChamferLo"}},
+ {"command":"solid.cone","params":{"diameter":"2.0 mm","top_diameter":"1.3 mm","height":"0.35 mm","base":[0,0,3.65],"axis":[0,0,1],"operation":"join","targets":["LIB-0017_dowel-pin-d2x8"],"name":"ChamferHi"}},
+ {"command":"file.export_step","params":{"path":"base/iso8734_dowel-pin-d2/LIB-0017_dowel-pin-d2x8.step","bodies":["LIB-0017_dowel-pin-d2x8"]}},
+ {"command":"file.export_stl","params":{"path":"base/iso8734_dowel-pin-d2/LIB-0017_dowel-pin-d2x8.stl","bodies":["LIB-0017_dowel-pin-d2x8"],"quality":"fine"}}
+]

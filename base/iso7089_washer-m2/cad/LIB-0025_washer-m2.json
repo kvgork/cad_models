@@ -1,0 +1,10 @@
+[
+ {"command":"document.metadata.set","params":{"values":{"part_number":"LIB-0025","description":"WASHER, PLAIN, M2, ISO 7089","revision":"-","project":"base"}}},
+ {"command":"parameters.add","params":{"name":"d1","expression":"2.2 mm","comment":"inner diameter"}},
+ {"command":"parameters.add","params":{"name":"d2","expression":"5.0 mm","comment":"outer diameter"}},
+ {"command":"parameters.add","params":{"name":"thickness","expression":"0.3 mm","comment":"thickness"}},
+ {"command":"solid.cylinder","params":{"diameter":"5.0 mm","height":"0.3 mm","operation":"new","name":"Disc","base":[0.0,0.0,0],"axis":[0,0,1],"body_name":"LIB-0025_washer-m2"}},
+ {"command":"solid.cylinder","params":{"diameter":"2.2 mm","height":"1.3 mm","operation":"cut","name":"Bore","base":[0.0,0.0,-0.5],"axis":[0,0,1],"targets":["LIB-0025_washer-m2"]}},
+ {"command":"file.export_step","params":{"path":"base/iso7089_washer-m2/LIB-0025_washer-m2.step","bodies":["LIB-0025_washer-m2"]}},
+ {"command":"file.export_stl","params":{"path":"base/iso7089_washer-m2/LIB-0025_washer-m2.stl","bodies":["LIB-0025_washer-m2"],"quality":"fine"}}
+]

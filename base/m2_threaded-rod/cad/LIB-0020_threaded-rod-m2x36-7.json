@@ -1,0 +1,8 @@
+[
+ {"command":"document.metadata.set","params":{"values":{"part_number":"LIB-0020","description":"ROD, THREADED, M2 X 36.7, CUT FROM 300 STOCK","revision":"-","project":"base"}}},
+ {"command":"parameters.add","params":{"name":"d_nominal","expression":"2.0 mm","comment":"nominal diameter"}},
+ {"command":"parameters.add","params":{"name":"length","expression":"36.7 mm","comment":"nominal length"}},
+ {"command":"solid.cylinder","params":{"diameter":"2.0 mm","height":"36.7 mm","operation":"new","name":"Body","base":[0.0,0.0,-18.35],"axis":[0,0,1],"body_name":"LIB-0020_threaded-rod-m2x36-7"}},
+ {"command":"file.export_step","params":{"path":"base/m2_threaded-rod/LIB-0020_threaded-rod-m2x36-7.step","bodies":["LIB-0020_threaded-rod-m2x36-7"]}},
+ {"command":"file.export_stl","params":{"path":"base/m2_threaded-rod/LIB-0020_threaded-rod-m2x36-7.stl","bodies":["LIB-0020_threaded-rod-m2x36-7"],"quality":"fine"}}
+]

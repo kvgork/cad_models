@@ -1,0 +1,11 @@
+[
+ {"command":"document.metadata.set","params":{"values":{"part_number":"LIB-0011","description":"PIN, DOWEL, D3 X 4, HARDENED, M6","revision":"-","project":"base"}}},
+ {"command":"parameters.add","params":{"name":"d_nominal","expression":"3.0 mm","comment":"nominal diameter"}},
+ {"command":"parameters.add","params":{"name":"length","expression":"4.0 mm","comment":"nominal length"}},
+ {"command":"parameters.add","params":{"name":"chamfer","expression":"0.4 mm","comment":"45 deg end chamfer (simplified end shape)"}},
+ {"command":"solid.cylinder","params":{"diameter":"3.0 mm","height":"3.2 mm","operation":"new","name":"Body","base":[0.0,0.0,-1.6],"axis":[0,0,1],"body_name":"LIB-0011_dowel-pin-d3x4"}},
+ {"command":"solid.cone","params":{"diameter":"3.0 mm","top_diameter":"2.2 mm","height":"0.4 mm","base":[0,0,-1.6],"axis":[0,0,-1],"operation":"join","targets":["LIB-0011_dowel-pin-d3x4"],"name":"ChamferLo"}},
+ {"command":"solid.cone","params":{"diameter":"3.0 mm","top_diameter":"2.2 mm","height":"0.4 mm","base":[0,0,1.6],"axis":[0,0,1],"operation":"join","targets":["LIB-0011_dowel-pin-d3x4"],"name":"ChamferHi"}},
+ {"command":"file.export_step","params":{"path":"base/iso8734_dowel-pin-d3/LIB-0011_dowel-pin-d3x4.step","bodies":["LIB-0011_dowel-pin-d3x4"]}},
+ {"command":"file.export_stl","params":{"path":"base/iso8734_dowel-pin-d3/LIB-0011_dowel-pin-d3x4.stl","bodies":["LIB-0011_dowel-pin-d3x4"],"quality":"fine"}}
+]

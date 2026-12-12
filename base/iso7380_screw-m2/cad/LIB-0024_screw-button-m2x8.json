@@ -1,0 +1,15 @@
+[
+ {"command":"document.metadata.set","params":{"values":{"part_number":"LIB-0024","description":"SCREW, BUTTON HEAD, HEX SOCKET, M2 X 8, ISO 7380","revision":"-","project":"base"}}},
+ {"command":"parameters.add","params":{"name":"d_nominal","expression":"2.0 mm","comment":"nominal (major) diameter: thread not modelled"}},
+ {"command":"parameters.add","params":{"name":"length","expression":"8.0 mm","comment":"length under the head"}},
+ {"command":"parameters.add","params":{"name":"dk","expression":"3.5 mm","comment":"head diameter"}},
+ {"command":"parameters.add","params":{"name":"head_height","expression":"1.1 mm","comment":"head height"}},
+ {"command":"solid.cylinder","params":{"diameter":"3.5 mm","height":"1.1 mm","operation":"new","name":"Head","base":[0.0,0.0,0],"axis":[0,0,1],"body_name":"LIB-0024_screw-button-m2x8"}},
+ {"command":"solid.cylinder","params":{"diameter":"2.0 mm","height":"8.01 mm","operation":"join","name":"Shank","base":[0.0,0.0,-8.0],"axis":[0,0,1],"targets":["LIB-0024_screw-button-m2x8"]}},
+ {"command":"sketch.create","params":{"plane":"XY","offset":"0.44 mm","name":"Socket_sk"}},
+ {"command":"sketch.line","params":{"points":[[0.7506,0.0],[0.3753,0.65],[-0.3753,0.65],[-0.7506,0.0],[-0.3753,-0.65],[0.3753,-0.65]],"closed":true}},
+ {"command":"sketch.finish","params":{}},
+ {"command":"solid.extrude","params":{"distance":"1.16 mm","operation":"cut","targets":["LIB-0024_screw-button-m2x8"],"name":"Socket"}},
+ {"command":"file.export_step","params":{"path":"base/iso7380_screw-m2/LIB-0024_screw-button-m2x8.step","bodies":["LIB-0024_screw-button-m2x8"]}},
+ {"command":"file.export_stl","params":{"path":"base/iso7380_screw-m2/LIB-0024_screw-button-m2x8.stl","bodies":["LIB-0024_screw-button-m2x8"],"quality":"fine"}}
+]

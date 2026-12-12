@@ -1,0 +1,10 @@
+[
+ {"command":"document.metadata.set","params":{"values":{"part_number":"LIB-0030","description":"WASHER, LARGE, M2.5, OD 8, DIN 9021","revision":"-","project":"base"}}},
+ {"command":"parameters.add","params":{"name":"d1","expression":"2.7 mm","comment":"inner diameter"}},
+ {"command":"parameters.add","params":{"name":"d2","expression":"8.0 mm","comment":"outer diameter"}},
+ {"command":"parameters.add","params":{"name":"thickness","expression":"0.8 mm","comment":"thickness"}},
+ {"command":"solid.cylinder","params":{"diameter":"8.0 mm","height":"0.8 mm","operation":"new","name":"Disc","base":[0.0,0.0,0],"axis":[0,0,1],"body_name":"LIB-0030_washer-large-m2-5"}},
+ {"command":"solid.cylinder","params":{"diameter":"2.7 mm","height":"1.8 mm","operation":"cut","name":"Bore","base":[0.0,0.0,-0.5],"axis":[0,0,1],"targets":["LIB-0030_washer-large-m2-5"]}},
+ {"command":"file.export_step","params":{"path":"base/din9021_washer-m2-5/LIB-0030_washer-large-m2-5.step","bodies":["LIB-0030_washer-large-m2-5"]}},
+ {"command":"file.export_stl","params":{"path":"base/din9021_washer-m2-5/LIB-0030_washer-large-m2-5.stl","bodies":["LIB-0030_washer-large-m2-5"],"quality":"fine"}}
+]
