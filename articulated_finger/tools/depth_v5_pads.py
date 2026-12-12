@@ -3,7 +3,7 @@ toward the tip centre) inside the insert band while every v5 feature keeps its w
 
     python3 articulated_finger/tools/depth_v5_pads.py        prints the table, writes concepts/v5_pads/docs/DEPTH_recess.png
 
-Method (on the v5b export STLs GRIP-0200 X2 / 0201 X1 / 0202 X1, design frame, no slot cut):
+Method (on the v5b export STLs GRIP-0200 X3 / 0201 X1 / 0202 X1, design frame, no slot cut):
   straight phalanges: rays along +X from x -20 on a grid y -8.8 .. 8.8 (offset 0.137 off the y 0 mirror plane) x z over
   the insert band; the first material interval starts at the palm face; its end is the first void (pin hole, link slot,
   crank room, sweep channel) or the dorsal face. distal: the same along +X on its straight palm part, and rays toward
@@ -11,6 +11,9 @@ Method (on the v5b export STLs GRIP-0200 X2 / 0201 X1 / 0202 X1, design frame, n
   recess s(y, z) = (first void - palm face) - WALL - (slot depth if the point is inside the slot's band, else 0);
   the phalanx's possible recess = min over the band. The insert's front face stays where it is (the fist model is
   unchanged), so the insert gains exactly s in depth.
+Rays along X miss diagonal walls: the proximal crank room's TOP face (z 74.84, x > -6.22) sits 0.16 under a face
+recessed from z 75, so the thin-finger recess starts at z 76.2 (1.35 over it; padsv5.RECESSES, checked by
+verify_v5_pads' recess check with ray fans). study() prints room_top for that reason.
 Not modelled: strength / stiffness of the thinner phalanx, the knuckle rounds (outside the band, unchanged), printing.
 """
 import os
@@ -27,7 +30,7 @@ import plates  # noqa: E402
 from verify_v5_pads import ray_hits  # noqa: E402
 
 EXP = 'articulated_finger/v5b_differential-manual/exports'
-STL = {'proximal': 'GRIP-0200_phalanx-proximal-diff_X2.stl', 'middle': 'GRIP-0201_phalanx-middle-ears_X1.stl',
+STL = {'proximal': 'GRIP-0200_phalanx-proximal-diff_X3.stl', 'middle': 'GRIP-0201_phalanx-middle-ears_X1.stl',
        'distal': 'GRIP-0202_phalanx-distal-curl90_X1.stl'}
 WALL = 1.35
 BAND = {'proximal': (71.0, 92.0), 'middle': (114.5, 123.5)}      # the envelopes of both sets (thin, deep6)
@@ -41,15 +44,24 @@ def first_interval(T, o, d):
 
 
 def slot_band(ph):
-    """(lo, hi) of the slot along the palm surface: z (straight) or phi (distal), bottom width + 0.2."""
-    s, dd = pd.SLOT[ph], pd.slot_dims(ph)
-    if ph == 'distal':
-        half = np.degrees((dd['bottom'] / 2 + 0.2) / pd.R)
-        return s['phi'] - half, s['phi'] + half
-    return s['c'][1] - dd['bottom'] / 2 - 0.2, s['c'][1] + dd['bottom'] / 2 + 0.2
+    """[(lo, hi)] of every slot along the palm surface: z (straight) or phi (distal), bottom width + 0.2 (v5b slot set)."""
+    out = []
+    for k in pd.slots(ph):
+        s, dd = pd.SLOT[ph][k], pd.slot_dims(ph, k)
+        if ph == 'distal':
+            half = np.degrees((dd['bottom'] / 2 + 0.2) / pd.R)
+            out.append((s['phi'] - half, s['phi'] + half))
+        else:
+            out.append((s['z'] - dd['bottom'] / 2 - 0.2, s['z'] + dd['bottom'] / 2 + 0.2))
+    return out
+
+
+def in_band(sb, v):
+    return any(lo <= v <= hi for lo, hi in sb)
 
 
 def study():
+    pd.use('thin')                                     # the v5b slot set
     out = {}
     ys = np.linspace(-8.8, 8.8, 23) + 0.137
     for ph in pd.PH:
@@ -61,7 +73,7 @@ def study():
                 for y in ys:
                     iv = first_interval(T, (-20.0, y, z), (1, 0, 0))
                     if iv:
-                        rows.append((z, y, iv[0] - 20, iv[1] - 20, sb[0] <= z <= sb[1]))
+                        rows.append((z, y, iv[0] - 20, iv[1] - 20, in_band(sb, z)))
         else:
             for z in np.arange(pd.ZJ[2] + pd.CRE, pd.TIP_C[1], 0.25):        # straight palm part below the round
                 for y in ys:
@@ -74,13 +86,18 @@ def study():
                     o = np.array(pd.TIP_C) + 20 * u
                     iv = first_interval(T, (o[0], y, o[1]), (-u[0], 0, -u[1]))
                     if iv:                             # depth from the surface inward
-                        rows.append((('a', a), y, 0.0, iv[1] - iv[0], sb[0] <= a <= sb[1]))
+                        rows.append((('a', a), y, 0.0, iv[1] - iv[0], in_band(sb, a)))
         wall = np.array([r[3] - r[2] for r in rows])
         slot = np.array([r[4] for r in rows])
-        s = wall - WALL - np.where(slot, pd.SLOT[ph]['depth'], 0.0)
+        s = wall - WALL - np.where(slot, max(q['depth'] for q in pd.SLOT[ph]), 0.0)
         k = int(np.argmin(s))
         ks = int(np.argmin(np.where(slot, s, 99)))
-        out[ph] = dict(n=len(rows), s=float(s[k]), at=rows[k][:2], wall=float(wall[k]), in_slot=bool(slot[k]),
+        if ph == 'proximal':                           # the crank room top under the band (rays along +Z from inside the room)
+            t = ray_hits(T, (-6.1, 0.137, 60.0), (0, 0, 1))
+            room_top = float(t[0] + 60.0) if len(t) else None
+        else:
+            room_top = None
+        out[ph] = dict(n=len(rows), room_top=room_top, s=float(s[k]), at=rows[k][:2], wall=float(wall[k]), in_slot=bool(slot[k]),
                        s_slot=float(s[ks]) if slot.any() else None, at_slot=rows[ks][:2] if slot.any() else None,
                        wall_min=float(wall.min()), rows=rows, svals=s)
     return out

@@ -1,5 +1,12 @@
 """Check the v5b + slide-in TPU insert concept in SolidCraft.   python3 articulated_finger/tools/verify_v5_pads.py [design ...]
-(designs: gen_v5_pads.DESIGNS; each writes <scratch>/<design>.verify.log; `--merge` collects them into cad/pads.verify.log)
+(designs: gen_v5_pads.DESIGNS; each writes <scratch>/<design>.verify.log; `--merge` collects them per concept folder into
+concepts/v5_pads/cad/pads.verify.log and concepts/v5_pads_thin/cad/pads_thin.verify.log)
+
+Two-slot interface (user 2026-12-10): every slot, dimple, tongue and bump of padsv5.SLOT is checked (volume drop = all
+slots + one dimple per (slot, piece); walls behind every floor / both undercut corners / every dimple by ray fans on the
+STL; the walls between the own cuts in 2D (padsv5.cut_walls, >= 1.2, user rule); seat gap per slot; insertion path of the
+envelope + all tongues; bump retention <= n_bumps x bump volume). Recessed (thin-finger) sets get one more check: the
+recess removes only its band (volume drop, bbox) and keeps >= 1.35 to the first void (ray fans over the recess floor).
 
 Every design is checked the same way. Two-part inserts (pieces 'split') are checked per half (own dimple, own path out:
 half a along +Y, half b along -Y). Reduced-curl sets (padsv5 envelope set with a `cap`) are checked up to the cap: the
@@ -45,6 +52,11 @@ import plates  # noqa: E402
 ROOT = f.ROOT
 CAP = ['systemd-run', '--user', '--scope', '-q', '-p', 'MemoryMax=8G', '-p', 'MemoryHigh=6G', '-p', 'MemorySwapMax=0', '--']
 V5B_SC = 'articulated_finger/v5b_differential-manual/cad/GRIP-9028_assy-finger-differential-manual.sc'
+V5B_ORIENT = 'articulated_finger/v5b_differential-manual/print_orient.json'   # bed-facing direction per v5b PN
+# Print direction overrides per envelope set (assumption, 2026-12-10): the thin-finger proximal cannot print palm down
+# like GRIP-0200: its recessed face sits 2 mm above the bed and the ridge between the two slot mouths (z 80.1 .. 83.4)
+# starts as an island (islands.py: z 2.0, 3 x 18 mm); on its back (+X) it has 0 islands.
+ORIENT_OVERRIDE = {'thinfinger': {'proximal': [1, 0, 0]}}
 V5B_NAMES = {'proximal': 'GRIP-0200_phalanx-proximal-diff_P', 'middle': 'GRIP-0201_phalanx-middle-ears_M',
              'distal': 'GRIP-0202_phalanx-distal-curl90_D'}
 M = v5.M
@@ -147,27 +159,85 @@ def stl_volume(T):
     return abs(float(np.einsum('ij,ij->i', T[:, 0], np.cross(T[:, 1], T[:, 2])).sum()) / 6)
 
 
-def material_area(ph, poly, h=0.01):
-    """Area of poly (x, z) inside the phalanx's palm-side material (rect |x| <= 8 / tip round): grid integration."""
+def material_area(ph, poly, h=0.01, recess=True):
+    """Area of poly (x, z) inside the phalanx's palm-side material (rect |x| <= 8 / tip round, the recess open unless
+    recess=False): grid integration."""
     P = np.asarray(poly)
     lo, hi = P.min(0), P.max(0)
     g = np.mgrid[lo[0]:hi[0]:h, lo[1]:hi[1]:h].reshape(2, -1).T + h / 2
     g = g[pd.inpoly(g, poly)]
     i = pd.PH.index(ph)
-    inside = pd.core(i, g, 0.0)
+    inside = pd.core(i, g, 0.0, recess)
     return float(inside.sum()) * h * h
+
+
+def wall_behind_end(T, o, d):
+    """(thickness, exit point) as wall_behind."""
+    t = ray_hits(T, o, d)
+    for a, b in zip(t[0::2], t[1::2]):
+        if b > 0.05:
+            return float(b - max(a, 0.0)), np.asarray(o) + b * np.asarray(d)
+    return 0.0, np.asarray(o)
+
+
+def own_cut_test(ph, pieces):
+    """f(point3) -> True if the point lies on / in one of the phalanx's own cuts (slots, dimples, recess): a ray that exits
+    there measures a wall between two own cuts, which padsv5.cut_walls checks (>= 1.2, user floor), not a void wall."""
+    polys = [pd.slot_poly(ph, k) for k in pd.slots(ph)]
+    rp = pd.recess_poly(ph)
+    if rp is not None:
+        polys.append(rp)
+    dims = [(pd.dimple_poly(ph, k), pc['bump']) for k in pd.slots(ph) for pc in pieces]
+
+    def f_(q):
+        P = np.array([[q[0], q[2]]])
+        for pl in polys:
+            if pd.inpoly(P, pl)[0] or pd.dseg(P, pl)[0] < 0.05:
+                return True
+        for pl, yb in dims:
+            if abs(q[1] - yb) < pd.DIMPLE['d'] / 2 + 0.05 and (pd.inpoly(P, pl)[0] or pd.dseg(P, pl)[0] < 0.05):
+                return True
+        return False
+    return f_
+
+
+def wall_fan(T, o, dirs, skip=None):
+    """Thinnest wall from o over a fan of directions (diagonal walls, e.g. to a void's top face, are missed by one
+    ray along the normal); rays whose exit point skip() accepts (an own cut) are left out."""
+    best = 99.0
+    for d in dirs:
+        w, q = wall_behind_end(T, o, d)
+        if skip is not None and skip(q):
+            continue
+        best = min(best, w)
+    return best
+
+
+def fan(n_in, t, half=75.0, k=11):
+    """Unit directions (x, 0, z) within +-half deg of n_in (2D (x, z)), turning toward +-t."""
+    nl, tl = math.hypot(*n_in), math.hypot(*t)
+    n_in, t = (n_in[0] / nl, n_in[1] / nl), (t[0] / tl, t[1] / tl)
+    out = []
+    for a in np.linspace(-half, half, k):
+        c_, s_ = math.cos(math.radians(a)), math.sin(math.radians(a))
+        v = (n_in[0] * c_ + t[0] * s_, n_in[1] * c_ + t[1] * s_)
+        vl = math.hypot(*v)                            # unit length: the ray parameter is the distance
+        out.append((v[0] / vl, 0.0, v[1] / vl))
+    return out
 
 
 def insert_volume(ph, res, yr, h=0.01):
     """Grid-integrated check of padsv5.insert_volume (section + tongue - cells) x width + bump + features."""
-    polys = [res['outline'], pd.tongue_poly(ph)]
+    polys = [res['outline']] + [pd.tongue_poly(ph, k) for k in pd.slots(ph)]
     P = np.vstack([np.asarray(q) for q in polys])
     lo, hi = P.min(0), P.max(0)
     g = np.mgrid[lo[0]:hi[0]:h, lo[1]:hi[1]:h].reshape(2, -1).T + h / 2
-    keep = pd.inpoly(g, res['outline']) | pd.inpoly(g, pd.tongue_poly(ph))
+    keep = np.zeros(len(g), bool)
+    for q in polys:
+        keep |= pd.inpoly(g, q)
     for cl in res['cells']:
         keep &= ~pd.inpoly(g, cl)
-    return float(keep.sum()) * h * h * (yr[1] - yr[0]) + pd.bump_cone_v() + res['feat_vol']
+    return float(keep.sum()) * h * h * (yr[1] - yr[0]) + len(pd.SLOT[ph]) * pd.bump_cone_v() + res['feat_vol']
 
 
 def feat_points(ft):
@@ -188,17 +258,18 @@ def feat_points(ft):
     return np.array([(ft['x0'], zz.min()), (ft['x0'], zz.max()), (ft['x1'], zz.min()), (ft['x1'], zz.max())])
 
 
-def seat_gap_2d(ph):
-    """(tongue to slot walls, back face to surface): min distance from the tongue's boundary points inside the slot to
-    the slot's flank / floor edges; the back face offset is SEAT by construction (envelope)."""
-    sl = np.asarray(pd.slot_poly(ph))
-    tg = np.asarray(pd.tongue_poly(ph))
+def seat_gap_2d(ph, k=0):
+    """(tongue to slot walls, back face to surface) for slot k: min distance from the tongue's boundary points inside the
+    slot to the slot's flank / floor edges; back face: the envelope's distance to the phalanx outline (core) is SEAT
+    (no point within SEAT - 0.005, some within SEAT + 0.005; recessed faces and steps included)."""
+    sl = np.asarray(pd.slot_poly(ph, k))
+    tg = np.asarray(pd.tongue_poly(ph, k))
     pts = []
     for i in range(len(tg)):
         a, b = tg[i], tg[(i + 1) % len(tg)]
         pts += [a + (b - a) * k / 40 for k in range(40)]
     pts = np.array(pts)
-    c0, nn, tt = pd.slot_frame(ph)
+    c0, nn, tt = pd.slot_frame(ph, k)
     depth_in = -((pts[:, 0] - c0[0]) * nn[0] + (pts[:, 1] - c0[1]) * nn[1])
     pts = pts[depth_in > 0.01]                        # the part inside the slot (below the mouth)
     segs = [(sl[0], sl[1]), (sl[1], sl[2]), (sl[5], sl[0])]
@@ -207,9 +278,11 @@ def seat_gap_2d(ph):
         ab = b - a
         t = np.clip(((pts - a) @ ab) / (ab @ ab), 0, 1)
         d = np.minimum(d, np.linalg.norm(pts - (a + t[:, None] * ab), axis=1))
-    env = np.asarray(pd.envelope(ph))
-    back = float(np.min(np.hypot(env[:, 0] - pd.TIP_C[0], env[:, 1] - pd.TIP_C[1])) - pd.R) if ph == 'distal' else float(-pd.R - env[:, 0].max())
-    return float(d.min()), back
+    i = pd.PH.index(ph)
+    eb = pd.samples(pd.envelope(ph), 0.02)
+    # tolerance 0.01: the envelope's tip arc is 28 chords (sag 8.1 (1 - cos 2.4 deg) = 0.007, as drawn in CAD too)
+    near = bool(pd.core(i, eb, pd.SEAT + 0.01).any()) and not bool(pd.core(i, eb, pd.SEAT - 0.01).any())
+    return float(d.min()), (pd.SEAT if near else -1.0)
 
 
 def frustum(d0, d1, hh):
@@ -329,21 +402,27 @@ def _main(design, A, info, js, key, pieces, cap, L0):
           not j0.get('conflicts') and not j0.get('floating') and all(n in body for n in ins),
           ({t: types.count(t) for t in sorted(set(types))} | {'bodies': len(names)}, lim_txt))
     # interfaces kept
-    rows, ok_i = [], True
+    rows, ok_i, drops = [], True, {}
     for ph in pd.PH:
         n, n5 = info['phalanges'][ph], V5B_NAMES[ph]
         b, b5 = body[n], body5[n5]
-        slot = material_area(ph, pd.slot_poly(ph)) * f.W
+        rp = pd.recess_poly(ph)
+        rec = material_area(ph, rp, recess=False) * f.W if rp is not None else 0.0
+        slot = [material_area(ph, pd.slot_poly(ph, k)) * f.W for k in pd.slots(ph)]
         dm = pd.DIMPLE
-        dimple = frustum(dm['d'], dm['d'] - 2 * dm['h'], dm['h']) * len(PCS)
-        want = slot + dimple
+        nd = len(PCS) * len(pd.SLOT[ph])
+        dimple = frustum(dm['d'], dm['d'] - 2 * dm['h'], dm['h']) * nd
+        want = rec + sum(slot) + dimple
         got = b5['volume_mm3'] - b['volume_mm3']
         bb = max(abs(a - c_) for k_ in ('min', 'max') for a, c_ in zip(b['bbox'][k_], b5['bbox'][k_]))
         ok = abs(got - want) <= max(0.01 * want, 0.5) and bb < 1e-3
         ok_i &= ok
-        rows.append(f"{ph}: drop {got:.2f} = slot {slot:.2f} + {len(PCS)} dimple(s) {dimple:.2f} ({want:.2f}); bbox diff {bb:.4f}")
-    check('slotted phalanges keep every v5 interface: bbox == v5b body, volume drop == slot (section in the material x 18) + dimple '
-          'cone(s) (+-1 % / 0.5 mm3): the cuts meet no v5 hole, slot, stop or sweep', ok_i, '; '.join(rows))
+        drops[ph] = (got, want, rec, bb)
+        rows.append(f"{ph}: drop {got:.2f} = {'recess %.2f + ' % rec if rp is not None else ''}{len(slot)} slot(s) "
+                    f"{' + '.join('%.2f' % v for v in slot)} + {nd} dimple(s) {dimple:.2f} ({want:.2f}); bbox diff {bb:.4f}")
+    check('slotted phalanges keep every v5 interface: bbox == v5b body, volume drop == ' + ('recess (band in the material x 18) + ' if pd.RECESS else '')
+          + 'every slot (section in the material x 18) + one dimple cone per (slot, piece) (+-1 % / 0.5 mm3): the cuts meet no v5 '
+          'hole, slot, stop or sweep', ok_i, '; '.join(rows))
     rows, ok_v = [], True
     tot = {ph: 0.0 for ph in pd.PH}
     for n in ins:
@@ -365,7 +444,7 @@ def _main(design, A, info, js, key, pieces, cap, L0):
             ribs = [float(pd.dseg(pd.samples(cl[i], 0.02), cl[j]).min()) for i in range(len(cl)) for j in range(i + 1, len(cl))]
             flank = min(float(pd.dseg(pd.samples(q, 0.05), sct['outline']).min()) for q in cl) if cl else 99.0
             inside = all(pd.inpoly(pd.samples(q, 0.1), sct['outline']).all() for q in cl)
-            tg = pd.samples(pd.tongue_poly(ph), 0.05)
+            tg = np.vstack([pd.samples(pd.tongue_poly(ph, k), 0.05) for k in pd.slots(ph)])
             tongue_free = not any(pd.inpoly(tg, q).any() for q in cl)
             ok = (not ribs or min(ribs) >= wl['rib'] - 0.01) and flank >= wl['flank'] - 0.01 and inside and tongue_free
             flag = ' (0 fin-ray ribs: one cell, a bag not a fin-ray)' if sct.get('ribs') == 0 else ''
@@ -385,36 +464,72 @@ def _main(design, A, info, js, key, pieces, cap, L0):
     yb = {n: (body[n]['bbox']['min'][1], body[n]['bbox']['max'][1]) for n in ins + phl}
     check('finger (3 phalanges) + inserts inside the 18 mm width (|y| <= 9.0)', all(-9.0 - 1e-6 <= a and b <= 9.0 + 1e-6 for a, b in yb.values()),
           {k: tuple(round(v, 3) for v in x) for k, x in yb.items()})
-    # walls behind slot floors and dimples (STL)
+    # walls behind slot floors and dimples (STL): ray fans (+-75 deg) so diagonal walls (a void's top face) count too
     T = {n: plates.read_stl(stl[n]).astype(float) for n in names}
     rows, ok_w = [], True
     for ph in pd.PH:
         Tm = T[info['phalanges'][ph]]
-        c0, nn, tt = pd.slot_frame(ph)
-        dd = pd.slot_dims(ph)
-        wmin = (99.0, None)
-        for a in np.linspace(-dd['bottom'] / 2 + 0.1, dd['bottom'] / 2 - 0.1, 9):
-            for y in np.linspace(-8.8, 8.8, 9) + 0.137:     # off the y 0 mirror plane (mesh edges there break ray parity)
-                o = (c0[0] + a * tt[0] - (dd['depth'] + 0.01) * nn[0], y, c0[1] + a * tt[1] - (dd['depth'] + 0.01) * nn[1])
-                w = wall_behind(Tm, o, (-nn[0], 0.0, -nn[1]))
-                if w < wmin[0]:
-                    wmin = (w, (round(o[0], 2), round(y, 2), round(o[2], 2)))
-        lips = []
-        for sg in (1, -1):
-            o = (c0[0] + sg * (dd['bottom'] / 2 + 0.01) * tt[0] - (dd['depth'] - 0.05) * nn[0], 0.137,
-                 c0[1] + sg * (dd['bottom'] / 2 + 0.01) * tt[1] - (dd['depth'] - 0.05) * nn[1])
-            lips.append(wall_behind(Tm, o, (sg * tt[0], 0.0, sg * tt[1])))
-        p_, n_ = pd.bump_axis(ph)
-        wds = []
-        for pc in PCS:
-            o = (p_[0] - (pd.DIMPLE['h'] + 0.01) * n_[0], pc['bump'], p_[1] - (pd.DIMPLE['h'] + 0.01) * n_[1])
-            wds.append(wall_behind(Tm, o, (-n_[0], 0.0, -n_[1])))
-        ok = min(wmin[0], *wds, *lips) >= WALL_MIN
-        ok_w &= ok
-        rows.append(f"{ph}: behind floor min {wmin[0]:.2f} at {wmin[1]}, beside the undercut corners {lips[0]:.2f} / {lips[1]:.2f}, "
-                    f"behind dimple(s) {[round(w, 2) for w in wds]}")
-    check(f'phalanx walls at the slot >= {WALL_MIN} (3 perimeters, cad-print-kit) behind the floor (81 rays), beside both undercut corners and behind the dimple(s)',
-          ok_w, '; '.join(rows))
+        sk = own_cut_test(ph, PCS)
+        parts = []
+        for k in pd.slots(ph):
+            c0, nn, tt = pd.slot_frame(ph, k)
+            dd = pd.slot_dims(ph, k)
+            nin = (-nn[0], -nn[1])
+            wmin = (99.0, None)
+            for a in np.linspace(-dd['bottom'] / 2 + 0.1, dd['bottom'] / 2 - 0.1, 7):
+                for y in np.linspace(-8.8, 8.8, 7) + 0.137:     # off the y 0 mirror plane (mesh edges there break ray parity)
+                    o = (c0[0] + a * tt[0] - (dd['depth'] + 0.01) * nn[0], y, c0[1] + a * tt[1] - (dd['depth'] + 0.01) * nn[1])
+                    w = wall_fan(Tm, o, fan(nin, tt, 60.0, 5), sk)
+                    if w < wmin[0]:
+                        wmin = (w, (round(o[0], 2), round(y, 2), round(o[2], 2)))
+            lips = []
+            for sg in (1, -1):
+                tdir = (sg * tt[0], sg * tt[1])
+                w_ = 99.0
+                for y in (-6.8 + 0.137, 0.137, 6.8 + 0.137, -3.4 + 0.137, 3.4 + 0.137):
+                    o = (c0[0] + sg * (dd['bottom'] / 2 + 0.01) * tt[0] - (dd['depth'] - 0.05) * nn[0], y,
+                         c0[1] + sg * (dd['bottom'] / 2 + 0.01) * tt[1] - (dd['depth'] - 0.05) * nn[1])
+                    w_ = min(w_, wall_fan(Tm, o, fan(((tdir[0] + nin[0]) / math.sqrt(2), (tdir[1] + nin[1]) / math.sqrt(2)),
+                                                      (nin[0] - tdir[0], nin[1] - tdir[1]), 45.0, 7), sk))
+                lips.append(w_)
+            p_, n_ = pd.bump_axis(ph, k)
+            wds = []
+            for pc in PCS:
+                o = (p_[0] - (pd.DIMPLE['h'] + 0.01) * n_[0], pc['bump'], p_[1] - (pd.DIMPLE['h'] + 0.01) * n_[1])
+                wds.append(wall_fan(Tm, o, fan((-n_[0], -n_[1]), (-n_[1], n_[0]), 75.0, 7), sk))
+            ok = min(wmin[0], *wds, *lips) >= WALL_MIN
+            ok_w &= ok
+            parts.append(f"slot {k} behind floor min {wmin[0]:.2f} at {wmin[1]}, beside the undercut corners {lips[0]:.2f} / {lips[1]:.2f}, "
+                         f"behind its dimple(s) {[round(w, 2) for w in wds]}")
+        rows.append(f"{ph}: " + '; '.join(parts))
+    check(f'phalanx walls at every slot >= {WALL_MIN} (3 perimeters, cad-print-kit) to any void of the phalanx (rays that end in an own cut / the recess are left out: next check): ray fans behind each floor '
+          f'(49 points x 5 rays, +-60 deg), from both undercut corners (5 y x 7 rays) and behind each dimple (7 rays, +-75 deg)',
+          ok_w, ' | '.join(rows))
+    rows, ok_c = [], True
+    for ph in pd.PH:
+        cw = pd.cut_walls(ph, 0.02)
+        ok_c &= all(w >= th - 0.02 for _, w, th, _ in cw)
+        rows.append(f"{ph}: " + ', '.join(f"{lab} {w:.2f}" for lab, w, th, _ in cw))
+    check(f'walls between the own cuts (2D, generator polygons inside the material, grid 0.02): slot / slot ridge, slot / dimple, '
+          f'dimple / dimple and cuts on an unrecessed face / recess step faces >= {pd.WALL_USER} - 0.02 (user floor 1.2, 2026-12-10)',
+          ok_c, ' | '.join(rows))
+    # printability (user decision 2026-12-10): every slotted phalanx STL has no floating region (tools/islands.py) in its
+    # v5b print direction (print_orient.json; the concept phalanges are drawn in the v5b part frame)
+    orient = json.load(open(os.path.join(ROOT, V5B_ORIENT)))
+    rows, ok_p = [], True
+    for ph in pd.PH:
+        n, pn = info['phalanges'][ph], V5B_NAMES[ph].split('_')[0]
+        od = ORIENT_OVERRIDE.get(pd.CUR['es'], {}).get(ph, orient[pn])
+        dv = [str(int(v)) for v in od]
+        r_ = subprocess.run([sys.executable, 'tools/islands.py', stl[n], *dv], cwd=ROOT, capture_output=True, text=True)
+        isl = [ln for ln in r_.stdout.splitlines() if ln.startswith('island')]
+        ok = r_.returncode == 0 and not isl
+        ok_p &= ok
+        rows.append(f"{ph} ({pn} bed-facing {od}{' (override, see ORIENT_OVERRIDE)' if od != orient[pn] else ''}): {len(isl)} island(s){': ' + '; '.join(isl) if isl else ''}"
+                    f"{'' if r_.returncode == 0 else ' islands.py exit %d %s' % (r_.returncode, r_.stderr[-200:])}")
+    check('printability: each slotted phalanx STL has 0 floating regions (tools/islands.py, 0.25 grid, 0.2 layers) in its v5b print '
+          'direction (print_orient.json: proximal / middle palm down, distal back down; the distal keeps one slot for this, '
+          'phi >= 90 + flank angle; thin finger: proximal on its back, ORIENT_OVERRIDE)', ok_p, '; '.join(rows))
     # envelope poses
     err, fails, nun, seat, other = 0.0, [], 0, {}, (99.0, None)
     for ps in poses:
@@ -443,9 +558,9 @@ def _main(design, A, info, js, key, pieces, cap, L0):
           f'{nun} unchecked; seat on the own phalanx >= {SEAT_MIN}, every other pair (incl. insert / insert) >= {GAP_MIN}',
           not fails and nun == 0 and len(seat) == len(ins) and min(seat.values()) >= SEAT_MIN and other[0] >= GAP_MIN,
           f"seat (insert / own phalanx, drawn {pd.SEAT} / {pd.FIT}) {({k: round(v, 3) for k, v in seat.items()})}; closest other {other}; fails {fails[:3]}")
-    sg2 = {ph: seat_gap_2d(ph) for ph in pd.PH}
-    check(f'drawn seat gaps (2D, section polygons): tongue to slot >= {pd.FIT} - 0.005 square to every flank / floor, back face to palm '
-          f'surface == {pd.SEAT}', all(v[0] >= pd.FIT - 0.005 and abs(v[1] - pd.SEAT) < 1e-6 for v in sg2.values()),
+    sg2 = {f"{ph} {k}": seat_gap_2d(ph, k) for ph in pd.PH for k in pd.slots(ph)}
+    check(f'drawn seat gaps (2D, section polygons), every slot: tongue to slot >= {pd.FIT} - 0.005 square to every flank / floor, back face '
+          f'to the palm surface (and recess faces) == {pd.SEAT} (+-0.01: tip chords)', all(v[0] >= pd.FIT - 0.005 and abs(v[1] - pd.SEAT) < 1e-6 for v in sg2.values()),
           {ph: (round(a, 4), round(b, 4)) for ph, (a, b) in sg2.items()})
     # stops
     short = lambda q: (tuple(sorted(n_.rsplit('_', 1)[0] for n_ in (q.get('a', '?'), q.get('b', '?')))) if isinstance(q, dict) else q)  # noqa: E731
@@ -490,17 +605,18 @@ def _main(design, A, info, js, key, pieces, cap, L0):
     for n in ins:
         v_ = [sum(q['volume_mm3'] for q in r[idx[('shift', n, sg)]]['interferences']) for sg in (1, -1)]
         un = [len(r[idx[('shift', n, sg)]]['unchecked']) for sg in (1, -1)]
-        ok = all(0 < q <= bump_v for q in v_) and not any(un)
+        nb = len(pd.SLOT[ph_of[n]])
+        ok = all(0 < q <= nb * bump_v for q in v_) and not any(un)
         ok_b &= ok
-        rows.append(f"{n}: +Y {v_[0]:.3f}, -Y {v_[1]:.3f} mm3 (bump {bump_v:.3f}), unchecked {un}")
-    check(f'seated = bump in dimple: seated no overlap with the phalanx (poses above), moved {SHIFT} mm +Y or -Y it overlaps the phalanx by '
-          f'more than 0 and at most the bump\'s volume (only the bump meets the dimple wall; the tongue slides free)', ok_b, '; '.join(rows))
+        rows.append(f"{n}: +Y {v_[0]:.3f}, -Y {v_[1]:.3f} mm3 ({nb} bump(s) x {bump_v:.3f}), unchecked {un}")
+    check(f'seated = bumps in dimples: seated no overlap with the phalanx (poses above), moved {SHIFT} mm +Y or -Y it overlaps the phalanx by '
+          f'more than 0 and at most n_bumps x the bump\'s volume (only the bumps meet the dimple walls; the tongues slide free)', ok_b, '; '.join(rows))
     # insertion path: the whole envelope + tongue (front features are inside the envelope) swept out along the piece's direction
     rows, ok_p = [], True
     for n in ins:
         ph, pc = ph_of[n], pc_of[n]
         y_lo, y_hi = pc['y']
-        polys = [pd.envelope(ph), pd.tongue_poly(ph)]
+        polys = [pd.envelope(ph)] + [pd.tongue_poly(ph, k) for k in pd.slots(ph)]
         Pp = np.vstack([np.asarray(q) for q in polys])
         lo, hi = Pp.min(0), Pp.max(0)
         g = np.mgrid[lo[0]:hi[0]:0.2, lo[1]:hi[1]:0.2].reshape(2, -1).T
@@ -529,9 +645,9 @@ def _main(design, A, info, js, key, pieces, cap, L0):
                     break
         ok_p &= not hits
         rows.append(f"{n} out {'+Y' if pc['out'] > 0 else '-Y'}: {len(g)} section points, {nmesh} bodies in reach: {hits[:3] or 'free'}")
-    bn = {n: pd.bump_numbers(ph_of[n], sect[n]) for n in ins}
-    b0 = next(iter(bn.values()))
-    check('insertion: each insert piece\'s envelope + tongue section (0.05 inside, bump left out) swept from its seat out along its own '
+    bn = {n: [pd.bump_numbers(ph_of[n], sect[n], '90A', k) for k in pd.slots(ph_of[n])] for n in ins}
+    b0 = next(iter(bn.values()))[0]
+    check('insertion: each insert piece\'s envelope + all tongues section (0.05 inside, bump left out) swept from its seat out along its own '
           'direction (one-piece +Y; split: half a +Y, half b -Y) is free in every other body incl. the other half (all parts fitted, straight '
           f"pose: inserts go on last); the bump rides {b0['ride_mm']} mm over the palm surface, deflecting {b0['deflection']} (drawn TPU snap)",
           ok_p, '; '.join(rows))
@@ -540,10 +656,45 @@ def _main(design, A, info, js, key, pieces, cap, L0):
           f"outer round), cylinder D30 = chord 2 sqrt(2 R_eff 1) capped at the face; x the design's touching share "
           f"{sect[ins[0]]['frac']}; wrap / buckling not modelled): ESTIMATE",
           all(v['flat'] > 0 and v['cyl'] > 0 for v in ct.values()), ct)
-    check('snap bump numbers (estimate, NEEDS PRINT TEST): ' + b0['model'].split(' t ')[0] + ' model (padsv5.bump_numbers), in series with '
-          f"the TPU column under the bump, width 2 x bump base, E TPU {pd.E_TPU}, mu {pd.MU_TPU_PETG}, 45 deg bump flank",
-          all(v['push_out_N'] > 0 for v in bn.values()),
-          {n: (v['model'], v['push_out_N'], pd.bump_numbers(ph_of[n], sect[n], '95A')['push_out_N']) for n, v in bn.items()})
+    check('snap bump numbers per bump and per insert piece (estimate, NEEDS PRINT TEST): skin-over-cell / plate model (padsv5.bump_numbers; '
+          'every bump over a cell with its base 0.9 inside, asserted, except the middle: user 2026-12-10, bump on solid TPU, plate model), in '
+          f"series with the TPU column under the bump, width 2 x bump base, E TPU {pd.E_TPU}, mu {pd.MU_TPU_PETG}, 45 deg bump flank; "
+          "total = sum (all bumps leave their dimples together)",
+          all(v['push_out_N'] > 0 for lst in bn.values() for v in lst),
+          {n: ([(v['model'], v['push_out_N']) for v in lst], 'total 90A %.1f / 95A %.1f' % (sum(v['push_out_N'] for v in lst),
+               pd.push_out(ph_of[n], sect[n], '95A')[1])) for n, lst in bn.items()})
+    if pd.RECESS:
+        rows, ok_r = [], True
+        for ph, rc in pd.RECESS.items():
+            got, want, rec, bb = drops[ph]
+            Tm = T[info['phalanges'][ph]]
+            wmin = (99.0, None)
+            if ph != 'distal':
+                pts = [((rc['x'] - 0.01, z), (1.0, 0.0), (0.0, 1.0), 75.0) for z in np.linspace(rc['z'][0] + 0.1, rc['z'][1] - 0.1, 25)]
+                # step face (z0, x -8 .. rc x): fan between -Z and +X only; rays turning toward -X leave through the
+                # outer palm face 0.1 away (outside air, not a void)
+                s2 = math.sqrt(0.5)
+                pts += [((x, rc['z'][0] - 0.01), (s2, -s2), (s2, s2), 45.0) for x in np.linspace(-pd.R + 0.1, rc['x'] - 0.1, 5)]
+            else:
+                pts = []
+                for a in np.linspace(rc['a'][0] + 1.0, rc['a'][1] - 0.5, 30):
+                    u = (math.cos(math.radians(a)), math.sin(math.radians(a)))
+                    q = pd.polar(rc['r'] - 0.01, a)
+                    pts.append((q, (-u[0], -u[1]), (-u[1], u[0]), 75.0))
+                pts += [((-rc['r'] + 0.01, z), (1.0, 0.0), (0.0, 1.0), 75.0) for z in np.linspace(rc['z'][0] + 0.1, rc['z'][1] - 0.05, 5)]
+            sk = own_cut_test(ph, PCS)
+            for q, nin, tt, hf in pts:
+                for y in np.linspace(-8.8, 8.8, 9) + 0.137:
+                    w = wall_fan(Tm, (q[0], y, q[1]), fan(nin, tt, hf, 7), sk)
+                    if w < wmin[0]:
+                        wmin = (w, (round(q[0], 2), round(y, 2), round(q[1], 2)))
+            ok = rec > 0 and abs(got - want) <= max(0.01 * want, 0.5) and bb < 1e-3 and wmin[0] >= WALL_MIN
+            ok_r &= ok
+            rows.append(f"{ph}: recess area in the material x 18 = {rec:.2f} mm3 (in the drop {got:.2f} = {want:.2f}), bbox diff {bb:.4f}, "
+                        f"recess face to the first void >= {wmin[0]:.2f} at {wmin[1]}")
+        check(f'thin finger: the recess removes only its band (volume drop == recess area in the material x 18 + slots + dimples, bbox == v5b: '
+              f'the palm x min stays -8 outside the band) and every recess face keeps >= {WALL_MIN} to the first void (ray fans +-75 deg, the step face '
+              f'between -Z and +X, 9 y each; proximal step at z {pd.RECESS["proximal"]["z"][0]} over the crank room top z 74.84)', ok_r, '; '.join(rows))
     fist = pd.fist_check()
     pr_ = (L['PIP'][0], (cap + 0.5) if cap else L['PIP'][1])
     check(f'2D fist model (padsv5.fist_check, gap {pd.GAP}, PIP {pr_[0]:.2f} .. {pr_[1]:.2f}, DIP coupled): the envelopes clear',
@@ -559,23 +710,28 @@ def _main(design, A, info, js, key, pieces, cap, L0):
 
 
 def merge():
-    """cad/pads.verify.log from the per-design logs in the scratch folder (DESIGNS order); fails on a missing one."""
-    lines, n_ok, n = [], 0, 0
-    for d in gp.DESIGNS:
-        p = os.path.join(ROOT, gp.SCRATCH, f'{d}.verify.log')
-        if not os.path.exists(p):
-            lines.append(f"FAIL  {d}: not verified (no log)\n")
-            n += 1
-            continue
-        body_ = open(p).read().splitlines(True)[:-1]
-        lines += body_
-        n += len(body_)
-        n_ok += sum(x.startswith('PASS') for x in body_)
-    with open(os.path.join(ROOT, gp.CDIR, 'cad', 'pads.verify.log'), 'w') as fh:
-        fh.writelines(lines)
-        fh.write(f"{n_ok}/{n} PASS\n")
-    print(f"{n_ok}/{n} PASS")
-    return n_ok == n
+    """Per concept folder: <folder>/cad/<log> from the per-design logs in the scratch folder (DESIGNS order); a missing
+    one is a FAIL line. v5_pads -> pads.verify.log, v5_pads_thin -> pads_thin.verify.log."""
+    ok_all = True
+    for D, logname in ((gp.CDIR, 'pads.verify.log'), (gp.CDIR_THIN, 'pads_thin.verify.log')):
+        lines, n_ok, n = [], 0, 0
+        for d in gp.designs_in(D):
+            p = os.path.join(ROOT, gp.SCRATCH, f'{d}.verify.log')
+            if not os.path.exists(p):
+                lines.append(f"FAIL  {d}: not verified (no log)\n")
+                n += 1
+                continue
+            body_ = open(p).read().splitlines(True)[:-1]
+            lines += body_
+            n += len(body_)
+            n_ok += sum(x.startswith('PASS') for x in body_)
+        os.makedirs(os.path.join(ROOT, D, 'cad'), exist_ok=True)
+        with open(os.path.join(ROOT, D, 'cad', logname), 'w') as fh:
+            fh.writelines(lines)
+            fh.write(f"{n_ok}/{n} PASS\n")
+        print(f"{D}/cad/{logname}: {n_ok}/{n} PASS")
+        ok_all &= n_ok == n
+    return ok_all
 
 
 if __name__ == '__main__':

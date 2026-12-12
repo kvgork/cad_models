@@ -209,12 +209,12 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | GRIP-0197 | jaw-four-bar-so101 | X1 | JAW, PARALLEL, 7 WIDE, HOLE + SHORT SLOT, RJ45 CLAMP GAP 10, STRANDBEEST V9 | strandbeest_gripper/v9_so101-servo | PETG, FDM |
 | GRIP-0198 | shaft-crank-d4-double-d | X1 | SHAFT, CRANK, D4, DOUBLE-D, SNAP, STRANDBEEST V9 | strandbeest_gripper/v9_so101-servo | PETG, FDM |
 | GRIP-0199 | bracket-so101-wall | X1 | BRACKET, L, FRAME TAB TO THE SO-101 GRIPPER -Y WALL (2 M3), STRANDBEEST V9 | strandbeest_gripper/v9_so101-servo | PETG, FDM |
-| GRIP-0200 | phalanx-proximal-diff | X2 | PHALANX, PROXIMAL 45, DIFFERENTIAL KNUCKLE ROOT (LUGS, CRANK ROOM, STOP HEELS), ARTICULATED FINGER V5 | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0200 | phalanx-proximal-diff | X3 | PHALANX, PROXIMAL 45, DIFFERENTIAL KNUCKLE ROOT (LUGS, CRANK ROOM, STOP HEELS), ARTICULATED FINGER V5, MCP SNAP COUNTERBORES + THRUST RINGS (X3) | articulated_finger/v5a_differential-servo | PETG, FDM |
 | GRIP-0201 | phalanx-middle-ears | X1 | PHALANX, MIDDLE 25, TWIN TONGUES + DORSAL EARS (M1), PIP 0-90, ARTICULATED FINGER V5 | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
 | GRIP-0202 | phalanx-distal-curl90 | X1 | PHALANX, DISTAL 22, AS GRIP-0163 WITH LINK SLOTS FOR PIP 0-90, ARTICULATED FINGER V5 | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
-| GRIP-0203 | fork-sway-knuckle | X1 | FORK, SWAY, MCP CHEEKS + RIBS, D8 JOURNAL WITH 2 FLATS, FLEX STOP LOBES, ARTICULATED FINGER V5 | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0203 | fork-sway-knuckle | X2 | FORK, SWAY, MCP CHEEKS + RIBS, D8 JOURNAL WITH 2 FLATS, FLEX STOP LOBES, ARTICULATED FINGER V5 | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
 | GRIP-0204 | cap-journal-d8 | X1 | CAP, RETAINING, PRESS ON D8 JOURNAL END | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
-| GRIP-0205 | crank-plate-curl-up1 | X1 | PLATE, BELL CRANK, CURL, +Y SIDE (UP1), E ARM 9, COLLAR TOWARD -Y | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0205 | crank-plate-curl-up1 | X2 | PLATE, BELL CRANK, CURL, +Y SIDE (UP1), E ARM 9, COLLAR TOWARD -Y, B COLLAR TO THE DORSAL LINK (X2) | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
 | GRIP-0206 | crank-plate-curl-up2 | X1 | PLATE, BELL CRANK, CURL, -Y SIDE (UP2, MIRROR OF GRIP-0205), COLLAR TOWARD +Y | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
 | GRIP-0207 | link-dorsal-curl | X1 | LINK, DORSAL, BELL CRANK TO MIDDLE EARS, 2.4 THICK | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
 | GRIP-0208 | rod-knuckle-long | X1 | ROD, KNUCKLE, 55 LONG, BALL ENDS (HOURGLASS), LOWER HORN TO -Y LUG | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
@@ -230,10 +230,15 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | GRIP-0218 | horn-knuckle-high | X1 | HORN, SCS0009 SPLINE, R 10.5, UPPER KNUCKLE SERVO, M2 SCREW SEAT | articulated_finger/v5a_differential-servo | PETG, FDM |
 | GRIP-0219 | horn-curl | X1 | HORN, SCS0009 SPLINE, R 6.5, CURL SERVO, M2 SCREW SEAT | articulated_finger/v5a_differential-servo | PETG, FDM |
 | GRIP-0220 | frame-brick-manual | X1 | FRAME, 3 X D12 SHAFT BORES WITH PRINTED BRAKE SHOES, SWAY TOWER + STOP PADS, TESTER DOVETAIL, ARTICULATED FINGER V5B | articulated_finger/v5b_differential-manual | PETG, FDM |
-| GRIP-0221 | crankshaft-knuckle-low | X1 | SHAFT, HAND, D12 DRUM + HORN R 10.5 (LOWER KNUCKLE INPUT), SQUARE 7 END | articulated_finger/v5b_differential-manual | PETG, FDM |
-| GRIP-0222 | crankshaft-knuckle-high | X1 | SHAFT, HAND, D12 DRUM + HORN R 10.5 (UPPER KNUCKLE INPUT), SQUARE 7 END | articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0221 | crankshaft-knuckle-low | X2 | SHAFT, HAND, D12 DRUM + HORN R 10.5 (LOWER KNUCKLE INPUT), SQUARE 7 END; X2: ARM LAYER 1.0 TOWARD THE PALM | articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0222 | crankshaft-knuckle-high | X2 | SHAFT, HAND, D12 DRUM + HORN R 10.5 (UPPER KNUCKLE INPUT), SQUARE 7 END; X2: ARM LAYER 1.0 TOWARD THE PALM | articulated_finger/v5b_differential-manual | PETG, FDM |
 | GRIP-0223 | crankshaft-curl | X1 | SHAFT, HAND, D12 DRUM + HORN R 6.5 (CURL INPUT), SQUARE 7 END, 4.5 LONGER | articulated_finger/v5b_differential-manual | PETG, FDM |
 | GRIP-0224 | lever-hand-square7 | X1 | LEVER, HAND, 30 LONG, SQUARE 7 PRESS HOLE, THUMB PAD | articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0225 | pin-2f-crank-axle | X1 | PIN, PRINTED, D3.1 X 12.2, 2 FLATS, THROUGH BOTH PROXIMAL ARMS AND CRANK PLATES (Q), REPLACES 2 X GRIP-0211 | articulated_finger/v5a_differential-servo, articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0226 | pin-snap-mcp | X1 | PIN, SNAP, PRINTED, D3.1, HEAD D5 X 0.8, BARB IN PROXIMAL ARM COUNTERBORE, TURNS IN FORK CHEEK (MCP), REPLACES GRIP-0214 | articulated_finger/v5a_differential-servo | PETG, FDM |
+| GRIP-0236 | lever-hand-curl-hub | X1 | LEVER, HAND, CURL, SQUARE 7 PRESS HOLE, D14.2 HUB SLEEVE OVER THE DRUM TO 0.5 FROM THE FRAME (CURL SHAFT RETENTION), THUMB PAD, REPLACES ONE GRIP-0224 | articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0237 | pin-2f-mcp-glue | X1 | PIN, PRINTED, D3.1 X 4.15, HEAD D5 X 0.8, 2 FLATS, ELEPHANT-FOOT CHAMFERS, GLUED (CA) IN PROXIMAL ARM, TURNS IN FORK CHEEK D3.3 (MCP), REPLACES GRIP-0226 | articulated_finger/v5b_differential-manual | PETG, FDM |
+| GRIP-0238 | phalanx-proximal-diff-glue | X1 | PHALANX, PROXIMAL 45, DIFFERENTIAL KNUCKLE ROOT, AS GRIP-0200 X3 WITHOUT MCP SNAP COUNTERBORES (GLUED MCP PINS GRIP-0237), ARTICULATED FINGER V5B | articulated_finger/v5b_differential-manual | PETG, FDM |
 | GRIP-9001 | assy-tester-fit-check | X1 | ASSY, GRIPPER TESTER, FIT CHECK | gripper_tester | — |
 | GRIP-9002 | assy-single-finger | X1 | ASSY, FINGER, STRANDBEEST (v1: single finger + anvil) | strandbeest_gripper/v1_single-finger | — |
 | GRIP-9003 | assy-dual-finger | X1 | ASSY, GRIPPER, DUAL FINGER, STRANDBEEST V2 (feeder) | strandbeest_gripper/v2_dual-finger | — |

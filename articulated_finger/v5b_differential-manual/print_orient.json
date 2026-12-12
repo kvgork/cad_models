@@ -1,10 +1,5 @@
 {
- "_note": "model direction that faces the bed (tools/plates.py, tools/sortsheet.py). Frame on its back (+X: pockets / bores vertical, dovetail a vertical prism). Fork on its +Z face (cheeks, ribs, bridge, journal flat on one plane; stop lobes up). Proximal and middle on their palm (-X). Distal on its back (+X). Links and curl rod flat (Y down). Crank plates on their outer face (collar up). Knuckle rods on their front face (-X). Cap flat. Pins on a flat. Hand shafts standing on the arm's front face (-X: drum and square up). Levers flat.",
- "GRIP-0200": [
-  -1,
-  0,
-  0
- ],
+ "_note": "model direction that faces the bed (tools/plates.py, tools/sortsheet.py). Frame on its back (+X: pockets / bores vertical, dovetail a vertical prism). Fork on its +Z face (cheeks, ribs, bridge, journal flat on one plane; stop lobes up; X2: 0.3 elephant-foot chamfers on the journal's and the cheeks' bed edges). Proximal (GRIP-0238) and middle on their palm (-X). Distal on its back (+X). Links and curl rod flat (Y down). Crank plates on their outer face (collar up). Knuckle rods on their front face (-X). Cap flat. Pins on a flat. Hand shafts standing on the arm's front face (-X: drum and square up). Levers flat on their back face (+X); the curl lever GRIP-0236's hub sleeve stands up (it is pushed along X onto the frame back: compression across layers). MCP pins GRIP-0237 on a flat (load: shear and bending across the pin, in the layer plane; never on the head, user 2026-12-11). Horn pins GRIP-0215 on a flat too (were standing on the head, cad-checker 2026-12-11).",
  "GRIP-0201": [
   -1,
   0,
@@ -84,5 +79,25 @@
   1,
   0,
   0
+ ],
+ "GRIP-0238": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0236": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0237": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0215": [
+  0,
+  0,
+  1
  ]
 }

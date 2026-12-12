@@ -33,7 +33,7 @@ User 2026-12-06: "Turn the concept in v5a and then make a v5b that is manually c
 | Version | Picture | Assembly | Drive | Holds a pose by | Plate | Checks |
 |---|---|---|---|---|---|---|
 | [v5a_differential-servo](v5a_differential-servo/README.md) | <img src="v5a_differential-servo/docs/build/step12_done.png" width="200" alt="v5a"> | GRIP-9027 | 3 × SCS0009 on edge in one 27 mm frame; two knuckle rods (same way = flex, opposite = sway) and a curl rod to a bell crank (arm 9: 2.8 N at the tip, C3 had 1.6) | the servos | 34 prints, ~40 g, ~106 min | 18/18 |
-| [v5b_differential-manual](v5b_differential-manual/README.md) | <img src="v5b_differential-manual/docs/anim/v5b_all.gif" width="200" alt="v5b"> | GRIP-9028 | 3 printed hand shafts with the same horn arms where the servo outputs are, a lever on each behind the frame (both side levers the same way = flex, opposite = sway, top lever = close); no screws, no bought parts | a printed friction brake on each shaft (leaf + shoe in the frame, ~71 N·mm, ~1 N at the tip, estimate) | 37 prints, ~59 g, ~140 min | 17/17 |
+| [v5b_differential-manual](v5b_differential-manual/README.md) | <img src="v5b_differential-manual/docs/anim/v5b_all.gif" width="200" alt="v5b"> | GRIP-9028 | 3 printed hand shafts with the same horn arms where the servo outputs are, a lever on each behind the frame (both side levers the same way = flex, opposite = sway, top lever = close); no screws, no bought parts | a printed friction brake on each shaft (leaf + shoe in the frame, ~71 N·mm, ~1 N at the tip, estimate) | 36 prints, ~60 g, ~143 min (X2 2026-12-11: curl lever with hub sleeve GRIP-0236, knuckle arms 1 mm toward the palm, glued MCP pins GRIP-0237 in proximal GRIP-0238, fork X2 with elephant-foot chamfers) | 19/19 + collision scan with play |
 
 ### Concepts
 
@@ -82,9 +82,22 @@ User 2026-12-08: "I want an concept based on v5b that has finray inserts for eac
 
 | Set | Picture | Depth P / M / D (mm) | Notes | Checks |
 |---|---|---|---|---|
-| **P1 fin-ray** (reference) | <img src="concepts/v5_pads/docs/P1_finray_straight.png" width="160" alt="P1"> | 4.5 / 5 / 4 (full curl) | fist sets the depth; middle insert has 0 ribs | 17/17 |
-| **P2a–e: lattice A (slicer gyroid), lattice B (2.5D sheet core), chevron, pillars, domes** | <img src="concepts/v5_pads/docs/P2b_lattice-sheet_straight.png" width="160" alt="P2b"> | 4.5 / 5 / 4 | same slots; RESEARCH.md numbers adapted to 4–5 mm | 5 × 17 |
-| **P3: 6 mm fin-ray + lattice B, PIP capped at 85°** | <img src="concepts/v5_pads/docs/P3_finray-deep6_curled.png" width="160" alt="P3"> | 6 / 6 / 6 | thinner phalanges instead: 6.5 / 5 / 6 at full curl (DEPTH.md) | 2 × 17 |
-| **P4: two-part fin-ray** (hand at pitch 28) | <img src="concepts/v5_pads/docs/P4_finray-split_straight.png" width="160" alt="P4"> | 4.5 / 5 / 4 | halves slide out to each side; a one-piece bend-out strains ~45 % (no for the distal) | 17 |
+| **P1 fin-ray** (reference) | <img src="concepts/v5_pads/docs/P1_finray_straight.png" width="160" alt="P1"> | 4.5 / 5 / 4 (full curl) | fist sets the depth; middle insert has 0 ribs | 19/19 |
+| **P2a–e: lattice A (slicer gyroid), lattice B (2.5D sheet core), chevron, pillars, domes** | <img src="concepts/v5_pads/docs/P2b_lattice-sheet_straight.png" width="160" alt="P2b"> | 4.5 / 5 / 4 | same slots; RESEARCH.md numbers adapted to 4–5 mm | 5 × 19 |
+| **P3: 6 mm fin-ray + lattice B, PIP capped at 85°** | <img src="concepts/v5_pads/docs/P3_finray-deep6_curled.png" width="160" alt="P3"> | 6 / 6 / 6 | thinner phalanges instead: [v5_pads_thin](concepts/v5_pads_thin/README.md) | 2 × 19 |
+| **P4: two-part fin-ray** (hand at pitch 28) | <img src="concepts/v5_pads/docs/P4_finray-split_straight.png" width="160" alt="P4"> | 4.5 / 5 / 4 | halves slide out to each side; a one-piece bend-out strains ~45 % (no for the distal) | 19 |
+| **Thinner finger** ([concepts/v5_pads_thin](concepts/v5_pads_thin/README.md)): F1 fin-ray, F2b lattice sheet, F4 two-part | <img src="concepts/v5_pads_thin/docs/F1_finray_recess-side.png" width="160" alt="F1"> | 6.5 / 5 / 6 (full curl) | same 18 mm width and linkage; proximal and distal palm faces recessed 2 mm (proximal from z 76.2); distal one slot at 118°; thin proximal prints on its back (assumption, not confirmed) | 3 × 20 |
 
-Checks: [`concepts/v5_pads/cad/pads.verify.log`](concepts/v5_pads/cad/pads.verify.log). All fits, snaps and grip numbers: NEEDS PRINT TEST.
+Since 2026-12-10 (user): the proximal has **two dovetail slots**, the middle one (its dimple moved above the slot, z 121.75), the distal **one** (two on the tip round cannot print without support: a dovetail on a round prints island-free on its back only at φ ≥ 90° + flank angle). Walls ≥ 1.35 to voids, ≥ 1.2 between own cuts; every slotted phalanx prints island-free in its v5b orientation.
+
+Checks: [`concepts/v5_pads/cad/pads.verify.log`](concepts/v5_pads/cad/pads.verify.log) (171/171), [`concepts/v5_pads_thin/cad/pads_thin.verify.log`](concepts/v5_pads_thin/cad/pads_thin.verify.log) (60/60). All fits, snaps and grip numbers: NEEDS PRINT TEST.
+
+#### v5m: v5b with metal hardware, concept stage
+
+User 2026-12-08: "Research a new concept to make the fingers from better materials, check the BOM from the amazinghand for ideas", then "ok go for m3, then make the design in cad. Make sure to add the materials also as separate parts so they can be reused, like the pins and the ball-joint rods". The v5b finger with bought hardware: hardened Ø3 / Ø2 dowels instead of printed pins, M2 ball joints on cut M2 threaded rod (length set by the threads, zeroing procedure in the README), a Ø6 steel shaft in two igus GFM-0608-04 bushings for the sway, a clamp collar with a PT screw instead of the press-fit journal cap (the levers stay pressed and get a PT screw added), 0.3 × 45° lead-ins on bed-face fit holes; no printed MCP flexion stop (decision open). 44 bought items of 19 kinds, base parts LIB-0011 … 0030 (`base/`, reusable; LIB-0015 built but not used). PA6-CF is a material note only. No PNs for printed parts, no print kit.
+
+| Picture | Details | Checks |
+|---|---|---|
+| <img src="concepts/v5_materials/docs/v5m_straight.png" width="160" alt="v5m"> | [`concepts/v5_materials/README.md`](concepts/v5_materials/README.md), research [`RESEARCH.md`](concepts/v5_materials/RESEARCH.md); `tools/gen_v5m.py` / `tools/verify_v5m.py` | [21/21](concepts/v5_materials/cad/v5m_metal-hardware.verify.log) |
+
+All fits, taps, screw engagements and the ball-joint swing: NEEDS PRINT TEST.
