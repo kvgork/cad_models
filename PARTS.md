@@ -361,6 +361,16 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | STOR-0005 | drawer-grid-5x4-v2 | X1 | DRAWER, GRIDFINITY 5X4, MORE SLIDE CLEARANCE, HOOK HANDLE (FITS STOR-0001 SHELF) | storage_drawers/v2_loose-fit | PETG, FDM |
 | STOR-9001 | assy-drawer-stack | X1 | ASSY, STORAGE, 2 SHELVES + SPACER + DRAWER + TEST BIN | storage_drawers/v1_gridfinity | — |
 | STOR-9002 | assy-drawer-stack-v2 | X1 | ASSY, STORAGE V2, 2 SHELVES + SPACER + V2 DRAWER + TEST BIN | storage_drawers/v2_loose-fit | — |
+| DESK-0001 | bezel-puck | X1 | BEZEL, ROUND PUCK, HOLDS 1.28 IN ROUND DISPLAY, SNAP GROOVE | desk_display/v1_tilted-puck | PETG (PLA test), FDM |
+| DESK-0002 | back-cover-puck | X1 | COVER, BACK, PUCK, SNAP ARMS, PRESS RIBS, BOOT/RESET PIN HOLES | desk_display/v1_tilted-puck | PETG (PLA test), FDM |
+| DESK-0003 | base-tilt-25 | X1 | BASE, TILTED 25 DEG CRADLE, USB-C PLUG POCKET, BALLAST BORE, MODULE DOVETAIL CHANNEL | desk_display/v1_tilted-puck | PETG (PLA test), FDM |
+| DESK-9001 | assy-desk-display-puck | X1 | ASSY, DESK DISPLAY, TILTED PUCK, RP2350-TOUCH-LCD-1.28 | desk_display/v1_tilted-puck | — |
+| DESK-0004 | bezel-puck-lens | X1 | BEZEL, ROUND PUCK, FITS TOUCH LENS D38.5, CRUSH RIBS, FPC NOTCH, SNAP GROOVE | desk_display/v2_lens-fit | PETG (PLA test), FDM |
+| DESK-0005 | back-cover-spring | X1 | COVER, BACK, PUCK, SNAP ARMS, 4 SPRING TONGUES, BOOT/RESET PIN HOLES | desk_display/v2_lens-fit | PETG (PLA test), FDM |
+| DESK-0006 | base-tilt-25-d46 | X1 | BASE, TILTED 25 DEG CRADLE, D46 PUCK SOCKET, USB-C PLUG POCKET, BALLAST BORE, MODULE DOVETAIL CHANNEL, LATCH POCKET | desk_display/v2_lens-fit | PETG (PLA test), FDM |
+| DESK-0007 | fit-ring-coupon-lens | X1 | COUPON, FIT, 4 LENS BORE RINGS D38.5-40.0, CRUSH RIBS, LABELLED | desk_display/v2_lens-fit | PLA or PETG, FDM |
+| DESK-0008 | button-module-stop | X1 | MODULE, STOP BUTTON, 16 MM BUTTON POD TILTED WITH THE DISPLAY, DOVETAIL RAIL + SNAP LATCH INTO THE BASE, CABLE GROOVES | desk_display/v2_lens-fit | PETG (PLA test), FDM |
+| DESK-9002 | assy-desk-display-puck-v2 | X1 | ASSY, DESK DISPLAY, TILTED PUCK V2, LENS FIT, RP2350-TOUCH-LCD-1.28 | desk_display/v2_lens-fit | — |
 | LIB-0001 | so101-base | — | BASE, SO-101 (vendor STEP) | lib/so101 | purchased/vendor |
 | LIB-0002 | so101-handle | — | HANDLE, SO-101 LEADER (vendor STEP) | lib/so101 | purchased/vendor |
 | LIB-0003 | so101-moving-jaw | — | JAW, MOVING, SO-101 (vendor STEP) | lib/so101 | purchased/vendor |
@@ -399,4 +409,4 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | LIB-0036 | threaded-rod-m3x300 | — | ROD, THREADED, M3 X 300, STOCK LENGTH | base/m3_threaded-rod | steel, purchased 300 mm stock, cut per design (in stock 2026-12-18) |
 | LIB-0037 | touch-lcd-1-28-module | — | DISPLAY MODULE, WAVESHARE 1.28IN TOUCH LCD SKU 24155, LENS D38.51 (VENDOR STEP; PANEL OF THE RP2350-TOUCH-LCD-1.28) | base/waveshare_1-28inch-touch-lcd | purchased/vendor (reference model only) |
 
-Next free: GRIP-0239, GRIP-9029, SO101-0005, JTNK-0002, JTNK-9002, LIB-0031, STOR-0006, STOR-9003.
+Next free: GRIP-0304, GRIP-9036, SO101-0005, JTNK-0002, JTNK-9002, LIB-0038, STOR-0006, DESK-0009, DESK-9003, STOR-9003.

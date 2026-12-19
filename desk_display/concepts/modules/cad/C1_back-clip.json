@@ -1,0 +1,187 @@
+[
+ {
+  "command": "document.metadata.set",
+  "params": {
+   "values": {
+    "part_number": "",
+    "description": "CONCEPT, DESK DISPLAY MODULES, C1_BACK-CLIP",
+    "revision": "",
+    "project": "desk_display"
+   }
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "54.0 mm",
+   "width": "37.5 mm",
+   "height": "32.2 mm",
+   "center": [
+    0.0,
+    61.25,
+    23.9
+   ],
+   "operation": "new",
+   "name": "back_module_1",
+   "body_name": "back_module"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "20.0 mm",
+   "width": "3.5 mm",
+   "height": "8.0 mm",
+   "center": [
+    0.0,
+    40.75,
+    40.0
+   ],
+   "operation": "join",
+   "name": "hook",
+   "targets": [
+    "back_module"
+   ]
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "desk_display/v1_tilted-puck/exports/DESK-0003_base-tilt-25_X1.step",
+   "name": "DESK-0003_base-tilt-25"
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "DESK-0003_base-tilt-25:1",
+   "space": "world",
+   "move_grounded": true,
+   "matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "desk_display/v1_tilted-puck/exports/DESK-0001_bezel-puck_X1.step",
+   "name": "DESK-0001_bezel-puck"
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "DESK-0001_bezel-puck:1",
+   "space": "world",
+   "move_grounded": true,
+   "matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.422618261741,
+     -0.906307787037,
+     0.0
+    ],
+    [
+     0.0,
+     0.906307787037,
+     0.422618261741,
+     50.0
+    ]
+   ]
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "desk_display/v1_tilted-puck/exports/DESK-0002_back-cover-puck_X1.step",
+   "name": "DESK-0002_back-cover-puck"
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "DESK-0002_back-cover-puck:1",
+   "space": "world",
+   "move_grounded": true,
+   "matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.422618261741,
+     -0.906307787037,
+     0.0
+    ],
+    [
+     0.0,
+     0.906307787037,
+     0.422618261741,
+     50.0
+    ]
+   ]
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "base/waveshare_rp2350-touch-lcd-1-28/LIB-0031_rp2350-touch-lcd-1-28.step",
+   "name": "LIB-0031_rp2350-touch-lcd-1-28"
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "LIB-0031_rp2350-touch-lcd-1-28:1",
+   "space": "world",
+   "move_grounded": true,
+   "matrix": [
+    [
+     -1.0,
+     0.0,
+     0.0,
+     18.76
+    ],
+    [
+     0.0,
+     0.422618261741,
+     0.906307787037,
+     -5.000312338635
+    ],
+    [
+     0.0,
+     0.906307787037,
+     -0.422618261741,
+     29.693679173319
+    ]
+   ]
+  }
+ }
+]

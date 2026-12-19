@@ -1,0 +1,23 @@
+PASS  A1_stack-dovetail builds: 222 bodies, timeline errors []
+PASS  A1_stack-dovetail picture: pictures/A1_stack-dovetail.png
+PASS  A1_electrical-variants builds: 228 bodies, timeline errors []
+PASS  A1_electrical-variants picture: pictures/A1_electrical-variants.png
+PASS  A2_stack-twist-lock builds: 225 bodies, timeline errors []
+PASS  A2_stack-twist-lock picture: pictures/A2_stack-twist-lock.png
+PASS  A3_stack-magnets builds: 225 bodies, timeline errors []
+PASS  A3_stack-magnets picture: pictures/A3_stack-magnets.png
+PASS  B1_side-dock-rail builds: 222 bodies, timeline errors []
+PASS  B1_side-dock-rail picture: pictures/B1_side-dock-rail.png
+PASS  C1_back-clip builds: 221 bodies, timeline errors []
+PASS  C1_back-clip picture: pictures/C1_back-clip.png
+PASS  S_safety-box builds: 240 bodies, timeline errors []
+PASS  S_safety-box picture: pictures/S_safety-box.png
+PASS  A1 rail in the base channel and in the lower module: overlaps []; nearest {'module_1': 0.0, 'DESK-0003_base-tilt-25': 0.0} (0 = the faces that stand on each other)
+PASS  S bought-part envelopes fit (no collisions): 18 envelopes; overlaps other than the panel-mount parts in their holes: []
+PASS  S envelopes: closest gaps (info): [(0.0, 'perfboard', 'perfboard_parts'), (0.0, 'sb_lid', 'estop_body'), (0.0, 'sb_lid', 'reset_button'), (0.0, 'sb_shell', 'dc_in'), (0.0, 'sb_shell', 'dc_out'), (0.0, 'sb_shell', 'fuse_holder')]
+PASS  S display docks on the lid rail, clear of the mushroom: overlaps []; nearest {'sb_lid': 0.0, 'estop_mushroom': 48.0}
+PASS  S e-stop press 30 N at 30 deg, unclamped (info): box ~153 g printed + 178 g parts + display 71 g = 402 g; mushroom top z 105; worst tip factor 0.87 (tips) toward -Y (the e-stop sits 12 mm in front of centre)
+PASS  S needs the clamp (sideways knock 20 N on the mushroom tips it unclamped): restoring 221 vs knock 2100 N mm (factor 0.11): clamp flanges required; sliding under the 30 deg press needs mu 0.50 (< 0.75 bump-ons: ok)
+PASS  display tap on A (stack, 30 mm module, 60 g): tap moment 112 vs restoring 148 N mm, factor 1.33
+PASS  display tap on S (on the safety box, clamped): box clamped to the table: the display rail is the only path; tap 2 N x lever ~0.13 m is carried by the rail and its detent (NEEDS PRINT TEST)
+22/22 PASS

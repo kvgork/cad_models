@@ -1,0 +1,233 @@
+[
+ {
+  "command": "document.metadata.set",
+  "params": {
+   "values": {
+    "part_number": "",
+    "description": "CONCEPT, DESK DISPLAY MODULES, A2_STACK-TWIST-LOCK",
+    "revision": "",
+    "project": "desk_display"
+   }
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "70.0 mm",
+   "height": "30.0 mm",
+   "base": [
+    0.0,
+    15.0,
+    -30.0
+   ],
+   "axis": "Z",
+   "operation": "new",
+   "name": "module_round_1",
+   "body_name": "module_round"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "8.0 mm",
+   "height": "3.0 mm",
+   "base": [
+    0.0,
+    32.0,
+    0.0
+   ],
+   "axis": "Z",
+   "operation": "new",
+   "name": "lug_0_2",
+   "body_name": "lug_0"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "8.0 mm",
+   "height": "3.0 mm",
+   "base": [
+    -14.7224,
+    6.5,
+    0.0
+   ],
+   "axis": "Z",
+   "operation": "new",
+   "name": "lug_1_3",
+   "body_name": "lug_1"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "8.0 mm",
+   "height": "3.0 mm",
+   "base": [
+    14.7224,
+    6.5,
+    0.0
+   ],
+   "axis": "Z",
+   "operation": "new",
+   "name": "lug_2_4",
+   "body_name": "lug_2"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "30.0 mm",
+   "height": "3.0 mm",
+   "base": [
+    0.0,
+    15.0,
+    0.0
+   ],
+   "axis": "Z",
+   "operation": "new",
+   "name": "collar_5",
+   "body_name": "collar"
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "desk_display/v1_tilted-puck/exports/DESK-0003_base-tilt-25_X1.step",
+   "name": "DESK-0003_base-tilt-25"
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "DESK-0003_base-tilt-25:1",
+   "space": "world",
+   "move_grounded": true,
+   "matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     3.0
+    ]
+   ]
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "desk_display/v1_tilted-puck/exports/DESK-0001_bezel-puck_X1.step",
+   "name": "DESK-0001_bezel-puck"
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "DESK-0001_bezel-puck:1",
+   "space": "world",
+   "move_grounded": true,
+   "matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.422618261741,
+     -0.906307787037,
+     0.0
+    ],
+    [
+     0.0,
+     0.906307787037,
+     0.422618261741,
+     53.0
+    ]
+   ]
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "desk_display/v1_tilted-puck/exports/DESK-0002_back-cover-puck_X1.step",
+   "name": "DESK-0002_back-cover-puck"
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "DESK-0002_back-cover-puck:1",
+   "space": "world",
+   "move_grounded": true,
+   "matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.422618261741,
+     -0.906307787037,
+     0.0
+    ],
+    [
+     0.0,
+     0.906307787037,
+     0.422618261741,
+     53.0
+    ]
+   ]
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "base/waveshare_rp2350-touch-lcd-1-28/LIB-0031_rp2350-touch-lcd-1-28.step",
+   "name": "LIB-0031_rp2350-touch-lcd-1-28"
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "LIB-0031_rp2350-touch-lcd-1-28:1",
+   "space": "world",
+   "move_grounded": true,
+   "matrix": [
+    [
+     -1.0,
+     0.0,
+     0.0,
+     18.76
+    ],
+    [
+     0.0,
+     0.422618261741,
+     0.906307787037,
+     -5.000312338635
+    ],
+    [
+     0.0,
+     0.906307787037,
+     -0.422618261741,
+     32.693679173319
+    ]
+   ]
+  }
+ }
+]

@@ -1,0 +1,341 @@
+[
+ {
+  "command": "document.metadata.set",
+  "params": {
+   "values": {
+    "part_number": "",
+    "description": "CONCEPT, DESK DISPLAY MODULES, A3_STACK-MAGNETS",
+    "revision": "",
+    "project": "desk_display"
+   }
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "54.0 mm",
+   "width": "108.3 mm",
+   "height": "30.0 mm",
+   "center": [
+    0.0,
+    30.85,
+    -15.0
+   ],
+   "operation": "new",
+   "name": "module_mag_1",
+   "body_name": "module_mag"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "6.2 mm",
+   "height": "3.2 mm",
+   "base": [
+    -19.0,
+    5.0,
+    -3.2
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "magpocket_-19_5",
+   "targets": [
+    "module_mag"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "6.0 mm",
+   "height": "3.0 mm",
+   "base": [
+    -19.0,
+    5.0,
+    -3.0
+   ],
+   "axis": "Z",
+   "operation": "new",
+   "name": "magnet_-19_5_3",
+   "body_name": "magnet_-19_5"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "6.2 mm",
+   "height": "3.2 mm",
+   "base": [
+    19.0,
+    5.0,
+    -3.2
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "magpocket_19_5",
+   "targets": [
+    "module_mag"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "6.0 mm",
+   "height": "3.0 mm",
+   "base": [
+    19.0,
+    5.0,
+    -3.0
+   ],
+   "axis": "Z",
+   "operation": "new",
+   "name": "magnet_19_5_5",
+   "body_name": "magnet_19_5"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "6.2 mm",
+   "height": "3.2 mm",
+   "base": [
+    -19.0,
+    60.0,
+    -3.2
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "magpocket_-19_60",
+   "targets": [
+    "module_mag"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "6.0 mm",
+   "height": "3.0 mm",
+   "base": [
+    -19.0,
+    60.0,
+    -3.0
+   ],
+   "axis": "Z",
+   "operation": "new",
+   "name": "magnet_-19_60_7",
+   "body_name": "magnet_-19_60"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "6.2 mm",
+   "height": "3.2 mm",
+   "base": [
+    19.0,
+    60.0,
+    -3.2
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "magpocket_19_60",
+   "targets": [
+    "module_mag"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "6.0 mm",
+   "height": "3.0 mm",
+   "base": [
+    19.0,
+    60.0,
+    -3.0
+   ],
+   "axis": "Z",
+   "operation": "new",
+   "name": "magnet_19_60_9",
+   "body_name": "magnet_19_60"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "4.0 mm",
+   "height": "3.0 mm",
+   "base": [
+    0.0,
+    -10.0,
+    0.0
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "locpin_-10",
+   "targets": [
+    "module_mag"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "4.0 mm",
+   "height": "3.0 mm",
+   "base": [
+    0.0,
+    70.0,
+    0.0
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "locpin_70",
+   "targets": [
+    "module_mag"
+   ]
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "desk_display/v1_tilted-puck/exports/DESK-0003_base-tilt-25_X1.step",
+   "name": "DESK-0003_base-tilt-25"
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "DESK-0003_base-tilt-25:1",
+   "space": "world",
+   "move_grounded": true,
+   "matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "desk_display/v1_tilted-puck/exports/DESK-0001_bezel-puck_X1.step",
+   "name": "DESK-0001_bezel-puck"
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "DESK-0001_bezel-puck:1",
+   "space": "world",
+   "move_grounded": true,
+   "matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.422618261741,
+     -0.906307787037,
+     0.0
+    ],
+    [
+     0.0,
+     0.906307787037,
+     0.422618261741,
+     50.0
+    ]
+   ]
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "desk_display/v1_tilted-puck/exports/DESK-0002_back-cover-puck_X1.step",
+   "name": "DESK-0002_back-cover-puck"
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "DESK-0002_back-cover-puck:1",
+   "space": "world",
+   "move_grounded": true,
+   "matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.422618261741,
+     -0.906307787037,
+     0.0
+    ],
+    [
+     0.0,
+     0.906307787037,
+     0.422618261741,
+     50.0
+    ]
+   ]
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "base/waveshare_rp2350-touch-lcd-1-28/LIB-0031_rp2350-touch-lcd-1-28.step",
+   "name": "LIB-0031_rp2350-touch-lcd-1-28"
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "LIB-0031_rp2350-touch-lcd-1-28:1",
+   "space": "world",
+   "move_grounded": true,
+   "matrix": [
+    [
+     -1.0,
+     0.0,
+     0.0,
+     18.76
+    ],
+    [
+     0.0,
+     0.422618261741,
+     0.906307787037,
+     -5.000312338635
+    ],
+    [
+     0.0,
+     0.906307787037,
+     -0.422618261741,
+     29.693679173319
+    ]
+   ]
+  }
+ }
+]

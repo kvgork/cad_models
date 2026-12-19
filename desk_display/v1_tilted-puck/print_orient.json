@@ -1,0 +1,6 @@
+{
+ "_note": "model direction that faces the bed (tools/plates.py, tools/sortsheet.py). DESK-0001 bezel: front face down (+Z in its puck-frame export): smooth front, lip printed first, no supports; the wall is loaded radially by the snap barbs (in the layer plane). DESK-0002 back cover: back face down (-Z): the snap arms flex in the layer plane (curved beams in the disc), barb leads on top, ribs/tubes grow up. DESK-0003 base: bottom down (-Z): dovetail channel and ballast teardrop print without supports; tap loads are compression/bending in the layer plane of the block.",
+ "DESK-0001": [0, 0, 1],
+ "DESK-0002": [0, 0, -1],
+ "DESK-0003": [0, 0, -1]
+}
