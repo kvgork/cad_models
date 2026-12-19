@@ -1,0 +1,221 @@
+{
+ "before": "1. **Base and pinion.**",
+ "intro": "This kit has metal hardware: four M3 heat-set inserts, four M3 nuts and the M6 jaw nut go into the loose parts here, besides supports, deburring and the pin fits. Do this to the loose parts before step 1, so the build never stops for the soldering iron and a tight pin or a crooked insert shows up now.",
+ "tools": [
+  {
+   "tool": "Flush cutter and a deburring knife",
+   "for": "brims, supports, strings, bed-edge lips"
+  },
+  {
+   "tool": "Soldering iron with an M3 heat-set insert tip",
+   "ref": "base/README.md In stock: not listed (not stated)",
+   "for": "melting the M3 heat-set inserts in"
+  },
+  {
+   "tool": "Flat-nose pliers or a screw as a pusher",
+   "for": "seating hex nuts in their pockets"
+  },
+  {
+   "tool": "Drill bits of the drawn hole size, turned by hand in a pin vise (never a power drill)",
+   "for": "cleaning a tight printed hole"
+  },
+  {
+   "tool": "The sorting sheet printed at 100 %",
+   "for": "laying the parts out"
+  }
+ ],
+ "parts": [
+  {
+   "pn": "GRIP-0055",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    },
+    {
+     "action": "test-fit",
+     "feature": "pin fit, flats clean (no stringing, no blob on the flat)",
+     "tool": "fingers; a drill of the hole size turned by hand for a tight hole",
+     "check": "the pin turns freely in its turning hole and starts by hand into its press hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0056",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0124",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    },
+    {
+     "action": "press",
+     "feature": "4 M3 hex nuts into the hex pockets under the base where the pull brackets go (x = ±35 and ±45 for a 40 mm gap; any two pockets 10 mm apart)",
+     "tool": "flat-nose pliers, or pull each nut in with an M3 screw from the top",
+     "check": "each nut sits flat at the pocket bottom and stays in when the base is turned upright (else a strip of tape over the pockets until step 1)"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0125",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    },
+    {
+     "action": "insert",
+     "feature": "two M3 heat-set inserts (4 mm long) into the Ø4.0 × 6 holes on top of the carriage (module mount)",
+     "tool": "soldering iron with an M3 insert tip, about 220-230 °C for PETG (my assumption; follow the insert maker's value)",
+     "check": "the insert is flush with the face (not proud, not sunk more than 0.2) and square: an M3 screw turned in by hand stands upright",
+     "cure_min": 2,
+     "cure_why": "the plastic around the insert cools and sets; do not load it before"
+    },
+    {
+     "action": "press",
+     "feature": "M6 hex nut into jaw A's nut slot, dropped in from the top",
+     "tool": "fingers",
+     "check": "the nut sits square in the slot and an M6 screw started from the knob side would meet its thread (look through the screw hole)"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0126",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    },
+    {
+     "action": "insert",
+     "feature": "two M3 heat-set inserts (4 mm long) into the Ø4.0 × 6 holes on top of the carriage (module mount)",
+     "tool": "soldering iron with an M3 insert tip, about 220-230 °C for PETG (my assumption; follow the insert maker's value)",
+     "check": "the insert is flush with the face (not proud, not sunk more than 0.2) and square: an M3 screw turned in by hand stands upright",
+     "cure_min": 2,
+     "cure_why": "the plastic around the insert cools and sets; do not load it before"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0127",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0128",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0129",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0130",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0131",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0132",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0133",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim and strings off with a sharp knife (TPU stretches: cut, do not pull)",
+     "tool": "flush cutter, deburring knife",
+     "check": "no strings across the cells; the part lies flat on its outline"
+    },
+    {
+     "action": "test-fit",
+     "feature": "pin fit, flats clean (no stringing, no blob on the flat)",
+     "tool": "fingers; a drill of the hole size turned by hand for a tight hole",
+     "check": "the pin turns freely in its turning hole and starts by hand into its press hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0134",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    },
+    {
+     "action": "test-fit",
+     "feature": "pin fit: barb prongs and slot, flats clean (no stringing, no blob on the flat)",
+     "tool": "fingers; a drill of the hole size turned by hand for a tight hole",
+     "check": "the slot is open and both barb prongs are whole; the pin turns freely in its turning hole and starts by hand into its press hole"
+    }
+   ]
+  }
+ ],
+ "picture": {
+  "mode": "sortsheet"
+ }
+}
