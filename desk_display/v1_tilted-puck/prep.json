@@ -1,0 +1,89 @@
+{
+ "assembly": "DESK-9001",
+ "before": "1. **Board into the bezel.**",
+ "intro": "Do this to the loose parts before step 1, so the build never stops for a knife or a missing part. Every fit and the snap are drawn, not printed: **NEEDS PRINT TEST**. (User 2026-12-19 on v1: \"the ring where the lcd needs to fit in does not fit\"; v2 is the fix.)",
+ "tools": [
+  {
+   "tool": "Flush cutter and a sharp deburring knife",
+   "for": "brims, strings, first-layer lips"
+  },
+  {
+   "tool": "A straightened paperclip (Ø0.9 … 1.2)",
+   "for": "the BOOT / RESET holes and the barb release holes"
+  },
+  {
+   "tool": "One €2 coin, one bump-on foot, the USB-C cable",
+   "ref": "not in the base/README.md stock list (bought for this build)",
+   "for": "test fits"
+  },
+  {
+   "tool": "14 × €2 coins (at least 11), 4 bump-on feet 8 mm, tape",
+   "for": "ballast and feet (step 4)"
+  },
+  {
+   "tool": "The sorting sheet printed at 100 %",
+   "for": "laying the parts out"
+  }
+ ],
+ "parts": [
+  {
+   "pn": "DESK-0001",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off; deburr the lip's inner edge on the front (bed) face and the 18 mm notch's bed edges",
+     "tool": "flush cutter, deburring knife",
+     "check": "the snap groove is clean all round; the barb release holes in the side are open (paperclip)"
+    }
+   ]
+  },
+  {
+   "pn": "DESK-0002",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off; deburr the back (bed) face edges",
+     "tool": "flush cutter, deburring knife",
+     "check": "the 3 snap arms and the 3 press ribs are whole"
+    },
+    {
+     "action": "check",
+     "feature": "the 2 BOOT / RESET paperclip holes (Ø1.8, in the guide tubes)",
+     "tool": "straightened paperclip",
+     "check": "it passes right through each tube with no catch"
+    }
+   ]
+  },
+  {
+   "pn": "DESK-0003",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off; deburr the bottom (bed) face edges, the channel mouth, the 4 bump-on pockets and the plug pocket's lower edge",
+     "tool": "flush cutter, deburring knife",
+     "check": "no lip at the channel or pocket edges"
+    },
+    {
+     "action": "test-fit",
+     "feature": "one €2 coin into the ballast bore, one bump-on into a pocket (backing on), the USB-C plug up its pocket from below",
+     "tool": "a coin, a bump-on, the USB-C cable",
+     "check": "the coin slides in flat; the bump-on sits; the plug overmould fits (≤ 12 × 7 × 22: NEEDS CHECK)"
+    }
+   ]
+  },
+  {
+   "label": "Ballast closure for step 4",
+   "items": [
+    {
+     "action": "check",
+     "feature": "tape (or a hot-glue gun warmed up, if you close the bore with a drop of hot glue) and the 14 coins ready",
+     "tool": "tape or hot-glue gun",
+     "check": "14 coins (at least 11) counted"
+    }
+   ]
+  }
+ ],
+ "picture": {
+  "mode": "sortsheet"
+ }
+}

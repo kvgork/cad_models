@@ -1,0 +1,80 @@
+# DESK-9002 verify, solidcraft-cli 0.68.0
+# script sha c509e86f661bff2d, sc sha 11991bf602fec5d5
+PASS  timeline: 201 features, no errors, no feature warnings (vendor imports excepted) []; 217 LIB-0031 bodies + LIB-0037 lens body '1_28INCH-240X240-TFT-TOUCH'
+PASS  measure DESK-0004_bezel-puck-lens: closed, V 4159.5 mm3, bbox [-23.0, -9.3, 26.84] .. [23.0, 20.4, 71.42]
+PASS  measure DESK-0005_back-cover-spring: closed, V 2180.0 mm3, bbox [-19.58, -1.06, 28.53] .. [20.01, 18.83, 64.36]
+PASS  measure DESK-0006_base-tilt-25-d46: closed, V 112014.7 mm3, bbox [-27.0, -23.78, -0.0] .. [27.0, 86.0, 46.0]
+PASS  measure DESK-0007_fit-ring-coupon-lens: closed, V 3793.2 mm3, bbox [-142.35, -44.61, -0.0] .. [-31.4, 44.11, 3.0]
+PASS  measure DESK-0008_button-module-stop: closed, V 37975.6 mm3, bbox [-13.0, -23.78, -0.0] .. [66.8, 97.3, 51.09]
+PASS  base envelope: W 54.00, y -23.78 .. 86.00, H 46.00 (spec 46.0)
+PASS  crush ribs on the nom lens (Ø38.51): overlap 0.0914 mm3 = 6 ribs x lens/rib circle overlap x 1.05 band = 0.0914 (crush 0.050 per rib); bore r 19.505 leaves 0.250 elsewhere
+PASS  crush ribs on the min lens (Ø38.46): overlap 0.0326 mm3 = 6 ribs x lens/rib circle overlap x 1.05 band = 0.0325 (crush 0.025 per rib); bore r 19.505 leaves 0.275 elsewhere
+PASS  crush ribs on the max lens (Ø38.56): overlap 0.1667 mm3 = 6 ribs x lens/rib circle overlap x 1.05 band = 0.1666 (crush 0.075 per rib); bore r 19.505 leaves 0.225 elsewhere
+PASS  vendor lens body: only the crush ribs overlap it: LIB-0037 lens / bezel 0.0958 mm3 (0 < v <= 0.1175 = ribs over the 1.35 shoulder), other pairs []
+PASS  lens shoulder seats on the lip: LIB-0037 lens / bezel distance 0.0 (designed contact: shoulder r 18.0 .. 19.255 on the lip back face z_P -0.9)
+PASS  lens step free in the window: Ø35.67 step / window gap 0.300 (spec win_clr 0.3); step front 0.40 behind the bezel front
+PASS  FPC fold envelope in its notch and on its way in from the back: fold envelope |x| <= 12.43, r <= 21.64 (LIB-0037 tail bbox): gap to the bezel 0.293 at the seat, 0.293 along the path from the back face (spec 0.3)
+PASS  [nominal] nub preload on the PCB back: PCB shifted +0.00 along z_P (panel 3.575): cover/Board overlap 3.1809 mm3 = 4 x pi x 0.75^2 x 0.450 = 3.1809
+PASS  [nominal] no other overlap with the board / keep-outs: overlaps [], exact [], unchecked 0 of 429
+PASS  [nominal] cover >= 0.35 from every component and keep-out: min 0.673 to ts-1185ec-a-e-a-1 (comp_gap 0.45 over BACK_T 3.5; tube_gap 0.4)
+PASS  [nominal] printed parts >= 0.18 from every board part and keep-out (0.2 drawn at the PCB tab): pairs under 0.3: []; nearest: [(0.198, 'DESK-0004_bezel-puck', 'Board'), (0.673, 'DESK-0005_back-cover', 'ts-1185ec-a-e-a-1'), (0.89, 'DESK-0004_bezel-puck', 'keep_P1_BAT')]
+INFO  [nominal] cover to the assumed BAT header / FPC socket / FPC (heights {'P1_BAT': 3.5, 'P2_FPC_socket': 2.0, 'FPC_on_back': 0.4}): min gap 0.705
+PASS  [nominal] paperclip path free to BOOT and RESET: Ø1.0 clip from the back to 0.05 short of each plunger: overlaps []; nearest {'clip_Key3': [(0.05, 'ts-1185ec-a-e-a-1 (LIB-0'), (0.4, 'DESK-0005_back-cover-spr'), (2.55, 'Board')], 'clip_Key4': [(0.05, 'ts-1185ec-a-e-a-1'), (0.4, 'DESK-0005_back-cover-spr'), (2.55, 'Board')]}; depth from the cover back 3.71
+PASS  [nominal] guide tube end behind the plunger: tube top z_P -8.725 vs plunger -8.075: gap 0.650 (>= 0.35)
+PASS  [thin] nub preload on the PCB back: PCB shifted +0.15 along z_P (panel 3.425): cover/Board overlap 2.1206 mm3 = 4 x pi x 0.75^2 x 0.300 = 2.1206
+PASS  [thin] no other overlap with the board / keep-outs: overlaps [], exact [], unchecked 0 of 428
+PASS  [thin] cover >= 0.35 from every component and keep-out: min 0.819 to ts-1185ec-a-e-a-1 (comp_gap 0.45 over BACK_T 3.5; tube_gap 0.4)
+PASS  [thin] printed parts >= 0.18 from every board part and keep-out (0.2 drawn at the PCB tab): pairs under 0.3: []; nearest: [(0.198, 'DESK-0004_bezel-puck', 'Board'), (0.819, 'DESK-0005_back-cover', 'ts-1185ec-a-e-a-1'), (0.822, 'DESK-0004_bezel-puck', '2_A (LIB-0031_rp2350-touch')]
+INFO  [thin] cover to the assumed BAT header / FPC socket / FPC (heights {'P1_BAT': 3.5, 'P2_FPC_socket': 2.0, 'FPC_on_back': 0.4}): min gap 0.855
+PASS  [thin] paperclip path free to BOOT and RESET: Ø1.0 clip from the back to 0.05 short of each plunger: overlaps []; nearest {'clip_Key3': [(0.05, 'ts-1185ec-a-e-a-1 (LIB-0'), (0.4, 'DESK-0005_back-cover-spr'), (2.55, 'Board')], 'clip_Key4': [(0.05, 'ts-1185ec-a-e-a-1'), (0.4, 'DESK-0005_back-cover-spr'), (2.55, 'Board')]}; depth from the cover back 3.86
+PASS  [thin] guide tube end behind the plunger: tube top z_P -8.725 vs plunger -7.925: gap 0.800 (>= 0.35)
+PASS  [thick] nub preload on the PCB back: PCB shifted -0.25 along z_P (panel 3.825): cover/Board overlap 4.9480 mm3 = 4 x pi x 0.75^2 x 0.700 = 4.9480
+PASS  [thick] no other overlap with the board / keep-outs: overlaps [], exact [], unchecked 0 of 431
+PASS  [thick] cover >= 0.35 from every component and keep-out: min 0.434 to ts-1185ec-a-e-a-1 (comp_gap 0.45 over BACK_T 3.5; tube_gap 0.4)
+PASS  [thick] printed parts >= 0.18 from every board part and keep-out (0.2 drawn at the PCB tab): pairs under 0.3: []; nearest: [(0.198, 'DESK-0004_bezel-puck', 'Board'), (0.434, 'DESK-0005_back-cover', 'ts-1185ec-a-e-a-1'), (0.434, 'DESK-0005_back-cover', 'ts-1185ec-a-e-a-1 (LIB-003'), (0.455, 'keep_P1_BAT', 'DESK-0005_back-cover-sprin'), (0.89, 'DESK-0004_bezel-puck', 'keep_P1_BAT')]
+INFO  [thick] cover to the assumed BAT header / FPC socket / FPC (heights {'P1_BAT': 3.5, 'P2_FPC_socket': 2.0, 'FPC_on_back': 0.4}): min gap 0.455
+PASS  [thick] paperclip path free to BOOT and RESET: Ø1.0 clip from the back to 0.05 short of each plunger: overlaps []; nearest {'clip_Key3': [(0.05, 'ts-1185ec-a-e-a-1 (LIB-0'), (0.4, 'DESK-0005_back-cover-spr'), (2.55, 'Board')], 'clip_Key4': [(0.05, 'ts-1185ec-a-e-a-1'), (0.4, 'DESK-0005_back-cover-spr'), (2.55, 'Board')]}; depth from the cover back 3.46
+PASS  [thick] guide tube end behind the plunger: tube top z_P -8.725 vs plunger -8.325: gap 0.400 (>= 0.35)
+PASS  printed parts do not overlap: overlaps []
+PASS  puck rests in the socket (drawn gap): bezel / base 0.04999182559160967 (sock_gap 0.05: designed contact)
+PASS  cover tongues clear the socket floor (recess): cover / base 0.050; tongues bend back <= 0.70, recess 1.0 deep to r 19.0
+PASS  cover barbs on the groove catch face: bezel / cover 0.0 (barb back faces on z_P -11.43)
+PASS  USB-C plug envelope 12 x 7 x plug_l fits, gap >= 0.25: overlaps []; min gap to printed parts 0.300; lowest plug point z 6.95 (>= bend_z 6.0)
+PASS  BOOT paperclip hole over its plunger: hole axis to plunger centre 0.0002 mm at [10.96, 11.85, 57.31] (Key3 = BOOT at P x +, from the silkscreen)
+PASS  RESET paperclip hole over its plunger: hole axis to plunger centre 0.0002 mm at [-10.94, 11.85, 57.31] (Key3 = BOOT at P x +, from the silkscreen)
+PASS  2 paperclip holes: 2 Ø1.8 holes in the cover
+PASS  snap arm strain <= 2.5 % (PLA): eps = 1.5 t d / L^2 = 1.5 x 1.2 x 0.50 / 6.75^2 = 1.98 %
+PASS  spring tongue strain <= 2.5 % at the thickest stack: eps = 3 d c / L^2 = 3 x 0.70 x 0.45 / 7.0^2 = 1.93 % (drawn d 0.30 .. 0.70)
+PASS  board held forward over the stack range (PLA): 4 tongues k 5.58 N/mm each, 3 arms along the axis k 16.4 N/mm each (in series): preload 4.6 .. 10.7 N total (board 0.12 N); cover pushed back 0.09 .. 0.22 mm (E 3500 MPa assumed)
+PASS  board held forward over the stack range (PETG): 4 tongues k 3.35 N/mm each, 3 arms along the axis k 9.8 N/mm each (in series): preload 2.8 .. 6.4 N total (board 0.12 N); cover pushed back 0.09 .. 0.22 mm (E 2100 MPa assumed)
+PASS  viewing cone: active edge visible to >= 40 deg off-normal: first clip at 41.2 deg off-normal (eye ~13 deg at desk distance); window Ø36.27 round the Ø35.67 lens step, active Ø32.4
+PASS  glass recess <= 1 mm (touch reaches the edge): lens step front 0.40 behind the bezel front (lip 0.9, step 0.5)
+PASS  walls >= 0.9 (2 perimeters; tongue is a 0.9 layer stack): bezel at the groove 2.895, bezel at the FPC notch 1.060, lip 0.900, cover 2.000, tongue 0.900, cover rim beside a tongue 0.905
+PASS  base wall between ballast bore and socket floor recess >= 1.2: min sampled distance 3.21 mm (bore Ø26.0 from y 10.0, recess 1.0 below the floor)
+INFO  tipping, 2 N tap at the top of the image, no ballast: mass 72 g (printed 0.35 x solid = slicer 52 g), CoM y 13.7; tap 63 vs restoring 46 N mm -> TIPS (factor 0.74); mu 1.17
+PASS  tipping with full ballast (factor >= 1.5): 14 x EUR 2 coins (119 g): mass 191 g, factor 1.74
+PASS  ballast: minimum coins for factor >= 1.5 and mu <= MU: minimum 11 x EUR 2 coins: factor 1.57, mu needed 0.73; the bore holds 14
+PASS  no sliding with full ballast (mu needed <= 0.75): mu needed 0.67 (NEEDS CHECK)
+PASS  module: no overlap with the base, puck parts or coupon (docked, latch engaged): interferences []; nearest module / base 0.175 (rail flank)
+PASS  module rail in the base channel: play: rail / channel min gap 0.175 = 0.2 per side x cos(flank 31.0 deg) = 0.171; rail top 4.7 = 0.3 under the roof, bottom flush with the base bottom; 81 mm engaged; slides in from behind
+PASS  module clear of the base bump-ons (8 x 2.5): min gap 3.30; module bottom = base bottom (z 0), both on the same bump-ons
+PASS  latch: tongue bends the barb under the roof within the strain limit and the desk gap: barb 1.2 high, catch 0.90 = tongue deflection; strain 1.5 h d / L^2 = 1.10 % (<= 2 %, h 4.7, L 24.0); room under the tongue 1.7 (desk gap); pocket play 0.3 front / back, bar 0.3 behind the tail end (NEEDS PRINT TEST)
+INFO  latch forces (estimate, E 2000 MPa, mu 0.3): tongue ~7.5 x 4.7 x 24.0: k 28 N/mm -> 25 N at the barb; push in ~27 N (30 deg lead), pull off ~47 N (45 deg back face): removable by hand, no tools (NEEDS PRINT TEST)
+PASS  button hole Ø16.3 (flat-topped teardrop, axis tilted with the display): thread free: Ø16 thread envelope / module gap 0.144 (expected 0.15 radial)
+PASS  button, nut-turning room and both cables are free: overlaps []; unchecked []; gaps {'btn_head': 0.05, 'btn_rear': 3.004, 'nut_room': 1.1, 'cab_v': 0.502, 'usb_cab': 0.55, 'cab_z1': 0.25, 'cab_z2': 0.25, 'cab_z3': 0.25} (head envelope 0.05 off the face; nut room Ø31.8 x 14.5 from 0.5 behind the panel; button cable Ø4 from the plug down to the desk, Ø3.5 through the back-wall notch, under the arm, along the bar (2 bends: strain relief) and out at the back; USB-C cable Ø3.5 on the desk under the rail groove)
+PASS  button clamp stack within the thread: face panel 3.0 mm; thread 20.9 - nut 4.0 = 16.9 leaves 13.9 (>= 2) (NEEDS CHECK on the real button)
+PASS  button rear end above the desk (cable bend room): rear end incl. plug 45.0 behind the face: lowest point z 9.3 (spec >= 8.0)
+PASS  button face tilted with the display (same angle, same plane): button axis = display normal (angle 0.000 deg, tilt 25.0 deg back from vertical, from gen_v2 V['tilt']); face in the bezel front plane (offset 0.000); button centre 33.8 above the base bottom, display centre 51
+PASS  module walls >= 1.2 (pod to base gap >= 0.9): {'pod_wall': 2.4, 'panel': 3.0, 'usb_groove_roof': 1.7, 'arm_groove_walls': 2.0, 'bar_groove_walls': 2.5, 'tongue_to_groove': 1.2, 'pod_to_base': 1.0}
+INFO  module faces: 417
+PASS  button press 2.5 N (actuation, Adafruit 1.5-2.5 N) x 1.5, along the axis, 30 deg to the sides and 30 deg downward: no tipping (30 deg upward reported): along the axis: tips never, slides at 2.8 N; 30 deg toward +X: tips at 9.1 N, slides at 2.5 N; 30 deg toward -X: tips never, slides at 2.5 N; 30 deg downward: tips never, slides at never; 30 deg upward: tips at 3.3 N, slides at 1.6 N; module 35 g printed, CoM [34.7, 36.9, 14.6]; display 191 g with ballast; feet hull [(-20.0, -14.0), (34.2, -17.8), (60.6, -17.8), (61.3, 91.8), (-7.5, 91.8), (-20.0, 79.0)]
+PASS  button press 2.5 N along the axis: no sliding (mu 0.75): slides at 2.82 N = 1.13 x the actuation force; 30 deg downward 1000000000.0 N, 30 deg upward 1.6 N (NEEDS CHECK: mu of the bump-ons)
+PASS  press along the axis: its line meets the desk inside the feet (cannot tip, any force): axis line from the head (-11.7, 35.5) meets the desk at y 68.1, 13.7 mm inside the hull
+INFO  20 N slap (coordinator brief): NOT MET for sliding: along the axis the unit slides from 2.8 N (mu 0.75); 20 N needs mu 1.70 or ~1376 g more mass; tipping at 20 N: lowest tip force over the 5 directions 3.3 N
+PASS  display tap 2 N with the module docked: no tipping (factor >= 1.5): tips at 3.0 x the tap
+PASS  islands DESK-0004 (bed-facing [0, 0, 1]): 0 islands [] (cached for this STL sha, stl sha e061bbea2c99820b)
+PASS  islands DESK-0005 (bed-facing [0, 0, -1]): 0 islands [] (cached for this STL sha, stl sha 4849f5952073cf60)
+PASS  islands DESK-0006 (bed-facing [0, 0, -1]): 0 islands [] (cached for this STL sha, stl sha a0e57f4d197cccbc)
+PASS  islands DESK-0007 (bed-facing [0, 0, -1]): 0 islands [] (cached for this STL sha, stl sha 562d086c36324617)
+PASS  islands DESK-0008 (bed-facing [0, 0, -1]): 0 islands [] (cached for this STL sha, stl sha 58811e56072ade76)
+70/70 PASS

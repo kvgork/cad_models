@@ -1,0 +1,2374 @@
+[
+ {
+  "command": "document.metadata.set",
+  "params": {
+   "values": {
+    "part_number": "DESK-9001",
+    "description": "ASSY, DESK DISPLAY, TILTED PUCK, RP2350-TOUCH-LCD-1.28",
+    "revision": "X1",
+    "project": "desk_display"
+   }
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "fit_clr",
+   "expression": "0.2 mm",
+   "comment": "radial play board / display in the bezel bore (NEEDS PRINT TEST)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "wall",
+   "expression": "1.8 mm",
+   "comment": "bezel wall outside the snap groove (4 perimeters)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "lip_t",
+   "expression": "0.9 mm",
+   "comment": "bezel lip in front of the display glass: glass recessed this much (<= 1 so a finger reaches the edge)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "win_d",
+   "expression": "33.6 mm",
+   "comment": "lip window at the glass: active area 32.4 + 2 x 0.6 margin (display offset 0.13 + play 0.2)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "win_ch",
+   "expression": "0.8 mm",
+   "comment": "45 deg chamfer of the window toward the front (viewing cone > 56 deg)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "puck_r",
+   "expression": "22.0 mm",
+   "comment": "outer radius of the puck (USB-C mouth at r 21.6)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "puck_d",
+   "expression": "9.7 mm",
+   "comment": "puck depth: bezel front to back-cover back"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "cov_t",
+   "expression": "2.0 mm",
+   "comment": "back cover thickness"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "cov_clr",
+   "expression": "0.2 mm",
+   "comment": "radial gap back cover rim / bezel bore"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "grv_z0",
+   "expression": "-9.35 mm",
+   "comment": "snap groove back face (catch face, P z): barbs sit on it"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "grv_w",
+   "expression": "1.5 mm",
+   "comment": "snap groove width along the axis (barb 1.2 + 0.3 play toward the front)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "grv_d",
+   "expression": "0.6 mm",
+   "comment": "snap groove depth into the wall (barb catch 0.5 + 0.1)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "arm_t",
+   "expression": "1.2 mm",
+   "comment": "snap arm radial thickness"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "arm_slot",
+   "expression": "0.6 mm",
+   "comment": "slot behind / at the end of each snap arm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "arm_len",
+   "expression": "10.0 mm",
+   "comment": "snap arm length along the rim (root to free end)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "barb_h",
+   "expression": "0.7 mm",
+   "comment": "barb radial height above the cover rim (0.2 gap + 0.5 catch)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "barb_len",
+   "expression": "3.0 mm",
+   "comment": "barb length along the rim at the free end"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "barb_ax",
+   "expression": "1.2 mm",
+   "comment": "barb thickness along the axis"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "rib_d",
+   "expression": "2.4 mm",
+   "comment": "press rib diameter"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "rib_r",
+   "expression": "15.5 mm",
+   "comment": "press rib radius from the display axis (component-free spots, from the STEP)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "rib_pre",
+   "expression": "0.15 mm",
+   "comment": "rib preload into the PCB back (cover bends; removes rattle; NEEDS PRINT TEST)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "pin_d",
+   "expression": "1.8 mm",
+   "comment": "BOOT / RESET paperclip hole (paperclip 0.9 - 1.2)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tube_d",
+   "expression": "4.0 mm",
+   "comment": "guide tube around the paperclip hole"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tube_gap",
+   "expression": "0.5 mm",
+   "comment": "guide tube end to the switch plunger top"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "usb_w",
+   "expression": "18.0 mm",
+   "comment": "USB notch / plug pocket width: plug overmould 12 (NEEDS CHECK) + 0.5 + 2 x 2.5 lanes for the SH1.0 lead"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "usb_wall",
+   "expression": "1.82 mm",
+   "comment": "wall between the plug pocket and the base front face"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "usb_h",
+   "expression": "7.6 mm",
+   "comment": "plug pocket height across: overmould 7 (NEEDS CHECK) + 0.6"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "plug_l",
+   "expression": "22.0 mm",
+   "comment": "USB-C plug overmould + strain relief length beyond the receptacle mouth (NEEDS CHECK)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bend_z",
+   "expression": "6.0 mm",
+   "comment": "lowest plug point above the desk: room for the cable bend into the channel"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tilt",
+   "expression": "25.0 deg",
+   "comment": "display tilted back from vertical (deg)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "sock_clr",
+   "expression": "0.3 mm",
+   "comment": "radial play puck / base socket"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "sock_gap",
+   "expression": "0.05 mm",
+   "comment": "drawn gap puck back / socket floor (designed contact: the puck leans on it)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "base_w",
+   "expression": "54.0 mm",
+   "comment": "base width"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "base_back",
+   "expression": "42.0 mm",
+   "comment": "back face of the base block, y from the puck centre"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tail_end",
+   "expression": "85.0 mm",
+   "comment": "rear end of the flat tail (rear feet = tipping edge for a tap into the display; see verify)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tail_t",
+   "expression": "7.5 mm",
+   "comment": "tail plate thickness (dovetail channel 5 + 2.5 roof)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "base_round",
+   "expression": "8.0 mm",
+   "comment": "radius of the base back corners and top-back edge"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "dt_w0",
+   "expression": "18.0 mm",
+   "comment": "dovetail channel width at the bottom face (mouth)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "dt_w1",
+   "expression": "24.0 mm",
+   "comment": "dovetail channel width at its roof"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "dt_h",
+   "expression": "5.0 mm",
+   "comment": "dovetail channel height"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bal_d",
+   "expression": "26.0 mm",
+   "comment": "ballast bore (coins / steel discs <= 25.8)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bal_len",
+   "expression": "33.0 mm",
+   "comment": "ballast bore depth from the block back face (stops 3 mm short of the socket floor)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "foot_d",
+   "expression": "8.4 mm",
+   "comment": "bump-on pocket (8 mm self-adhesive bump-on feet)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "foot_dep",
+   "expression": "0.8 mm",
+   "comment": "bump-on pocket depth"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bed_ch",
+   "expression": "0.5 mm",
+   "comment": "bed-edge chamfer (elephant foot)"
+  }
+ },
+ {
+  "command": "component.create",
+  "params": {
+   "name": "DESK-0003_base-tilt-25",
+   "activate": true,
+   "grounded": true
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "-27.0 mm",
+   "name": "BaseBlock_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -23.3154,
+     0.0
+    ],
+    [
+     42.0,
+     0.0
+    ],
+    [
+     42.0,
+     37.879
+    ],
+    [
+     41.7274,
+     39.9496
+    ],
+    [
+     40.9282,
+     41.879
+    ],
+    [
+     39.6569,
+     43.5359
+    ],
+    [
+     38.0,
+     44.8072
+    ],
+    [
+     36.0706,
+     45.6064
+    ],
+    [
+     34.0,
+     45.879
+    ],
+    [
+     -1.9217,
+     45.879
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "54.0 mm",
+   "operation": "new",
+   "name": "BaseBlock",
+   "body_name": "DESK-0003_base-tilt-25"
+  }
+ },
+ {
+  "command": "solid.fillet",
+  "params": {
+   "edges": [
+    [
+     27.0,
+     42.0,
+     15.293
+    ],
+    [
+     -27.0,
+     42.0,
+     15.293
+    ]
+   ],
+   "radius": "8.0 mm",
+   "body": "DESK-0003_base-tilt-25",
+   "name": "BaseBackCorners"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "54.0 mm",
+   "width": "52.0 mm",
+   "height": "7.5 mm",
+   "center": [
+    0.0,
+    59.0,
+    3.75
+   ],
+   "operation": "join",
+   "name": "BaseTail",
+   "targets": [
+    "DESK-0003_base-tilt-25"
+   ]
+  }
+ },
+ {
+  "command": "solid.fillet",
+  "params": {
+   "edges": [
+    [
+     27.0,
+     85.0,
+     3.75
+    ],
+    [
+     -27.0,
+     85.0,
+     3.75
+    ]
+   ],
+   "radius": "8.0 mm",
+   "body": "DESK-0003_base-tilt-25",
+   "name": "BaseTailCorners"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "44.6 mm",
+   "height": "20.0 mm",
+   "base": [
+    0.0,
+    8.8365,
+    45.8795
+   ],
+   "axis": [
+    0.0,
+    -0.906307787,
+    0.422618262
+   ],
+   "operation": "cut",
+   "name": "BaseSocket",
+   "targets": [
+    "DESK-0003_base-tilt-25"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "-9.0 mm",
+   "name": "BasePlugPocket_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     1.0209,
+     29.6631
+    ],
+    [
+     -5.9576,
+     32.9173
+    ],
+    [
+     -49.0647,
+     -59.5261
+    ],
+    [
+     -42.0861,
+     -62.7803
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "18.0 mm",
+   "operation": "cut",
+   "name": "BasePlugPocket",
+   "targets": [
+    "DESK-0003_base-tilt-25"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "offset": "-18.9757 mm",
+   "name": "BaseDovetail_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -9.0,
+     0.1
+    ],
+    [
+     9.0,
+     0.1
+    ],
+    [
+     12.0,
+     -5.0
+    ],
+    [
+     -12.0,
+     -5.0
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "104.4757 mm",
+   "operation": "cut",
+   "name": "BaseDovetail",
+   "targets": [
+    "DESK-0003_base-tilt-25"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "offset": "-17.5768 mm",
+   "name": "BaseChannelLead_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -12.0,
+     0.1
+    ],
+    [
+     12.0,
+     0.1
+    ],
+    [
+     12.0,
+     -5.0
+    ],
+    [
+     9.0,
+     -8.0
+    ],
+    [
+     -9.0,
+     -8.0
+    ],
+    [
+     -12.0,
+     -5.0
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "8.496 mm",
+   "operation": "cut",
+   "name": "BaseChannelLead",
+   "targets": [
+    "DESK-0003_base-tilt-25"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "offset": "9.0 mm",
+   "name": "BaseBallast_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -9.1924,
+     -30.6924
+    ],
+    [
+     -10.2091,
+     -29.5482
+    ],
+    [
+     -11.0843,
+     -28.2925
+    ],
+    [
+     -11.8059,
+     -26.9426
+    ],
+    [
+     -12.3637,
+     -25.5172
+    ],
+    [
+     -12.7502,
+     -24.0362
+    ],
+    [
+     -12.9599,
+     -22.52
+    ],
+    [
+     -12.99,
+     -20.9896
+    ],
+    [
+     -12.8399,
+     -19.4664
+    ],
+    [
+     -12.5119,
+     -17.9713
+    ],
+    [
+     -12.0104,
+     -16.5251
+    ],
+    [
+     -11.3424,
+     -15.1479
+    ],
+    [
+     -10.5172,
+     -13.8588
+    ],
+    [
+     -9.5462,
+     -12.6756
+    ],
+    [
+     -8.4428,
+     -11.6147
+    ],
+    [
+     -7.2224,
+     -10.6909
+    ],
+    [
+     -5.9019,
+     -9.9169
+    ],
+    [
+     -4.4995,
+     -9.3035
+    ],
+    [
+     -3.0348,
+     -8.8592
+    ],
+    [
+     -1.528,
+     -8.5901
+    ],
+    [
+     0.0,
+     -8.5
+    ],
+    [
+     1.528,
+     -8.5901
+    ],
+    [
+     3.0348,
+     -8.8592
+    ],
+    [
+     4.4995,
+     -9.3035
+    ],
+    [
+     5.9019,
+     -9.9169
+    ],
+    [
+     7.2224,
+     -10.6909
+    ],
+    [
+     8.4428,
+     -11.6147
+    ],
+    [
+     9.5462,
+     -12.6756
+    ],
+    [
+     10.5172,
+     -13.8588
+    ],
+    [
+     11.3424,
+     -15.1479
+    ],
+    [
+     12.0104,
+     -16.5251
+    ],
+    [
+     12.5119,
+     -17.9713
+    ],
+    [
+     12.8399,
+     -19.4664
+    ],
+    [
+     12.99,
+     -20.9896
+    ],
+    [
+     12.9599,
+     -22.52
+    ],
+    [
+     12.7502,
+     -24.0362
+    ],
+    [
+     12.3637,
+     -25.5172
+    ],
+    [
+     11.8059,
+     -26.9426
+    ],
+    [
+     11.0843,
+     -28.2925
+    ],
+    [
+     10.2091,
+     -29.5482
+    ],
+    [
+     9.1924,
+     -30.6924
+    ],
+    [
+     0.0,
+     -39.8848
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "33.5 mm",
+   "operation": "cut",
+   "name": "BaseBallast",
+   "targets": [
+    "DESK-0003_base-tilt-25"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "8.4 mm",
+   "height": "0.9 mm",
+   "base": [
+    -20.0,
+    -14.0,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "BaseFoot1",
+   "targets": [
+    "DESK-0003_base-tilt-25"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "8.4 mm",
+   "height": "0.9 mm",
+   "base": [
+    20.0,
+    -14.0,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "BaseFoot2",
+   "targets": [
+    "DESK-0003_base-tilt-25"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "8.4 mm",
+   "height": "0.9 mm",
+   "base": [
+    -20.0,
+    78.0,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "BaseFoot3",
+   "targets": [
+    "DESK-0003_base-tilt-25"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "8.4 mm",
+   "height": "0.9 mm",
+   "base": [
+    20.0,
+    78.0,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "BaseFoot4",
+   "targets": [
+    "DESK-0003_base-tilt-25"
+   ]
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "component.create",
+  "params": {
+   "name": "DESK-0001_bezel-puck",
+   "activate": true
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "44.0 mm",
+   "height": "9.7 mm",
+   "base": [
+    0.0,
+    0.0,
+    -9.7
+   ],
+   "axis": "Z",
+   "operation": "new",
+   "name": "BezelShell",
+   "body_name": "DESK-0001_bezel-puck"
+  }
+ },
+ {
+  "command": "solid.chamfer",
+  "params": {
+   "edges": [
+    [
+     22.0,
+     0,
+     0
+    ]
+   ],
+   "distance": "1.0 mm",
+   "body": "DESK-0001_bezel-puck",
+   "name": "BezelFrontChamfer"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "37.92 mm",
+   "height": "8.9 mm",
+   "base": [
+    0.015,
+    0.133,
+    -9.8
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "BezelBore",
+   "targets": [
+    "DESK-0001_bezel-puck"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "33.6 mm",
+   "height": "1.1 mm",
+   "base": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "BezelWindow",
+   "targets": [
+    "DESK-0001_bezel-puck"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "33.6 mm",
+   "top_diameter": "35.4 mm",
+   "height": "0.9 mm",
+   "base": [
+    0.0,
+    0.0,
+    -0.9
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "BezelWindowChamfer",
+   "targets": [
+    "DESK-0001_bezel-puck"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-9.8 mm",
+   "name": "BezelTabNotch_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     15.1728,
+     -11.517
+    ],
+    [
+     5.8828,
+     -20.807
+    ],
+    [
+     -5.8628,
+     -20.807
+    ],
+    [
+     -15.1528,
+     -11.517
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "8.9 mm",
+   "operation": "cut",
+   "name": "BezelTabNotch",
+   "targets": [
+    "DESK-0001_bezel-puck"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "18.0 mm",
+   "width": "6.0 mm",
+   "height": "7.98 mm",
+   "center": [
+    0.0,
+    -20.0,
+    -5.81
+   ],
+   "operation": "cut",
+   "name": "BezelUsbNotch",
+   "targets": [
+    "DESK-0001_bezel-puck"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "39.12 mm",
+   "height": "1.5 mm",
+   "base": [
+    0.015,
+    0.133,
+    -9.35
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "BezelSnapGroove",
+   "targets": [
+    "DESK-0001_bezel-puck"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.5 mm",
+   "height": "4.04 mm",
+   "base": [
+    3.2303,
+    18.3108,
+    -8.75
+   ],
+   "axis": [
+    0.174175479,
+    0.98471463,
+    0.0
+   ],
+   "operation": "cut",
+   "name": "BezelReleaseA1",
+   "targets": [
+    "DESK-0001_bezel-puck"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.5 mm",
+   "height": "4.04 mm",
+   "base": [
+    -13.4925,
+    -12.4495,
+    -8.75
+   ],
+   "axis": [
+    -0.73171878,
+    -0.681606651,
+    0.0
+   ],
+   "operation": "cut",
+   "name": "BezelReleaseA2",
+   "targets": [
+    "DESK-0001_bezel-puck"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.5 mm",
+   "height": "4.04 mm",
+   "base": [
+    17.0037,
+    -7.089,
+    -8.75
+   ],
+   "axis": [
+    0.9202955,
+    -0.391223967,
+    0.0
+   ],
+   "operation": "cut",
+   "name": "BezelReleaseA3",
+   "targets": [
+    "DESK-0001_bezel-puck"
+   ]
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "component.create",
+  "params": {
+   "name": "DESK-0002_back-cover-puck",
+   "activate": true
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "37.52 mm",
+   "height": "2.0 mm",
+   "base": [
+    0.015,
+    0.133,
+    -9.7
+   ],
+   "axis": "Z",
+   "operation": "new",
+   "name": "CoverDisc",
+   "body_name": "DESK-0002_back-cover-puck"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "2.4 mm",
+   "height": "4.1 mm",
+   "base": [
+    15.5,
+    0.0,
+    -8.0
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CoverRib0",
+   "targets": [
+    "DESK-0002_back-cover-puck"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "2.4 mm",
+   "height": "4.1 mm",
+   "base": [
+    0.0,
+    15.5,
+    -8.0
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CoverRib90",
+   "targets": [
+    "DESK-0002_back-cover-puck"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "2.4 mm",
+   "height": "4.1 mm",
+   "base": [
+    -15.5,
+    0.0,
+    -8.0
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CoverRib180",
+   "targets": [
+    "DESK-0002_back-cover-puck"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "4.0 mm",
+   "height": "0.95 mm",
+   "base": [
+    10.96,
+    10.733,
+    -8.0
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CoverTubeK3",
+   "targets": [
+    "DESK-0002_back-cover-puck"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "4.0 mm",
+   "height": "0.95 mm",
+   "base": [
+    -10.94,
+    10.733,
+    -8.0
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CoverTubeK4",
+   "targets": [
+    "DESK-0002_back-cover-puck"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.8 mm",
+   "height": "9.7 mm",
+   "base": [
+    10.96,
+    10.733,
+    -9.8
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "CoverPinK3",
+   "targets": [
+    "DESK-0002_back-cover-puck"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.8 mm",
+   "height": "9.7 mm",
+   "base": [
+    -10.94,
+    10.733,
+    -9.8
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "CoverPinK4",
+   "targets": [
+    "DESK-0002_back-cover-puck"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-9.8 mm",
+   "name": "CoverArmSlotA1_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     10.5829,
+     14.157
+    ],
+    [
+     9.8679,
+     14.6683
+    ],
+    [
+     9.1282,
+     15.1431
+    ],
+    [
+     8.3657,
+     15.5803
+    ],
+    [
+     7.5823,
+     15.9788
+    ],
+    [
+     6.7799,
+     16.3376
+    ],
+    [
+     5.9605,
+     16.6558
+    ],
+    [
+     5.1263,
+     16.9327
+    ],
+    [
+     4.2793,
+     17.1674
+    ],
+    [
+     3.4215,
+     17.3594
+    ],
+    [
+     2.5553,
+     17.5083
+    ],
+    [
+     1.6826,
+     17.6136
+    ],
+    [
+     1.6257,
+     17.0163
+    ],
+    [
+     2.4685,
+     16.9146
+    ],
+    [
+     3.3051,
+     16.7708
+    ],
+    [
+     4.1335,
+     16.5853
+    ],
+    [
+     4.9516,
+     16.3586
+    ],
+    [
+     5.7574,
+     16.0913
+    ],
+    [
+     6.5487,
+     15.7839
+    ],
+    [
+     7.3237,
+     15.4374
+    ],
+    [
+     8.0804,
+     15.0525
+    ],
+    [
+     8.8168,
+     14.6302
+    ],
+    [
+     9.5312,
+     14.1716
+    ],
+    [
+     10.2218,
+     13.6779
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "2.2 mm",
+   "operation": "cut",
+   "name": "CoverArmSlotA1",
+   "targets": [
+    "DESK-0002_back-cover-puck"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-9.8 mm",
+   "name": "CoverArmEndA1_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     1.8916,
+     19.8037
+    ],
+    [
+     1.7342,
+     19.8181
+    ],
+    [
+     1.5768,
+     19.8312
+    ],
+    [
+     1.4192,
+     19.843
+    ],
+    [
+     1.2616,
+     19.8536
+    ],
+    [
+     1.0849,
+     17.0592
+    ],
+    [
+     1.2202,
+     17.0501
+    ],
+    [
+     1.3555,
+     17.0399
+    ],
+    [
+     1.4906,
+     17.0287
+    ],
+    [
+     1.6257,
+     17.0163
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "2.2 mm",
+   "operation": "cut",
+   "name": "CoverArmEndA1",
+   "targets": [
+    "DESK-0002_back-cover-puck"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": {
+    "origin": [
+     0.015,
+     0.133,
+     0
+    ],
+    "x_dir": [
+     0.177611713,
+     0.984100645,
+     0
+    ],
+    "y_dir": [
+     0,
+     0,
+     1
+    ]
+   },
+   "name": "CoverBarbA1_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     18.66,
+     -9.35
+    ],
+    [
+     19.46,
+     -9.35
+    ],
+    [
+     19.46,
+     -8.75
+    ],
+    [
+     18.86,
+     -8.15
+    ],
+    [
+     18.66,
+     -8.15
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.revolve",
+  "params": {
+   "axis": "y",
+   "angle": "8.7624 deg",
+   "direction": "symmetric",
+   "operation": "join",
+   "name": "CoverBarbA1",
+   "targets": [
+    "DESK-0002_back-cover-puck"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-9.8 mm",
+   "name": "CoverArmSlotA2_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -16.8648,
+     -4.7072
+    ],
+    [
+     -16.6014,
+     -5.5458
+    ],
+    [
+     -16.2964,
+     -6.3701
+    ],
+    [
+     -15.9506,
+     -7.1782
+    ],
+    [
+     -15.5647,
+     -7.9679
+    ],
+    [
+     -15.1399,
+     -8.7374
+    ],
+    [
+     -14.677,
+     -9.4846
+    ],
+    [
+     -14.1773,
+     -10.2077
+    ],
+    [
+     -13.6421,
+     -10.905
+    ],
+    [
+     -13.0727,
+     -11.5745
+    ],
+    [
+     -12.4705,
+     -12.2148
+    ],
+    [
+     -11.8369,
+     -12.824
+    ],
+    [
+     -11.432,
+     -12.3813
+    ],
+    [
+     -12.0438,
+     -11.7929
+    ],
+    [
+     -12.6255,
+     -11.1745
+    ],
+    [
+     -13.1755,
+     -10.5278
+    ],
+    [
+     -13.6924,
+     -9.8544
+    ],
+    [
+     -14.175,
+     -9.156
+    ],
+    [
+     -14.622,
+     -8.4343
+    ],
+    [
+     -15.0324,
+     -7.6911
+    ],
+    [
+     -15.4051,
+     -6.9284
+    ],
+    [
+     -15.7391,
+     -6.1479
+    ],
+    [
+     -16.0337,
+     -5.3517
+    ],
+    [
+     -16.288,
+     -4.5418
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "2.2 mm",
+   "operation": "cut",
+   "name": "CoverArmSlotA2",
+   "targets": [
+    "DESK-0002_back-cover-puck"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-9.8 mm",
+   "name": "CoverArmEndA2_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -13.3218,
+     -14.4474
+    ],
+    [
+     -13.2048,
+     -14.5535
+    ],
+    [
+     -13.0869,
+     -14.6588
+    ],
+    [
+     -12.9683,
+     -14.7631
+    ],
+    [
+     -12.8487,
+     -14.8664
+    ],
+    [
+     -11.0259,
+     -12.741
+    ],
+    [
+     -11.1285,
+     -12.6523
+    ],
+    [
+     -11.2304,
+     -12.5628
+    ],
+    [
+     -11.3315,
+     -12.4725
+    ],
+    [
+     -11.432,
+     -12.3813
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "2.2 mm",
+   "operation": "cut",
+   "name": "CoverArmEndA2",
+   "targets": [
+    "DESK-0002_back-cover-puck"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": {
+    "origin": [
+     0.015,
+     0.133,
+     0
+    ],
+    "x_dir": [
+     -0.734093574,
+     -0.679048323,
+     0
+    ],
+    "y_dir": [
+     0,
+     0,
+     1
+    ]
+   },
+   "name": "CoverBarbA2_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     18.66,
+     -9.35
+    ],
+    [
+     19.46,
+     -9.35
+    ],
+    [
+     19.46,
+     -8.75
+    ],
+    [
+     18.86,
+     -8.15
+    ],
+    [
+     18.66,
+     -8.15
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.revolve",
+  "params": {
+   "axis": "y",
+   "angle": "8.7624 deg",
+   "direction": "symmetric",
+   "operation": "join",
+   "name": "CoverBarbA2",
+   "targets": [
+    "DESK-0002_back-cover-puck"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-9.8 mm",
+   "name": "CoverArmSlotA3_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     11.3024,
+     -13.3187
+    ],
+    [
+     11.9613,
+     -12.7371
+    ],
+    [
+     12.5904,
+     -12.1232
+    ],
+    [
+     13.1879,
+     -11.4786
+    ],
+    [
+     13.7524,
+     -10.8049
+    ],
+    [
+     14.2825,
+     -10.1037
+    ],
+    [
+     14.7769,
+     -9.377
+    ],
+    [
+     15.2343,
+     -8.6264
+    ],
+    [
+     15.6535,
+     -7.8539
+    ],
+    [
+     16.0336,
+     -7.0613
+    ],
+    [
+     16.3735,
+     -6.2507
+    ],
+    [
+     16.6725,
+     -5.4242
+    ],
+    [
+     16.1033,
+     -5.2343
+    ],
+    [
+     15.8146,
+     -6.0326
+    ],
+    [
+     15.4863,
+     -6.8155
+    ],
+    [
+     15.1192,
+     -7.581
+    ],
+    [
+     14.7143,
+     -8.3271
+    ],
+    [
+     14.2725,
+     -9.052
+    ],
+    [
+     13.795,
+     -9.754
+    ],
+    [
+     13.283,
+     -10.4311
+    ],
+    [
+     12.7378,
+     -11.0818
+    ],
+    [
+     12.1607,
+     -11.7044
+    ],
+    [
+     11.5531,
+     -12.2973
+    ],
+    [
+     10.9167,
+     -12.8591
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "2.2 mm",
+   "operation": "cut",
+   "name": "CoverArmSlotA3",
+   "targets": [
+    "DESK-0002_back-cover-puck"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-9.8 mm",
+   "name": "CoverArmEndA3_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     18.7594,
+     -6.1204
+    ],
+    [
+     18.8088,
+     -5.9703
+    ],
+    [
+     18.857,
+     -5.8199
+    ],
+    [
+     18.904,
+     -5.669
+    ],
+    [
+     18.9498,
+     -5.5178
+    ],
+    [
+     16.2667,
+     -4.7171
+    ],
+    [
+     16.2274,
+     -4.8469
+    ],
+    [
+     16.1871,
+     -4.9763
+    ],
+    [
+     16.1457,
+     -5.1055
+    ],
+    [
+     16.1033,
+     -5.2343
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "2.2 mm",
+   "operation": "cut",
+   "name": "CoverArmEndA3",
+   "targets": [
+    "DESK-0002_back-cover-puck"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": {
+    "origin": [
+     0.015,
+     0.133,
+     0
+    ],
+    "x_dir": [
+     0.918924267,
+     -0.394434014,
+     0
+    ],
+    "y_dir": [
+     0,
+     0,
+     1
+    ]
+   },
+   "name": "CoverBarbA3_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     18.66,
+     -9.35
+    ],
+    [
+     19.46,
+     -9.35
+    ],
+    [
+     19.46,
+     -8.75
+    ],
+    [
+     18.86,
+     -8.15
+    ],
+    [
+     18.66,
+     -8.15
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.revolve",
+  "params": {
+   "axis": "y",
+   "angle": "8.7624 deg",
+   "direction": "symmetric",
+   "operation": "join",
+   "name": "CoverBarbA3",
+   "targets": [
+    "DESK-0002_back-cover-puck"
+   ]
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "base/waveshare_rp2350-touch-lcd-1-28/LIB-0031_rp2350-touch-lcd-1-28.step",
+   "name": "LIB-0031_rp2350-touch-lcd-1-28"
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "DESK-0003_base-tilt-25",
+   "part_number": "DESK-0003",
+   "description": "BASE, TILTED 25 DEG CRADLE, USB-C PLUG POCKET, BALLAST BORE, MODULE DOVETAIL CHANNEL",
+   "revision": "X1",
+   "bom_type": "normal"
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "DESK-0001_bezel-puck",
+   "part_number": "DESK-0001",
+   "description": "BEZEL, ROUND PUCK, HOLDS 1.28 IN ROUND DISPLAY, SNAP GROOVE",
+   "revision": "X1",
+   "bom_type": "normal"
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "DESK-0002_back-cover-puck",
+   "part_number": "DESK-0002",
+   "description": "COVER, BACK, PUCK, SNAP ARMS, PRESS RIBS, BOOT/RESET PIN HOLES",
+   "revision": "X1",
+   "bom_type": "normal"
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "LIB-0031_rp2350-touch-lcd-1-28",
+   "part_number": "LIB-0031",
+   "description": "BOARD, WAVESHARE RP2350-TOUCH-LCD-1.28, ROUND 240X240 TOUCH LCD, IMU, USB-C (VENDOR STEP)",
+   "bom_type": "purchased"
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "desk_display/v1_tilted-puck/exports/DESK-0001_bezel-puck_X1.step",
+   "bodies": [
+    "DESK-0001_bezel-puck"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "desk_display/v1_tilted-puck/exports/DESK-0001_bezel-puck_X1.stl",
+   "bodies": [
+    "DESK-0001_bezel-puck"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_3mf",
+  "params": {
+   "path": "desk_display/v1_tilted-puck/exports/DESK-0001_bezel-puck_X1.3mf",
+   "bodies": [
+    "DESK-0001_bezel-puck"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "desk_display/v1_tilted-puck/exports/DESK-0002_back-cover-puck_X1.step",
+   "bodies": [
+    "DESK-0002_back-cover-puck"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "desk_display/v1_tilted-puck/exports/DESK-0002_back-cover-puck_X1.stl",
+   "bodies": [
+    "DESK-0002_back-cover-puck"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_3mf",
+  "params": {
+   "path": "desk_display/v1_tilted-puck/exports/DESK-0002_back-cover-puck_X1.3mf",
+   "bodies": [
+    "DESK-0002_back-cover-puck"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "desk_display/v1_tilted-puck/exports/DESK-0003_base-tilt-25_X1.step",
+   "bodies": [
+    "DESK-0003_base-tilt-25"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "desk_display/v1_tilted-puck/exports/DESK-0003_base-tilt-25_X1.stl",
+   "bodies": [
+    "DESK-0003_base-tilt-25"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_3mf",
+  "params": {
+   "path": "desk_display/v1_tilted-puck/exports/DESK-0003_base-tilt-25_X1.3mf",
+   "bodies": [
+    "DESK-0003_base-tilt-25"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "DESK-0001_bezel-puck:1",
+   "space": "world",
+   "matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.422618261741,
+     -0.906307787037,
+     0.0
+    ],
+    [
+     0.0,
+     0.906307787037,
+     0.422618261741,
+     50.0
+    ]
+   ],
+   "move_grounded": true
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "DESK-0002_back-cover-puck:1",
+   "space": "world",
+   "matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.422618261741,
+     -0.906307787037,
+     0.0
+    ],
+    [
+     0.0,
+     0.906307787037,
+     0.422618261741,
+     50.0
+    ]
+   ],
+   "move_grounded": true
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "LIB-0031_rp2350-touch-lcd-1-28:1",
+   "space": "world",
+   "matrix": [
+    [
+     -1.0,
+     0.0,
+     0.0,
+     18.76
+    ],
+    [
+     0.0,
+     0.422618261741,
+     0.906307787037,
+     -5.000312338635
+    ],
+    [
+     0.0,
+     0.906307787037,
+     -0.422618261741,
+     29.693679173319
+    ]
+   ],
+   "move_grounded": true
+  }
+ }
+]

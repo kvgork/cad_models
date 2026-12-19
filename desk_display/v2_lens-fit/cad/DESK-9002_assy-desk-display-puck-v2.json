@@ -1,0 +1,6914 @@
+[
+ {
+  "command": "document.metadata.set",
+  "params": {
+   "values": {
+    "part_number": "DESK-9002",
+    "description": "ASSY, DESK DISPLAY, TILTED PUCK V2, LENS FIT, RP2350-TOUCH-LCD-1.28",
+    "revision": "X1",
+    "project": "desk_display"
+   }
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "lip_t",
+   "expression": "0.9 mm",
+   "comment": "bezel lip in front of the lens shoulder (2 perimeters); the 0.5 lens step sits in it: glass 0.4 recessed"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "lens_tol",
+   "expression": "0.025 mm",
+   "comment": "lens radius tolerance (drawing OD 38.51 +-0.05): the bore is sized for the largest lens"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "fit_clr",
+   "expression": "0.225 mm",
+   "comment": "radial play largest lens / bezel bore: bore 39.01 covers the listing 39 (ribs centre the lens; NEEDS PRINT TEST)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "rib_crush",
+   "expression": "0.05 mm",
+   "comment": "crush rib tips inside the NOMINAL lens radius: 0.025 .. 0.075 crush over the lens tolerance (NEEDS PRINT TEST)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "rib_d",
+   "expression": "1.0 mm",
+   "comment": "crush rib diameter (half-round in the bore wall)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "rib_lead",
+   "expression": "0.5 mm",
+   "comment": "cone lead-in at the back end of each crush rib"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "win_clr",
+   "expression": "0.3 mm",
+   "comment": "radial gap lens step (\u00d835.67) / lip window"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "win_ch",
+   "expression": "0.5 mm",
+   "comment": "45 deg chamfer on the front of the window (0.4 clipped the active edge at 39.8 deg, spec 40)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "puck_r",
+   "expression": "23.0 mm",
+   "comment": "outer radius of the puck: 1.95 wall outside the FPC notch"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "cov_t",
+   "expression": "2.0 mm",
+   "comment": "back cover thickness"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "cov_clr",
+   "expression": "0.2 mm",
+   "comment": "radial gap back cover rim / bezel bore"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "comp_gap",
+   "expression": "0.45 mm",
+   "comment": "cover inner face to the tallest back part (BACK_T) on the THICKEST panel stack"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "grv_up",
+   "expression": "0.35 mm",
+   "comment": "snap groove back (catch) face in front of the bezel back face"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "grv_w",
+   "expression": "1.5 mm",
+   "comment": "snap groove width along the axis (barb 1.2 + 0.3 play toward the front)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "grv_d",
+   "expression": "0.6 mm",
+   "comment": "snap groove depth into the wall (barb catch 0.5 + 0.1)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "arm_t",
+   "expression": "1.2 mm",
+   "comment": "snap arm radial thickness"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "arm_slot",
+   "expression": "0.6 mm",
+   "comment": "slot behind / at the end of each snap arm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "arm_len",
+   "expression": "8.0 mm",
+   "comment": "snap arm length along the rim (shorter than v1 10: stiffer against the spring load along the axis)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "barb_h",
+   "expression": "0.7 mm",
+   "comment": "barb radial height above the cover rim (0.2 gap + 0.5 catch)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "barb_len",
+   "expression": "2.5 mm",
+   "comment": "barb length along the rim at the free end"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "barb_ax",
+   "expression": "1.2 mm",
+   "comment": "barb thickness along the axis"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tng_w",
+   "expression": "3.0 mm",
+   "comment": "spring tongue width"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tng_t",
+   "expression": "0.9 mm",
+   "comment": "spring tongue thickness (on the bed side of the cover)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tng_slot",
+   "expression": "0.5 mm",
+   "comment": "slot round each spring tongue"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tng_len",
+   "expression": "7.0 mm",
+   "comment": "spring tongue free length, root to nub centre"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "nub_d",
+   "expression": "1.5 mm",
+   "comment": "press nub diameter (component-free spots, board.PRESS_SPOTS); rim beside a tongue 0.9"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "nub_pre",
+   "expression": "0.3 mm",
+   "comment": "nub preload on the THINNEST panel stack (thickest: + 0.4; NEEDS PRINT TEST)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "pin_d",
+   "expression": "1.8 mm",
+   "comment": "BOOT / RESET paperclip hole (paperclip 0.9 - 1.2)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tube_d",
+   "expression": "4.0 mm",
+   "comment": "guide tube around the paperclip hole"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tube_gap",
+   "expression": "0.4 mm",
+   "comment": "guide tube end to the switch plunger top on the THICKEST stack"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "fpc_clr",
+   "expression": "0.3 mm",
+   "comment": "gap round the panel FPC fold envelope (board.FPC_W / FPC_R); notch runs from the back face"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tab_clr",
+   "expression": "0.2 mm",
+   "comment": "gap round the PCB USB tab"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "usb_w",
+   "expression": "18.0 mm",
+   "comment": "USB notch / plug pocket width: plug overmould 12 (NEEDS CHECK) + 0.5 + 2 x 2.5 lanes for a lead"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "usb_clr",
+   "expression": "0.3 mm",
+   "comment": "plug pocket / notch gap above and below the 7 mm plug envelope"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "plug_l",
+   "expression": "22.0 mm",
+   "comment": "USB-C plug overmould + strain relief length beyond the receptacle mouth (NEEDS CHECK)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bend_z",
+   "expression": "6.0 mm",
+   "comment": "lowest plug point above the desk: room for the cable bend into the channel"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tilt",
+   "expression": "25.0 deg",
+   "comment": "display tilted back from vertical (deg)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "sock_clr",
+   "expression": "0.3 mm",
+   "comment": "radial play puck / base socket"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "sock_gap",
+   "expression": "0.05 mm",
+   "comment": "drawn gap puck back / socket floor (designed contact: the puck leans on it)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "sock_rec_r",
+   "expression": "19.0 mm",
+   "comment": "floor recess radius under the spring tongues (tongue + slot to r 18.45)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "sock_rec_d",
+   "expression": "1.0 mm",
+   "comment": "floor recess depth (tongues bend back <= 0.7)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "base_w",
+   "expression": "54.0 mm",
+   "comment": "base width"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "base_back",
+   "expression": "43.0 mm",
+   "comment": "back face of the base block, y from the puck centre"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tail_end",
+   "expression": "86.0 mm",
+   "comment": "rear end of the flat tail (rear feet = tipping edge for a tap into the display)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tail_t",
+   "expression": "7.5 mm",
+   "comment": "tail plate thickness (dovetail channel 5 + 2.5 roof)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "base_round",
+   "expression": "8.0 mm",
+   "comment": "radius of the base back corners and top-back edge"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "dt_w0",
+   "expression": "18.0 mm",
+   "comment": "dovetail channel width at the bottom face (mouth); same as v1 (module rail)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "dt_w1",
+   "expression": "24.0 mm",
+   "comment": "dovetail channel width at its roof; same as v1"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "dt_h",
+   "expression": "5.0 mm",
+   "comment": "dovetail channel height; same as v1"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bal_d",
+   "expression": "26.0 mm",
+   "comment": "ballast bore (coins / steel discs <= 25.8)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bal_len",
+   "expression": "33.0 mm",
+   "comment": "ballast bore depth from the block back face"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "foot_d",
+   "expression": "8.4 mm",
+   "comment": "bump-on pocket (8 mm self-adhesive bump-on feet)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "foot_dep",
+   "expression": "0.8 mm",
+   "comment": "bump-on pocket depth"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "cp_wall",
+   "expression": "1.6 mm",
+   "comment": "coupon ring wall outside the bore"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "cp_depth",
+   "expression": "3.0 mm",
+   "comment": "coupon ring height: lip + the lens (to its back face at 2.25) + 0.75"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "cp_pitch",
+   "expression": "46.0 mm",
+   "comment": "coupon ring centre spacing"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "btn_hole",
+   "expression": "16.3 mm",
+   "comment": "button panel hole: M16 x 1 thread + 0.3"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "btn_head_d",
+   "expression": "19.0 mm",
+   "comment": "button head envelope (render: >= 18.1, clipped)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "btn_head_h",
+   "expression": "4.0 mm",
+   "comment": "head envelope above the plateau (render ~1.6 flange + LED ring cap; assumption)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "btn_below",
+   "expression": "45.0 mm",
+   "comment": "button length below the clamp face incl. its cable plug (render 34.7 to the tab ends + ~10 plug)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "btn_body_d",
+   "expression": "12.0 mm",
+   "comment": "rear body envelope below the thread (render 10.6)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "btn_thread_l",
+   "expression": "20.9 mm",
+   "comment": "thread length (render): clamp stack + nut must stay under it"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "btn_nut_ac",
+   "expression": "22.8 mm",
+   "comment": "nut across corners (render: 20 AF / 22.8 AC)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "btn_nut_t",
+   "expression": "4.0 mm",
+   "comment": "nut thickness envelope (assumption)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "mod_rail_clr",
+   "expression": "0.2 mm",
+   "comment": "rail / base channel play per side (concept A1)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "rail_y0",
+   "expression": "5.0 mm",
+   "comment": "rail front end y: 12.9 behind the channel lead, room for the USB-C cable to drop to the desk"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "usb_gw",
+   "expression": "4.6 mm",
+   "comment": "USB-C cable groove in the rail BOTTOM (cable on the desk, rail straddles it): 3.5 + 0.55 per side"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "usb_gd",
+   "expression": "3.0 mm",
+   "comment": "USB-C groove height above the rail bottom (tunnel 1.7 + 3.0 = 4.7 for the 3.5 cable)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tng_l",
+   "expression": "24.0 mm",
+   "comment": "latch tongue length (rail front end, cut free by one slot; bends down into the 1.7 desk gap)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tng_gap",
+   "expression": "0.6 mm",
+   "comment": "slot beside the latch tongue"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "lat_h",
+   "expression": "1.2 mm",
+   "comment": "latch barb height above the rail top (0.3 roof gap -> 0.9 catch, tongue bends 0.9)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "lat_flat",
+   "expression": "1.0 mm",
+   "comment": "latch barb flat top length"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "lat_play",
+   "expression": "0.3 mm",
+   "comment": "barb / base pocket play front and back; bar / tail end gap"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "pod_x0",
+   "expression": "28.0 mm",
+   "comment": "pod inner (left) face x: 1 mm beside the 54 wide base"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "pod_wall",
+   "expression": "2.4 mm",
+   "comment": "pod walls (4+ perimeters)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "pod_cav",
+   "expression": "34.0 mm",
+   "comment": "pod cavity x: nut 22.8 AC + 5.6 finger room per side"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "pod_panel",
+   "expression": "3.0 mm",
+   "comment": "pod face panel thickness = button clamp stack (the face lies in the base front / bezel front plane)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "btn_py",
+   "expression": "-19.0 mm",
+   "comment": "button centre on the face, puck-frame y (display centre 0, image bottom edge -16.2); as low as the\n                 button rear end allows (8 mm cable room under it)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "top_flat",
+   "expression": "12.0 mm",
+   "comment": "pod top: flat for this length behind the face top (cavity ceiling = 34 wide bridge), then 45 deg down"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "pod_back",
+   "expression": "45.7 mm",
+   "comment": "pod back face y: button rear end + plug (y 35.3) + 8 mm for the cable bend"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "cable_room",
+   "expression": "8.0 mm",
+   "comment": "room under the button plug for the cable bend (open cavity bottom)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "cab_w",
+   "expression": "6.0 mm",
+   "comment": "button cable groove width (arm and bar bottoms)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "cab_d",
+   "expression": "4.0 mm",
+   "comment": "button cable groove height"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "pod_blk",
+   "expression": "11.0 mm",
+   "comment": "solid corner blocks in the pod bottom carrying the pod bump-ons"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "pod_blk_h",
+   "expression": "3.0 mm",
+   "comment": "corner block height"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "arm_w",
+   "expression": "10.0 mm",
+   "comment": "side arm width (pod back -> rear bar, beside the base)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "arm_h",
+   "expression": "9.0 mm",
+   "comment": "side arm and rear bar height"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bar_d",
+   "expression": "11.0 mm",
+   "comment": "rear bar depth along y (behind the base tail; one bump-on)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bar_x0",
+   "expression": "-13.0 mm",
+   "comment": "rear bar left end x (right end = pod outer side: its foot keeps a press along the button axis\n                 from tipping the unit back)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "cab_x2",
+   "expression": "12.0 mm",
+   "comment": "button cable exit x at the back of the bar (beside the USB-C cable)"
+  }
+ },
+ {
+  "command": "component.create",
+  "params": {
+   "name": "DESK-0006_base-tilt-25-d46",
+   "activate": true,
+   "grounded": true
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "-27.0 mm",
+   "name": "BaseBlock_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -23.7817,
+     0.0
+    ],
+    [
+     43.0,
+     0.0
+    ],
+    [
+     43.0,
+     38.0
+    ],
+    [
+     42.7274,
+     40.0706
+    ],
+    [
+     41.9282,
+     42.0
+    ],
+    [
+     40.6569,
+     43.6569
+    ],
+    [
+     39.0,
+     44.9282
+    ],
+    [
+     37.0706,
+     45.7274
+    ],
+    [
+     35.0,
+     46.0
+    ],
+    [
+     -2.3315,
+     46.0
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "54.0 mm",
+   "operation": "new",
+   "name": "BaseBlock",
+   "body_name": "DESK-0006_base-tilt-25-d46"
+  }
+ },
+ {
+  "command": "solid.fillet",
+  "params": {
+   "edges": [
+    [
+     27.0,
+     43.0,
+     15.333333333333334
+    ],
+    [
+     -27.0,
+     43.0,
+     15.333333333333334
+    ]
+   ],
+   "radius": "8.0 mm",
+   "body": "DESK-0006_base-tilt-25-d46",
+   "name": "BaseBackCorners"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "54.0 mm",
+   "width": "52.0 mm",
+   "height": "7.5 mm",
+   "center": [
+    0.0,
+    60.0,
+    3.75
+   ],
+   "operation": "join",
+   "name": "BaseTail",
+   "targets": [
+    "DESK-0006_base-tilt-25-d46"
+   ]
+  }
+ },
+ {
+  "command": "solid.fillet",
+  "params": {
+   "edges": [
+    [
+     27.0,
+     86.0,
+     3.75
+    ],
+    [
+     -27.0,
+     86.0,
+     3.75
+    ]
+   ],
+   "radius": "8.0 mm",
+   "body": "DESK-0006_base-tilt-25-d46",
+   "name": "BaseTailCorners"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "46.6 mm",
+   "height": "20.0 mm",
+   "base": [
+    0.0,
+    10.7216,
+    46.0004
+   ],
+   "axis": [
+    0.0,
+    -0.906307787,
+    0.422618262
+   ],
+   "operation": "cut",
+   "name": "BaseSocket",
+   "targets": [
+    "DESK-0006_base-tilt-25-d46"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "38.0 mm",
+   "height": "1.3 mm",
+   "base": [
+    0.0,
+    11.6279,
+    45.5778
+   ],
+   "axis": [
+    0.0,
+    -0.906307787,
+    0.422618262
+   ],
+   "operation": "cut",
+   "name": "BaseSocketRecess",
+   "targets": [
+    "DESK-0006_base-tilt-25-d46"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "-9.0 mm",
+   "name": "BasePlugPocket_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     2.403,
+     30.0186
+    ],
+    [
+     -4.4849,
+     33.2305
+    ],
+    [
+     -47.592,
+     -59.2129
+    ],
+    [
+     -40.704,
+     -62.4248
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "18.0 mm",
+   "operation": "cut",
+   "name": "BasePlugPocket",
+   "targets": [
+    "DESK-0006_base-tilt-25-d46"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "offset": "-17.649 mm",
+   "name": "BaseDovetail_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -9.0,
+     0.1
+    ],
+    [
+     9.0,
+     0.1
+    ],
+    [
+     12.0,
+     -5.0
+    ],
+    [
+     -12.0,
+     -5.0
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "104.149 mm",
+   "operation": "cut",
+   "name": "BaseDovetail",
+   "targets": [
+    "DESK-0006_base-tilt-25-d46"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "offset": "-16.2501 mm",
+   "name": "BaseChannelLead_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -12.3,
+     0.1
+    ],
+    [
+     12.3,
+     0.1
+    ],
+    [
+     12.3,
+     -5.0
+    ],
+    [
+     8.7,
+     -8.6
+    ],
+    [
+     -8.7,
+     -8.6
+    ],
+    [
+     -12.3,
+     -5.0
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "8.3857 mm",
+   "operation": "cut",
+   "name": "BaseChannelLead",
+   "targets": [
+    "DESK-0006_base-tilt-25-d46"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "24.6 mm",
+   "width": "4.7785 mm",
+   "height": "1.3 mm",
+   "center": [
+    0.0,
+    7.3892,
+    5.55
+   ],
+   "operation": "cut",
+   "name": "BaseLatchPocket",
+   "targets": [
+    "DESK-0006_base-tilt-25-d46"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "offset": "10.0 mm",
+   "name": "BaseBallast_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -9.1924,
+     -30.6924
+    ],
+    [
+     -10.2091,
+     -29.5482
+    ],
+    [
+     -11.0843,
+     -28.2925
+    ],
+    [
+     -11.8059,
+     -26.9426
+    ],
+    [
+     -12.3637,
+     -25.5172
+    ],
+    [
+     -12.7502,
+     -24.0362
+    ],
+    [
+     -12.9599,
+     -22.52
+    ],
+    [
+     -12.99,
+     -20.9896
+    ],
+    [
+     -12.8399,
+     -19.4664
+    ],
+    [
+     -12.5119,
+     -17.9713
+    ],
+    [
+     -12.0104,
+     -16.5251
+    ],
+    [
+     -11.3424,
+     -15.1479
+    ],
+    [
+     -10.5172,
+     -13.8588
+    ],
+    [
+     -9.5462,
+     -12.6756
+    ],
+    [
+     -8.4428,
+     -11.6147
+    ],
+    [
+     -7.2224,
+     -10.6909
+    ],
+    [
+     -5.9019,
+     -9.9169
+    ],
+    [
+     -4.4995,
+     -9.3035
+    ],
+    [
+     -3.0348,
+     -8.8592
+    ],
+    [
+     -1.528,
+     -8.5901
+    ],
+    [
+     0.0,
+     -8.5
+    ],
+    [
+     1.528,
+     -8.5901
+    ],
+    [
+     3.0348,
+     -8.8592
+    ],
+    [
+     4.4995,
+     -9.3035
+    ],
+    [
+     5.9019,
+     -9.9169
+    ],
+    [
+     7.2224,
+     -10.6909
+    ],
+    [
+     8.4428,
+     -11.6147
+    ],
+    [
+     9.5462,
+     -12.6756
+    ],
+    [
+     10.5172,
+     -13.8588
+    ],
+    [
+     11.3424,
+     -15.1479
+    ],
+    [
+     12.0104,
+     -16.5251
+    ],
+    [
+     12.5119,
+     -17.9713
+    ],
+    [
+     12.8399,
+     -19.4664
+    ],
+    [
+     12.99,
+     -20.9896
+    ],
+    [
+     12.9599,
+     -22.52
+    ],
+    [
+     12.7502,
+     -24.0362
+    ],
+    [
+     12.3637,
+     -25.5172
+    ],
+    [
+     11.8059,
+     -26.9426
+    ],
+    [
+     11.0843,
+     -28.2925
+    ],
+    [
+     10.2091,
+     -29.5482
+    ],
+    [
+     9.1924,
+     -30.6924
+    ],
+    [
+     0.0,
+     -39.8848
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "33.5 mm",
+   "operation": "cut",
+   "name": "BaseBallast",
+   "targets": [
+    "DESK-0006_base-tilt-25-d46"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "8.4 mm",
+   "height": "0.9 mm",
+   "base": [
+    -20.0,
+    -14.0,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "BaseFoot1",
+   "targets": [
+    "DESK-0006_base-tilt-25-d46"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "8.4 mm",
+   "height": "0.9 mm",
+   "base": [
+    20.0,
+    -14.0,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "BaseFoot2",
+   "targets": [
+    "DESK-0006_base-tilt-25-d46"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "8.4 mm",
+   "height": "0.9 mm",
+   "base": [
+    -20.0,
+    79.0,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "BaseFoot3",
+   "targets": [
+    "DESK-0006_base-tilt-25-d46"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "8.4 mm",
+   "height": "0.9 mm",
+   "base": [
+    20.0,
+    79.0,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "BaseFoot4",
+   "targets": [
+    "DESK-0006_base-tilt-25-d46"
+   ]
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "component.create",
+  "params": {
+   "name": "DESK-0004_bezel-puck-lens",
+   "activate": true
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "46.0 mm",
+   "height": "11.78 mm",
+   "base": [
+    0.0,
+    0.0,
+    -11.78
+   ],
+   "axis": "Z",
+   "operation": "new",
+   "name": "BezelShell",
+   "body_name": "DESK-0004_bezel-puck-lens"
+  }
+ },
+ {
+  "command": "solid.chamfer",
+  "params": {
+   "edges": [
+    [
+     23.0,
+     0,
+     0
+    ]
+   ],
+   "distance": "1.0 mm",
+   "body": "DESK-0004_bezel-puck-lens",
+   "name": "BezelFrontChamfer"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "39.01 mm",
+   "height": "10.98 mm",
+   "base": [
+    0.0,
+    0.0,
+    -11.88
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "BezelBore",
+   "targets": [
+    "DESK-0004_bezel-puck-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "36.27 mm",
+   "height": "1.1 mm",
+   "base": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "BezelWindow",
+   "targets": [
+    "DESK-0004_bezel-puck-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "36.27 mm",
+   "top_diameter": "37.47 mm",
+   "height": "0.6 mm",
+   "base": [
+    0.0,
+    0.0,
+    -0.5
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "BezelWindowChamfer",
+   "targets": [
+    "DESK-0004_bezel-puck-lens"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-11.88 mm",
+   "name": "BezelTabNotch_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     15.1728,
+     -11.517
+    ],
+    [
+     5.8828,
+     -20.807
+    ],
+    [
+     -5.8628,
+     -20.807
+    ],
+    [
+     -15.1528,
+     -11.517
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "8.455 mm",
+   "operation": "cut",
+   "name": "BezelTabNotch",
+   "targets": [
+    "DESK-0004_bezel-puck-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "18.0 mm",
+   "width": "7.0 mm",
+   "height": "8.435 mm",
+   "center": [
+    0.0,
+    -20.5,
+    -7.6625
+   ],
+   "operation": "cut",
+   "name": "BezelUsbNotch",
+   "targets": [
+    "DESK-0004_bezel-puck-lens"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-11.88 mm",
+   "name": "BezelFpcNotch_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -12.93,
+     12.0
+    ],
+    [
+     12.93,
+     12.0
+    ],
+    [
+     12.93,
+     17.7251
+    ],
+    [
+     12.0203,
+     18.3542
+    ],
+    [
+     11.08,
+     18.9367
+    ],
+    [
+     10.1116,
+     19.471
+    ],
+    [
+     9.1174,
+     19.9559
+    ],
+    [
+     8.1001,
+     20.39
+    ],
+    [
+     7.0622,
+     20.7723
+    ],
+    [
+     6.0064,
+     21.1018
+    ],
+    [
+     4.9353,
+     21.3777
+    ],
+    [
+     3.8516,
+     21.5993
+    ],
+    [
+     2.7582,
+     21.7659
+    ],
+    [
+     1.6577,
+     21.8773
+    ],
+    [
+     0.553,
+     21.933
+    ],
+    [
+     -0.553,
+     21.933
+    ],
+    [
+     -1.6577,
+     21.8773
+    ],
+    [
+     -2.7582,
+     21.7659
+    ],
+    [
+     -3.8516,
+     21.5993
+    ],
+    [
+     -4.9353,
+     21.3777
+    ],
+    [
+     -6.0064,
+     21.1018
+    ],
+    [
+     -7.0622,
+     20.7723
+    ],
+    [
+     -8.1001,
+     20.39
+    ],
+    [
+     -9.1174,
+     19.9559
+    ],
+    [
+     -10.1116,
+     19.471
+    ],
+    [
+     -11.08,
+     18.9367
+    ],
+    [
+     -12.0203,
+     18.3542
+    ],
+    [
+     -12.93,
+     17.7251
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "11.28 mm",
+   "operation": "cut",
+   "name": "BezelFpcNotch",
+   "targets": [
+    "DESK-0004_bezel-puck-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "40.21 mm",
+   "height": "1.5 mm",
+   "base": [
+    0.0,
+    0.0,
+    -11.43
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "BezelSnapGroove",
+   "targets": [
+    "DESK-0004_bezel-puck-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.5 mm",
+   "height": "4.495 mm",
+   "base": [
+    -18.3397,
+    4.9845,
+    -10.83
+   ],
+   "axis": [
+    -0.964994095,
+    0.262271608,
+    0.0
+   ],
+   "operation": "cut",
+   "name": "BezelReleaseA1",
+   "targets": [
+    "DESK-0004_bezel-puck-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.5 mm",
+   "height": "4.495 mm",
+   "base": [
+    -17.7669,
+    -6.7473,
+    -10.83
+   ],
+   "axis": [
+    -0.934856006,
+    -0.355027109,
+    0.0
+   ],
+   "operation": "cut",
+   "name": "BezelReleaseA2",
+   "targets": [
+    "DESK-0004_bezel-puck-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.5 mm",
+   "height": "4.495 mm",
+   "base": [
+    19.0032,
+    0.2637,
+    -10.83
+   ],
+   "axis": [
+    0.999903713,
+    0.01387677,
+    0.0
+   ],
+   "operation": "cut",
+   "name": "BezelReleaseA3",
+   "targets": [
+    "DESK-0004_bezel-puck-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    19.705,
+    0.0,
+    -2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "BezelRib0",
+   "targets": [
+    "DESK-0004_bezel-puck-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "0.2 mm",
+   "top_diameter": "1.0 mm",
+   "height": "0.5 mm",
+   "base": [
+    19.705,
+    0.0,
+    -2.95
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "BezelRibLead0",
+   "targets": [
+    "DESK-0004_bezel-puck-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    15.0949,
+    12.6661,
+    -2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "BezelRib40",
+   "targets": [
+    "DESK-0004_bezel-puck-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "0.2 mm",
+   "top_diameter": "1.0 mm",
+   "height": "0.5 mm",
+   "base": [
+    15.0949,
+    12.6661,
+    -2.95
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "BezelRibLead40",
+   "targets": [
+    "DESK-0004_bezel-puck-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    -15.0949,
+    12.6661,
+    -2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "BezelRib140",
+   "targets": [
+    "DESK-0004_bezel-puck-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "0.2 mm",
+   "top_diameter": "1.0 mm",
+   "height": "0.5 mm",
+   "base": [
+    -15.0949,
+    12.6661,
+    -2.95
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "BezelRibLead140",
+   "targets": [
+    "DESK-0004_bezel-puck-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    -19.705,
+    0.0,
+    -2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "BezelRib180",
+   "targets": [
+    "DESK-0004_bezel-puck-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "0.2 mm",
+   "top_diameter": "1.0 mm",
+   "height": "0.5 mm",
+   "base": [
+    -19.705,
+    0.0,
+    -2.95
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "BezelRibLead180",
+   "targets": [
+    "DESK-0004_bezel-puck-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    -15.0949,
+    -12.6661,
+    -2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "BezelRib220",
+   "targets": [
+    "DESK-0004_bezel-puck-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "0.2 mm",
+   "top_diameter": "1.0 mm",
+   "height": "0.5 mm",
+   "base": [
+    -15.0949,
+    -12.6661,
+    -2.95
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "BezelRibLead220",
+   "targets": [
+    "DESK-0004_bezel-puck-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    15.0949,
+    -12.6661,
+    -2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "BezelRib320",
+   "targets": [
+    "DESK-0004_bezel-puck-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "0.2 mm",
+   "top_diameter": "1.0 mm",
+   "height": "0.5 mm",
+   "base": [
+    15.0949,
+    -12.6661,
+    -2.95
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "BezelRibLead320",
+   "targets": [
+    "DESK-0004_bezel-puck-lens"
+   ]
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "component.create",
+  "params": {
+   "name": "DESK-0005_back-cover-spring",
+   "activate": true
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-11.78 mm",
+   "name": "CoverPlate_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -15.6181,
+     11.3472
+    ],
+    [
+     -16.1395,
+     10.5925
+    ],
+    [
+     -16.6244,
+     9.8138
+    ],
+    [
+     -17.0719,
+     9.013
+    ],
+    [
+     -17.4807,
+     8.1919
+    ],
+    [
+     -17.8501,
+     7.3522
+    ],
+    [
+     -18.1793,
+     6.496
+    ],
+    [
+     -18.4673,
+     5.6251
+    ],
+    [
+     -18.7137,
+     4.7415
+    ],
+    [
+     -18.9178,
+     3.8471
+    ],
+    [
+     -17.7419,
+     3.608
+    ],
+    [
+     -17.5504,
+     4.4467
+    ],
+    [
+     -17.3194,
+     5.2754
+    ],
+    [
+     -17.0492,
+     6.0922
+    ],
+    [
+     -16.7406,
+     6.8952
+    ],
+    [
+     -16.3941,
+     7.6827
+    ],
+    [
+     -16.0107,
+     8.4528
+    ],
+    [
+     -15.5911,
+     9.2038
+    ],
+    [
+     -15.1362,
+     9.934
+    ],
+    [
+     -14.6473,
+     10.6419
+    ],
+    [
+     -14.1618,
+     10.2892
+    ],
+    [
+     -14.6677,
+     9.5542
+    ],
+    [
+     -15.1355,
+     8.7945
+    ],
+    [
+     -15.5639,
+     8.0118
+    ],
+    [
+     -15.9519,
+     7.2084
+    ],
+    [
+     -16.2985,
+     6.3863
+    ],
+    [
+     -16.6027,
+     5.5475
+    ],
+    [
+     -16.8638,
+     4.6943
+    ],
+    [
+     -17.0811,
+     3.829
+    ],
+    [
+     -17.254,
+     2.9537
+    ],
+    [
+     -19.0282,
+     3.2574
+    ],
+    [
+     -19.1491,
+     2.4482
+    ],
+    [
+     -19.2357,
+     1.6346
+    ],
+    [
+     -19.2877,
+     0.818
+    ],
+    [
+     -19.305,
+     0.0
+    ],
+    [
+     -19.2832,
+     -0.9171
+    ],
+    [
+     -19.2179,
+     -1.832
+    ],
+    [
+     -19.1091,
+     -2.7429
+    ],
+    [
+     -18.9573,
+     -3.6475
+    ],
+    [
+     -18.7626,
+     -4.544
+    ],
+    [
+     -18.5256,
+     -5.4301
+    ],
+    [
+     -18.2467,
+     -6.304
+    ],
+    [
+     -17.9266,
+     -7.1637
+    ],
+    [
+     -17.5661,
+     -8.0072
+    ],
+    [
+     -16.4742,
+     -7.5095
+    ],
+    [
+     -16.8123,
+     -6.7184
+    ],
+    [
+     -17.1125,
+     -5.9122
+    ],
+    [
+     -17.374,
+     -5.0926
+    ],
+    [
+     -17.5963,
+     -4.2615
+    ],
+    [
+     -17.7789,
+     -3.4208
+    ],
+    [
+     -17.9213,
+     -2.5724
+    ],
+    [
+     -18.0233,
+     -1.7182
+    ],
+    [
+     -18.0846,
+     -0.8601
+    ],
+    [
+     -18.105,
+     0.0
+    ],
+    [
+     -17.505,
+     0.0
+    ],
+    [
+     -17.4823,
+     -0.8919
+    ],
+    [
+     -17.4141,
+     -1.7815
+    ],
+    [
+     -17.3007,
+     -2.6665
+    ],
+    [
+     -17.1424,
+     -3.5446
+    ],
+    [
+     -16.9395,
+     -4.4134
+    ],
+    [
+     -16.6926,
+     -5.2708
+    ],
+    [
+     -16.4024,
+     -6.1145
+    ],
+    [
+     -16.0695,
+     -6.9423
+    ],
+    [
+     -15.6949,
+     -7.7521
+    ],
+    [
+     -17.3088,
+     -8.5492
+    ],
+    [
+     -16.8424,
+     -9.4349
+    ],
+    [
+     -16.3306,
+     -10.2953
+    ],
+    [
+     -15.775,
+     -11.128
+    ],
+    [
+     -15.1769,
+     -11.9308
+    ],
+    [
+     -14.538,
+     -12.7015
+    ],
+    [
+     -13.8601,
+     -13.4381
+    ],
+    [
+     -13.1448,
+     -14.1385
+    ],
+    [
+     -12.3942,
+     -14.8009
+    ],
+    [
+     -11.6103,
+     -15.4235
+    ],
+    [
+     -10.7952,
+     -16.0046
+    ],
+    [
+     -9.951,
+     -16.5427
+    ],
+    [
+     -9.0801,
+     -17.0363
+    ],
+    [
+     -8.1848,
+     -17.4841
+    ],
+    [
+     -7.2675,
+     -17.8848
+    ],
+    [
+     -6.3306,
+     -18.2375
+    ],
+    [
+     -5.3767,
+     -18.5412
+    ],
+    [
+     -4.4083,
+     -18.7949
+    ],
+    [
+     -3.4281,
+     -18.9982
+    ],
+    [
+     -2.4386,
+     -19.1504
+    ],
+    [
+     -1.4427,
+     -19.251
+    ],
+    [
+     -0.4428,
+     -19.2999
+    ],
+    [
+     0.5583,
+     -19.2969
+    ],
+    [
+     1.5578,
+     -19.242
+    ],
+    [
+     2.5532,
+     -19.1354
+    ],
+    [
+     3.5417,
+     -18.9773
+    ],
+    [
+     4.5207,
+     -18.7682
+    ],
+    [
+     5.4875,
+     -18.5086
+    ],
+    [
+     6.4396,
+     -18.1993
+    ],
+    [
+     7.3744,
+     -17.841
+    ],
+    [
+     8.2893,
+     -17.4348
+    ],
+    [
+     9.1819,
+     -16.9816
+    ],
+    [
+     10.0499,
+     -16.4828
+    ],
+    [
+     10.8908,
+     -15.9397
+    ],
+    [
+     11.7024,
+     -15.3537
+    ],
+    [
+     12.4826,
+     -14.7264
+    ],
+    [
+     13.2292,
+     -14.0596
+    ],
+    [
+     13.9402,
+     -13.3549
+    ],
+    [
+     14.6138,
+     -12.6143
+    ],
+    [
+     15.248,
+     -11.8398
+    ],
+    [
+     15.8413,
+     -11.0334
+    ],
+    [
+     16.3919,
+     -10.1974
+    ],
+    [
+     16.8985,
+     -9.334
+    ],
+    [
+     17.3597,
+     -8.4454
+    ],
+    [
+     17.7741,
+     -7.5342
+    ],
+    [
+     18.1408,
+     -6.6027
+    ],
+    [
+     18.4339,
+     -5.7335
+    ],
+    [
+     18.6855,
+     -4.8513
+    ],
+    [
+     18.8949,
+     -3.9582
+    ],
+    [
+     19.0615,
+     -3.0562
+    ],
+    [
+     19.1852,
+     -2.1473
+    ],
+    [
+     19.2656,
+     -1.2335
+    ],
+    [
+     19.3024,
+     -0.3169
+    ],
+    [
+     19.2957,
+     0.6004
+    ],
+    [
+     19.2454,
+     1.5163
+    ],
+    [
+     18.0491,
+     1.4221
+    ],
+    [
+     18.0962,
+     0.5631
+    ],
+    [
+     18.1026,
+     -0.2972
+    ],
+    [
+     18.068,
+     -1.1568
+    ],
+    [
+     17.9927,
+     -2.0138
+    ],
+    [
+     17.8767,
+     -2.8662
+    ],
+    [
+     17.7203,
+     -3.7122
+    ],
+    [
+     17.524,
+     -4.5498
+    ],
+    [
+     17.2881,
+     -5.3771
+    ],
+    [
+     17.0131,
+     -6.1923
+    ],
+    [
+     16.4493,
+     -5.9871
+    ],
+    [
+     16.733,
+     -5.1411
+    ],
+    [
+     16.9732,
+     -4.2819
+    ],
+    [
+     17.1694,
+     -3.4115
+    ],
+    [
+     17.3209,
+     -2.5322
+    ],
+    [
+     17.4274,
+     -1.6464
+    ],
+    [
+     17.4887,
+     -0.7563
+    ],
+    [
+     17.5045,
+     0.1358
+    ],
+    [
+     17.4748,
+     1.0275
+    ],
+    [
+     17.3998,
+     1.9166
+    ],
+    [
+     19.1889,
+     2.1137
+    ],
+    [
+     19.0524,
+     3.113
+    ],
+    [
+     18.8638,
+     4.1038
+    ],
+    [
+     18.6237,
+     5.0834
+    ],
+    [
+     18.3328,
+     6.0491
+    ],
+    [
+     17.9918,
+     6.9983
+    ],
+    [
+     17.6018,
+     7.9285
+    ],
+    [
+     17.1637,
+     8.8369
+    ],
+    [
+     16.6787,
+     9.7213
+    ],
+    [
+     16.1482,
+     10.5791
+    ],
+    [
+     15.5737,
+     11.4081
+    ],
+    [
+     14.9566,
+     12.2059
+    ],
+    [
+     14.2987,
+     12.9704
+    ],
+    [
+     13.6018,
+     13.6995
+    ],
+    [
+     12.8677,
+     14.3911
+    ],
+    [
+     12.0985,
+     15.0436
+    ],
+    [
+     11.2963,
+     15.6549
+    ],
+    [
+     10.4633,
+     16.2235
+    ],
+    [
+     9.6017,
+     16.7478
+    ],
+    [
+     8.7139,
+     17.2265
+    ],
+    [
+     7.8023,
+     17.6581
+    ],
+    [
+     6.8694,
+     18.0415
+    ],
+    [
+     5.9178,
+     18.3756
+    ],
+    [
+     4.95,
+     18.6596
+    ],
+    [
+     3.9687,
+     18.8927
+    ],
+    [
+     2.9765,
+     19.0742
+    ],
+    [
+     1.9763,
+     19.2036
+    ],
+    [
+     0.9706,
+     19.2806
+    ],
+    [
+     -0.0377,
+     19.305
+    ],
+    [
+     -1.0459,
+     19.2766
+    ],
+    [
+     -2.0512,
+     19.1957
+    ],
+    [
+     -3.051,
+     19.0624
+    ],
+    [
+     -4.0424,
+     18.877
+    ],
+    [
+     -5.0228,
+     18.6401
+    ],
+    [
+     -5.9895,
+     18.3524
+    ],
+    [
+     -6.9398,
+     18.0145
+    ],
+    [
+     -7.8712,
+     17.6275
+    ],
+    [
+     -8.7811,
+     17.1923
+    ],
+    [
+     -9.667,
+     16.7102
+    ],
+    [
+     -10.5265,
+     16.1826
+    ],
+    [
+     -11.3574,
+     15.6107
+    ],
+    [
+     -12.1572,
+     14.9962
+    ],
+    [
+     -12.9238,
+     14.3408
+    ],
+    [
+     -13.6551,
+     13.6463
+    ],
+    [
+     -14.3492,
+     12.9145
+    ],
+    [
+     -15.0041,
+     12.1474
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "2.0 mm",
+   "operation": "new",
+   "name": "CoverPlate",
+   "body_name": "DESK-0005_back-cover-spring"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": {
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "x_dir": [
+     -0.964072717,
+     0.265638469,
+     0
+    ],
+    "y_dir": [
+     0,
+     0,
+     1
+    ]
+   },
+   "name": "CoverBarbA1_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     19.005,
+     -11.43
+    ],
+    [
+     20.005,
+     -11.43
+    ],
+    [
+     20.005,
+     -10.83
+    ],
+    [
+     19.405,
+     -10.23
+    ],
+    [
+     19.005,
+     -10.23
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.revolve",
+  "params": {
+   "axis": "y",
+   "angle": "7.0198 deg",
+   "direction": "symmetric",
+   "operation": "join",
+   "name": "CoverBarbA1",
+   "targets": [
+    "DESK-0005_back-cover-spring"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": {
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "x_dir": [
+     -0.936089586,
+     -0.35176169,
+     0
+    ],
+    "y_dir": [
+     0,
+     0,
+     1
+    ]
+   },
+   "name": "CoverBarbA2_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     19.005,
+     -11.43
+    ],
+    [
+     20.005,
+     -11.43
+    ],
+    [
+     20.005,
+     -10.83
+    ],
+    [
+     19.405,
+     -10.23
+    ],
+    [
+     19.005,
+     -10.23
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.revolve",
+  "params": {
+   "axis": "y",
+   "angle": "7.0198 deg",
+   "direction": "symmetric",
+   "operation": "join",
+   "name": "CoverBarbA2",
+   "targets": [
+    "DESK-0005_back-cover-spring"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": {
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "x_dir": [
+     0.99994606,
+     0.01038637,
+     0
+    ],
+    "y_dir": [
+     0,
+     0,
+     1
+    ]
+   },
+   "name": "CoverBarbA3_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     19.005,
+     -11.43
+    ],
+    [
+     20.005,
+     -11.43
+    ],
+    [
+     20.005,
+     -10.83
+    ],
+    [
+     19.405,
+     -10.23
+    ],
+    [
+     19.005,
+     -10.23
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.revolve",
+  "params": {
+   "axis": "y",
+   "angle": "7.0198 deg",
+   "direction": "symmetric",
+   "operation": "join",
+   "name": "CoverBarbA3",
+   "targets": [
+    "DESK-0005_back-cover-spring"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-11.88 mm",
+   "name": "CoverTongueSlotT62_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     6.3432,
+     7.6698
+    ],
+    [
+     10.4042,
+     15.3073
+    ],
+    [
+     6.8724,
+     17.1852
+    ],
+    [
+     2.8115,
+     9.5477
+    ],
+    [
+     3.2529,
+     9.3129
+    ],
+    [
+     7.0791,
+     16.509
+    ],
+    [
+     9.728,
+     15.1006
+    ],
+    [
+     5.9018,
+     7.9045
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "2.2 mm",
+   "operation": "cut",
+   "name": "CoverTongueSlotT62",
+   "targets": [
+    "DESK-0005_back-cover-spring"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-10.88 mm",
+   "name": "CoverTongueThinT62_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     6.531,
+     8.023
+    ],
+    [
+     10.4042,
+     15.3073
+    ],
+    [
+     6.8724,
+     17.1852
+    ],
+    [
+     2.9992,
+     9.9009
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "1.2 mm",
+   "operation": "cut",
+   "name": "CoverTongueThinT62",
+   "targets": [
+    "DESK-0005_back-cover-spring"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-11.88 mm",
+   "name": "CoverTongueSlotT118_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -2.8115,
+     9.5477
+    ],
+    [
+     -6.8724,
+     17.1852
+    ],
+    [
+     -10.4042,
+     15.3073
+    ],
+    [
+     -6.3432,
+     7.6698
+    ],
+    [
+     -5.9018,
+     7.9045
+    ],
+    [
+     -9.728,
+     15.1006
+    ],
+    [
+     -7.0791,
+     16.509
+    ],
+    [
+     -3.2529,
+     9.3129
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "2.2 mm",
+   "operation": "cut",
+   "name": "CoverTongueSlotT118",
+   "targets": [
+    "DESK-0005_back-cover-spring"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-10.88 mm",
+   "name": "CoverTongueThinT118_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -2.9992,
+     9.9009
+    ],
+    [
+     -6.8724,
+     17.1852
+    ],
+    [
+     -10.4042,
+     15.3073
+    ],
+    [
+     -6.531,
+     8.023
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "1.2 mm",
+   "operation": "cut",
+   "name": "CoverTongueThinT118",
+   "targets": [
+    "DESK-0005_back-cover-spring"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-11.88 mm",
+   "name": "CoverTongueSlotT228_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -8.0103,
+     -5.9074
+    ],
+    [
+     -13.7983,
+     -12.3356
+    ],
+    [
+     -10.8257,
+     -15.0121
+    ],
+    [
+     -5.0377,
+     -8.5839
+    ],
+    [
+     -5.4093,
+     -8.2494
+    ],
+    [
+     -10.8627,
+     -14.306
+    ],
+    [
+     -13.0922,
+     -12.2986
+    ],
+    [
+     -7.6387,
+     -6.242
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "2.2 mm",
+   "operation": "cut",
+   "name": "CoverTongueSlotT228",
+   "targets": [
+    "DESK-0005_back-cover-spring"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-10.88 mm",
+   "name": "CoverTongueThinT228_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -8.278,
+     -6.2047
+    ],
+    [
+     -13.7983,
+     -12.3356
+    ],
+    [
+     -10.8257,
+     -15.0121
+    ],
+    [
+     -5.3054,
+     -8.8812
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "1.2 mm",
+   "operation": "cut",
+   "name": "CoverTongueThinT228",
+   "targets": [
+    "DESK-0005_back-cover-spring"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-11.88 mm",
+   "name": "CoverTongueSlotT326_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     6.9647,
+     -7.1102
+    ],
+    [
+     14.1359,
+     -11.9472
+    ],
+    [
+     16.3727,
+     -8.6311
+    ],
+    [
+     9.2015,
+     -3.7941
+    ],
+    [
+     8.9219,
+     -4.2086
+    ],
+    [
+     15.6786,
+     -8.766
+    ],
+    [
+     14.001,
+     -11.2531
+    ],
+    [
+     7.2443,
+     -6.6957
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "2.2 mm",
+   "operation": "cut",
+   "name": "CoverTongueSlotT326",
+   "targets": [
+    "DESK-0005_back-cover-spring"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-10.88 mm",
+   "name": "CoverTongueThinT326_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     7.2963,
+     -7.3339
+    ],
+    [
+     14.1359,
+     -11.9472
+    ],
+    [
+     16.3727,
+     -8.6311
+    ],
+    [
+     9.5331,
+     -4.0177
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "1.2 mm",
+   "operation": "cut",
+   "name": "CoverTongueThinT326",
+   "targets": [
+    "DESK-0005_back-cover-spring"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "4.0 mm",
+   "height": "1.355 mm",
+   "base": [
+    10.96,
+    10.733,
+    -10.08
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CoverTubeBOOT",
+   "targets": [
+    "DESK-0005_back-cover-spring"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "4.0 mm",
+   "height": "1.355 mm",
+   "base": [
+    -10.94,
+    10.733,
+    -10.08
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CoverTubeRESET",
+   "targets": [
+    "DESK-0005_back-cover-spring"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.5 mm",
+   "height": "6.055 mm",
+   "base": [
+    8.0514,
+    15.1426,
+    -11.18
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CoverNubT62",
+   "targets": [
+    "DESK-0005_back-cover-spring"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.5 mm",
+   "height": "6.055 mm",
+   "base": [
+    -8.0514,
+    15.1426,
+    -11.18
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CoverNubT118",
+   "targets": [
+    "DESK-0005_back-cover-spring"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.5 mm",
+   "height": "6.055 mm",
+   "base": [
+    -11.4756,
+    -12.7449,
+    -11.18
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CoverNubT228",
+   "targets": [
+    "DESK-0005_back-cover-spring"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.5 mm",
+   "height": "6.055 mm",
+   "base": [
+    14.218,
+    -9.5902,
+    -11.18
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CoverNubT326",
+   "targets": [
+    "DESK-0005_back-cover-spring"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.8 mm",
+   "height": "11.78 mm",
+   "base": [
+    10.96,
+    10.733,
+    -11.88
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "CoverPinBOOT",
+   "targets": [
+    "DESK-0005_back-cover-spring"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.8 mm",
+   "height": "11.78 mm",
+   "base": [
+    -10.94,
+    10.733,
+    -11.88
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "CoverPinRESET",
+   "targets": [
+    "DESK-0005_back-cover-spring"
+   ]
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "component.create",
+  "params": {
+   "name": "DESK-0007_fit-ring-coupon-lens",
+   "activate": true
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "49.0 mm",
+   "width": "3.0 mm",
+   "height": "1.6 mm",
+   "center": [
+    0.0,
+    23.0,
+    0.8
+   ],
+   "operation": "new",
+   "name": "CpBarTop",
+   "body_name": "DESK-0007_fit-ring-coupon-lens"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "46.0 mm",
+   "height": "1.6 mm",
+   "center": [
+    23.0,
+    0.0,
+    0.8
+   ],
+   "operation": "join",
+   "name": "CpBarR",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "49.0 mm",
+   "width": "3.0 mm",
+   "height": "1.6 mm",
+   "center": [
+    0.0,
+    -23.0,
+    0.8
+   ],
+   "operation": "join",
+   "name": "CpBarBot",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "46.0 mm",
+   "height": "1.6 mm",
+   "center": [
+    -23.0,
+    0.0,
+    0.8
+   ],
+   "operation": "join",
+   "name": "CpBarL",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "41.71 mm",
+   "height": "3.0 mm",
+   "base": [
+    -23.0,
+    23.0,
+    0.0
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRing38_5",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "12.0 mm",
+   "width": "9.0 mm",
+   "height": "3.0 mm",
+   "center": [
+    -48.855,
+    23.0,
+    1.5
+   ],
+   "operation": "join",
+   "name": "CpTab38_5",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "42.21 mm",
+   "height": "3.0 mm",
+   "base": [
+    23.0,
+    23.0,
+    0.0
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRing39_0",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "12.0 mm",
+   "width": "9.0 mm",
+   "height": "3.0 mm",
+   "center": [
+    49.105,
+    23.0,
+    1.5
+   ],
+   "operation": "join",
+   "name": "CpTab39_0",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "42.71 mm",
+   "height": "3.0 mm",
+   "base": [
+    -23.0,
+    -23.0,
+    0.0
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRing39_5",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "12.0 mm",
+   "width": "9.0 mm",
+   "height": "3.0 mm",
+   "center": [
+    -49.355,
+    -23.0,
+    1.5
+   ],
+   "operation": "join",
+   "name": "CpTab39_5",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "43.21 mm",
+   "height": "3.0 mm",
+   "base": [
+    23.0,
+    -23.0,
+    0.0
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRing40_0",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "12.0 mm",
+   "width": "9.0 mm",
+   "height": "3.0 mm",
+   "center": [
+    49.605,
+    -23.0,
+    1.5
+   ],
+   "operation": "join",
+   "name": "CpTab40_0",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "38.51 mm",
+   "height": "2.2 mm",
+   "base": [
+    -23.0,
+    23.0,
+    0.9
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "CpBore38_5",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "36.27 mm",
+   "height": "1.1 mm",
+   "base": [
+    -23.0,
+    23.0,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "CpWindow38_5",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "37.47 mm",
+   "top_diameter": "36.27 mm",
+   "height": "0.6 mm",
+   "base": [
+    -23.0,
+    23.0,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "CpWindowCh38_5",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "0.6 mm",
+   "name": "CpFpc38_5_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -35.93,
+     35.0
+    ],
+    [
+     -10.07,
+     35.0
+    ],
+    [
+     -10.07,
+     40.4147
+    ],
+    [
+     -10.9763,
+     41.0523
+    ],
+    [
+     -11.9139,
+     41.6428
+    ],
+    [
+     -12.8805,
+     42.1847
+    ],
+    [
+     -13.8735,
+     42.6765
+    ],
+    [
+     -14.8903,
+     43.1169
+    ],
+    [
+     -15.9283,
+     43.5048
+    ],
+    [
+     -16.9847,
+     43.8392
+    ],
+    [
+     -18.0568,
+     44.1192
+    ],
+    [
+     -19.1419,
+     44.3441
+    ],
+    [
+     -20.237,
+     44.5133
+    ],
+    [
+     -21.3393,
+     44.6263
+    ],
+    [
+     -22.446,
+     44.6829
+    ],
+    [
+     -23.554,
+     44.6829
+    ],
+    [
+     -24.6607,
+     44.6263
+    ],
+    [
+     -25.763,
+     44.5133
+    ],
+    [
+     -26.8581,
+     44.3441
+    ],
+    [
+     -27.9432,
+     44.1192
+    ],
+    [
+     -29.0153,
+     43.8392
+    ],
+    [
+     -30.0717,
+     43.5048
+    ],
+    [
+     -31.1097,
+     43.1169
+    ],
+    [
+     -32.1265,
+     42.6765
+    ],
+    [
+     -33.1195,
+     42.1847
+    ],
+    [
+     -34.0861,
+     41.6428
+    ],
+    [
+     -35.0237,
+     41.0523
+    ],
+    [
+     -35.93,
+     40.4147
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "2.5 mm",
+   "operation": "cut",
+   "name": "CpFpc38_5",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    -3.545,
+    23.0,
+    0.6
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRib38_5_0",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "1.0 mm",
+   "top_diameter": "0.2 mm",
+   "height": "0.5 mm",
+   "base": [
+    -3.545,
+    23.0,
+    2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRibLead38_5_0",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    -8.0966,
+    35.5054,
+    0.6
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRib38_5_40",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "1.0 mm",
+   "top_diameter": "0.2 mm",
+   "height": "0.5 mm",
+   "base": [
+    -8.0966,
+    35.5054,
+    2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRibLead38_5_40",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    -37.9034,
+    35.5054,
+    0.6
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRib38_5_140",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "1.0 mm",
+   "top_diameter": "0.2 mm",
+   "height": "0.5 mm",
+   "base": [
+    -37.9034,
+    35.5054,
+    2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRibLead38_5_140",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    -42.455,
+    23.0,
+    0.6
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRib38_5_180",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "1.0 mm",
+   "top_diameter": "0.2 mm",
+   "height": "0.5 mm",
+   "base": [
+    -42.455,
+    23.0,
+    2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRibLead38_5_180",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    -37.9034,
+    10.4946,
+    0.6
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRib38_5_220",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "1.0 mm",
+   "top_diameter": "0.2 mm",
+   "height": "0.5 mm",
+   "base": [
+    -37.9034,
+    10.4946,
+    2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRibLead38_5_220",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    -8.0966,
+    10.4946,
+    0.6
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRib38_5_320",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "1.0 mm",
+   "top_diameter": "0.2 mm",
+   "height": "0.5 mm",
+   "base": [
+    -8.0966,
+    10.4946,
+    2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRibLead38_5_320",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "2.4 mm",
+   "name": "CpLabel38_5_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text": "38.5",
+   "at": [
+    -48.855,
+    23.0
+   ],
+   "height": "4.0 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "CpLabel38_5",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "39.01 mm",
+   "height": "2.2 mm",
+   "base": [
+    23.0,
+    23.0,
+    0.9
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "CpBore39_0",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "36.27 mm",
+   "height": "1.1 mm",
+   "base": [
+    23.0,
+    23.0,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "CpWindow39_0",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "37.47 mm",
+   "top_diameter": "36.27 mm",
+   "height": "0.6 mm",
+   "base": [
+    23.0,
+    23.0,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "CpWindowCh39_0",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "0.6 mm",
+   "name": "CpFpc39_0_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     10.07,
+     35.0
+    ],
+    [
+     35.93,
+     35.0
+    ],
+    [
+     35.93,
+     40.7251
+    ],
+    [
+     35.0203,
+     41.3542
+    ],
+    [
+     34.08,
+     41.9367
+    ],
+    [
+     33.1116,
+     42.471
+    ],
+    [
+     32.1174,
+     42.9559
+    ],
+    [
+     31.1001,
+     43.39
+    ],
+    [
+     30.0622,
+     43.7723
+    ],
+    [
+     29.0064,
+     44.1018
+    ],
+    [
+     27.9353,
+     44.3777
+    ],
+    [
+     26.8516,
+     44.5993
+    ],
+    [
+     25.7582,
+     44.7659
+    ],
+    [
+     24.6577,
+     44.8773
+    ],
+    [
+     23.553,
+     44.933
+    ],
+    [
+     22.447,
+     44.933
+    ],
+    [
+     21.3423,
+     44.8773
+    ],
+    [
+     20.2418,
+     44.7659
+    ],
+    [
+     19.1484,
+     44.5993
+    ],
+    [
+     18.0647,
+     44.3777
+    ],
+    [
+     16.9936,
+     44.1018
+    ],
+    [
+     15.9378,
+     43.7723
+    ],
+    [
+     14.8999,
+     43.39
+    ],
+    [
+     13.8826,
+     42.9559
+    ],
+    [
+     12.8884,
+     42.471
+    ],
+    [
+     11.92,
+     41.9367
+    ],
+    [
+     10.9797,
+     41.3542
+    ],
+    [
+     10.07,
+     40.7251
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "2.5 mm",
+   "operation": "cut",
+   "name": "CpFpc39_0",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    42.705,
+    23.0,
+    0.6
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRib39_0_0",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "1.0 mm",
+   "top_diameter": "0.2 mm",
+   "height": "0.5 mm",
+   "base": [
+    42.705,
+    23.0,
+    2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRibLead39_0_0",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    38.0949,
+    35.6661,
+    0.6
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRib39_0_40",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "1.0 mm",
+   "top_diameter": "0.2 mm",
+   "height": "0.5 mm",
+   "base": [
+    38.0949,
+    35.6661,
+    2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRibLead39_0_40",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    7.9051,
+    35.6661,
+    0.6
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRib39_0_140",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "1.0 mm",
+   "top_diameter": "0.2 mm",
+   "height": "0.5 mm",
+   "base": [
+    7.9051,
+    35.6661,
+    2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRibLead39_0_140",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    3.295,
+    23.0,
+    0.6
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRib39_0_180",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "1.0 mm",
+   "top_diameter": "0.2 mm",
+   "height": "0.5 mm",
+   "base": [
+    3.295,
+    23.0,
+    2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRibLead39_0_180",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    7.9051,
+    10.3339,
+    0.6
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRib39_0_220",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "1.0 mm",
+   "top_diameter": "0.2 mm",
+   "height": "0.5 mm",
+   "base": [
+    7.9051,
+    10.3339,
+    2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRibLead39_0_220",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    38.0949,
+    10.3339,
+    0.6
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRib39_0_320",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "1.0 mm",
+   "top_diameter": "0.2 mm",
+   "height": "0.5 mm",
+   "base": [
+    38.0949,
+    10.3339,
+    2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRibLead39_0_320",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "2.4 mm",
+   "name": "CpLabel39_0_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text": "39.0",
+   "at": [
+    49.105,
+    23.0
+   ],
+   "height": "4.0 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "CpLabel39_0",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "39.51 mm",
+   "height": "2.2 mm",
+   "base": [
+    -23.0,
+    -23.0,
+    0.9
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "CpBore39_5",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "36.27 mm",
+   "height": "1.1 mm",
+   "base": [
+    -23.0,
+    -23.0,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "CpWindow39_5",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "37.47 mm",
+   "top_diameter": "36.27 mm",
+   "height": "0.6 mm",
+   "base": [
+    -23.0,
+    -23.0,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "CpWindowCh39_5",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "0.6 mm",
+   "name": "CpFpc39_5_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -35.93,
+     -11.0
+    ],
+    [
+     -10.07,
+     -11.0
+    ],
+    [
+     -10.07,
+     -4.9664
+    ],
+    [
+     -11.0218,
+     -4.3207
+    ],
+    [
+     -12.0057,
+     -3.7251
+    ],
+    [
+     -13.0192,
+     -3.1814
+    ],
+    [
+     -14.0594,
+     -2.6908
+    ],
+    [
+     -15.1237,
+     -2.2549
+    ],
+    [
+     -16.2092,
+     -1.8746
+    ],
+    [
+     -17.3129,
+     -1.5512
+    ],
+    [
+     -18.4319,
+     -1.2853
+    ],
+    [
+     -19.5631,
+     -1.0778
+    ],
+    [
+     -20.7036,
+     -0.9291
+    ],
+    [
+     -21.8503,
+     -0.8398
+    ],
+    [
+     -23.0,
+     -0.81
+    ],
+    [
+     -24.1497,
+     -0.8398
+    ],
+    [
+     -25.2964,
+     -0.9291
+    ],
+    [
+     -26.4369,
+     -1.0778
+    ],
+    [
+     -27.5681,
+     -1.2853
+    ],
+    [
+     -28.6871,
+     -1.5512
+    ],
+    [
+     -29.7908,
+     -1.8746
+    ],
+    [
+     -30.8763,
+     -2.2549
+    ],
+    [
+     -31.9406,
+     -2.6908
+    ],
+    [
+     -32.9808,
+     -3.1814
+    ],
+    [
+     -33.9943,
+     -3.7251
+    ],
+    [
+     -34.9782,
+     -4.3207
+    ],
+    [
+     -35.93,
+     -4.9664
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "2.5 mm",
+   "operation": "cut",
+   "name": "CpFpc39_5",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    -3.045,
+    -23.0,
+    0.6
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRib39_5_0",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "1.0 mm",
+   "top_diameter": "0.2 mm",
+   "height": "0.5 mm",
+   "base": [
+    -3.045,
+    -23.0,
+    2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRibLead39_5_0",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    -7.7136,
+    -10.1732,
+    0.6
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRib39_5_40",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "1.0 mm",
+   "top_diameter": "0.2 mm",
+   "height": "0.5 mm",
+   "base": [
+    -7.7136,
+    -10.1732,
+    2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRibLead39_5_40",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    -38.2864,
+    -10.1732,
+    0.6
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRib39_5_140",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "1.0 mm",
+   "top_diameter": "0.2 mm",
+   "height": "0.5 mm",
+   "base": [
+    -38.2864,
+    -10.1732,
+    2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRibLead39_5_140",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    -42.955,
+    -23.0,
+    0.6
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRib39_5_180",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "1.0 mm",
+   "top_diameter": "0.2 mm",
+   "height": "0.5 mm",
+   "base": [
+    -42.955,
+    -23.0,
+    2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRibLead39_5_180",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    -38.2864,
+    -35.8268,
+    0.6
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRib39_5_220",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "1.0 mm",
+   "top_diameter": "0.2 mm",
+   "height": "0.5 mm",
+   "base": [
+    -38.2864,
+    -35.8268,
+    2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRibLead39_5_220",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    -7.7136,
+    -35.8268,
+    0.6
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRib39_5_320",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "1.0 mm",
+   "top_diameter": "0.2 mm",
+   "height": "0.5 mm",
+   "base": [
+    -7.7136,
+    -35.8268,
+    2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRibLead39_5_320",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "2.4 mm",
+   "name": "CpLabel39_5_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text": "39.5",
+   "at": [
+    -49.355,
+    -23.0
+   ],
+   "height": "4.0 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "CpLabel39_5",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "40.01 mm",
+   "height": "2.2 mm",
+   "base": [
+    23.0,
+    -23.0,
+    0.9
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "CpBore40_0",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "36.27 mm",
+   "height": "1.1 mm",
+   "base": [
+    23.0,
+    -23.0,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "CpWindow40_0",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "37.47 mm",
+   "top_diameter": "36.27 mm",
+   "height": "0.6 mm",
+   "base": [
+    23.0,
+    -23.0,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "CpWindowCh40_0",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "0.6 mm",
+   "name": "CpFpc40_0_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     10.07,
+     -11.0
+    ],
+    [
+     35.93,
+     -11.0
+    ],
+    [
+     35.93,
+     -4.6596
+    ],
+    [
+     34.975,
+     -4.0223
+    ],
+    [
+     33.9886,
+     -3.4346
+    ],
+    [
+     32.9734,
+     -2.8981
+    ],
+    [
+     31.9321,
+     -2.4143
+    ],
+    [
+     30.8674,
+     -1.9844
+    ],
+    [
+     29.7822,
+     -1.6095
+    ],
+    [
+     28.6792,
+     -1.2905
+    ],
+    [
+     27.5613,
+     -1.0285
+    ],
+    [
+     26.4314,
+     -0.8239
+    ],
+    [
+     25.2926,
+     -0.6774
+    ],
+    [
+     24.1478,
+     -0.5894
+    ],
+    [
+     23.0,
+     -0.56
+    ],
+    [
+     21.8522,
+     -0.5894
+    ],
+    [
+     20.7074,
+     -0.6774
+    ],
+    [
+     19.5686,
+     -0.8239
+    ],
+    [
+     18.4387,
+     -1.0285
+    ],
+    [
+     17.3208,
+     -1.2905
+    ],
+    [
+     16.2178,
+     -1.6095
+    ],
+    [
+     15.1326,
+     -1.9844
+    ],
+    [
+     14.0679,
+     -2.4143
+    ],
+    [
+     13.0266,
+     -2.8981
+    ],
+    [
+     12.0114,
+     -3.4346
+    ],
+    [
+     11.025,
+     -4.0223
+    ],
+    [
+     10.07,
+     -4.6596
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "2.5 mm",
+   "operation": "cut",
+   "name": "CpFpc40_0",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    43.205,
+    -23.0,
+    0.6
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRib40_0_0",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "1.0 mm",
+   "top_diameter": "0.2 mm",
+   "height": "0.5 mm",
+   "base": [
+    43.205,
+    -23.0,
+    2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRibLead40_0_0",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    38.4779,
+    -10.0125,
+    0.6
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRib40_0_40",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "1.0 mm",
+   "top_diameter": "0.2 mm",
+   "height": "0.5 mm",
+   "base": [
+    38.4779,
+    -10.0125,
+    2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRibLead40_0_40",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    7.5221,
+    -10.0125,
+    0.6
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRib40_0_140",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "1.0 mm",
+   "top_diameter": "0.2 mm",
+   "height": "0.5 mm",
+   "base": [
+    7.5221,
+    -10.0125,
+    2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRibLead40_0_140",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    2.795,
+    -23.0,
+    0.6
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRib40_0_180",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "1.0 mm",
+   "top_diameter": "0.2 mm",
+   "height": "0.5 mm",
+   "base": [
+    2.795,
+    -23.0,
+    2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRibLead40_0_180",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    7.5221,
+    -35.9875,
+    0.6
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRib40_0_220",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "1.0 mm",
+   "top_diameter": "0.2 mm",
+   "height": "0.5 mm",
+   "base": [
+    7.5221,
+    -35.9875,
+    2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRibLead40_0_220",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    38.4779,
+    -35.9875,
+    0.6
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRib40_0_320",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "1.0 mm",
+   "top_diameter": "0.2 mm",
+   "height": "0.5 mm",
+   "base": [
+    38.4779,
+    -35.9875,
+    2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CpRibLead40_0_320",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "2.4 mm",
+   "name": "CpLabel40_0_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text": "40.0",
+   "at": [
+    49.605,
+    -23.0
+   ],
+   "height": "4.0 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "CpLabel40_0",
+   "targets": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "component.create",
+  "params": {
+   "name": "DESK-0008_button-module-stop",
+   "activate": true
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "28.0 mm",
+   "name": "ModPod_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -23.7817,
+     0.0
+    ],
+    [
+     0.0422,
+     51.0904
+    ],
+    [
+     12.0422,
+     51.0904
+    ],
+    [
+     45.7,
+     17.4326
+    ],
+    [
+     45.7,
+     0.0
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "38.8 mm",
+   "operation": "new",
+   "name": "ModPod",
+   "body_name": "DESK-0008_button-module-stop"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "10.0 mm",
+   "width": "42.6 mm",
+   "height": "9.0 mm",
+   "center": [
+    33.0,
+    66.0,
+    4.5
+   ],
+   "operation": "join",
+   "name": "ModArm",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "79.8 mm",
+   "width": "11.0 mm",
+   "height": "9.0 mm",
+   "center": [
+    26.9,
+    91.8,
+    4.5
+   ],
+   "operation": "join",
+   "name": "ModBar",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "offset": "5.0 mm",
+   "name": "ModRail_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -8.8,
+     -0.0
+    ],
+    [
+     8.8,
+     -0.0
+    ],
+    [
+     11.62,
+     -4.7
+    ],
+    [
+     -11.62,
+     -4.7
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "82.3 mm",
+   "operation": "join",
+   "name": "ModRail",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "-10.82 mm",
+   "name": "ModLatchBarb_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     5.5,
+     4.4
+    ],
+    [
+     5.5,
+     4.7
+    ],
+    [
+     7.5785,
+     5.9
+    ],
+    [
+     8.5785,
+     5.9
+    ],
+    [
+     9.7785,
+     4.7
+    ],
+    [
+     9.7785,
+     4.4
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "6.22 mm",
+   "operation": "join",
+   "name": "ModLatchBarb",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "30.4 mm",
+   "name": "ModPodCavity_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -21.7006,
+     -0.1
+    ],
+    [
+     1.0508,
+     48.6904
+    ],
+    [
+     11.0481,
+     48.6904
+    ],
+    [
+     43.3,
+     16.4385
+    ],
+    [
+     43.3,
+     -0.1
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "34.0 mm",
+   "operation": "cut",
+   "name": "ModPodCavity",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "11.1 mm",
+   "width": "11.5 mm",
+   "height": "3.0 mm",
+   "center": [
+    35.85,
+    -16.404,
+    1.5
+   ],
+   "operation": "join",
+   "name": "ModBlockFL",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "11.1 mm",
+   "width": "11.5 mm",
+   "height": "3.0 mm",
+   "center": [
+    58.95,
+    -16.404,
+    1.5
+   ],
+   "operation": "join",
+   "name": "ModBlockFR",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "11.1 mm",
+   "width": "11.1 mm",
+   "height": "3.0 mm",
+   "center": [
+    58.95,
+    37.85,
+    1.5
+   ],
+   "operation": "join",
+   "name": "ModBlockBR",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "11.1 mm",
+   "width": "11.1 mm",
+   "height": "3.0 mm",
+   "center": [
+    43.45,
+    37.85,
+    1.5
+   ],
+   "operation": "join",
+   "name": "ModBlockBL",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": {
+    "origin": [
+     0.0,
+     2.8096,
+     49.6899
+    ],
+    "x_dir": [
+     1,
+     0,
+     0
+    ],
+    "y_dir": [
+     0.0,
+     0.422618262,
+     0.906307787
+    ]
+   },
+   "name": "ModButtonHole_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     41.6371,
+     -13.2371
+    ],
+    [
+     41.2027,
+     -13.707
+    ],
+    [
+     40.8065,
+     -14.2096
+    ],
+    [
+     40.451,
+     -14.7416
+    ],
+    [
+     40.1383,
+     -15.3
+    ],
+    [
+     39.8704,
+     -15.8811
+    ],
+    [
+     39.6489,
+     -16.4815
+    ],
+    [
+     39.4752,
+     -17.0974
+    ],
+    [
+     39.3503,
+     -17.7251
+    ],
+    [
+     39.2751,
+     -18.3606
+    ],
+    [
+     39.25,
+     -19.0
+    ],
+    [
+     39.2751,
+     -19.6394
+    ],
+    [
+     39.3503,
+     -20.2749
+    ],
+    [
+     39.4752,
+     -20.9026
+    ],
+    [
+     39.6489,
+     -21.5185
+    ],
+    [
+     39.8704,
+     -22.1189
+    ],
+    [
+     40.1383,
+     -22.7
+    ],
+    [
+     40.451,
+     -23.2584
+    ],
+    [
+     40.8065,
+     -23.7904
+    ],
+    [
+     41.2027,
+     -24.293
+    ],
+    [
+     41.6371,
+     -24.7629
+    ],
+    [
+     42.107,
+     -25.1973
+    ],
+    [
+     42.6096,
+     -25.5935
+    ],
+    [
+     43.1416,
+     -25.949
+    ],
+    [
+     43.7,
+     -26.2617
+    ],
+    [
+     44.2811,
+     -26.5296
+    ],
+    [
+     44.8815,
+     -26.7511
+    ],
+    [
+     45.4974,
+     -26.9248
+    ],
+    [
+     46.1251,
+     -27.0497
+    ],
+    [
+     46.7606,
+     -27.1249
+    ],
+    [
+     47.4,
+     -27.15
+    ],
+    [
+     48.0394,
+     -27.1249
+    ],
+    [
+     48.6749,
+     -27.0497
+    ],
+    [
+     49.3026,
+     -26.9248
+    ],
+    [
+     49.9185,
+     -26.7511
+    ],
+    [
+     50.5189,
+     -26.5296
+    ],
+    [
+     51.1,
+     -26.2617
+    ],
+    [
+     51.6584,
+     -25.949
+    ],
+    [
+     52.1904,
+     -25.5935
+    ],
+    [
+     52.693,
+     -25.1973
+    ],
+    [
+     53.1629,
+     -24.7629
+    ],
+    [
+     53.5973,
+     -24.293
+    ],
+    [
+     53.9935,
+     -23.7904
+    ],
+    [
+     54.349,
+     -23.2584
+    ],
+    [
+     54.6617,
+     -22.7
+    ],
+    [
+     54.9296,
+     -22.1189
+    ],
+    [
+     55.1511,
+     -21.5185
+    ],
+    [
+     55.3248,
+     -20.9026
+    ],
+    [
+     55.4497,
+     -20.2749
+    ],
+    [
+     55.5249,
+     -19.6394
+    ],
+    [
+     55.55,
+     -19.0
+    ],
+    [
+     55.5249,
+     -18.3606
+    ],
+    [
+     55.4497,
+     -17.7251
+    ],
+    [
+     55.3248,
+     -17.0974
+    ],
+    [
+     55.1511,
+     -16.4815
+    ],
+    [
+     54.9296,
+     -15.8811
+    ],
+    [
+     54.6617,
+     -15.3
+    ],
+    [
+     54.349,
+     -14.7416
+    ],
+    [
+     53.9935,
+     -14.2096
+    ],
+    [
+     53.5973,
+     -13.707
+    ],
+    [
+     53.1629,
+     -13.2371
+    ],
+    [
+     49.7758,
+     -9.85
+    ],
+    [
+     45.0242,
+     -9.85
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "3.2 mm",
+   "operation": "cut",
+   "name": "ModButtonHole",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "4.6 mm",
+   "width": "92.5 mm",
+   "height": "3.1 mm",
+   "center": [
+    0.0,
+    51.15,
+    1.45
+   ],
+   "operation": "cut",
+   "name": "ModUsbGroove",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "0.6 mm",
+   "width": "24.1 mm",
+   "height": "4.9 mm",
+   "center": [
+    -3.8,
+    16.95,
+    2.35
+   ],
+   "operation": "cut",
+   "name": "ModTongueSlot",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "6.0 mm",
+   "width": "2.6 mm",
+   "height": "4.1 mm",
+   "center": [
+    33.0,
+    44.5,
+    1.95
+   ],
+   "operation": "cut",
+   "name": "ModCableNotch",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "6.0 mm",
+   "width": "58.5 mm",
+   "height": "4.1 mm",
+   "center": [
+    33.0,
+    65.55,
+    1.95
+   ],
+   "operation": "cut",
+   "name": "ModCableGroove1",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "27.0 mm",
+   "width": "6.0 mm",
+   "height": "4.1 mm",
+   "center": [
+    22.5,
+    91.8,
+    1.95
+   ],
+   "operation": "cut",
+   "name": "ModCableGroove2",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "6.0 mm",
+   "width": "14.5 mm",
+   "height": "4.1 mm",
+   "center": [
+    12.0,
+    96.05,
+    1.95
+   ],
+   "operation": "cut",
+   "name": "ModCableGroove3",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "8.4 mm",
+   "height": "0.9 mm",
+   "base": [
+    34.2,
+    -17.7817,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "ModFoot1",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "8.4 mm",
+   "height": "0.9 mm",
+   "base": [
+    60.6,
+    -17.7817,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "ModFoot2",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "8.4 mm",
+   "height": "0.9 mm",
+   "base": [
+    60.6,
+    39.5,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "ModFoot3",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "8.4 mm",
+   "height": "0.9 mm",
+   "base": [
+    44.2,
+    39.5,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "ModFoot4",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "8.4 mm",
+   "height": "0.9 mm",
+   "base": [
+    -7.5,
+    91.8,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "ModFoot5",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "8.4 mm",
+   "height": "0.9 mm",
+   "base": [
+    61.3,
+    91.8,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "ModFoot6",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": {
+    "origin": [
+     0.0,
+     0.5438,
+     50.7464
+    ],
+    "x_dir": [
+     1,
+     0,
+     0
+    ],
+    "y_dir": [
+     0.0,
+     0.422618262,
+     0.906307787
+    ]
+   },
+   "name": "ModLabelStop_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text": "STOP",
+   "at": [
+    47.4,
+    -33.65
+   ],
+   "height": "6.0 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "ModLabelStop",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": {
+    "origin": [
+     0.0,
+     0.5438,
+     50.7464
+    ],
+    "x_dir": [
+     1,
+     0,
+     0
+    ],
+    "y_dir": [
+     0.0,
+     0.422618262,
+     0.906307787
+    ]
+   },
+   "name": "ModLabelReset_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text": "HOLD 2 s: RESET",
+   "at": [
+    47.4,
+    -41.15
+   ],
+   "height": "3.0 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "ModLabelReset",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "base/waveshare_rp2350-touch-lcd-1-28/LIB-0031_rp2350-touch-lcd-1-28.step",
+   "name": "LIB-0031_rp2350-touch-lcd-1-28"
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "base/waveshare_1-28inch-touch-lcd/LIB-0037_touch-lcd-1-28-module.step",
+   "name": "LIB-0037_touch-lcd-1-28-module"
+  }
+ },
+ {
+  "command": "solid.remove",
+  "params": {
+   "bodies": [
+    "1_28INCH-240X240-TFT",
+    "1_28INCH_TOUCH_LCD-PCBA",
+    "1_28INCH_TOUCH_LCD-PCBA (2)",
+    "STUDS-M2XH2_5",
+    "STUDS-M2XH2_5 (LIB-0037_touch-lcd-1-28-module:1/Next assembly relationship (5))",
+    "STUDS-M2XH2_5 (LIB-0037_touch-lcd-1-28-module:1/Next assembly relationship (6))",
+    "STUDS-M2XH2_5 (LIB-0037_touch-lcd-1-28-module:1/Next assembly relationship (7))"
+   ]
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "DESK-0006_base-tilt-25-d46",
+   "part_number": "DESK-0006",
+   "description": "BASE, TILTED 25 DEG CRADLE, D46 PUCK SOCKET, USB-C PLUG POCKET, BALLAST BORE, MODULE DOVETAIL CHANNEL, LATCH POCKET",
+   "revision": "X1",
+   "bom_type": "normal"
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "DESK-0004_bezel-puck-lens",
+   "part_number": "DESK-0004",
+   "description": "BEZEL, ROUND PUCK, FITS TOUCH LENS D38.5, CRUSH RIBS, FPC NOTCH, SNAP GROOVE",
+   "revision": "X1",
+   "bom_type": "normal"
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "DESK-0005_back-cover-spring",
+   "part_number": "DESK-0005",
+   "description": "COVER, BACK, PUCK, SNAP ARMS, 4 SPRING TONGUES, BOOT/RESET PIN HOLES",
+   "revision": "X1",
+   "bom_type": "normal"
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "DESK-0007_fit-ring-coupon-lens",
+   "part_number": "DESK-0007",
+   "description": "COUPON, FIT, 4 LENS BORE RINGS D38.5-40.0, CRUSH RIBS, LABELLED",
+   "revision": "X1",
+   "bom_type": "normal"
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "DESK-0008_button-module-stop",
+   "part_number": "DESK-0008",
+   "description": "MODULE, STOP BUTTON, 16 MM BUTTON POD TILTED WITH THE DISPLAY, DOVETAIL RAIL + SNAP LATCH INTO THE BASE, CABLE GROOVES",
+   "revision": "X1",
+   "bom_type": "normal"
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "LIB-0031_rp2350-touch-lcd-1-28",
+   "part_number": "LIB-0031",
+   "description": "BOARD, WAVESHARE RP2350-TOUCH-LCD-1.28, ROUND 240X240 TOUCH LCD, IMU, USB-C (VENDOR STEP)",
+   "bom_type": "purchased"
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "LIB-0037_touch-lcd-1-28-module",
+   "part_number": "LIB-0037",
+   "description": "DISPLAY MODULE, WAVESHARE 1.28IN TOUCH LCD SKU 24155, LENS D38.51 (VENDOR STEP; PANEL OF THE RP2350-TOUCH-LCD-1.28)",
+   "bom_type": "purchased"
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "desk_display/v2_lens-fit/exports/DESK-0004_bezel-puck-lens_X1.step",
+   "bodies": [
+    "DESK-0004_bezel-puck-lens"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "desk_display/v2_lens-fit/exports/DESK-0004_bezel-puck-lens_X1.stl",
+   "bodies": [
+    "DESK-0004_bezel-puck-lens"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_3mf",
+  "params": {
+   "path": "desk_display/v2_lens-fit/exports/DESK-0004_bezel-puck-lens_X1.3mf",
+   "bodies": [
+    "DESK-0004_bezel-puck-lens"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "desk_display/v2_lens-fit/exports/DESK-0005_back-cover-spring_X1.step",
+   "bodies": [
+    "DESK-0005_back-cover-spring"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "desk_display/v2_lens-fit/exports/DESK-0005_back-cover-spring_X1.stl",
+   "bodies": [
+    "DESK-0005_back-cover-spring"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_3mf",
+  "params": {
+   "path": "desk_display/v2_lens-fit/exports/DESK-0005_back-cover-spring_X1.3mf",
+   "bodies": [
+    "DESK-0005_back-cover-spring"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "desk_display/v2_lens-fit/exports/DESK-0006_base-tilt-25-d46_X1.step",
+   "bodies": [
+    "DESK-0006_base-tilt-25-d46"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "desk_display/v2_lens-fit/exports/DESK-0006_base-tilt-25-d46_X1.stl",
+   "bodies": [
+    "DESK-0006_base-tilt-25-d46"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_3mf",
+  "params": {
+   "path": "desk_display/v2_lens-fit/exports/DESK-0006_base-tilt-25-d46_X1.3mf",
+   "bodies": [
+    "DESK-0006_base-tilt-25-d46"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "desk_display/v2_lens-fit/exports/DESK-0007_fit-ring-coupon-lens_X1.step",
+   "bodies": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "desk_display/v2_lens-fit/exports/DESK-0007_fit-ring-coupon-lens_X1.stl",
+   "bodies": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_3mf",
+  "params": {
+   "path": "desk_display/v2_lens-fit/exports/DESK-0007_fit-ring-coupon-lens_X1.3mf",
+   "bodies": [
+    "DESK-0007_fit-ring-coupon-lens"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "desk_display/v2_lens-fit/exports/DESK-0008_button-module-stop_X1.step",
+   "bodies": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "desk_display/v2_lens-fit/exports/DESK-0008_button-module-stop_X1.stl",
+   "bodies": [
+    "DESK-0008_button-module-stop"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_3mf",
+  "params": {
+   "path": "desk_display/v2_lens-fit/exports/DESK-0008_button-module-stop_X1.3mf",
+   "bodies": [
+    "DESK-0008_button-module-stop"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "DESK-0004_bezel-puck-lens:1",
+   "space": "world",
+   "matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.422618261741,
+     -0.906307787037,
+     0.0
+    ],
+    [
+     0.0,
+     0.906307787037,
+     0.422618261741,
+     51.0
+    ]
+   ],
+   "move_grounded": true
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "DESK-0005_back-cover-spring:1",
+   "space": "world",
+   "matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.422618261741,
+     -0.906307787037,
+     0.0
+    ],
+    [
+     0.0,
+     0.906307787037,
+     0.422618261741,
+     51.0
+    ]
+   ],
+   "move_grounded": true
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "DESK-0007_fit-ring-coupon-lens:1",
+   "space": "world",
+   "matrix": [
+    [
+     1,
+     0,
+     0,
+     -87.0
+    ],
+    [
+     0,
+     1,
+     0,
+     0.0
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ]
+   ],
+   "move_grounded": true
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "LIB-0031_rp2350-touch-lcd-1-28:1",
+   "space": "world",
+   "matrix": [
+    [
+     -1.0,
+     0.0,
+     0.0,
+     18.76
+    ],
+    [
+     0.0,
+     0.422618261741,
+     0.906307787037,
+     -3.618192963405
+    ],
+    [
+     0.0,
+     0.906307787037,
+     -0.422618261741,
+     30.049186324165
+    ]
+   ],
+   "move_grounded": true
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "LIB-0037_touch-lcd-1-28-module:1",
+   "space": "world",
+   "matrix": [
+    [
+     -1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -0.422618261741,
+     -0.906307787037,
+     2.197796383564
+    ],
+    [
+     0.0,
+     -0.906307787037,
+     0.422618261741,
+     49.975150715279
+    ]
+   ],
+   "move_grounded": true
+  }
+ }
+]

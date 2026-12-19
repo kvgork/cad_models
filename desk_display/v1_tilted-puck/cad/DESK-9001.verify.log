@@ -1,0 +1,34 @@
+# DESK-9001 verify, solidcraft solidcraft-cli 0.61.0
+# script sha 981ec313f8cda48b, sc sha a6e848bcdae7e836
+PASS  timeline: 57 features, no errors; 217 board bodies
+PASS  measure DESK-0001_bezel-puck: closed, V 3266.8 mm3, CoM [-0.05, 5.2, 50.51], bbox [-22.0, -8.87, 27.71] .. [22.0, 18.09, 69.52]
+PASS  measure DESK-0002_back-cover-puck: closed, V 2231.1 mm3, CoM [-0.01, 7.93, 46.6], bbox [-18.75, -0.89, 29.02] .. [18.78, 16.78, 63.97]
+PASS  measure DESK-0003_base-tilt-25: closed, V 110619.9 mm3, CoM [-0.0, 19.51, 19.46], bbox [-27.0, -23.32, -0.0] .. [27.0, 85.0, 45.88]
+PASS  base envelope: W 54.00 (spec 54.0), D 108.32 (y -23.32 .. 85.00), H 45.88 (spec 45.88), on the desk z 0
+PASS  rib preload on the PCB back (designed): cover/Board overlap 2.0358 mm3 = 3 ribs x pi x 1.2^2 x 0.15 = 2.0358
+PASS  no other overlap with the board STEP: overlaps [], unchecked 0 of 396 pairs
+PASS  interference vs board (exact): only the rib pair: 1 hit(s), others []
+PASS  display glass seats on the lip: bezel / display glass distance 0.0 (designed contact: glass against the lip)
+PASS  radial / component clearances >= 0.18 (0.2 drawn): pairs under 0.18 (excluding glass seat, ribs): []; near pairs within 0.3: [(0.0, 'DESK-0001_bezel-puck', 'Cylinder'), (0.189, 'DESK-0001_bezel-puck', 'Board')]
+PASS  printed parts do not overlap: overlaps []
+PASS  puck rests in the socket (drawn gap): bezel / base 0.04998730262574274 (spec sock_gap 0.05: designed contact, puck leans back on the floor)
+PASS  cover barbs on the groove catch face: bezel / cover 0.0 (barb back face on the groove face at z_P -9.35)
+PASS  USB-C plug envelope 12 x 7 fits (no overlap with printed parts): overlaps []; nearest [(0.0, '698b116-264-211 (22)'), (0.298, '698b116-264-211'), (0.3, 'DESK-0003_base-tilt-25'), (0.4, 'DESK-0001_bezel-puck')]; lowest plug point z 6.59 (spec >= bend_z 6.0)
+PASS  plug envelope gap to printed parts >= 0.25: min 0.300 (opening 18.0 x 7.6 round a 12 x 7 overmould)
+PASS  pin hole over plunger [10.96, 10.47, 56.96]: hole axis to plunger centre 0.0002 mm (hole d 1.8)
+PASS  pin hole over plunger [-10.94, 10.47, 56.96]: hole axis to plunger centre 0.0002 mm (hole d 1.8)
+PASS  paperclip depth: 2 holes; cover back to plunger top 3.15 mm (paperclip reaches; tube ends 0.5 above the plunger)
+PASS  paperclip path free to the plunger: overlaps []; nearest {'clip_Key3': [(0.05, 'ts-1185ec-a-e-a-1 (LIB-0'), (0.4, 'DESK-0002_back-cover-puc'), (2.55, 'Board')], 'clip_Key4': [(0.05, 'ts-1185ec-a-e-a-1'), (0.4, 'DESK-0002_back-cover-puc'), (2.55, 'Board')]}
+PASS  snap arm strain <= 2.5 % (PLA): eps = 1.5 t d / L^2 = 1.5 x 1.2 x 0.50 / 8.50^2 = 1.25 % (PLA yields ~5 %, PETG 4-6 %)
+PASS  viewing cone not clipped: active edge margin at the lip 0.27 mm worst case (offset 0.13 + play 0.2); first clip at 53.1 deg off-normal (eye ~13.0 deg off-normal at desk distance)
+PASS  glass recess <= 1 mm (touch reaches the edge): glass 0.9 behind the bezel front, 45 deg window chamfer 0.8
+PASS  walls >= 0.8 (lip) / 1.2: bezel at the groove 2.31, lip 0.90, pocket to base front 1.82, cover 2.00, base under ballast bore 1.80
+PASS  tipping, 2 N tap at the top of the image, no ballast: (info) mass 71 g (printed parts 0.35 x solid = slicer plate 51 g), CoM y 13.1, rear foot line y 78.0; tap moment 62 N mm vs restoring 45 N mm -> TIPS (factor 0.73); sliding needs mu 1.18
+PASS  tipping with full ballast (factor >= 1.5): 14 x EUR 2 coins (119 g) in the ballast bore: mass 190 g, CoM y 20.2; restoring 108 vs tap 62 N mm, factor 1.75
+PASS  ballast REQUIRED: minimum coins for factor >= 1.5 and mu <= MU: minimum 11 x EUR 2 coins (94 g): factor 1.58, mu needed 0.74; the bore holds 14; 0 coins tips (factor 0.73)
+PASS  no sliding with ballast (mu needed <= 0.75): mu needed 0.67 (bump-on feet on a desk assumed >= 0.75, NEEDS CHECK)
+PASS  footprint: feet y -14.0 .. 78.0 (x +-20), CoM y 20.2 inside
+PASS  islands DESK-0001 (bed-facing [0, 0, 1]): 0 islands []
+PASS  islands DESK-0002 (bed-facing [0, 0, -1]): 0 islands []
+PASS  islands DESK-0003 (bed-facing [0, 0, -1]): 0 islands []
+31/31 PASS

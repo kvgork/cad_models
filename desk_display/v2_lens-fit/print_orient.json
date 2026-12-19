@@ -1,0 +1,28 @@
+{
+ "_note": "model direction that faces the bed (tools/plates.py, tools/sortsheet.py). DESK-0004 bezel: front face down (+Z in its puck-frame export): smooth front, lip printed first, crush ribs and FPC notch vertical, no supports; snap barbs and ribs load the wall radially (in the layer plane). DESK-0005 back cover: back face down (-Z): the snap arms flex in the layer plane, the spring tongues are the bottom 0.9 mm of the disc and bend across the layers' stack only as a whole plate (bending, not peeling), nubs and tubes grow up. DESK-0006 base: bottom down (-Z): dovetail channel and ballast teardrop print without supports. DESK-0007 coupon: lip face down (-Z in its print frame), as the bezel prints. DESK-0008 bottom down, rail up: the dovetail flanks are 59 deg from horizontal, the pod panel bridges its open-bottom cavity (0.4 membrane closes the button hole, cut out after printing).",
+ "DESK-0004": [
+  0,
+  0,
+  1
+ ],
+ "DESK-0005": [
+  0,
+  0,
+  -1
+ ],
+ "DESK-0006": [
+  0,
+  0,
+  -1
+ ],
+ "DESK-0007": [
+  0,
+  0,
+  -1
+ ],
+ "DESK-0008": [
+  0,
+  0,
+  -1
+ ]
+}

@@ -1,0 +1,922 @@
+[
+ {
+  "command": "document.metadata.set",
+  "params": {
+   "values": {
+    "part_number": "",
+    "description": "CONCEPT, DESK DISPLAY MODULES, S_SAFETY-BOX",
+    "revision": "",
+    "project": "desk_display"
+   }
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "170.0 mm",
+   "width": "112.0 mm",
+   "height": "69.0 mm",
+   "center": [
+    0.0,
+    0.0,
+    34.5
+   ],
+   "operation": "new",
+   "name": "sb_shell_1",
+   "body_name": "sb_shell"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "165.2 mm",
+   "width": "107.2 mm",
+   "height": "69.6 mm",
+   "center": [
+    0.0,
+    0.0,
+    37.2
+   ],
+   "operation": "cut",
+   "name": "sb_hollow",
+   "targets": [
+    "sb_shell"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "24.0 mm",
+   "width": "112.0 mm",
+   "height": "5.0 mm",
+   "center": [
+    -97.0,
+    0.0,
+    2.5
+   ],
+   "operation": "join",
+   "name": "flange_-1",
+   "targets": [
+    "sb_shell"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "6.5 mm",
+   "width": "22.0 mm",
+   "height": "5.2 mm",
+   "center": [
+    -97.0,
+    -30.0,
+    2.5
+   ],
+   "operation": "cut",
+   "name": "slot_-1_-30.0",
+   "targets": [
+    "sb_shell"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "6.5 mm",
+   "width": "22.0 mm",
+   "height": "5.2 mm",
+   "center": [
+    -97.0,
+    30.0,
+    2.5
+   ],
+   "operation": "cut",
+   "name": "slot_-1_30.0",
+   "targets": [
+    "sb_shell"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "24.0 mm",
+   "width": "112.0 mm",
+   "height": "5.0 mm",
+   "center": [
+    97.0,
+    0.0,
+    2.5
+   ],
+   "operation": "join",
+   "name": "flange_1",
+   "targets": [
+    "sb_shell"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "6.5 mm",
+   "width": "22.0 mm",
+   "height": "5.2 mm",
+   "center": [
+    97.0,
+    -30.0,
+    2.5
+   ],
+   "operation": "cut",
+   "name": "slot_1_-30.0",
+   "targets": [
+    "sb_shell"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "6.5 mm",
+   "width": "22.0 mm",
+   "height": "5.2 mm",
+   "center": [
+    97.0,
+    30.0,
+    2.5
+   ],
+   "operation": "cut",
+   "name": "slot_1_30.0",
+   "targets": [
+    "sb_shell"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "170.0 mm",
+   "width": "112.0 mm",
+   "height": "3.0 mm",
+   "center": [
+    0.0,
+    0.0,
+    70.5
+   ],
+   "operation": "new",
+   "name": "sb_lid_9",
+   "body_name": "sb_lid"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "offset": "-46.6757 mm",
+   "name": "lid_rail_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     36.38,
+     -71.7
+    ],
+    [
+     53.62,
+     -71.7
+    ],
+    [
+     56.62,
+     -76.7
+    ],
+    [
+     33.38,
+     -76.7
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "73.6757 mm",
+   "operation": "join",
+   "name": "lid_rail",
+   "targets": [
+    "sb_lid"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "5.0 mm",
+   "width": "73.8757 mm",
+   "height": "3.7 mm",
+   "center": [
+    45.0,
+    -9.8378,
+    74.95
+   ],
+   "operation": "cut",
+   "name": "sb_lid_cable_groove",
+   "targets": [
+    "sb_lid"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "22.0 mm",
+   "height": "3.2 mm",
+   "base": [
+    -50.0,
+    -12.0,
+    68.9
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "hole_estop",
+   "targets": [
+    "sb_lid"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "16.0 mm",
+   "height": "3.2 mm",
+   "base": [
+    -12.0,
+    -32.0,
+    68.9
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "hole_reset",
+   "targets": [
+    "sb_lid"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "5.1 mm",
+   "height": "3.2 mm",
+   "base": [
+    -12.0,
+    -12.0,
+    68.9
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "hole_led_g",
+   "targets": [
+    "sb_lid"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "5.1 mm",
+   "height": "3.2 mm",
+   "base": [
+    -12.0,
+    0.0,
+    68.9
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "hole_led_r",
+   "targets": [
+    "sb_lid"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "6.0 mm",
+   "height": "3.2 mm",
+   "base": [
+    45.0,
+    -36.9757,
+    68.9
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "hole_lead",
+   "targets": [
+    "sb_lid"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "11.0 mm",
+   "height": "2.6 mm",
+   "base": [
+    -55.0,
+    53.5,
+    30.0
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "operation": "cut",
+   "name": "hole_dc_in",
+   "targets": [
+    "sb_shell"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "11.0 mm",
+   "height": "2.6 mm",
+   "base": [
+    -30.0,
+    53.5,
+    30.0
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "operation": "cut",
+   "name": "hole_dc_out",
+   "targets": [
+    "sb_shell"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "12.5 mm",
+   "height": "2.6 mm",
+   "base": [
+    -5.0,
+    53.5,
+    30.0
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "operation": "cut",
+   "name": "hole_fuse",
+   "targets": [
+    "sb_shell"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.6 mm",
+   "width": "12.0 mm",
+   "height": "8.0 mm",
+   "center": [
+    -83.8,
+    0.0,
+    18.0
+   ],
+   "operation": "cut",
+   "name": "slot_pico_usb",
+   "targets": [
+    "sb_shell"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "40.0 mm",
+   "height": "32.0 mm",
+   "base": [
+    -50.0,
+    -12.0,
+    73.0
+   ],
+   "axis": "Z",
+   "operation": "new",
+   "name": "estop_mushroom_24",
+   "body_name": "estop_mushroom"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "38.0 mm",
+   "width": "36.0 mm",
+   "height": "52.0 mm",
+   "center": [
+    -50.0,
+    -12.0,
+    43.0
+   ],
+   "operation": "new",
+   "name": "estop_body_25",
+   "body_name": "estop_body"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "16.0 mm",
+   "height": "32.0 mm",
+   "base": [
+    -12.0,
+    -32.0,
+    37.0
+   ],
+   "axis": "Z",
+   "operation": "new",
+   "name": "reset_button_26",
+   "body_name": "reset_button"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "5.0 mm",
+   "height": "12.0 mm",
+   "base": [
+    -12.0,
+    -12.0,
+    58.0
+   ],
+   "axis": "Z",
+   "operation": "new",
+   "name": "led_g_27",
+   "body_name": "led_g"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "5.0 mm",
+   "height": "12.0 mm",
+   "base": [
+    -12.0,
+    0.0,
+    58.0
+   ],
+   "axis": "Z",
+   "operation": "new",
+   "name": "led_r_28",
+   "body_name": "led_r"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "12.0 mm",
+   "height": "16.0 mm",
+   "base": [
+    -55.0,
+    53.6,
+    30.0
+   ],
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "operation": "new",
+   "name": "dc_in_29",
+   "body_name": "dc_in"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "12.0 mm",
+   "height": "16.0 mm",
+   "base": [
+    -30.0,
+    53.6,
+    30.0
+   ],
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "operation": "new",
+   "name": "dc_out_30",
+   "body_name": "dc_out"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "14.0 mm",
+   "height": "32.0 mm",
+   "base": [
+    -5.0,
+    53.6,
+    30.0
+   ],
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "operation": "new",
+   "name": "fuse_holder_31",
+   "body_name": "fuse_holder"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "90.0 mm",
+   "width": "70.0 mm",
+   "height": "1.6 mm",
+   "center": [
+    35.6,
+    -15.6,
+    9.2
+   ],
+   "operation": "new",
+   "name": "perfboard_32",
+   "body_name": "perfboard"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "86.0 mm",
+   "width": "66.0 mm",
+   "height": "20.0 mm",
+   "center": [
+    35.6,
+    -15.6,
+    20.0
+   ],
+   "operation": "new",
+   "name": "perfboard_parts_33",
+   "body_name": "perfboard_parts"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "6.0 mm",
+   "height": "6.2 mm",
+   "base": [
+    -5.9,
+    -47.1,
+    2.2
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "standoff_-5.900000000000006_-47.1",
+   "targets": [
+    "sb_shell"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "6.0 mm",
+   "height": "6.2 mm",
+   "base": [
+    77.1,
+    -47.1,
+    2.2
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "standoff_77.1_-47.1",
+   "targets": [
+    "sb_shell"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "6.0 mm",
+   "height": "6.2 mm",
+   "base": [
+    -5.9,
+    15.9,
+    2.2
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "standoff_-5.900000000000006_15.899999999999999",
+   "targets": [
+    "sb_shell"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "6.0 mm",
+   "height": "6.2 mm",
+   "base": [
+    77.1,
+    15.9,
+    2.2
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "standoff_77.1_15.899999999999999",
+   "targets": [
+    "sb_shell"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "13.0 mm",
+   "width": "19.0 mm",
+   "height": "8.6 mm",
+   "center": [
+    -71.5,
+    -40.5,
+    6.7
+   ],
+   "operation": "new",
+   "name": "wago2_0_38",
+   "body_name": "wago2_0"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "19.0 mm",
+   "width": "19.0 mm",
+   "height": "8.6 mm",
+   "center": [
+    -68.5,
+    34.5,
+    6.7
+   ],
+   "operation": "new",
+   "name": "wago3_0_39",
+   "body_name": "wago3_0"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "13.0 mm",
+   "width": "19.0 mm",
+   "height": "8.6 mm",
+   "center": [
+    -56.5,
+    -40.5,
+    6.7
+   ],
+   "operation": "new",
+   "name": "wago2_1_40",
+   "body_name": "wago2_1"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "19.0 mm",
+   "width": "19.0 mm",
+   "height": "8.6 mm",
+   "center": [
+    -48.5,
+    34.5,
+    6.7
+   ],
+   "operation": "new",
+   "name": "wago3_1_41",
+   "body_name": "wago3_1"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "13.0 mm",
+   "width": "19.0 mm",
+   "height": "8.6 mm",
+   "center": [
+    -41.5,
+    -40.5,
+    6.7
+   ],
+   "operation": "new",
+   "name": "wago2_2_42",
+   "body_name": "wago2_2"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "19.0 mm",
+   "width": "19.0 mm",
+   "height": "8.6 mm",
+   "center": [
+    -28.5,
+    34.5,
+    6.7
+   ],
+   "operation": "new",
+   "name": "wago3_2_43",
+   "body_name": "wago3_2"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "13.0 mm",
+   "width": "19.0 mm",
+   "height": "8.6 mm",
+   "center": [
+    -26.5,
+    -40.5,
+    6.7
+   ],
+   "operation": "new",
+   "name": "wago2_3_44",
+   "body_name": "wago2_3"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "19.0 mm",
+   "width": "19.0 mm",
+   "height": "8.6 mm",
+   "center": [
+    -8.5,
+    34.5,
+    6.7
+   ],
+   "operation": "new",
+   "name": "wago3_3_45",
+   "body_name": "wago3_3"
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "desk_display/v1_tilted-puck/exports/DESK-0003_base-tilt-25_X1.step",
+   "name": "DESK-0003_base-tilt-25"
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "DESK-0003_base-tilt-25:1",
+   "space": "world",
+   "move_grounded": true,
+   "matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     45.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -28.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     72.0
+    ]
+   ]
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "desk_display/v1_tilted-puck/exports/DESK-0001_bezel-puck_X1.step",
+   "name": "DESK-0001_bezel-puck"
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "DESK-0001_bezel-puck:1",
+   "space": "world",
+   "move_grounded": true,
+   "matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     45.0
+    ],
+    [
+     0.0,
+     0.422618261741,
+     -0.906307787037,
+     -28.0
+    ],
+    [
+     0.0,
+     0.906307787037,
+     0.422618261741,
+     122.0
+    ]
+   ]
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "desk_display/v1_tilted-puck/exports/DESK-0002_back-cover-puck_X1.step",
+   "name": "DESK-0002_back-cover-puck"
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "DESK-0002_back-cover-puck:1",
+   "space": "world",
+   "move_grounded": true,
+   "matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     45.0
+    ],
+    [
+     0.0,
+     0.422618261741,
+     -0.906307787037,
+     -28.0
+    ],
+    [
+     0.0,
+     0.906307787037,
+     0.422618261741,
+     122.0
+    ]
+   ]
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "base/waveshare_rp2350-touch-lcd-1-28/LIB-0031_rp2350-touch-lcd-1-28.step",
+   "name": "LIB-0031_rp2350-touch-lcd-1-28"
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "LIB-0031_rp2350-touch-lcd-1-28:1",
+   "space": "world",
+   "move_grounded": true,
+   "matrix": [
+    [
+     -1.0,
+     0.0,
+     0.0,
+     63.76
+    ],
+    [
+     0.0,
+     0.422618261741,
+     0.906307787037,
+     -33.000312338635
+    ],
+    [
+     0.0,
+     0.906307787037,
+     -0.422618261741,
+     101.693679173319
+    ]
+   ]
+  }
+ }
+]

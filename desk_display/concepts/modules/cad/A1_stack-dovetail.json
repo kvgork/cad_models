@@ -1,0 +1,589 @@
+[
+ {
+  "command": "document.metadata.set",
+  "params": {
+   "values": {
+    "part_number": "",
+    "description": "CONCEPT, DESK DISPLAY MODULES, A1_STACK-DOVETAIL",
+    "revision": "",
+    "project": "desk_display"
+   }
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "54.0 mm",
+   "width": "108.3 mm",
+   "height": "30.0 mm",
+   "center": [
+    0.0,
+    30.85,
+    -45.0
+   ],
+   "operation": "new",
+   "name": "module_1_1",
+   "body_name": "module_1"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "offset": "-18.6757 mm",
+   "name": "module_1_2_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -8.62,
+     30.3
+    ],
+    [
+     8.62,
+     30.3
+    ],
+    [
+     11.62,
+     25.3
+    ],
+    [
+     -11.62,
+     25.3
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "103.6757 mm",
+   "operation": "join",
+   "name": "module_1_2",
+   "targets": [
+    "module_1"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "5.0 mm",
+   "width": "103.8757 mm",
+   "height": "3.7 mm",
+   "center": [
+    0.0,
+    33.1622,
+    -27.05
+   ],
+   "operation": "cut",
+   "name": "module_1_cable_groove",
+   "targets": [
+    "module_1"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "6.0 mm",
+   "width": "8.0 mm",
+   "height": "6.8 mm",
+   "center": [
+    0.0,
+    -8.6757,
+    -28.6
+   ],
+   "operation": "cut",
+   "name": "module_1_leadhole",
+   "targets": [
+    "module_1"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "9.0 mm",
+   "height": "2.7 mm",
+   "base": [
+    -20.0,
+    -14.0,
+    -32.6
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "module_1_foot-20_-14.0",
+   "targets": [
+    "module_1"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "9.0 mm",
+   "height": "2.7 mm",
+   "base": [
+    20.0,
+    -14.0,
+    -32.6
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "module_1_foot20_-14.0",
+   "targets": [
+    "module_1"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "9.0 mm",
+   "height": "2.7 mm",
+   "base": [
+    -20.0,
+    78.0,
+    -32.6
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "module_1_foot-20_78.0",
+   "targets": [
+    "module_1"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "9.0 mm",
+   "height": "2.7 mm",
+   "base": [
+    20.0,
+    78.0,
+    -32.6
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "module_1_foot20_78.0",
+   "targets": [
+    "module_1"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "offset": "-18.6757 mm",
+   "name": "module_1_12_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -9.0,
+     60.1
+    ],
+    [
+     9.0,
+     60.1
+    ],
+    [
+     12.0,
+     55.1
+    ],
+    [
+     -12.0,
+     55.1
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "104.1757 mm",
+   "operation": "cut",
+   "name": "module_1_12",
+   "targets": [
+    "module_1"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "54.0 mm",
+   "width": "108.3 mm",
+   "height": "30.0 mm",
+   "center": [
+    0.0,
+    30.85,
+    -15.0
+   ],
+   "operation": "new",
+   "name": "module_2_16",
+   "body_name": "module_2"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "offset": "-18.6757 mm",
+   "name": "module_2_17_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -8.62,
+     0.3
+    ],
+    [
+     8.62,
+     0.3
+    ],
+    [
+     11.62,
+     -4.7
+    ],
+    [
+     -11.62,
+     -4.7
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "103.6757 mm",
+   "operation": "join",
+   "name": "module_2_17",
+   "targets": [
+    "module_2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "5.0 mm",
+   "width": "103.8757 mm",
+   "height": "3.7 mm",
+   "center": [
+    0.0,
+    33.1622,
+    2.95
+   ],
+   "operation": "cut",
+   "name": "module_2_cable_groove",
+   "targets": [
+    "module_2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "6.0 mm",
+   "width": "8.0 mm",
+   "height": "6.8 mm",
+   "center": [
+    0.0,
+    -8.6757,
+    1.4
+   ],
+   "operation": "cut",
+   "name": "module_2_leadhole",
+   "targets": [
+    "module_2"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "9.0 mm",
+   "height": "2.7 mm",
+   "base": [
+    -20.0,
+    -14.0,
+    -2.6
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "module_2_foot-20_-14.0",
+   "targets": [
+    "module_2"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "9.0 mm",
+   "height": "2.7 mm",
+   "base": [
+    20.0,
+    -14.0,
+    -2.6
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "module_2_foot20_-14.0",
+   "targets": [
+    "module_2"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "9.0 mm",
+   "height": "2.7 mm",
+   "base": [
+    -20.0,
+    78.0,
+    -2.6
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "module_2_foot-20_78.0",
+   "targets": [
+    "module_2"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "9.0 mm",
+   "height": "2.7 mm",
+   "base": [
+    20.0,
+    78.0,
+    -2.6
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "module_2_foot20_78.0",
+   "targets": [
+    "module_2"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "offset": "-18.6757 mm",
+   "name": "module_2_27_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -9.0,
+     30.1
+    ],
+    [
+     9.0,
+     30.1
+    ],
+    [
+     12.0,
+     25.1
+    ],
+    [
+     -12.0,
+     25.1
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "104.1757 mm",
+   "operation": "cut",
+   "name": "module_2_27",
+   "targets": [
+    "module_2"
+   ]
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "desk_display/v1_tilted-puck/exports/DESK-0003_base-tilt-25_X1.step",
+   "name": "DESK-0003_base-tilt-25"
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "DESK-0003_base-tilt-25:1",
+   "space": "world",
+   "move_grounded": true,
+   "matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "desk_display/v1_tilted-puck/exports/DESK-0001_bezel-puck_X1.step",
+   "name": "DESK-0001_bezel-puck"
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "DESK-0001_bezel-puck:1",
+   "space": "world",
+   "move_grounded": true,
+   "matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.422618261741,
+     -0.906307787037,
+     0.0
+    ],
+    [
+     0.0,
+     0.906307787037,
+     0.422618261741,
+     50.0
+    ]
+   ]
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "desk_display/v1_tilted-puck/exports/DESK-0002_back-cover-puck_X1.step",
+   "name": "DESK-0002_back-cover-puck"
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "DESK-0002_back-cover-puck:1",
+   "space": "world",
+   "move_grounded": true,
+   "matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.422618261741,
+     -0.906307787037,
+     0.0
+    ],
+    [
+     0.0,
+     0.906307787037,
+     0.422618261741,
+     50.0
+    ]
+   ]
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "base/waveshare_rp2350-touch-lcd-1-28/LIB-0031_rp2350-touch-lcd-1-28.step",
+   "name": "LIB-0031_rp2350-touch-lcd-1-28"
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "LIB-0031_rp2350-touch-lcd-1-28:1",
+   "space": "world",
+   "move_grounded": true,
+   "matrix": [
+    [
+     -1.0,
+     0.0,
+     0.0,
+     18.76
+    ],
+    [
+     0.0,
+     0.422618261741,
+     0.906307787037,
+     -5.000312338635
+    ],
+    [
+     0.0,
+     0.906307787037,
+     -0.422618261741,
+     29.693679173319
+    ]
+   ]
+  }
+ }
+]
