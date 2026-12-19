@@ -1,0 +1,369 @@
+{
+ "before": "### Step 1",
+ "intro": "Older build plan without metal hardware: only supports, deburring and the pin fits. Do this to the loose parts before step 1, so a tight pin shows up now and not halfway through the build.",
+ "tools": [
+  {
+   "tool": "Flush cutter and a deburring knife",
+   "for": "brims, supports, strings, bed-edge lips"
+  },
+  {
+   "tool": "Drill bits of the drawn hole size, turned by hand in a pin vise (never a power drill)",
+   "for": "cleaning a tight printed hole"
+  },
+  {
+   "tool": "The sorting sheet printed at 100 %",
+   "for": "laying the parts out"
+  }
+ ],
+ "parts": [
+  {
+   "pn": "GRIP-0013",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0014",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0015",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0016",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0017",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0018",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0019",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0021",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0023",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0024",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0029",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0030",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0031",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0032",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0034",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    },
+    {
+     "action": "test-fit",
+     "feature": "pin fit, flats clean (no stringing, no blob on the flat)",
+     "tool": "fingers; a drill of the hole size turned by hand for a tight hole",
+     "check": "the pin turns freely in its turning hole and starts by hand into its press hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0035",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0043",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    },
+    {
+     "action": "test-fit",
+     "feature": "pin fit, flats clean (no stringing, no blob on the flat)",
+     "tool": "fingers; a drill of the hole size turned by hand for a tight hole",
+     "check": "the pin turns freely in its turning hole and starts by hand into its press hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0045",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    },
+    {
+     "action": "test-fit",
+     "feature": "pin fit: barb prongs and slot, flats clean (no stringing, no blob on the flat)",
+     "tool": "fingers; a drill of the hole size turned by hand for a tight hole",
+     "check": "the slot is open and both barb prongs are whole; the pin turns freely in its turning hole and starts by hand into its press hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0046",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    },
+    {
+     "action": "test-fit",
+     "feature": "pin fit: barb prongs and slot, flats clean (no stringing, no blob on the flat)",
+     "tool": "fingers; a drill of the hole size turned by hand for a tight hole",
+     "check": "the slot is open and both barb prongs are whole; the pin turns freely in its turning hole and starts by hand into its press hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0047",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    },
+    {
+     "action": "test-fit",
+     "feature": "pin fit: barb prongs and slot, flats clean (no stringing, no blob on the flat)",
+     "tool": "fingers; a drill of the hole size turned by hand for a tight hole",
+     "check": "the slot is open and both barb prongs are whole; the pin turns freely in its turning hole and starts by hand into its press hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0048",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    },
+    {
+     "action": "test-fit",
+     "feature": "pin fit: barb prongs and slot, flats clean (no stringing, no blob on the flat)",
+     "tool": "fingers; a drill of the hole size turned by hand for a tight hole",
+     "check": "the slot is open and both barb prongs are whole; the pin turns freely in its turning hole and starts by hand into its press hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0049",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    },
+    {
+     "action": "test-fit",
+     "feature": "pin fit: barb prongs and slot, flats clean (no stringing, no blob on the flat)",
+     "tool": "fingers; a drill of the hole size turned by hand for a tight hole",
+     "check": "the slot is open and both barb prongs are whole; the pin turns freely in its turning hole and starts by hand into its press hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0050",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    },
+    {
+     "action": "test-fit",
+     "feature": "pin fit: barb prongs and slot, flats clean (no stringing, no blob on the flat)",
+     "tool": "fingers; a drill of the hole size turned by hand for a tight hole",
+     "check": "the slot is open and both barb prongs are whole; the pin turns freely in its turning hole and starts by hand into its press hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0051",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    },
+    {
+     "action": "test-fit",
+     "feature": "pin fit: barb prongs and slot, flats clean (no stringing, no blob on the flat)",
+     "tool": "fingers; a drill of the hole size turned by hand for a tight hole",
+     "check": "the slot is open and both barb prongs are whole; the pin turns freely in its turning hole and starts by hand into its press hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0060",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0061",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    },
+    {
+     "action": "test-fit",
+     "feature": "pin fit: barb prongs and slot, flats clean (no stringing, no blob on the flat)",
+     "tool": "fingers; a drill of the hole size turned by hand for a tight hole",
+     "check": "the slot is open and both barb prongs are whole; the pin turns freely in its turning hole and starts by hand into its press hole"
+    }
+   ]
+  }
+ ],
+ "picture": {
+  "mode": "sortsheet"
+ }
+}
