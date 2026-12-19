@@ -2,7 +2,7 @@
 
 Scheme: `<PROJ>-<NNNN>`. Parts take 0001–8999 and assemblies 9000–9999. A number is never reused or renumbered. Change that breaks fit or function with the old part → new number. Change that keeps fit → next revision.
 
-Codes: `SO101` (SO-101 arm accessories), `JTNK` (JeTank), `GRIP` (gripper R&D), `STOR` (workshop storage), `LIB` (vendor/library parts, read-only).
+Codes: `SO101` (SO-101 arm accessories), `JTNK` (JeTank), `GRIP` (gripper R&D), `STOR` (workshop storage), `DESK` (desk gadgets: desk display), `LIB` (vendor/library parts, read-only).
 
 Names: every part also has a short lower-case **name** (`a-z 0-9 -`). File and component names are `<PN>_<name>`, for example `GRIP-0015_link-j-hub.json`; exports are `<PN>_<name>_<REV>.<ext>`. This table is the single source of truth: the generators read the Name column.
 
@@ -319,5 +319,12 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | LIB-0028 | screw-pt-k25x8 | — | SCREW, THERMOPLASTICS, 2.5 X 8, PAN WASHER HEAD, WN 1411 | base/ejot_pt-screw-k25 | steel, zinc plated, purchased |
 | LIB-0029 | screw-pt-k25x6 | — | SCREW, THERMOPLASTICS, 2.5 X 6, PAN WASHER HEAD, WN 1411 | base/ejot_pt-screw-k25 | steel, zinc plated, purchased |
 | LIB-0030 | washer-large-m2-5 | — | WASHER, LARGE, M2.5, OD 8, DIN 9021 | base/din9021_washer-m2-5 | steel / A2, purchased |
+| LIB-0031 | rp2350-touch-lcd-1-28 | — | BOARD, WAVESHARE RP2350-TOUCH-LCD-1.28, ROUND 240X240 TOUCH LCD, IMU, USB-C (VENDOR STEP) | base/waveshare_rp2350-touch-lcd-1-28 | purchased/vendor |
+| LIB-0032 | dowel-pin-d3x14 | — | PIN, DOWEL, D3 X 14, HARDENED, M6, ISO 8734 | base/iso8734_dowel-pin-d3 | steel, hardened, purchased (in stock 2026-12-18) |
+| LIB-0033 | dowel-pin-d3x16 | — | PIN, DOWEL, D3 X 16, HARDENED, M6, ISO 8734 | base/iso8734_dowel-pin-d3 | steel, hardened, purchased (in stock 2026-12-18) |
+| LIB-0034 | dowel-pin-d2x12 | — | PIN, DOWEL, D2 X 12, HARDENED, M6, ISO 8734 | base/iso8734_dowel-pin-d2 | steel, hardened, purchased (in stock 2026-12-18) |
+| LIB-0035 | threaded-rod-m2x300 | — | ROD, THREADED, M2 X 300, STOCK LENGTH | base/m2_threaded-rod | steel, purchased 300 mm stock, cut per design (in stock 2026-12-18) |
+| LIB-0036 | threaded-rod-m3x300 | — | ROD, THREADED, M3 X 300, STOCK LENGTH | base/m3_threaded-rod | steel, purchased 300 mm stock, cut per design (in stock 2026-12-18) |
+| LIB-0037 | touch-lcd-1-28-module | — | DISPLAY MODULE, WAVESHARE 1.28IN TOUCH LCD SKU 24155, LENS D38.51 (VENDOR STEP; PANEL OF THE RP2350-TOUCH-LCD-1.28) | base/waveshare_1-28inch-touch-lcd | purchased/vendor (reference model only) |
 
 Next free: GRIP-0239, GRIP-9029, SO101-0005, JTNK-0002, JTNK-9002, LIB-0031, STOR-0006, STOR-9003.
