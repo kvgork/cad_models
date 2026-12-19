@@ -1,0 +1,46 @@
+PASS  model results newer than flexsway.py  flexsway_results.json vs flexsway.py mtime
+PASS  scripts regenerated from gen_v5_flex (6 concept + 3 scan)  ['.agent-state/flex_sway/XSC_scan.json', 'articulated_finger/concepts/v5_flex_sway/cad/XSC_A_separate.json', 'articulated_finger/concepts/v5_flex_sway/cad/XSC_B_in-frame.json', '.agent-state/flex_sway/CW_scan.json', 'articulated_finger/concepts/v5_flex_sway/cad/CW_A_separate.json', 'articulated_finger/concepts/v5_flex_sway/cad/CW_B_in-frame.json', '.agent-state/flex_sway/LH_scan.json', 'articulated_finger/concepts/v5_flex_sway/cad/LH_A_separate.json', 'articulated_finger/concepts/v5_flex_sway/cad/LH_B_in-frame.json']
+PASS  FE model self-test (cantilever arc, 2EI/L cross-spring, 8EI/L cartwheel, 3D frame)  {'cantilever_arc_err_mm': 0.0002487262768120649, 'cross_K_ratio': 1.0000001262152476, 'cartwheel_K_ratio': 0.993973794482395, 'frame3d_Kx_ratio': 1.0000000016798165}
+PASS  XSC_A_separate: builds, no timeline error / warning, 2 bodies  bodies [('XSC-A_frame-flex_G', 64782.3), ('XSC-A_fork-flex_U', 5620.5)]; flagged []
+PASS  XSC_B_in-frame: builds, no timeline error / warning, 1 bodies  bodies [('XSC-B_frame-flex_G', 70139.2)]; flagged []
+PASS  CW_A_separate: builds, no timeline error / warning, 2 bodies  bodies [('CW-A_frame-flex_G', 63021.1), ('CW-A_fork-flex_U', 7360.6)]; flagged []
+PASS  CW_B_in-frame: builds, no timeline error / warning, 1 bodies  bodies [('CW-B_frame-flex_G', 70037.4)]; flagged []
+PASS  LH_A_separate: builds, no timeline error / warning, 2 bodies  bodies [('LH-A_frame-flex_G', 65401.0), ('LH-A_fork-flex_U', 4481.7)]; flagged []
+PASS  LH_B_in-frame: builds, no timeline error / warning, 1 bodies  bodies [('LH-B_frame-flex_G', 69687.9)]; flagged []
+PASS  XSC_scan: rigid fork + frame without leaves build as 2 bodies  [('XSC-B_frame-flex_G', 65881.9), ('XSC-B_fork-flex_U', 3967.5)]; flagged []
+PASS  CW_scan: rigid fork + frame without leaves build as 2 bodies  [('CW-B_frame-flex_G', 64339.2), ('CW-B_fork-flex_U', 4602.1)]; flagged []
+PASS  LH_scan: rigid fork + frame without leaves build as 2 bodies  [('LH-B_frame-flex_G', 65732.7), ('LH-B_fork-flex_U', 3607.7)]; flagged []
+PASS  XSC: leaves in the model (B volume - rigid parts = t L w of the leaves, 0.85 .. 1.25)  dV 289.8 mm3, t L w 289.8 mm3, ratio 1.000; widths {1: 8.049999999999997, 2: 8.049999999999997}
+PASS  CW: leaves in the model (B volume - rigid parts = t L w of the leaves, 0.85 .. 1.25)  dV 1096.1 mm3, t L w 1111.7 mm3, ratio 0.986; widths {1: 19.299999999999997, 2: 19.299999999999997}
+PASS  LH: leaves in the model (B volume - rigid parts = t L w of the leaves, 0.85 .. 1.25)  dV 347.4 mm3, t L w 347.4 mm3, ratio 1.000; widths {1: 19.299999999999997}
+PASS  XSC: fork x < 15.5 = v5d GRIP-0275 (except MCP teardrops r <= 2.4, lobe 45 deg cuts)  {'new not in v5d': 0, 'v5d not in new': 0}
+PASS  CW: fork x < 15.5 = v5d GRIP-0275 (except MCP teardrops r <= 2.4, lobe 45 deg cuts)  {'new not in v5d': 0, 'v5d not in new': 0}
+PASS  LH: fork x < 15.5 = v5d GRIP-0275 (except MCP teardrops r <= 2.4, lobe 45 deg cuts)  {'new not in v5d': 0, 'v5d not in new': 0}
+PASS  XSC-A: flange screw pilots (D1.9 x 7.5) have 0.8 solid frame around them  screws (y, z rel) [(-7.97, -10.83), (7.97, -10.83)]; ring points outside 0/384
+PASS  CW-A: flange screw pilots (D1.9 x 7.5) have 0.8 solid frame around them  screws (y, z rel) [(-11.0, -15.8), (-6.0, -15.8)]; ring points outside 0/384
+PASS  LH-A: flange screw pilots (D1.9 x 7.5) have 0.8 solid frame around them  screws (y, z rel) [(-3.75, -11.9), (3.75, -11.9)]; ring points outside 0/384
+PASS  XSC: rigid fork clears the frame block |sway| <= 18 (>= 0.1), first contact (the pads) within 20 +- 1 deg  min gap 0.303 mm at -18 deg; first contact at {1: 20.0, -1: -20.0} deg (FE shift included)
+PASS  CW: rigid fork clears the frame block |sway| <= 18 (>= 0.1), first contact (the pads) within 20 +- 1 deg  min gap 0.503 mm at -18 deg; first contact at {1: 20.0, -1: -20.0} deg (FE shift included)
+PASS  LH: rigid fork clears the frame block |sway| <= 18 (>= 0.1), first contact (the pads) within 20 +- 1 deg  min gap 0.309 mm at -18 deg; first contact at {1: 20.0, -1: -20.0} deg (FE shift included)
+PASS  XSC: deformed leaves (FE, PLA, unloaded + Fz 14) clear both blocks by >= 0.2 (2D)  min gap 1.266 mm at ('frame', 20.0, (0.0, 0.0))
+PASS  CW: deformed leaves (FE, PLA, unloaded + Fz 14) clear both blocks by >= 0.2 (2D)  min gap 0.662 mm at ('frame', 20.0, (0.0, -14.0))
+PASS  LH: deformed leaves (FE, PLA, unloaded + Fz 14) clear both blocks by >= 0.2 (2D)  min gap 1.549 mm at ('frame', 20.0, (0.0, -14.0))
+PASS  XSC: no other v5d moving body enters the new geometry (8568 poses, shaft play 0.5 as x margin)  zones (x, y, z rel) [('moving block + frame block', (16.1, 37.599999999999994), (-12.8, 12.8), (-9.3, 13.16)), ('A flange box 0 + screw heads', (35.699999999999996, 39.3), (-10.27, 10.27), (-13.3, -8.36))]; hits []
+PASS  CW: no other v5d moving body enters the new geometry (8568 poses, shaft play 0.5 as x margin)  zones (x, y, z rel) [('moving block + frame block', (16.1, 37.599999999999994), (-16.8, 16.8), (-11.61, 15.01)), ('A flange box 0 + screw heads', (35.699999999999996, 39.3), (-12.75, 12.75), (-14.1, -11.01)), ('A flange box 1 + screw heads', (35.699999999999996, 39.3), (-13.8, -3.2), (-18.5, -13.49))]; hits []
+PASS  LH: no other v5d moving body enters the new geometry (8568 poses, shaft play 0.5 as x margin)  zones (x, y, z rel) [('moving block + frame block', (16.1, 37.599999999999994), (-12.8, 12.8), (-10.3, 13.5)), ('A flange box 0 + screw heads', (35.699999999999996, 39.3), (-6.05, 6.05), (-14.1, -9.7))]; hits []
+PASS  XSC_A_separate__XSC-A_fork-flex_U: no layer islands printed +X face down  none
+PASS  XSC_A_separate__XSC-A_frame-flex_G: no layer islands printed +X face down  none
+PASS  XSC_B_in-frame__XSC-B_frame-flex_G: no layer islands printed +X face down  none
+PASS  CW_A_separate__CW-A_fork-flex_U: no layer islands printed +X face down  none
+PASS  CW_A_separate__CW-A_frame-flex_G: no layer islands printed +X face down  none
+PASS  CW_B_in-frame__CW-B_frame-flex_G: no layer islands printed +X face down  none
+PASS  LH_A_separate__LH-A_fork-flex_U: no layer islands printed +X face down  none
+PASS  LH_A_separate__LH-A_frame-flex_G: no layer islands printed +X face down  none
+PASS  LH_B_in-frame__LH-B_frame-flex_G: no layer islands printed +X face down  none
+PASS  XSC: pivot shift over +-20 below the v5d journal float (0.41) and strain <= PLA 1.0 %  shift 0.233 mm vs journal 0.411; strain 0.86 %
+PASS  XSC: restoring torque at 20 deg (PLA) below half the brake hold (2 shafts x brake x 0.85)  60.1 N mm vs hold 121 N mm (brake 71.1 per shaft)
+PASS  XSC: leaves do not buckle at the 14 N hold load; buckle at the 60 N peak (needs a catcher, README)  buckle ratio Fz14 0.32, Fz60 1.39
+PASS  CW: smallest pivot shift but strain above PLA 1.0 % and PETG 2.0 % at +-20 (rejected for PLA)  shift 0.085; strain 2.01 %; torque20 356 N mm
+PASS  LH: soft in lateral force and twist (Fy 5 N or Mz 100 N mm move the MCP > 5 mm): rejected  Fy5 12.40 mm, Mz100 8.86 mm
+PASS  stop overload (1000 N mm into the pads): leaf stress below PLA 40 MPa for XSC, CW, LH  {'XSC': 9.7, 'CW': 3.8, 'LH': 6.5}
+45/45 PASS

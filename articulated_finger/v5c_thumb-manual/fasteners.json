@@ -1,0 +1,35 @@
+{
+ "note": "Lengths from the model. Brick screws: the counterbore on the frame's -Y face is 3.5 deep, so an M3 x 30 runs 23.5 through the frame, crosses the 0.1 seat and ends 6.4 into the base: through the whole 4 mm insert and 2.4 past it, 1.6 short of the hole bottom (D4.0 x 8). Inserts: M3 heat-set, 4 mm long, OD about 4.5 (NEEDS CHECK against the D4.0 holes; the fit coupons GRIP-0229 test only M2). Set each insert flush with the face it sits in: the brick inserts sit in the base's contact face, so a proud insert would hold the brick off. The palm-face inserts are the hand interface (H2 / H3 palm screws come from inside the palm wall); on the desk they take the two screws that hold the base on a board. The MCP pins are glued (CA), as in v5b.",
+ "lines": [
+  {
+   "qty": 3,
+   "where": "base GRIP-0242, brick face (D4.0 x 8 holes): the brick screws go in here",
+   "items": [
+    "M3 heat-set insert, 4 mm long, OD ~4.5 (NEEDS CHECK)"
+   ]
+  },
+  {
+   "qty": 3,
+   "where": "frame GRIP-0239: from the -Y face (counterbored) through the frame into the base inserts",
+   "items": [
+    "M3x30 socket head screw (ISO 4762)"
+   ]
+  },
+  {
+   "qty": 2,
+   "where": "base GRIP-0242, palm face (D4.0 x 6 holes): hand interface / desk mount",
+   "items": [
+    "M3 heat-set insert, 4 mm long, OD ~4.5 (NEEDS CHECK)"
+   ]
+  },
+  {
+   "qty": 2,
+   "where": "desk test only: through a board into the palm-face inserts (length = board thickness + 4, NEEDS CHECK)",
+   "items": [
+    "M3 socket head screw (ISO 4762), length to suit the board",
+    "M3 washer (DIN 125)"
+   ],
+   "approx": true
+  }
+ ]
+}

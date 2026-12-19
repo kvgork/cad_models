@@ -1,0 +1,59 @@
+# scan_v5_slim.py S1_finray: script sha c2475bb83f6ed3f8, .sc sha 788fa48e3f324034
+# gaps per case (0 drawn, 1..4 play (-1, -1, -1) (-1, 1, 1) (1, -1, 1) (1, 1, -1)); "-" = not scanned in that case:
+#   K2 head / knuckle shaft k1   1.300@(-19.0, -1.5, -1.2)  1.300@(-19.0, -1.5, -1.2)  1.300@(-19.0, -1.5, -1.2)  1.900@(-19.0, -1.5, -1.2)  0.700@(-19.0, -1.5, -1.2)
+#   K2 head / rod k1             3.718@(8.1, 89.5, -1.2)  3.466@(8.1, 89.5, -1.2)  3.768@(8.1, 89.5, -1.2)  4.066@(8.1, 89.5, -1.2)  3.168@(8.1, 89.5, -1.2)
+#   K2 head / knuckle shaft k0   -  -  -  -  -
+#   rod k0 / knuckle shaft k1    0.092@(-8.1, 89.5, 40.7)  0.000@(-19.0, -1.5, 9.2)  0.425@(-8.1, 89.5, -1.2)  0.000@(-19.0, -1.5, 9.2)  0.145@(-8.1, 89.5, 9.2)
+#   curl lever / cap             1.800@(-3.8, 48.5, 9.2)  1.300@(-3.8, 48.5, 9.2)  1.900@(-3.8, 48.5, 9.2)  1.900@(-3.8, 48.5, 9.2)  1.300@(-3.8, 48.5, 9.2)
+#   curl lever / lever V0        13.714@(-8.1, 89.5, 1.4)  13.714@(-8.1, 89.5, 1.4)  13.713@(-8.1, 89.5, 56.4)  13.714@(-8.1, 89.5, 1.4)  13.713@(-8.1, 89.5, 11.9)
+#   curl lever / lever V1        6.539@(4.0, 89.5, 48.5)  6.539@(4.0, 89.5, 48.5)  6.539@(4.0, 89.5, 48.5)  6.539@(16.6, 16.7, 4.0)  6.539@(8.1, 89.5, 14.5)
+#   crank / fork                 0.500@(-19.0, -1.5, 9.2)  0.500@(-19.0, -1.5, 9.2)  -  -  -
+#   crank n / fork               0.500@(16.6, 3.0, 45.9)  0.500@(19.0, 21.2, 4.0)  -  -  -
+#   pin B / fork                 0.550@(-19.0, 7.6, 11.9)  0.550@(-19.0, 7.6, 11.9)  -  -  -
+#   dorsal link / fork           1.850@(-14.2, 12.1, 4.0)  1.850@(11.9, 12.1, 4.0)  -  -  -
+#   curl rod / fork              0.829@(-19.0, 25.8, 43.3)  0.830@(-19.0, 25.8, 43.3)  0.828@(-19.0, 25.8, 43.3)  0.828@(-19.0, 25.8, 43.3)  0.830@(-19.0, 25.8, 43.3)
+#   curl rod / proximal          0.000@(-19.0, 21.2, 48.5)  0.000@(-19.0, 21.2, 48.5)  0.000@(-19.0, 21.2, 48.5)  0.000@(-19.0, 21.2, 48.5)  0.000@(-19.0, 21.2, 48.5)
+#   DIP link / proximal          3.300@(-4.8, -1.5, 27.6)  3.300@(13.1, 34.9, 27.6)  -  -  -
+#   DIP link / middle            0.250@(-19.0, -1.5, 27.6)  0.250@(-9.0, 53.1, 56.4)  -  -  -
+#   DIP link / distal            0.300@(-16.6, -1.5, 53.7)  0.300@(-16.6, 7.6, 53.7)  -  -  -
+#   crank / proximal             0.250@(16.6, -1.5, 59.0)  0.250@(-19.0, 25.8, 30.2)  -  -  -
+# closest 30 pairs over cases 1..4:
+#   0.000 depth 0.003 case 1 at (-19.0, -1.5, 9.2)  rod_k0_R|drive_k1_S
+#   0.000 depth 0.006 case 1 at (-19.0, -1.5, 35.4)  pin_eb_E|rod_curl_R
+#   0.000 depth 0.015 case 1 at (-19.0, 21.2, 48.5)  rod_curl_R|proximal-slim_P
+#   0.016 depth 0.000 case 1 at (-16.6, -1.5, 19.7)  fork_U|proximal-slim_P
+#   0.021 depth 0.000 case 1 at (-8.1, 89.5, 59.0)  crank_n_C|rod_curl_R
+#   0.035 depth 0.000 case 2 at (16.6, -1.5, -1.2)  rod_curl_R|crank_p_C
+#   0.061 depth 0.000 case 1 at (19.0, -1.5, 9.2)  pin_lug_L1|rod_k1_R
+#   0.064 depth 0.000 case 1 at (-7.1, 89.5, 30.2)  pin_lug_L0|fork_U
+#   0.064 depth 0.000 case 1 at (-8.1, 89.5, -1.2)  pin_lug_L1|fork_U
+#   0.069 depth 0.000 case 1 at (-19.0, -1.5, 9.2)  fork_U|frame_G
+#   0.072 depth 0.000 case 1 at (-19.0, -1.5, 9.2)  pin_lug_L0|rod_k0_R
+#   0.074 depth 0.000 case 2 at (-8.1, 89.5, 59.0)  pin_k_K2|rod_curl_R
+#   0.086 depth 0.000 case 1 at (-10.4, 39.4, -1.2)  middle-slim_M|proximal-slim_P
+#   0.090 depth 0.000 case 1 at (-19.0, -1.5, 9.2)  pin_flex_n|fork_U
+#   0.090 depth 0.000 case 1 at (-17.4, 34.9, 40.7)  pin_flex_p|fork_U
+#   0.110 depth 0.000 case 2 at (-13.5, 57.6, -1.2)  rod_curl_R|link_dorsal_L1
+#   0.132 depth 0.000 case 1 at (8.9, 85.0, -1.2)  rod_k0_R|fork_U
+#   0.140 depth 0.000 case 1 at (0.0, -1.5, 9.2)  pin_k_K1|rod_k1_R
+#   0.140 depth 0.000 case 1 at (-9.8, 71.3, 48.5)  pin_stub_DIPn|middle-slim_M
+#   0.140 depth 0.000 case 1 at (-6.0, 80.4, 35.4)  pin_stub_DIPp|middle-slim_M
+#   0.140 depth 0.000 case 1 at (1.4, 71.3, 35.4)  pin_stub_PIPp|proximal-slim_P
+#   0.140 depth 0.000 case 1 at (19.0, 12.1, 35.4)  pin_stub_PIPn|proximal-slim_P
+#   0.140 depth 0.000 case 1 at (-11.4, 30.3, 32.8)  pin_q_Q|crank_n_C
+#   0.140 depth 0.000 case 1 at (-11.4, 30.3, 32.8)  pin_q_Q|crank_p_C
+#   0.141 depth 0.000 case 1 at (4.8, -1.5, -1.2)  pin_k_K0|rod_k0_R
+#   0.141 depth 0.000 case 1 at (-8.3, 39.4, 51.1)  pin_tongue_M1|link_dorsal_L1
+#   0.141 depth 0.000 case 1 at (11.9, 16.7, -1.2)  pin_tongue_D1|link2_L2
+#   0.141 depth 0.000 case 1 at (-9.6, 80.4, 59.0)  pin_cheek_P1|link2_L2
+#   0.141 depth 0.000 case 1 at (-8.9, 85.0, -1.2)  rod_k1_R|fork_U
+#   0.141 depth 0.000 case 1 at (0.0, 71.3, 32.8)  pin_eb_B|link_dorsal_L1
+PASS  scan inputs are the current build (sha256 of the script and .sc as exported)  script c2475bb83f6ed3f8 .sc 788fa48e3f324034
+PASS  kin_v5 (slim model) == SolidCraft: every body's bounding box at 2 driven poses (<= 0.02 mm)  (12.0, 40.0, 35.0): 0.0075 drive_k0_S; (-8.0, 75.0, 50.0): 0.0055 pin_k_K2
+PASS  grid: 17 sway x 21 MCP x 24 crank = 8568 poses per case, all reached by the model; steps <= sway 2.38, MCP 4.55, crank 2.62 deg; crank stops (-1.72, 59.47)  {0: (17, 0, 325), 1: (671, 0, 5947), 2: (375, 0, 1521), 3: (375, 0, 2530), 4: (375, 0, 1682)}
+PASS  shafts at both ends of their axial play (covering array: every pair of shafts sees all four end combinations)  {0: {}, 1: {'ax0': -0.5, 'ax1': -0.5, 'ax2': -0.5}, 2: {'ax0': -0.5, 'ax1': 0.1, 'ax2': 0.1}, 3: {'ax0': 0.1, 'ax1': -0.5, 'ax2': 0.1}, 4: {'ax0': 0.1, 'ax1': 0.1, 'ax2': -0.5}}
+PASS  cases 1..4: no overlap deeper than 0.02 (mesh tolerance) between bodies that move relative to each other (TPU inserts included); brake shoes on their drums left out  none; touches within tolerance (8): [(1, 'rod_k0_R', 'drive_k1_S', 0.003, [-16.6, -1.5, 19.7]), (1, 'pin_eb_E', 'rod_curl_R', 0.006, [-19.0, -1.5, 43.3]), (1, 'rod_curl_R', 'proximal-slim_P', 0.015, [-19.0, 25.8, 48.5]), (2, 'rod_curl_R', 'proximal-slim_P', 0.012, [-19.0, 25.8, 48.5]), (3, 'rod_k0_R', 'drive_k1_S', 0.01, [7.1, 7.6, 19.7]), (3, 'rod_curl_R', 'proximal-slim_P', 0.012, [-19.0, 25.8, 48.5]), (4, 'pin_eb_E', 'rod_curl_R', 0.006, [-19.0, -1.5, 43.3]), (4, 'rod_curl_R', 'proximal-slim_P', 0.015, [-19.0, 25.8, 48.5])]
+PASS  end stops of the play only touch: frame at x <= XB 35.8, every lever at x >= XB + 0.5 drawn (play end -0.5)  frame max x 35.8000; levers min x {'lever_V0': 36.3, 'lever_V1': 36.3, 'lever_curl_V2': 36.3}
+PASS  K2 horn pin head to the upper knuckle shaft: >= 0.7 with worst-case play (v5b user target)  play 0.700
+PASS  curl lever clears the journal cap and the knuckle levers with play (>= 0.5)  {'curl lever / cap': 1.3, 'curl lever / lever V0': 13.713, 'curl lever / lever V1': 6.539}
+8/8 PASS

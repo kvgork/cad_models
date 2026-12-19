@@ -82,7 +82,7 @@ Each step can be done on its own; step 1 gives the most for the least change.
 
 ## 4. Parts list (one finger, v5b layout)
 
-> **Superseded (2026-12-09):** this was the first guess before the CAD. The v5m model changed it (dowels 3 × 4 ×4, 3 × 6 ×4, 3 × 8 ×1, 3 × 10 ×2, 3 × 18 ×1, a Ø2 × 8 dowel, M2 × 8 button screws as ball studs, M2 washers, a Ø6 × 22 shaft, tapped M2 instead of inserts, cut ball joints on the curl rod). **Buy from the hardware BOM in [README.md](README.md)**, which is counted from the assembly. The table below is kept as the research record.
+> **Superseded (2026-12-09):** this was the first guess before the CAD. The v5m model changed it (dowels 3 × 4 ×4, 3 × 6 ×4, 3 × 8 ×1, 3 × 10 ×2, 3 × 18 ×1, a Ø2 × 8 dowel, M2 × 8 button screws as ball studs, M2 washers, a Ø6 × 22 shaft, tapped M2 instead of inserts, cut ball joints on the curl rod). **Buy from the fastener BOM of [v5d_metal-hardware](../../v5d_metal-hardware/README.md)** (the print kit made from v5m, 2026-12-14), which is counted from its assembly. v5d prints the sway journal again (option A, user 2026-12-14): rows 10 and 11 (bushings, Ø6 shaft) and the 2.5 × 8 screw of row 12 (clamp collar) are not needed. The table below is kept as the research record.
 
 Standard lengths are the nearest to today's printed pins; the final length is set when the concept is drawn.
 
@@ -97,9 +97,9 @@ Standard lengths are the nearest to today's printed pins; the final length is se
 | 7 | Threaded rod | M2 × 300, steel (A2 stainless OK) | 1 (makes 3 rods) | 1 | GRIP-0208 / 0209 / 0210 bars |
 | 8 | Hex nut | M2, DIN 934 | 6 | 20 | lock nuts on the rods |
 | 9 | Heat-set insert | M2 × 3 (for ball studs in printed parts) | 6 | 20 | — (or tap M2 directly) |
-| 10 | Plain bushing | iglidur ID 6 × OD 8 × 4 (GFM-0608-04 flanged, as AmazingHand) | 2 | 4 | printed Ø8 journal |
-| 11 | Steel shaft / dowel | Ø6 × 30 h6 (cut to length at the CAD stage) | 1 | 2 | GRIP-0203 journal |
-| 12 | Screw for plastics | 2.5 × 6 and 2.5 × 8 (PT / "plastite" type) | 4 | 20 each | cap press fit, frame parts |
+| 10 | ~~Plain bushing~~ (not in v5d) | iglidur ID 6 × OD 8 × 4 (GFM-0608-04 flanged, as AmazingHand) | 2 | 4 | printed Ø8 journal |
+| 11 | ~~Steel shaft / dowel~~ (not in v5d) | Ø6 × 30 h6 (cut to length at the CAD stage) | 1 | 2 | GRIP-0203 journal |
+| 12 | Screw for plastics | 2.5 × 6 (v5d: 3, lever screws; the 2.5 × 8 clamp screw is not in v5d) (PT / "plastite" type) | 3 | 20 each | cap press fit, frame parts |
 | 13 | Washer | M2.5, OD 8 (DIN 9021) | 4 | 10 | |
 | 14 | Optional (v5b) bushing | iglidur ID 12 × OD 14 | 3 | 3 | Ø12 shafts in printed bores |
 

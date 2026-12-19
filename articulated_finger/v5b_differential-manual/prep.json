@@ -1,0 +1,397 @@
+{
+ "before": "**1. Bench: the curl crank.**",
+ "intro": "Reference: v5b X2 is built and works (user 2026-12-12); this list is what that build needed before step 1, so the steps never stop for a drill, a knife or glue. Press fits: push straight with a flat tool or a small vice. The MCP pins are glued in step 9 during assembly (the pin passes the cheek into the arm, so it cannot be glued beforehand): here they are only dry-fitted and the glue is put ready.",
+ "tools": [
+  {
+   "tool": "Flush cutter and a deburring knife",
+   "for": "brims, supports, strings, bed-edge lips"
+  },
+  {
+   "tool": "Needle files",
+   "for": "bed-edge lips on fit faces"
+  },
+  {
+   "tool": "Small vice or a flat tool",
+   "for": "press fits (push straight)"
+  },
+  {
+   "tool": "Drill bits of the drawn hole size, turned by hand in a pin vise (never a power drill)",
+   "for": "cleaning a tight printed hole"
+  },
+  {
+   "tool": "Ø3.3 drill bit",
+   "for": "MCP cheek holes if tight"
+  },
+  {
+   "tool": "Gel (medium) CA glue and a toothpick",
+   "ref": "not in the base/README.md stock list",
+   "for": "glued pins"
+  },
+  {
+   "tool": "Digital calipers",
+   "for": "checks"
+  },
+  {
+   "tool": "The sorting sheet printed at 100 %",
+   "for": "laying the parts out"
+  }
+ ],
+ "parts": [
+  {
+   "pn": "GRIP-0238",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    },
+    {
+     "action": "test-fit",
+     "feature": "Q axle GRIP-0225 into the proximal's +Y arm Q hole, by hand, about 1 mm, then pull it out",
+     "tool": "fingers",
+     "check": "it starts with firm thumb pressure. If it slides through by itself the arm hole is loose: step 2 then puts a drop of CA glue at the +Y arm"
+    }
+   ]
+  },
+  {
+   "label": "GRIP-0200 phalanx-proximal-diff X1 (only if you build with an old X1 print)",
+   "items": [
+    {
+     "action": "cut",
+     "feature": "a notch about 3.5 mm wide and 1 mm high into the outer wall's lower edge above each Q hole (the X1 wall covers the top 0.9 mm of the Q axle's path). Do not drill through: the hole in the arm behind the wall is the press fit",
+     "tool": "knife or needle file",
+     "check": "the Q axle GRIP-0225 slides past the wall to the arm hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0203",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off; deburr the bed-side ends of the cheek holes and the journal. Do not file the journal: X3 has banded bed-side clearance for the elephant foot",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    },
+    {
+     "action": "ream",
+     "feature": "the two Ø3.3 MCP cheek holes, only if the MCP pin GRIP-0237 binds in them",
+     "tool": "Ø3.3 drill bit turned by hand",
+     "check": "MCP pin GRIP-0237 turns in each cheek hole, no play you can feel"
+    },
+    {
+     "action": "test-fit",
+     "feature": "the journal in the frame's Ø8.2 sway bore, from the front, then out again",
+     "tool": "fingers",
+     "check": "it turns freely by hand and slides in past the bore's bed-side edge"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0204",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the cap's bore is round; it is pressed on in step 8"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0220",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off; deburr the bed-side edges of the three Ø12.3 shaft bores and the Ø8.2 sway bore; the brake leaves stay as printed (no filing on the shoes)",
+     "tool": "flush cutter, deburring knife",
+     "check": "no lip in the bores; each brake leaf moves when pressed and is not cracked"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0221",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off; the drum face stays as printed (brake surface)",
+     "tool": "flush cutter, deburring knife",
+     "check": "no blob or seam bump on the drum"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0222",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off; the drum face stays as printed (brake surface)",
+     "tool": "flush cutter, deburring knife",
+     "check": "no blob or seam bump on the drum"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0223",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off; the drum face stays as printed (brake surface)",
+     "tool": "flush cutter, deburring knife",
+     "check": "no blob or seam bump on the drum"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0224",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    },
+    {
+     "action": "test-fit",
+     "feature": "start it on its shaft's square end by hand (about 1 mm), then pull it off",
+     "tool": "fingers",
+     "check": "it goes on with thumb pressure and does not wobble on the square"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0236",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    },
+    {
+     "action": "test-fit",
+     "feature": "start it on its shaft's square end by hand (about 1 mm), then pull it off (sleeve first, over the drum end of GRIP-0223)",
+     "tool": "fingers",
+     "check": "the sleeve slides over the drum end; the lever does not wobble"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0237",
+   "items": [
+    {
+     "action": "check",
+     "feature": "pin printed lying on a flat: flats clean, head round",
+     "tool": "deburring knife",
+     "check": "no blob on the shank"
+    },
+    {
+     "action": "test-fit",
+     "feature": "each pin dry, loose parts: through a fork cheek hole (Ø3.3, GRIP-0203), then about 1 mm into a proximal arm bore (press fit, GRIP-0238); pull it out again",
+     "tool": "fingers",
+     "check": "it turns in the cheek with no binding and no play you can feel, and starts into the arm bore with thumb pressure"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0201",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0202",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0165",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0205",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "collar flat, the plate lies flat on its outline"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0206",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "collar flat, the plate lies flat on its outline"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0207",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0208",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "rod printed on its narrow foot: brim off, the eyes clean",
+     "tool": "flush cutter, deburring knife",
+     "check": "a Ø3.1 pin turns in each eye"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0209",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "rod printed on its narrow foot: brim off, the eyes clean",
+     "tool": "flush cutter, deburring knife",
+     "check": "a Ø3.1 pin turns in each eye"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0210",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "rod printed on its narrow foot: brim off, the eyes clean",
+     "tool": "flush cutter, deburring knife",
+     "check": "a Ø3.1 pin turns in each eye"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0169",
+   "items": [
+    {
+     "action": "check",
+     "feature": "pin printed lying on a flat: flats clean, no stringing",
+     "tool": "deburring knife",
+     "check": "flats clean; the pin turns freely in a Ø3.4 turning hole and starts by hand into a Ø3.2 press hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0170",
+   "items": [
+    {
+     "action": "check",
+     "feature": "pin printed lying on a flat: flats clean, no stringing",
+     "tool": "deburring knife",
+     "check": "flats clean; the pin turns freely in a Ø3.4 turning hole and starts by hand into a Ø3.2 press hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0171",
+   "items": [
+    {
+     "action": "check",
+     "feature": "pin printed lying on a flat: flats clean, no stringing",
+     "tool": "deburring knife",
+     "check": "flats clean; the pin turns freely in a Ø3.4 turning hole and starts by hand into a Ø3.2 press hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0212",
+   "items": [
+    {
+     "action": "check",
+     "feature": "pin printed lying on a flat: flats clean, no stringing",
+     "tool": "deburring knife",
+     "check": "flats clean; the pin turns freely in a Ø3.4 turning hole and starts by hand into a Ø3.2 press hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0213",
+   "items": [
+    {
+     "action": "check",
+     "feature": "pin printed lying on a flat: flats clean, no stringing",
+     "tool": "deburring knife",
+     "check": "flats clean; the pin turns freely in a Ø3.4 turning hole and starts by hand into a Ø3.2 press hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0215",
+   "items": [
+    {
+     "action": "check",
+     "feature": "pin printed lying on a flat: flats clean, no stringing",
+     "tool": "deburring knife",
+     "check": "flats clean; the pin turns freely in a Ø3.4 turning hole and starts by hand into a Ø3.2 press hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0225",
+   "items": [
+    {
+     "action": "check",
+     "feature": "pin printed lying on a flat: flats clean, no stringing",
+     "tool": "deburring knife",
+     "check": "flats clean; the pin turns freely in a Ø3.4 turning hole and starts by hand into a Ø3.2 press hole"
+    }
+   ]
+  },
+  {
+   "label": "Glue for step 9 (gel CA)",
+   "items": [
+    {
+     "action": "glue",
+     "feature": "put the gel CA and a toothpick next to the bench and read the bottle's open time (step 9 pushes both pins home within it)",
+     "tool": "gel (medium) CA",
+     "check": "the nozzle is not blocked: a drop comes out on scrap"
+    }
+   ]
+  }
+ ],
+ "picture": {
+  "mode": "render",
+  "highlight": [
+   "GRIP-0203",
+   "GRIP-0237",
+   "GRIP-0238",
+   "GRIP-0225",
+   "GRIP-0224",
+   "GRIP-0236",
+   "GRIP-0220"
+  ]
+ }
+}

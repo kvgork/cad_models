@@ -1,0 +1,73 @@
+{
+ "_note": "model direction that faces the bed (tools/plates.py, tools/sortsheet.py, verify_v5e islands check). v5d's parts as in v5d (see articulated_finger/v5d_metal-hardware/print_orient.json; user rule 2026-12-11: build Z perpendicular to the load, layers never sheared). New in v5e: frame GRIP-0279 on its back (+X), as GRIP-0220; foot slot and flange pilots vertical (along build Z). Flexure fork GRIP-0280 on +X (flange and bed-most strip on the bed): the 5 leaves bend about the sway axis (X), which is then build Z, so each leaf is a stack of full layers in its bending plane and never peels (the flexure needs this). Cost: the MCP side (cheeks) is then built along X, so the MCP loads bend the cheek-to-block sections across the layers; v5e adds side walls (gen_v5e.WALL_XZ) so the worst layer interface carries 1.03 MPa at Fz 14 N and 4.42 MPa at Fz 60 N (flexsway_v5e interlayer, verify_v5e), well under the 15 MPa assumed for PLA layer bonding. NEEDS PRINT TEST. No printed pins in v5e (all steel dowels).",
+ "GRIP-0268": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0269": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0270": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0271": [
+  0,
+  1,
+  0
+ ],
+ "GRIP-0272": [
+  0,
+  1,
+  0
+ ],
+ "GRIP-0273": [
+  0,
+  1,
+  0
+ ],
+ "GRIP-0274": [
+  0,
+  -1,
+  0
+ ],
+ "GRIP-0276": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0277": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0278": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0224": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0236": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0279": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0280": [
+  1,
+  0,
+  0
+ ]
+}
