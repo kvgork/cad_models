@@ -11,7 +11,7 @@ If a rule here conflicts with those notes, the notes win; update this file to ma
 
 ## Tools (pinned, see TOOLS.md; never upgrade without asking)
 
-- SolidCraft 0.61.0 (user Flatpak, upgraded from 0.55.0 on 2026-12-11, see TOOLS.md; `solidcraft-cli` in `~/.local/bin` runs its native binary, see TOOLS.md). It writes format 78 (older versions can't open those); format-75, -55 and -48 files still open. It warns on cuts that remove no material (0.41 was silent); a swept slot built from many small-step cuts has some by design, so verifiers accept that warning only on `_sweep_` cuts (`finger_common.sweep_noop`). No nightly or RC builds for committed files. The GUI (Flatpak) reads only `~/Documents`: stage view files there. 0.55 also refuses two features with the same name (0.52 allowed it): helpers called twice in one script need a per-body prefix (v4 frames: `FrameDovetail`, `Frame…`). **After any upgrade, rebuild and verify every version**, not just one smoke test: v4a/b/c did not build on 0.55, found only by `audit.py`'s stale-log check (2026-12-06).
+- SolidCraft 0.68.0 (user Flatpak, upgraded from 0.61.0 on 2026-12-19, see TOOLS.md; `solidcraft-cli` in `~/.local/bin` runs its native binary, see TOOLS.md). It writes format 78 (older versions can't open those); format-75, -55 and -48 files still open. It warns on cuts that remove no material (0.41 was silent); a swept slot built from many small-step cuts has some by design, so verifiers accept that warning only on `_sweep_` cuts (`finger_common.sweep_noop`). No nightly or RC builds for committed files. The GUI (Flatpak) reads only `~/Documents`: stage view files there. 0.55 also refuses two features with the same name (0.52 allowed it): helpers called twice in one script need a per-body prefix (v4 frames: `FrameDovetail`, `Frame…`). **After any upgrade, rebuild and verify every version**, not just one smoke test: v4a/b/c did not build on 0.55, found only by `audit.py`'s stale-log check (2026-12-06).
   - **Probe a new CLI only with `eval` or on a copy:** `run` executes the script's export steps and overwrote committed exports (2026-11-17, restored with `git restore`).
 - git with git-lfs (patterns in `.gitattributes`).
 
@@ -72,7 +72,7 @@ PARTS.md                               part register (PN, name, folder); TOOLS.m
   - Component and body names in assemblies use the same `<PN>_<name>` (+ `_F1`/`_F2` instance suffixes).
   - Generators get names from `tools/parts.py`, never typed by hand.
 - **Part numbers:** `<PROJ>-<NNNN>`.
-  - PROJ is `SO101`, `JTNK`, `GRIP`, `STOR` or `LIB`.
+  - PROJ is `SO101`, `JTNK`, `GRIP`, `STOR`, `DESK` (desk display, 2026-12-17) or `LIB`.
   - 0001–8999 are parts and 9000–9999 are assemblies.
   - Never reuse or renumber a part number.
 - **New part number:** take the next free one from `PARTS.md`, add a row there **with a name and folder**, and tell the user it was allocated. **Re-read `PARTS.md` right before allocating** (2026-11-15: another session had taken GRIP-0098…0106 in the working tree while v8 was being designed).
@@ -101,7 +101,7 @@ PARTS.md                               part register (PN, name, folder); TOOLS.m
 - `cad/*.json` use `diff merge=binary`: never let git auto-merge a command script.
 - Commit **before** every export that will be printed; the export and the print log refer to that commit.
 - Commit the script and its regenerated `.sc`/exports together.
-- Before every commit: `python3 tools/audit.py -q` (no FAIL) and `tools/printlist.py --check`. How to commit (branch per product): skill `cad-ship`.
+- Before every commit: `python3 tools/audit.py -q` (no FAIL), `tools/printlist.py --check` and `tools/prep.py --check` (every build plan starts with a generated Step 0: Preparation, user rule 2026-12-19). How to commit (branch per product): skill `cad-ship`.
 - A SolidCraft version bump is its own commit. Ignored: `.agent-state/`, `*.bak`, `.~*.lock`.
 
 ## Modelling with SolidCraft
