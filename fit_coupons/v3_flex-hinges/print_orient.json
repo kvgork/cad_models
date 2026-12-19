@@ -1,0 +1,38 @@
+{
+ "_note": "model direction that faces the bed (tools/plates.py, tools/sortsheet.py). Every coupon prints as built: bed face z 0 down, hinge axis on build Z, exactly as GRIP-0280 prints its leaves (flange back on the bed): each leaf is a stack of full layers in its own bending plane, so bending stays in the layers; the strips that do not touch the bed start on a bridge between the blocks, as in GRIP-0280. Torque, pull and the out-of-plane push all load the leaves in the layer plane except the push along the hinge axis (Z), which tries to slide the layers: test it gently (README).",
+ "GRIP-0281": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0282": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0283": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0284": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0285": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0286": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0287": [
+  0,
+  0,
+  -1
+ ]
+}

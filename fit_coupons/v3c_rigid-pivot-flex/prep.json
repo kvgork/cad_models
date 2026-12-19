@@ -1,0 +1,168 @@
+{
+ "assembly": "GRIP-9035",
+ "before": "**R3 step 1: yoke on.**",
+ "intro": "Do this before the R3 steps and before any test, so testing never stops for a reamer or a press. The earlier plan's R3 step 0 (ream the hub bore, [picture](docs/r3_step0_ream.png)) and R3 step 1a (dowels into the yoke, [picture](docs/r3_step1a_dowels.png)) are now items of this list. Every fit here is drawn, not printed: **NEEDS PRINT TEST**.",
+ "tools": [
+  {
+   "tool": "Flush cutter and a sharp deburring knife",
+   "for": "brims, first-layer bridges at leaf roots, block edges"
+  },
+  {
+   "tool": "Hand reamer Ø3.0 H7 + tap wrench",
+   "ref": "NOT confirmed in stock: base/README.md says not stated; without it the R3 hub bore (drawn 3.02, prints ~2.9) binds the pin",
+   "for": "the R3 hub bore"
+  },
+  {
+   "tool": "6 × dowel Ø3 × 10 (LIB-0014) and 1 × Ø3 × 16 (LIB-0033)",
+   "ref": "base/README.md In stock: yes",
+   "for": "4 reference dowels + 2 yoke dowels; the R3 axis pin"
+  },
+  {
+   "tool": "Small vice or a flat tool, a 2.5 pin punch or a spare dowel",
+   "for": "press fits (push straight), pushing reference dowels out"
+  },
+  {
+   "tool": "Digital calipers with a depth rod",
+   "for": "checks (dowel 4 / 5 proud, pin 2.5 below the yoke top)"
+  },
+  {
+   "tool": "19 mm binder clip, test weights ~20 … 250 g with thread",
+   "ref": "not in the base/README.md stock list",
+   "for": "the test procedure (step 4b clip)"
+  },
+  {
+   "tool": "The sorting sheet printed at 100 %",
+   "for": "laying the parts out"
+  }
+ ],
+ "parts": [
+  {
+   "pn": "GRIP-0298",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off with a knife only near the leaves; deburr only the block edges. Never file, bend or scrape a leaf (a nick changes the spring)",
+     "tool": "flush cutter, deburring knife",
+     "check": "every leaf is one continuous wall over its full length and height (no gaps, no zig-zag gap fill)"
+    },
+    {
+     "action": "cut",
+     "feature": "the first layer free with a knife wherever elephant foot (~0.2) joined a leaf root or a band to its neighbour at the bed face (drawn gaps 0.3 per side in the slots, 0.6 between the R1 bodies)",
+     "tool": "sharp knife (from the bed face)",
+     "check": "the arm swings by hand to both ±25° stops and springs back to the 0° tick"
+    },
+    {
+     "action": "press",
+     "feature": "the 4 reference dowels Ø3 × 10 (LIB-0014) into the reference holes from the top (label side, +Z), as v3's test step 1: about 6 mm deep, 4 mm proud. R1a is the first coupon tested; the dowels move to each next coupon (push them out from the bed face with the punch)",
+     "tool": "small vice or flat tool, calipers",
+     "check": "4.0 proud (calipers); no dowel wobbles (a loose one spoils the pivot-shift readings: thin CA only on a dowel that stays)"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0299",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off with a knife only near the leaves; deburr only the block edges. Never file, bend or scrape a leaf (a nick changes the spring)",
+     "tool": "flush cutter, deburring knife",
+     "check": "every leaf is one continuous wall over its full length and height (no gaps, no zig-zag gap fill)"
+    },
+    {
+     "action": "cut",
+     "feature": "the first layer free with a knife wherever elephant foot (~0.2) joined a leaf root or a band to its neighbour at the bed face (drawn gaps 0.3 per side in the slots, 0.6 between the R1 bodies)",
+     "tool": "sharp knife (from the bed face)",
+     "check": "the arm swings by hand to both ±25° stops and springs back to the 0° tick"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0300",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off with a knife only near the leaves; deburr only the block edges. Never file, bend or scrape a leaf (a nick changes the spring)",
+     "tool": "flush cutter, deburring knife",
+     "check": "every leaf is one continuous wall over its full length and height (no gaps, no zig-zag gap fill)"
+    },
+    {
+     "action": "cut",
+     "feature": "the first layer free with a knife wherever elephant foot (~0.2) joined a leaf root or a band to its neighbour at the bed face (drawn gaps 0.3 per side in the slots, 0.6 between the R1 bodies)",
+     "tool": "sharp knife (from the bed face)",
+     "check": "the arm swings by hand to both ±25° stops and springs back to the 0° tick"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0303",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off with a knife only near the leaves; deburr only the block edges. Never file, bend or scrape a leaf (a nick changes the spring)",
+     "tool": "flush cutter, deburring knife",
+     "check": "every leaf is one continuous wall over its full length and height (no gaps, no zig-zag gap fill)"
+    },
+    {
+     "action": "cut",
+     "feature": "the first layer free with a knife wherever elephant foot (~0.2) joined a leaf root or a band to its neighbour at the bed face (drawn gaps 0.3 per side in the slots, 0.6 between the R1 bodies)",
+     "tool": "sharp knife (from the bed face)",
+     "check": "the arm swings by hand to both ±25° stops and springs back to the 0° tick"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0301",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off with a knife only near the two spiral leaves; deburr the block edges and the bed-side ends of the hub bore and the two yoke dowel holes",
+     "tool": "flush cutter, deburring knife",
+     "check": "both leaves whole; no first-layer lip inside the holes; the arm swings to both stops and springs back"
+    },
+    {
+     "action": "ream",
+     "feature": "the hub bore (drawn Ø3.02, prints ~0.1 small) by hand, straight, from the top (−Z through the 0.5 relief) while the arm sits at 0°. Hold the hub, not the arm, so no leaf is twisted",
+     "tool": "hand reamer Ø3.0 H7 in a tap wrench (NOT confirmed in stock)",
+     "check": "the Ø3 × 16 pin (LIB-0033) turns freely in the bore by hand and drops through"
+    },
+    {
+     "action": "test-fit",
+     "feature": "a Ø3 × 10 dowel about 1 mm into each of the 2 yoke dowel holes in the base (Ø3.1, through, on the arm axis at y −16.8 / −21.3), then out",
+     "tool": "spare dowel, fingers",
+     "check": "it starts with firm thumb pressure and does not wobble"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0302",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off; deburr the bed face (underside) edges and the hole ends",
+     "tool": "flush cutter, deburring knife",
+     "check": "the yoke lies flat on its outline; no lip in the 3 holes"
+    },
+    {
+     "action": "press",
+     "feature": "the 2 dowels Ø3 × 10 (LIB-0014) into the 2 blind holes from below (+Z), label side up, until they bottom out at 5.3 (5 mm stand out)",
+     "tool": "small vice or flat tool, calipers",
+     "check": "5.0 proud, square to the underside, no wobble"
+    },
+    {
+     "action": "test-fit",
+     "feature": "the Ø3 × 16 pin about 1 mm into the yoke's top pin hole (Ø3.1 press, lead-in), then out",
+     "tool": "fingers",
+     "check": "it starts with firm thumb pressure; it is pressed home in R3 step 2"
+    }
+   ]
+  }
+ ],
+ "picture": {
+  "mode": "render",
+  "highlight": [
+   "GRIP-0301",
+   "GRIP-0302",
+   "GRIP-0298"
+  ]
+ }
+}

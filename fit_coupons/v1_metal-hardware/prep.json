@@ -1,0 +1,200 @@
+{
+ "before": "## How to test and where the result goes",
+ "heading": 2,
+ "intro": "These coupons are the test itself: reaming C2, tapping C3 and pressing the dowels are the tests in \"How to test\" below, not preparation. Step 0 only gets the coupons and the test hardware ready, and it must not touch the holes: a deburred or chamfered hole edge spoils C7 and every size reading.",
+ "tools": [
+  {
+   "tool": "Flush cutter and a deburring knife",
+   "for": "brims, supports, strings, bed-edge lips"
+  },
+  {
+   "tool": "Pin gauges or drill shanks",
+   "for": "measuring the printed holes"
+  },
+  {
+   "tool": "Digital calipers",
+   "for": "checks"
+  },
+  {
+   "tool": "The test hardware listed under Test hardware",
+   "ref": "base/README.md In stock"
+  },
+  {
+   "tool": "The sorting sheet printed at 100 %",
+   "for": "laying the parts out"
+  }
+ ],
+ "parts": [
+  {
+   "pn": "GRIP-0227",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off only. Do not deburr, file or chamfer the holes or the bed edges (that is what C7 and the size readings measure)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the label is readable; the coupon lies flat"
+    },
+    {
+     "action": "check",
+     "feature": "after cooling for a day (PETG keeps shrinking slightly): measure each hole and write the measured diameter next to the drawn one",
+     "tool": "pin gauges or drill shanks, calipers",
+     "check": "a value written for every hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0228",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off only. Do not deburr, file or chamfer the holes or the bed edges (that is what C7 and the size readings measure)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the label is readable; the coupon lies flat"
+    },
+    {
+     "action": "check",
+     "feature": "after cooling for a day (PETG keeps shrinking slightly): measure each hole and write the measured diameter next to the drawn one",
+     "tool": "pin gauges or drill shanks, calipers",
+     "check": "a value written for every hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0229",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off only. Do not deburr, file or chamfer the holes or the bed edges (that is what C7 and the size readings measure)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the label is readable; the coupon lies flat"
+    },
+    {
+     "action": "check",
+     "feature": "after cooling for a day (PETG keeps shrinking slightly): measure each hole and write the measured diameter next to the drawn one",
+     "tool": "pin gauges or drill shanks, calipers",
+     "check": "a value written for every hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0230",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off only. Do not deburr, file or chamfer the holes or the bed edges (that is what C7 and the size readings measure)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the label is readable; the coupon lies flat"
+    },
+    {
+     "action": "check",
+     "feature": "after cooling for a day (PETG keeps shrinking slightly): measure each hole and write the measured diameter next to the drawn one",
+     "tool": "pin gauges or drill shanks, calipers",
+     "check": "a value written for every hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0231",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off only. Do not deburr, file or chamfer the holes or the bed edges (that is what C7 and the size readings measure)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the label is readable; the coupon lies flat"
+    },
+    {
+     "action": "check",
+     "feature": "after cooling for a day (PETG keeps shrinking slightly): measure each hole and write the measured diameter next to the drawn one",
+     "tool": "pin gauges or drill shanks, calipers",
+     "check": "a value written for every hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0232",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off only. Do not deburr, file or chamfer the holes or the bed edges (that is what C7 and the size readings measure)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the label is readable; the coupon lies flat"
+    },
+    {
+     "action": "check",
+     "feature": "after cooling for a day (PETG keeps shrinking slightly): measure each hole and write the measured diameter next to the drawn one",
+     "tool": "pin gauges or drill shanks, calipers",
+     "check": "a value written for every hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0233",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off only. Do not deburr, file or chamfer the holes or the bed edges (that is what C7 and the size readings measure)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the label is readable; the coupon lies flat"
+    },
+    {
+     "action": "check",
+     "feature": "after cooling for a day (PETG keeps shrinking slightly): measure each hole and write the measured diameter next to the drawn one",
+     "tool": "pin gauges or drill shanks, calipers",
+     "check": "a value written for every hole"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0234",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off only. Do not file or deburr the dovetail flanks, the slot mouth or the snap dimple: their printed fit is what C8 measures",
+     "tool": "flush cutter",
+     "check": "the IN label is readable; the coupon lies flat on its palm face"
+    },
+    {
+     "action": "check",
+     "feature": "slot open end to end and the snap dimple clean (no strings or blobs in the slot)",
+     "tool": "eyes and a bright light; a toothpick for strings",
+     "check": "you can see straight through the slot from the IN end; the dimple cone is a clean pit"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0235",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim and strings off with a sharp knife (TPU stretches: cut, do not pull)",
+     "tool": "sharp knife",
+     "check": "tongue flanks smooth and the snap bump whole (not torn off with the brim)"
+    },
+    {
+     "action": "test-fit",
+     "feature": "tongue into the C8 slot (GRIP-0234) from its IN end, only the first 2-3 mm",
+     "tool": "fingers",
+     "check": "the tongue starts by hand without twisting; do not push it home: sliding in, the click and the push-out are test C8"
+    }
+   ]
+  }
+ ],
+ "layout": "Lay the coupons on the sorting sheet and the test hardware beside them (Test hardware table). Check: every coupon and every listed part is there.",
+ "picture": {
+  "mode": "sortsheet"
+ },
+ "later_ok": [
+  {
+   "match": "| C1 | Ø3 and Ø2 hardened dowels pressed",
+   "why": "pressing the dowels (vise or light hammer taps) is coupon test C1 itself, not preparation"
+  },
+  {
+   "match": "| C2 | Ø3 dowel turning in the hole",
+   "why": "reaming Ø3.0 H7 is coupon test C2 itself, not preparation"
+  },
+  {
+   "match": "| C3 | M2 tapped",
+   "why": "tapping M2 and setting the M2 insert is coupon test C3 itself, not preparation"
+  }
+ ]
+}

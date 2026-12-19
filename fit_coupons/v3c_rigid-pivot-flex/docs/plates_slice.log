@@ -1,0 +1,9 @@
+# 2026-12-18 15:21 tools/plates.py fit_coupons/v3c_rigid-pivot-flex (PETG, default)
+fit_coupons/v3c_rigid-pivot-flex/exports/plates/GRIP-9035_assy-rigid-pivot-flex-coupons_plate1-petg_X1.3mf: 6 parts, PETG, Bambu project (Bambu Lab X2D 0.4 nozzle, Bambu PETG HF @BBL X2D 0.4 nozzle, Textured PEI Plate): ~107 g, ~256 min
+fit_coupons/v3c_rigid-pivot-flex: 6 parts on 1 plate(s), printable area [20.5, 0.0, 256.0, 256.0]
+# rc 0
+# 2026-12-18 15:21 tools/plates.py fit_coupons/v3c_rigid-pivot-flex --only GRIP-0298,GRIP-0299,GRIP-0300,GRIP-0301,GRIP-0302,GRIP-0303 --tag pla --material PLA
+fit_coupons/v3c_rigid-pivot-flex/exports/plates/GRIP-9035_assy-rigid-pivot-flex-coupons_pla_plate1-pla_X1.3mf: 6 parts, PLA, Bambu project (Bambu Lab X2D 0.4 nozzle, Bambu PLA Basic @BBL X2D 0.4 nozzle, Textured PEI Plate): ~109 g, ~250 min
+fit_coupons/v3c_rigid-pivot-flex: 6 parts on 1 plate(s), printable area [20.5, 0.0, 256.0, 256.0]
+# rc 0
+# warnings 0 (lines 'BAMBU WARNING' in the plates.py output above: plates.py prints one per slicer warning; counted afterwards, not re-sliced)

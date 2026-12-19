@@ -1,0 +1,556 @@
+fin-ray pad tests verify (fit_coupons/tools/verify_finray_pads.py)
+C8 frozen from fit_coupons/v1_metal-hardware: footprint 17.8 x 20.5 (y -10.0 .. 10.5), bump {'d': 1.8, 'h': 0.45, 'x': 6.8, 'y': 7.5, 'sink': 0.2}, dimple {'d': 2.2, 'h': 0.6, 'x': 6.8, 'y': 7.5}, SEAT 0.1, FIT 0.1
+PASS  matrix: FR2 ... FR9 each differ from FR1 in exactly one of ['depth', 'ribs', 'lean', 'walls']
+PASS  matrix: ID numbers 1 ... 24 in table order, only the two P4 halves share one (10)
+PASS  matrix: every v5 pad design and rounded insert (IDs 9 ... 18) has the P1 depth 4.5; the slim-finger inserts (IDs 19 ... 24) have the slim depths: FR9 7.5, S2b65 6.5, S2b75 7.5, PW1 6.5, PW2 6.5, PW3 7.5
+
+== FR1 GRIP-0243 (baseline = P1 (padsv5 FR, proximal))
+PASS  FR1: verify build runs ()
+PASS  FR1: 8 measures for 8 features
+PASS  FR1: 8 solid steps (1 block, 4 cut, 3 join) each change the volume by the analytic amount
+PASS  FR1: volume 1141.908 = generator 1141.908
+PASS  FR1: bbox [-8.9, -10.5, 0.0] .. [8.9, 10.5, 6.3] = generator
+PASS  FR1: seated in GRIP-0234: no overlap, 0 unchecked, min distance 0.1 >= FIT 0.1 (exact clearance)
+PASS  FR1: seated: interference count 0 (0), unchecked 0
+PASS  FR1: slide-in path, 27 steps s 0.25 .. 18: only the snap bump overlaps the block (peak 0.414 mm3 at s 1.5, <= bump cap 0.441 above the palm, ride 0.35), 10 steps with the bump on the palm
+PASS  FR1: walls >= 0.84: 4 cells, cell to outside 1.000, cell to cell 0.900, flank 1.0 rib 0.9 end 1.0
+PASS  FR1: tongue to slot floor 0.1000, flanks [0.1, 0.1, 0.1, 0.1] = FIT 0.1
+PASS  FR1: tongue neck (z 4.10) and bump base (z 4.30) inside the solid back (z >= 3.50, back skin 1.00)
+PASS  FR1: ID 1 = 0 bar(s) + 1 dot(s) on the solid -Y end face (z 0.00 .. 4.50, bar 2.6 long, x -0.80 .. 0.80; cells from y -9.00)
+PASS  FR1: snap bump (y 7.5) on the back skin 1.00 over cell 3 (cell y 5.84 .. 9.21)
+PASS  FR1: STEP / STL / 3MF exported, newer than the script
+PASS  FR1: STL bbox [-8.9, -10.5, 0.0] .. [8.9, 10.5, 6.3] = generator
+PASS  FR1: STL volume 1141.91 = generator 1141.91 (-0.000%, tessellation < 0.3 %)
+PASS  FR1: STL section at x -8.5: area 64.102 = generator section + tongue 64.102 mm2
+PASS  FR1: no layer islands printed -X end face (tools/islands.py)
+
+== FR2 GRIP-0244 (deeper: 6.5 (v5 thin finger proximal F1))
+PASS  FR2: verify build runs ()
+PASS  FR2: 9 measures for 9 features
+PASS  FR2: 9 solid steps (1 block, 4 cut, 4 join) each change the volume by the analytic amount
+PASS  FR2: volume 1312.842 = generator 1312.842
+PASS  FR2: bbox [-8.9, -10.5, 0.0] .. [8.9, 10.5, 8.3] = generator
+PASS  FR2: seated in GRIP-0234: no overlap, 0 unchecked, min distance 0.1 >= FIT 0.1 (exact clearance)
+PASS  FR2: seated: interference count 0 (0), unchecked 0
+PASS  FR2: slide-in path, 27 steps s 0.25 .. 18: only the snap bump overlaps the block (peak 0.414 mm3 at s 1.5, <= bump cap 0.441 above the palm, ride 0.35), 10 steps with the bump on the palm
+PASS  FR2: walls >= 0.84: 4 cells, cell to outside 1.000, cell to cell 0.900, flank 1.0 rib 0.9 end 1.0
+PASS  FR2: tongue to slot floor 0.1000, flanks [0.1, 0.1, 0.1, 0.1] = FIT 0.1
+PASS  FR2: tongue neck (z 6.10) and bump base (z 6.30) inside the solid back (z >= 5.50, back skin 1.00)
+PASS  FR2: ID 2 = 0 bar(s) + 2 dot(s) on the solid -Y end face (z 0.00 .. 6.50, bar 2.6 long, x -1.80 .. 1.80; cells from y -9.00)
+PASS  FR2: snap bump (y 7.5) on the back skin 1.00 over cell 3 (cell y 6.11 .. 9.21)
+PASS  FR2: STEP / STL / 3MF exported, newer than the script
+PASS  FR2: STL bbox [-8.9, -10.5, 0.0] .. [8.9, 10.5, 8.3] = generator
+PASS  FR2: STL volume 1312.84 = generator 1312.84 (-0.000%, tessellation < 0.3 %)
+PASS  FR2: STL section at x -8.5: area 73.692 = generator section + tongue 73.692 mm2
+PASS  FR2: no layer islands printed -X end face (tools/islands.py)
+
+== FR3 GRIP-0245 (deepest: 8.5 (12 mm slim finger preview))
+PASS  FR3: verify build runs ()
+PASS  FR3: 10 measures for 10 features
+PASS  FR3: 10 solid steps (1 block, 4 cut, 5 join) each change the volume by the analytic amount
+PASS  FR3: volume 1483.781 = generator 1483.781
+PASS  FR3: bbox [-8.9, -10.5, 0.0] .. [8.9, 10.5, 10.3] = generator
+PASS  FR3: seated in GRIP-0234: no overlap, 0 unchecked, min distance 0.1 >= FIT 0.1 (exact clearance)
+PASS  FR3: seated: interference count 0 (0), unchecked 0
+PASS  FR3: slide-in path, 27 steps s 0.25 .. 18: only the snap bump overlaps the block (peak 0.414 mm3 at s 1.5, <= bump cap 0.441 above the palm, ride 0.35), 10 steps with the bump on the palm
+PASS  FR3: walls >= 0.84: 4 cells, cell to outside 1.000, cell to cell 0.900, flank 1.0 rib 0.9 end 1.0
+PASS  FR3: tongue to slot floor 0.1000, flanks [0.1, 0.1, 0.1, 0.1] = FIT 0.1
+PASS  FR3: tongue neck (z 8.10) and bump base (z 8.30) inside the solid back (z >= 7.50, back skin 1.00)
+PASS  FR3: ID 3 = 0 bar(s) + 3 dot(s) on the solid -Y end face (z 0.00 .. 8.50, bar 2.6 long, x -2.80 .. 2.80; cells from y -9.00)
+PASS  FR3: snap bump (y 7.5) on the back skin 1.00 over cell 3 (cell y 6.38 .. 9.21)
+PASS  FR3: STEP / STL / 3MF exported, newer than the script
+PASS  FR3: STL bbox [-8.9, -10.5, 0.0] .. [8.9, 10.5, 10.3] = generator
+PASS  FR3: STL volume 1483.78 = generator 1483.78 (-0.000%, tessellation < 0.3 %)
+PASS  FR3: STL section at x -8.5: area 83.283 = generator section + tongue 83.283 mm2
+PASS  FR3: no layer islands printed -X end face (tools/islands.py)
+
+== FR4 GRIP-0246 (more ribs: 5)
+PASS  FR4: verify build runs ()
+PASS  FR4: 13 measures for 13 features
+PASS  FR4: 13 solid steps (1 block, 6 cut, 6 join) each change the volume by the analytic amount
+PASS  FR4: volume 1234.747 = generator 1234.747
+PASS  FR4: bbox [-8.9, -10.5, 0.0] .. [8.9, 10.5, 6.3] = generator
+PASS  FR4: seated in GRIP-0234: no overlap, 0 unchecked, min distance 0.1 >= FIT 0.1 (exact clearance)
+PASS  FR4: seated: interference count 0 (0), unchecked 0
+PASS  FR4: slide-in path, 27 steps s 0.25 .. 18: only the snap bump overlaps the block (peak 0.414 mm3 at s 1.5, <= bump cap 0.441 above the palm, ride 0.35), 10 steps with the bump on the palm
+PASS  FR4: walls >= 0.84: 6 cells, cell to outside 1.000, cell to cell 0.900, flank 1.0 rib 0.9 end 1.0
+PASS  FR4: tongue to slot floor 0.1000, flanks [0.1, 0.1, 0.1, 0.1] = FIT 0.1
+PASS  FR4: tongue neck (z 4.10) and bump base (z 4.30) inside the solid back (z >= 3.50, back skin 1.00)
+PASS  FR4: ID 4 = 0 bar(s) + 4 dot(s) on the solid -Y end face (z 0.00 .. 4.50, bar 2.6 long, x -3.80 .. 3.80; cells from y -9.00)
+PASS  FR4: snap bump (y 7.5) on the back skin 1.00 over cell 5 (cell y 7.38 .. 9.21)
+PASS  FR4: STEP / STL / 3MF exported, newer than the script
+PASS  FR4: STL bbox [-8.9, -10.5, 0.0] .. [8.9, 10.5, 6.3] = generator
+PASS  FR4: STL volume 1234.74 = generator 1234.75 (-0.000%, tessellation < 0.3 %)
+PASS  FR4: STL section at x -8.5: area 69.280 = generator section + tongue 69.280 mm2
+PASS  FR4: no layer islands printed -X end face (tools/islands.py)
+
+== FR5 GRIP-0247 (ribs square to the faces (lean 0))
+PASS  FR5: verify build runs ()
+PASS  FR5: 8 measures for 8 features
+PASS  FR5: 8 solid steps (1 block, 4 cut, 3 join) each change the volume by the analytic amount
+PASS  FR5: volume 1136.427 = generator 1136.427
+PASS  FR5: bbox [-8.9, -10.5, 0.0] .. [8.9, 10.5, 6.3] = generator
+PASS  FR5: seated in GRIP-0234: no overlap, 0 unchecked, min distance 0.1 >= FIT 0.1 (exact clearance)
+PASS  FR5: seated: interference count 0 (0), unchecked 0
+PASS  FR5: slide-in path, 27 steps s 0.25 .. 18: only the snap bump overlaps the block (peak 0.414 mm3 at s 1.5, <= bump cap 0.441 above the palm, ride 0.35), 10 steps with the bump on the palm
+PASS  FR5: walls >= 0.84: 4 cells, cell to outside 1.000, cell to cell 0.900, flank 1.0 rib 0.9 end 1.0
+PASS  FR5: tongue to slot floor 0.1000, flanks [0.1, 0.1, 0.1, 0.1] = FIT 0.1
+PASS  FR5: tongue neck (z 4.10) and bump base (z 4.30) inside the solid back (z >= 3.50, back skin 1.00)
+PASS  FR5: ID 5 = 1 bar(s) + 0 dot(s) on the solid -Y end face (z 0.00 .. 4.50, bar 2.6 long, x -0.80 .. 0.80; cells from y -9.00)
+PASS  FR5: snap bump (y 7.5) on the back skin 1.00 over cell 3 (cell y 5.62 .. 9.21)
+PASS  FR5: STEP / STL / 3MF exported, newer than the script
+PASS  FR5: STL bbox [-8.9, -10.5, 0.0] .. [8.9, 10.5, 6.3] = generator
+PASS  FR5: STL volume 1136.43 = generator 1136.43 (-0.000%, tessellation < 0.3 %)
+PASS  FR5: STL section at x -8.5: area 63.756 = generator section + tongue 63.756 mm2
+PASS  FR5: no layer islands printed -X end face (tools/islands.py)
+
+== FR6 GRIP-0248 (more lean: 30)
+PASS  FR6: verify build runs ()
+PASS  FR6: 9 measures for 9 features
+PASS  FR6: 9 solid steps (1 block, 4 cut, 4 join) each change the volume by the analytic amount
+PASS  FR6: volume 1163.661 = generator 1163.661
+PASS  FR6: bbox [-8.9, -10.5, 0.0] .. [8.9, 10.5, 6.3] = generator
+PASS  FR6: seated in GRIP-0234: no overlap, 0 unchecked, min distance 0.1 >= FIT 0.1 (exact clearance)
+PASS  FR6: seated: interference count 0 (0), unchecked 0
+PASS  FR6: slide-in path, 27 steps s 0.25 .. 18: only the snap bump overlaps the block (peak 0.414 mm3 at s 1.5, <= bump cap 0.441 above the palm, ride 0.35), 10 steps with the bump on the palm
+PASS  FR6: walls >= 0.84: 4 cells, cell to outside 1.000, cell to cell 0.900, flank 1.0 rib 0.9 end 1.0
+PASS  FR6: tongue to slot floor 0.1000, flanks [0.1, 0.1, 0.1, 0.1] = FIT 0.1
+PASS  FR6: tongue neck (z 4.10) and bump base (z 4.30) inside the solid back (z >= 3.50, back skin 1.00)
+PASS  FR6: ID 6 = 1 bar(s) + 1 dot(s) on the solid -Y end face (z 0.00 .. 4.50, bar 2.6 long, x -1.80 .. 1.80; cells from y -9.00)
+PASS  FR6: snap bump (y 7.5) on the back skin 1.00 over cell 3 (cell y 6.19 .. 9.21)
+PASS  FR6: STEP / STL / 3MF exported, newer than the script
+PASS  FR6: STL bbox [-8.9, -10.5, 0.0] .. [8.9, 10.5, 6.3] = generator
+PASS  FR6: STL volume 1163.66 = generator 1163.66 (-0.000%, tessellation < 0.3 %)
+PASS  FR6: STL section at x -8.5: area 65.273 = generator section + tongue 65.273 mm2
+PASS  FR6: no layer islands printed -X end face (tools/islands.py)
+
+== FR7 GRIP-0249 (thin walls: flanks + ribs 0.85)
+PASS  FR7: verify build runs ()
+PASS  FR7: 10 measures for 10 features
+PASS  FR7: 10 solid steps (1 block, 4 cut, 5 join) each change the volume by the analytic amount
+PASS  FR7: volume 1051.436 = generator 1051.436
+PASS  FR7: bbox [-8.9, -10.5, 0.0] .. [8.9, 10.5, 6.3] = generator
+PASS  FR7: seated in GRIP-0234: no overlap, 0 unchecked, min distance 0.1 >= FIT 0.1 (exact clearance)
+PASS  FR7: seated: interference count 0 (0), unchecked 0
+PASS  FR7: slide-in path, 27 steps s 0.25 .. 18: only the snap bump overlaps the block (peak 0.414 mm3 at s 1.5, <= bump cap 0.441 above the palm, ride 0.35), 10 steps with the bump on the palm
+PASS  FR7: walls >= 0.84: 4 cells, cell to outside 0.850, cell to cell 0.850, flank 0.85 rib 0.85 end 1.0
+PASS  FR7: tongue to slot floor 0.1000, flanks [0.1, 0.1, 0.1, 0.1] = FIT 0.1
+PASS  FR7: tongue neck (z 4.10) and bump base (z 4.30) inside the solid back (z >= 3.65, back skin 0.85)
+PASS  FR7: ID 7 = 1 bar(s) + 2 dot(s) on the solid -Y end face (z 0.00 .. 4.50, bar 2.6 long, x -2.80 .. 2.80; cells from y -9.00)
+PASS  FR7: snap bump (y 7.5) on the back skin 0.85 over cell 3 (cell y 5.86 .. 9.21)
+PASS  FR7: STEP / STL / 3MF exported, newer than the script
+PASS  FR7: STL bbox [-8.9, -10.5, 0.0] .. [8.9, 10.5, 6.3] = generator
+PASS  FR7: STL volume 1051.43 = generator 1051.44 (-0.000%, tessellation < 0.3 %)
+PASS  FR7: STL section at x -8.5: area 58.955 = generator section + tongue 58.955 mm2
+PASS  FR7: no layer islands printed -X end face (tools/islands.py)
+
+== FR8 GRIP-0250 (thick walls: flanks + ribs 1.2)
+PASS  FR8: verify build runs ()
+PASS  FR8: 11 measures for 11 features
+PASS  FR8: 11 solid steps (1 block, 4 cut, 6 join) each change the volume by the analytic amount
+PASS  FR8: volume 1289.915 = generator 1289.915
+PASS  FR8: bbox [-8.9, -10.5, 0.0] .. [8.9, 10.5, 6.3] = generator
+PASS  FR8: seated in GRIP-0234: no overlap, 0 unchecked, min distance 0.1 >= FIT 0.1 (exact clearance)
+PASS  FR8: seated: interference count 0 (0), unchecked 0
+PASS  FR8: slide-in path, 27 steps s 0.25 .. 18: only the snap bump overlaps the block (peak 0.414 mm3 at s 1.5, <= bump cap 0.441 above the palm, ride 0.35), 10 steps with the bump on the palm
+PASS  FR8: walls >= 0.84: 4 cells, cell to outside 1.000, cell to cell 1.200, flank 1.2 rib 1.2 end 1.0
+PASS  FR8: tongue to slot floor 0.1000, flanks [0.1, 0.1, 0.1, 0.1] = FIT 0.1
+PASS  FR8: tongue neck (z 4.10) and bump base (z 4.30) inside the solid back (z >= 3.30, back skin 1.20)
+PASS  FR8: ID 8 = 1 bar(s) + 3 dot(s) on the solid -Y end face (z 0.00 .. 4.50, bar 2.6 long, x -3.80 .. 3.80; cells from y -9.00)
+PASS  FR8: snap bump (y 7.5) on the back skin 1.20 over cell 3 (cell y 5.94 .. 9.21)
+PASS  FR8: STEP / STL / 3MF exported, newer than the script
+PASS  FR8: STL bbox [-8.9, -10.5, 0.0] .. [8.9, 10.5, 6.3] = generator
+PASS  FR8: STL volume 1289.91 = generator 1289.92 (-0.000%, tessellation < 0.3 %)
+PASS  FR8: STL section at x -8.5: area 72.341 = generator section + tongue 72.341 mm2
+PASS  FR8: no layer islands printed -X end face (tools/islands.py)
+
+== P2a GRIP-0251 (lattice A: solid block, slicer gyroid 15 % (plate setting))
+PASS  P2a: verify build runs ()
+PASS  P2a: 9 measures for 9 features
+PASS  P2a: 9 solid steps (1 block, 1 move, 7 join) each change the volume by the analytic amount
+PASS  P2a: volume 1824.516 = generator 1824.516
+PASS  P2a: bbox [-8.9, -10.5, -0.0] .. [8.9, 10.5, 6.3] = generator
+PASS  P2a: seated in GRIP-0234: no overlap, 0 unchecked, min distance 0.1 >= FIT 0.1 (exact clearance)
+PASS  P2a: seated: interference count 0 (0), unchecked 0
+PASS  P2a: slide-in path, 27 steps s 0.25 .. 18: only the snap bump overlaps the block (peak 0.414 mm3 at s 1.5, <= bump cap 0.441 above the palm, ride 0.35), 10 steps with the bump on the palm
+PASS  P2a: walls >= 0.84: 0 cells, cell to outside -, cell to cell -
+PASS  P2a: tongue to slot floor 0.1000, flanks [0.1, 0.1, 0.1, 0.1] = FIT 0.1
+PASS  P2a: padsv5 tongue_poly on the C8 rectangle = the frozen v1 tongue (coupon frame)
+PASS  P2a: tongue neck (z 4.10) and bump base (z 4.30) inside the solid back (z >= 0.00, back skin 4.50)
+PASS  P2a: ID 9 = 1 bar(s) + 4 dot(s) on the solid -Y end face (z 0.00 .. 4.50, bar 2.6 long, x -4.80 .. 4.80; cells from y -5.50)
+PASS  P2a: snap bump (y 7.5) on the back skin 4.50 over solid material (no cell under it)
+PASS  P2a: STEP / STL / 3MF exported, newer than the script
+PASS  P2a: STL bbox [-8.9, -10.5, -0.0] .. [8.9, 10.5, 6.3] = generator
+PASS  P2a: STL volume 1824.51 = generator 1824.52 (-0.000%, tessellation < 0.3 %)
+PASS  P2a: STL section at x -8.5: area 102.362 = generator section + tongue 102.362 mm2
+PASS  P2a: no layer islands printed grip face down (tools/islands.py)
+
+== P4a GRIP-0252 (P4 fin-ray split, +X half with the snap bump)
+PASS  P4a: verify build runs ()
+PASS  P4a: 10 measures for 10 features
+PASS  P4a: 10 solid steps (1 block, 4 cut, 1 move, 4 join) each change the volume by the analytic amount
+PASS  P4a: volume 566.732 = generator 566.732
+PASS  P4a: bbox [0.1, -10.5, -0.0] .. [8.9, 10.5, 6.3] = generator
+PASS  P4a: seated in GRIP-0234: no overlap, 0 unchecked, min distance 0.1 >= FIT 0.1 (exact clearance)
+PASS  P4a: seated: interference count 0 (0), unchecked 0
+PASS  P4a: slide-in path, 27 steps s 0.25 .. 18: only the snap bump overlaps the block (peak 0.414 mm3 at s 1.5, <= bump cap 0.441 above the palm, ride 0.35), 10 steps with the bump on the palm
+PASS  P4a: walls >= 0.84: 4 cells, cell to outside 1.000, cell to cell 0.900, flank 1.0, rib 0.9, end wall 1.0
+PASS  P4a: tongue to slot floor 0.1000, flanks [0.1, 0.1, 0.1, 0.1] = FIT 0.1
+PASS  P4a: padsv5 tongue_poly on the C8 rectangle = the frozen v1 tongue (coupon frame)
+PASS  P4a: tongue neck (z 4.10) and bump base (z 4.30) inside the solid back (z >= 3.50, back skin 1.00)
+PASS  P4a: ID 10 = 2 bar(s) + 0 dot(s) on the solid -Y end face (z 0.00 .. 4.50, bar 2.6 long, x 2.70 .. 6.30; cells from y -9.00)
+PASS  P4a: snap bump (y 7.5) on the back skin 1.00 over cell 3 (cell y 5.85 .. 9.20)
+PASS  P4a: STEP / STL / 3MF exported, newer than the script
+PASS  P4a: STL bbox [0.1, -10.5, -0.0] .. [8.9, 10.5, 6.3] = generator
+PASS  P4a: STL volume 566.73 = generator 566.73 (-0.000%, tessellation < 0.3 %)
+PASS  P4a: STL section at x 0.5: area 64.119 = generator section + tongue 64.119 mm2
+PASS  P4a: no layer islands printed -X end face (tools/islands.py)
+
+== P4b GRIP-0253 (P4 fin-ray split, -X half, no bump (the C8 block has one dimple))
+PASS  P4b: verify build runs ()
+PASS  P4b: 9 measures for 9 features
+PASS  P4b: 9 solid steps (1 block, 4 cut, 1 move, 3 join) each change the volume by the analytic amount
+PASS  P4b: volume 566.064 = generator 566.064
+PASS  P4b: bbox [-8.9, -10.5, -0.0] .. [-0.1, 10.5, 6.3] = generator
+PASS  P4b: seated in GRIP-0234: no overlap, 0 unchecked, min distance 0.1 >= FIT 0.1 (exact clearance)
+PASS  P4b: seated: interference count 0 (0), unchecked 0
+PASS  P4b: slide-in path, 27 steps s 0.25 .. 18, no bump: nothing overlaps the block (0 steps)
+PASS  P4b: walls >= 0.84: 4 cells, cell to outside 1.000, cell to cell 0.900, flank 1.0, rib 0.9, end wall 1.0
+PASS  P4b: tongue to slot floor 0.1000, flanks [0.1, 0.1, 0.1, 0.1] = FIT 0.1
+PASS  P4b: padsv5 tongue_poly on the C8 rectangle = the frozen v1 tongue (coupon frame)
+PASS  P4b: tongue neck (z 4.10) inside the solid back (z >= 3.50, back skin 1.00)
+PASS  P4b: ID 10 = 2 bar(s) + 0 dot(s) on the solid -Y end face (z 0.00 .. 4.50, bar 2.6 long, x -6.30 .. -2.70; cells from y -9.00)
+PASS  P4b: STEP / STL / 3MF exported, newer than the script
+PASS  P4b: STL bbox [-8.9, -10.5, -0.0] .. [-0.1, 10.5, 6.3] = generator
+PASS  P4b: STL volume 566.06 = generator 566.06 (-0.000%, tessellation < 0.3 %)
+PASS  P4b: STL section at x -8.5: area 64.119 = generator section + tongue 64.119 mm2
+PASS  P4b: no layer islands printed -X end face (tools/islands.py)
+
+== P2b GRIP-0254 (lattice B: sinusoidal sheet core)
+PASS  P2b: verify build runs ()
+PASS  P2b: 14 measures for 14 features
+PASS  P2b: 14 solid steps (1 block, 7 cut, 1 move, 5 join) each change the volume by the analytic amount
+PASS  P2b: volume 1326.596 = generator 1326.596
+PASS  P2b: bbox [-8.9, -10.5, -0.0] .. [8.9, 10.5, 6.3] = generator
+PASS  P2b: seated in GRIP-0234: no overlap, 0 unchecked, min distance 0.1 >= FIT 0.1 (exact clearance)
+PASS  P2b: seated: interference count 0 (0), unchecked 0
+PASS  P2b: slide-in path, 27 steps s 0.25 .. 18: only the snap bump overlaps the block (peak 0.414 mm3 at s 1.5, <= bump cap 0.441 above the palm, ride 0.35), 10 steps with the bump on the palm
+PASS  P2b: walls >= 0.84: 7 cells, cell to outside 0.900, cell to cell 0.900, sheet wall 0.9, back skin 1.0, front skin 0.9
+PASS  P2b: tongue to slot floor 0.1000, flanks [0.1, 0.1, 0.1, 0.1] = FIT 0.1
+PASS  P2b: padsv5 tongue_poly on the C8 rectangle = the frozen v1 tongue (coupon frame)
+PASS  P2b: tongue neck (z 4.10) and bump base (z 4.30) inside the solid back (z >= 3.50, back skin 1.00)
+PASS  P2b: ID 11 = 2 bar(s) + 1 dot(s) on the solid -Y end face (z 0.00 .. 4.50, bar 2.6 long, x -2.80 .. 2.80; cells from y -9.00)
+PASS  P2b: snap bump (y 7.5) on the back skin 1.00 over cell 2 (cell y 5.24 .. 9.50)
+PASS  P2b: STEP / STL / 3MF exported, newer than the script
+PASS  P2b: STL bbox [-8.9, -10.5, -0.0] .. [8.9, 10.5, 6.3] = generator
+PASS  P2b: STL volume 1326.59 = generator 1326.60 (-0.000%, tessellation < 0.3 %)
+PASS  P2b: STL section at x -8.5: area 74.375 = generator section + tongue 74.375 mm2
+PASS  P2b: no layer islands printed -X end face (tools/islands.py)
+
+== P2c GRIP-0255 (chevron tread on a 3.8 base)
+PASS  P2c: verify build runs ()
+PASS  P2c: 24 measures for 24 features
+PASS  P2c: 24 solid steps (1 block, 22 join, 1 move) each change the volume by the analytic amount
+PASS  P2c: volume 1649.505 = generator 1649.505
+PASS  P2c: bbox [-8.9, -10.5, -0.0] .. [8.9, 10.5, 6.3] = generator
+PASS  P2c: seated in GRIP-0234: no overlap, 0 unchecked, min distance 0.1 >= FIT 0.1 (exact clearance)
+PASS  P2c: seated: interference count 0 (0), unchecked 0
+PASS  P2c: slide-in path, 27 steps s 0.25 .. 18: only the snap bump overlaps the block (peak 0.414 mm3 at s 1.5, <= bump cap 0.441 above the palm, ride 0.35), 10 steps with the bump on the palm
+PASS  P2c: walls >= 0.84: 0 cells, cell to outside -, cell to cell -, ridge width 0.9
+PASS  P2c: tongue to slot floor 0.1000, flanks [0.1, 0.1, 0.1, 0.1] = FIT 0.1
+PASS  P2c: padsv5 tongue_poly on the C8 rectangle = the frozen v1 tongue (coupon frame)
+PASS  P2c: tongue neck (z 4.10) and bump base (z 4.30) inside the solid back (z >= 0.70, back skin 3.80)
+PASS  P2c: ID 12 = 2 bar(s) + 2 dot(s) on the solid -Y end face (z 0.70 .. 4.50, bar 2.6 long, x -3.80 .. 3.80; cells from y -5.50)
+PASS  P2c: snap bump (y 7.5) on the back skin 3.80 over solid material (no cell under it)
+PASS  P2c: STEP / STL / 3MF exported, newer than the script
+PASS  P2c: STL bbox [-8.9, -10.5, -0.0] .. [8.9, 10.5, 6.3] = generator
+PASS  P2c: STL volume 1649.50 = generator 1649.51 (-0.000%, tessellation < 0.3 %)
+PASS  P2c: no layer islands printed -X end face (tools/islands.py)
+
+== P2d GRIP-0256 (soft pillars on a 2.5 base)
+PASS  P2d: verify build runs ()
+PASS  P2d: 53 measures for 53 features
+PASS  P2d: 53 solid steps (1 block, 51 join, 1 move) each change the volume by the analytic amount
+PASS  P2d: volume 1171.208 = generator 1171.208
+PASS  P2d: bbox [-8.9, -10.5, -0.0] .. [8.9, 10.5, 6.3] = generator
+PASS  P2d: seated in GRIP-0234: no overlap, 0 unchecked, min distance 0.1 >= FIT 0.1 (exact clearance)
+PASS  P2d: seated: interference count 0 (0), unchecked 0
+PASS  P2d: slide-in path, 27 steps s 0.25 .. 18: only the snap bump overlaps the block (peak 0.414 mm3 at s 1.5, <= bump cap 0.441 above the palm, ride 0.35), 10 steps with the bump on the palm
+PASS  P2d: walls >= 0.84: 0 cells, cell to outside -, cell to cell -, pillar tip d 0.9, pillar base d 1.2
+PASS  P2d: tongue to slot floor 0.1000, flanks [0.1, 0.1, 0.1, 0.1] = FIT 0.1
+PASS  P2d: padsv5 tongue_poly on the C8 rectangle = the frozen v1 tongue (coupon frame)
+PASS  P2d: tongue neck (z 4.10) and bump base (z 4.30) inside the solid back (z >= 2.00, back skin 2.50)
+PASS  P2d: ID 13 = 2 bar(s) + 3 dot(s) on the solid -Y end face (z 2.00 .. 4.50, bar 1.3 long, x -4.80 .. 4.80; cells from y -5.50)
+PASS  P2d: snap bump (y 7.5) on the back skin 2.50 over solid material (no cell under it)
+PASS  P2d: STEP / STL / 3MF exported, newer than the script
+PASS  P2d: STL bbox [-8.9, -10.5, -0.0] .. [8.9, 10.5, 6.3] = generator
+PASS  P2d: STL volume 1171.09 = generator 1171.21 (-0.010%, tessellation < 0.3 %)
+PASS  P2d: no layer islands printed -X end face (tools/islands.py)
+
+== P2e GRIP-0257 (hollow domes on a 2.5 base)
+PASS  P2e: verify build runs ()
+PASS  P2e: 16 measures for 16 features
+PASS  P2e: 16 solid steps (1 block, 14 join, 1 move) each change the volume by the analytic amount
+PASS  P2e: volume 1225.020 = generator 1225.021
+PASS  P2e: bbox [-8.9, -10.5, -0.0] .. [8.9, 10.5, 6.3] = generator
+PASS  P2e: seated in GRIP-0234: no overlap, 0 unchecked, min distance 0.1 >= FIT 0.1 (exact clearance)
+PASS  P2e: seated: interference count 0 (0), unchecked 0
+PASS  P2e: slide-in path, 27 steps s 0.25 .. 18: only the snap bump overlaps the block (peak 0.414 mm3 at s 1.5, <= bump cap 0.441 above the palm, ride 0.35), 10 steps with the bump on the palm
+PASS  P2e: walls >= 0.84: 0 cells, cell to outside -, cell to cell -, dome wall 0.9
+PASS  P2e: tongue to slot floor 0.1000, flanks [0.1, 0.1, 0.1, 0.1] = FIT 0.1
+PASS  P2e: padsv5 tongue_poly on the C8 rectangle = the frozen v1 tongue (coupon frame)
+PASS  P2e: tongue neck (z 4.10) and bump base (z 4.30) inside the solid back (z >= 2.00, back skin 2.50)
+PASS  P2e: ID 14 = 2 bar(s) + 4 dot(s) on the solid -Y end face (z 2.00 .. 4.50, bar 1.3 long, x -5.80 .. 5.80; cells from y -5.50)
+PASS  P2e: snap bump (y 7.5) on the back skin 2.50 over solid material (no cell under it)
+PASS  P2e: STEP / STL / 3MF exported, newer than the script
+PASS  P2e: STL bbox [-8.9, -10.5, -0.0] .. [8.9, 10.5, 6.3] = generator
+PASS  P2e: STL volume 1224.99 = generator 1225.02 (-0.003%, tessellation < 0.3 %)
+PASS  P2e: no layer islands printed -X end face (tools/islands.py)
+
+== R1 GRIP-0258 (5 round tube cells d 2.5)
+PASS  R1: verify build runs ()
+PASS  R1: 11 measures for 11 features
+PASS  R1: 11 solid steps (1 block, 5 cut, 5 join) each change the volume by the analytic amount
+PASS  R1: volume 1389.115 = generator 1389.115
+PASS  R1: bbox [-8.9, -10.5, 0.0] .. [8.9, 10.5, 6.3] = generator
+PASS  R1: seated in GRIP-0234: no overlap, 0 unchecked, min distance 0.1 >= FIT 0.1 (exact clearance)
+PASS  R1: seated: interference count 0 (0), unchecked 0
+PASS  R1: slide-in path, 27 steps s 0.25 .. 18: only the snap bump overlaps the block (peak 0.414 mm3 at s 1.5, <= bump cap 0.441 above the palm, ride 0.35), 10 steps with the bump on the palm
+PASS  R1: walls >= 0.84: 5 cells, cell to outside 1.000, cell to cell 1.200
+PASS  R1: tongue to slot floor 0.1000, flanks [0.1, 0.1, 0.1, 0.1] = FIT 0.1
+PASS  R1: tongue neck (z 4.10) and bump base (z 4.30) inside the solid back (z >= 3.50, back skin 1.00)
+PASS  R1: ID 15 = 3 bar(s) + 0 dot(s) on the solid -Y end face (z 0.00 .. 4.50, bar 2.6 long, x -2.80 .. 2.80; cells from y -8.40)
+PASS  R1: snap bump (y 7.5) on the back skin 1.00 over cell 4 (cell y 7.30 .. 8.00)
+PASS  R1: STEP / STL / 3MF exported, newer than the script
+PASS  R1: STL bbox [-8.9, -10.5, 0.0] .. [8.9, 10.5, 6.3] = generator
+PASS  R1: STL volume 1389.11 = generator 1389.12 (-0.000%, tessellation < 0.3 %)
+PASS  R1: STL section at x -8.5: area 77.849 = generator section + tongue 77.849 mm2
+PASS  R1: no layer islands printed -X end face (tools/islands.py)
+
+== R2 GRIP-0259 (4 oval cells leaning 25 deg)
+PASS  R2: verify build runs ()
+PASS  R2: 11 measures for 11 features
+PASS  R2: 11 solid steps (1 block, 4 cut, 6 join) each change the volume by the analytic amount
+PASS  R2: volume 1378.858 = generator 1378.858
+PASS  R2: bbox [-8.9, -10.5, 0.0] .. [8.9, 10.5, 6.3] = generator
+PASS  R2: seated in GRIP-0234: no overlap, 0 unchecked, min distance 0.1 >= FIT 0.1 (exact clearance)
+PASS  R2: seated: interference count 0 (0), unchecked 0
+PASS  R2: slide-in path, 27 steps s 0.25 .. 18: only the snap bump overlaps the block (peak 0.414 mm3 at s 1.5, <= bump cap 0.441 above the palm, ride 0.35), 10 steps with the bump on the palm
+PASS  R2: walls >= 0.84: 4 cells, cell to outside 1.011, cell to cell 1.200
+PASS  R2: tongue to slot floor 0.1000, flanks [0.1, 0.1, 0.1, 0.1] = FIT 0.1
+PASS  R2: tongue neck (z 4.10) and bump base (z 4.30) inside the solid back (z >= 3.49, back skin 1.01)
+PASS  R2: ID 16 = 3 bar(s) + 1 dot(s) on the solid -Y end face (z 0.00 .. 4.50, bar 2.6 long, x -3.80 .. 3.80; cells from y -8.55)
+PASS  R2: snap bump (y 7.5) on the back skin 1.01 over solid material (no cell under it)
+PASS  R2: STEP / STL / 3MF exported, newer than the script
+PASS  R2: STL bbox [-8.9, -10.5, 0.0] .. [8.9, 10.5, 6.3] = generator
+PASS  R2: STL volume 1378.86 = generator 1378.86 (-0.000%, tessellation < 0.3 %)
+PASS  R2: STL section at x -8.5: area 77.260 = generator section + tongue 77.260 mm2
+PASS  R2: no layer islands printed -X end face (tools/islands.py)
+
+== R3 GRIP-0260 (fin-ray FR1 with arched ribs (bow 0.6))
+PASS  R3: verify build runs ()
+PASS  R3: 12 measures for 12 features
+PASS  R3: 12 solid steps (1 block, 4 cut, 7 join) each change the volume by the analytic amount
+PASS  R3: volume 1146.658 = generator 1146.658
+PASS  R3: bbox [-8.9, -10.5, 0.0] .. [8.9, 10.5, 6.3] = generator
+PASS  R3: seated in GRIP-0234: no overlap, 0 unchecked, min distance 0.1 >= FIT 0.1 (exact clearance)
+PASS  R3: seated: interference count 0 (0), unchecked 0
+PASS  R3: slide-in path, 27 steps s 0.25 .. 18: only the snap bump overlaps the block (peak 0.414 mm3 at s 1.5, <= bump cap 0.441 above the palm, ride 0.35), 10 steps with the bump on the palm
+PASS  R3: walls >= 0.84: 4 cells, cell to outside 1.000, cell to cell 0.899
+PASS  R3: tongue to slot floor 0.1000, flanks [0.1, 0.1, 0.1, 0.1] = FIT 0.1
+PASS  R3: tongue neck (z 4.10) and bump base (z 4.30) inside the solid back (z >= 3.50, back skin 1.00)
+PASS  R3: ID 17 = 3 bar(s) + 2 dot(s) on the solid -Y end face (z 0.00 .. 4.50, bar 2.6 long, x -4.80 .. 4.80; cells from y -9.00)
+PASS  R3: snap bump (y 7.5) on the back skin 1.00 over cell 3 (cell y 6.35 .. 9.21)
+PASS  R3: STEP / STL / 3MF exported, newer than the script
+PASS  R3: STL bbox [-8.9, -10.5, 0.0] .. [8.9, 10.5, 6.3] = generator
+PASS  R3: STL volume 1146.66 = generator 1146.66 (-0.000%, tessellation < 0.3 %)
+PASS  R3: STL section at x -8.5: area 64.203 = generator section + tongue 64.203 mm2
+PASS  R3: no layer islands printed -X end face (tools/islands.py)
+
+== R4 GRIP-0261 (3 wavy ribs (one sine wave, amplitude 0.45))
+PASS  R4: verify build runs ()
+PASS  R4: 13 measures for 13 features
+PASS  R4: 13 solid steps (1 block, 4 cut, 8 join) each change the volume by the analytic amount
+PASS  R4: volume 1155.345 = generator 1155.345
+PASS  R4: bbox [-8.9, -10.5, 0.0] .. [8.9, 10.5, 6.3] = generator
+PASS  R4: seated in GRIP-0234: no overlap, 0 unchecked, min distance 0.1 >= FIT 0.1 (exact clearance)
+PASS  R4: seated: interference count 0 (0), unchecked 0
+PASS  R4: slide-in path, 27 steps s 0.25 .. 18: only the snap bump overlaps the block (peak 0.414 mm3 at s 1.5, <= bump cap 0.441 above the palm, ride 0.35), 10 steps with the bump on the palm
+PASS  R4: walls >= 0.84: 4 cells, cell to outside 1.000, cell to cell 0.899
+PASS  R4: tongue to slot floor 0.1000, flanks [0.1, 0.1, 0.1, 0.1] = FIT 0.1
+PASS  R4: tongue neck (z 4.10) and bump base (z 4.30) inside the solid back (z >= 3.50, back skin 1.00)
+PASS  R4: ID 18 = 3 bar(s) + 3 dot(s) on the solid -Y end face (z 0.00 .. 4.50, bar 2.6 long, x -5.80 .. 5.80; cells from y -9.00)
+PASS  R4: snap bump (y 7.5) on the back skin 1.00 over cell 3 (cell y 5.32 .. 9.21)
+PASS  R4: STEP / STL / 3MF exported, newer than the script
+PASS  R4: STL bbox [-8.9, -10.5, 0.0] .. [8.9, 10.5, 6.3] = generator
+PASS  R4: STL volume 1155.34 = generator 1155.34 (-0.000%, tessellation < 0.3 %)
+PASS  R4: STL section at x -8.5: area 64.678 = generator section + tongue 64.678 mm2
+PASS  R4: no layer islands printed -X end face (tools/islands.py)
+
+== FR9 GRIP-0262 (slim middle depth: 7.5 (concept v5_pads_slim S1))
+PASS  FR9: verify build runs ()
+PASS  FR9: 14 measures for 14 features
+PASS  FR9: 14 solid steps (1 block, 4 cut, 9 join) each change the volume by the analytic amount
+PASS  FR9: volume 1401.380 = generator 1401.380
+PASS  FR9: bbox [-8.9, -10.5, 0.0] .. [8.9, 10.5, 9.3] = generator
+PASS  FR9: seated in GRIP-0234: no overlap, 0 unchecked, min distance 0.1 >= FIT 0.1 (exact clearance)
+PASS  FR9: seated: interference count 0 (0), unchecked 0
+PASS  FR9: slide-in path, 27 steps s 0.25 .. 18: only the snap bump overlaps the block (peak 0.414 mm3 at s 1.5, <= bump cap 0.441 above the palm, ride 0.35), 10 steps with the bump on the palm
+PASS  FR9: walls >= 0.84: 4 cells, cell to outside 1.000, cell to cell 0.900, flank 1.0 rib 0.9 end 1.0
+PASS  FR9: tongue to slot floor 0.1000, flanks [0.1, 0.1, 0.1, 0.1] = FIT 0.1
+PASS  FR9: tongue neck (z 7.10) and bump base (z 7.30) inside the solid back (z >= 6.50, back skin 1.00)
+PASS  FR9: ID 19 = 3 bar(s) + 4 dot(s) on the solid -Y end face (z 0.00 .. 7.50, bar 2.6 long, x -6.80 .. 6.80; cells from y -9.00)
+PASS  FR9: snap bump (y 7.5) on the back skin 1.00 over cell 3 (cell y 6.24 .. 9.21)
+PASS  FR9: STEP / STL / 3MF exported, newer than the script
+PASS  FR9: STL bbox [-8.9, -10.5, 0.0] .. [8.9, 10.5, 9.3] = generator
+PASS  FR9: STL volume 1401.38 = generator 1401.38 (-0.000%, tessellation < 0.3 %)
+PASS  FR9: STL section at x -8.5: area 78.488 = generator section + tongue 78.488 mm2
+PASS  FR9: no layer islands printed -X end face (tools/islands.py)
+
+== S2b65 GRIP-0263 (slim S2b lattice B, depth 6.5, period 7 (proximal / distal))
+PASS  S2b65: verify build runs ()
+PASS  S2b65: 15 measures for 15 features
+PASS  S2b65: 15 solid steps (1 block, 7 cut, 1 move, 6 join) each change the volume by the analytic amount
+PASS  S2b65: volume 1503.608 = generator 1503.608
+PASS  S2b65: bbox [-8.9, -10.5, -0.0] .. [8.9, 10.5, 8.3] = generator
+PASS  S2b65: seated in GRIP-0234: no overlap, 0 unchecked, min distance 0.1 >= FIT 0.1 (exact clearance)
+PASS  S2b65: seated: interference count 0 (0), unchecked 0
+PASS  S2b65: slide-in path, 27 steps s 0.25 .. 18: only the snap bump overlaps the block (peak 0.414 mm3 at s 1.5, <= bump cap 0.441 above the palm, ride 0.35), 10 steps with the bump on the palm
+PASS  S2b65: walls >= 0.84: 7 cells, cell to outside 0.900, cell to cell 0.900, sheet wall 0.9, back skin 1.0, front skin 0.9
+PASS  S2b65: tongue to slot floor 0.1000, flanks [0.1, 0.1, 0.1, 0.1] = FIT 0.1
+PASS  S2b65: padsv5 tongue_poly on the C8 rectangle = the frozen v1 tongue (coupon frame)
+PASS  S2b65: tongue neck (z 6.10) and bump base (z 6.30) inside the solid back (z >= 5.50, back skin 1.00)
+PASS  S2b65: ID 20 = 4 bar(s) + 0 dot(s) on the solid -Y end face (z 0.00 .. 6.50, bar 2.6 long, x -3.80 .. 3.80; cells from y -9.00)
+PASS  S2b65: snap bump (y 7.5) on the back skin 1.00 over cell 2 (cell y 4.64 .. 9.50)
+PASS  S2b65: STEP / STL / 3MF exported, newer than the script
+PASS  S2b65: STL bbox [-8.9, -10.5, -0.0] .. [8.9, 10.5, 8.3] = generator
+PASS  S2b65: STL volume 1503.61 = generator 1503.61 (-0.000%, tessellation < 0.3 %)
+PASS  S2b65: STL section at x -8.5: area 84.230 = generator section + tongue 84.230 mm2
+PASS  S2b65: no layer islands printed -X end face (tools/islands.py)
+
+== S2b75 GRIP-0264 (slim S2b lattice B, depth 7.5, period 7 (middle))
+PASS  S2b75: verify build runs ()
+PASS  S2b75: 16 measures for 16 features
+PASS  S2b75: 16 solid steps (1 block, 7 cut, 1 move, 7 join) each change the volume by the analytic amount
+PASS  S2b75: volume 1611.067 = generator 1611.067
+PASS  S2b75: bbox [-8.9, -10.5, -0.0] .. [8.9, 10.5, 9.3] = generator
+PASS  S2b75: seated in GRIP-0234: no overlap, 0 unchecked, min distance 0.1 >= FIT 0.1 (exact clearance)
+PASS  S2b75: seated: interference count 0 (0), unchecked 0
+PASS  S2b75: slide-in path, 27 steps s 0.25 .. 18: only the snap bump overlaps the block (peak 0.414 mm3 at s 1.5, <= bump cap 0.441 above the palm, ride 0.35), 10 steps with the bump on the palm
+PASS  S2b75: walls >= 0.84: 7 cells, cell to outside 0.900, cell to cell 0.899, sheet wall 0.9, back skin 1.0, front skin 0.9
+PASS  S2b75: tongue to slot floor 0.1000, flanks [0.1, 0.1, 0.1, 0.1] = FIT 0.1
+PASS  S2b75: padsv5 tongue_poly on the C8 rectangle = the frozen v1 tongue (coupon frame)
+PASS  S2b75: tongue neck (z 7.10) and bump base (z 7.30) inside the solid back (z >= 6.50, back skin 1.00)
+PASS  S2b75: ID 21 = 4 bar(s) + 1 dot(s) on the solid -Y end face (z 0.00 .. 7.50, bar 2.6 long, x -4.80 .. 4.80; cells from y -9.00)
+PASS  S2b75: snap bump (y 7.5) on the back skin 1.00 over cell 2 (cell y 4.60 .. 9.50)
+PASS  S2b75: STEP / STL / 3MF exported, newer than the script
+PASS  S2b75: STL bbox [-8.9, -10.5, -0.0] .. [8.9, 10.5, 9.3] = generator
+PASS  S2b75: STL volume 1611.07 = generator 1611.07 (-0.000%, tessellation < 0.3 %)
+PASS  S2b75: STL section at x -8.5: area 90.255 = generator section + tongue 90.255 mm2
+PASS  S2b75: no layer islands printed -X end face (tools/islands.py)
+
+== PW1 GRIP-0265 (slim S5 pillow fin-ray: crown 1, corners R2, depth 6.5)
+PASS  PW1: verify build runs ()
+PASS  PW1: 14 measures for 14 features
+PASS  PW1: 14 solid steps (1 block, 4 cut, 1 move, 8 join) each change the volume by the analytic amount
+PASS  PW1: volume 1263.346 = generator 1263.346
+PASS  PW1: bbox [-8.9, -10.5, -0.0] .. [8.9, 10.5, 8.3] = generator
+PASS  PW1: seated in GRIP-0234: no overlap, 0 unchecked, min distance 0.1 >= FIT 0.1 (exact clearance)
+PASS  PW1: seated: interference count 0 (0), unchecked 0
+PASS  PW1: slide-in path, 27 steps s 0.25 .. 18: only the snap bump overlaps the block (peak 0.414 mm3 at s 1.5, <= bump cap 0.441 above the palm, ride 0.35), 10 steps with the bump on the palm
+PASS  PW1: walls >= 0.84: 4 cells, cell to outside 1.000, cell to cell 0.900
+PASS  PW1: tongue to slot floor 0.1000, flanks [0.1, 0.1, 0.1, 0.1] = FIT 0.1
+PASS  PW1: padsv5 tongue_poly on the C8 rectangle = the frozen v1 tongue (coupon frame)
+PASS  PW1: pillow, crown 1.0 corners R 2.0: grip face at the centre z 0.000 (depth 6.5), at the ends z 2.67 / 2.67 (>= crown 1.0); a 0.5 indentation touches y -6.88 .. 7.38 (parabola: +-7.25 about 0.25)
+PASS  PW1: tongue neck (z 6.10) and bump base (z 6.30) inside the solid back (z >= 5.50, back skin 1.00)
+PASS  PW1: ID 22 = 4 bar(s) + 2 dot(s) on the solid -Y end face (z 2.67 .. 6.50, bar 2.6 long, x -5.80 .. 5.80; cells from y -9.00)
+PASS  PW1: snap bump (y 7.5) on the back skin 1.00 over cell 3 (cell y 6.12 .. 9.20)
+PASS  PW1: STEP / STL / 3MF exported, newer than the script
+PASS  PW1: STL bbox [-8.9, -10.5, -0.0] .. [8.9, 10.5, 8.3] = generator
+PASS  PW1: STL volume 1263.34 = generator 1263.35 (-0.000%, tessellation < 0.3 %)
+PASS  PW1: STL section at x -8.5: area 70.707 = generator section + tongue 70.707 mm2
+PASS  PW1: no layer islands printed -X end face (tools/islands.py)
+
+== PW2 GRIP-0266 (slim S6 hollow pillow: crown 1 (S6 proximal), R2, depth 6.5)
+PASS  PW2: verify build runs ()
+PASS  PW2: 13 measures for 13 features
+PASS  PW2: 13 solid steps (1 block, 2 cut, 1 move, 9 join) each change the volume by the analytic amount
+PASS  PW2: volume 1103.566 = generator 1103.566
+PASS  PW2: bbox [-8.9, -10.5, -0.0] .. [8.9, 10.5, 8.3] = generator
+PASS  PW2: seated in GRIP-0234: no overlap, 0 unchecked, min distance 0.1 >= FIT 0.1 (exact clearance)
+PASS  PW2: seated: interference count 0 (0), unchecked 0
+PASS  PW2: slide-in path, 27 steps s 0.25 .. 18: only the snap bump overlaps the block (peak 0.414 mm3 at s 1.5, <= bump cap 0.441 above the palm, ride 0.35), 10 steps with the bump on the palm
+PASS  PW2: walls >= 0.84: 2 cells, cell to outside 1.000, cell to cell 0.900
+PASS  PW2: tongue to slot floor 0.1000, flanks [0.1, 0.1, 0.1, 0.1] = FIT 0.1
+PASS  PW2: padsv5 tongue_poly on the C8 rectangle = the frozen v1 tongue (coupon frame)
+PASS  PW2: pillow, crown 1.0 corners R 2.0: grip face at the centre z 0.000 (depth 6.5), at the ends z 2.67 / 2.67 (>= crown 1.0); a 0.5 indentation touches y -6.88 .. 7.38 (parabola: +-7.25 about 0.25)
+PASS  PW2: tongue neck (z 6.10) and bump base (z 6.30) inside the solid back (z >= 5.50, back skin 1.00)
+PASS  PW2: ID 23 = 4 bar(s) + 3 dot(s) on the solid -Y end face (z 2.67 .. 6.50, bar 2.6 long, x -6.80 .. 6.80; cells from y -9.00)
+PASS  PW2: snap bump (y 7.5) on the back skin 1.00 over cell 1 (cell y 5.88 .. 9.22)
+PASS  PW2: STEP / STL / 3MF exported, newer than the script
+PASS  PW2: STL bbox [-8.9, -10.5, -0.0] .. [8.9, 10.5, 8.3] = generator
+PASS  PW2: STL volume 1103.56 = generator 1103.57 (-0.000%, tessellation < 0.3 %)
+PASS  PW2: STL section at x -8.5: area 61.718 = generator section + tongue 61.718 mm2
+PASS  PW2: no layer islands printed -X end face (tools/islands.py)
+
+== PW3 GRIP-0267 (slim S7 pillow fin-ray: crown 2 (S7 middle / distal), R2, depth 7.5)
+PASS  PW3: verify build runs ()
+PASS  PW3: 16 measures for 16 features
+PASS  PW3: 16 solid steps (1 block, 4 cut, 1 move, 10 join) each change the volume by the analytic amount
+PASS  PW3: volume 1320.665 = generator 1320.665
+PASS  PW3: bbox [-8.9, -10.5, 0.0] .. [8.9, 10.5, 9.3] = generator
+PASS  PW3: seated in GRIP-0234: no overlap, 0 unchecked, min distance 0.1 >= FIT 0.1 (exact clearance)
+PASS  PW3: seated: interference count 0 (0), unchecked 0
+PASS  PW3: slide-in path, 27 steps s 0.25 .. 18: only the snap bump overlaps the block (peak 0.414 mm3 at s 1.5, <= bump cap 0.441 above the palm, ride 0.35), 10 steps with the bump on the palm
+PASS  PW3: walls >= 0.84: 4 cells, cell to outside 1.000, cell to cell 0.900
+PASS  PW3: tongue to slot floor 0.1000, flanks [0.1, 0.1, 0.1, 0.1] = FIT 0.1
+PASS  PW3: padsv5 tongue_poly on the C8 rectangle = the frozen v1 tongue (coupon frame)
+PASS  PW3: pillow, crown 2.0 corners R 2.0: grip face at the centre z 0.000 (depth 7.5), at the ends z 3.40 / 3.40 (>= crown 2.0); a 0.5 indentation touches y -4.65 .. 5.15 (parabola: +-5.12 about 0.25)
+PASS  PW3: tongue neck (z 7.10) and bump base (z 7.30) inside the solid back (z >= 6.50, back skin 1.00)
+PASS  PW3: ID 24 = 4 bar(s) + 4 dot(s) on the solid -Y end face (z 3.40 .. 7.50, bar 2.6 long, x -7.80 .. 7.80; cells from y -9.00)
+PASS  PW3: snap bump (y 7.5) on the back skin 1.00 over cell 3 (cell y 6.25 .. 9.20)
+PASS  PW3: STEP / STL / 3MF exported, newer than the script
+PASS  PW3: STL bbox [-8.9, -10.5, 0.0] .. [8.9, 10.5, 9.3] = generator
+PASS  PW3: STL volume 1320.66 = generator 1320.67 (-0.000%, tessellation < 0.3 %)
+PASS  PW3: STL section at x -8.5: area 73.902 = generator section + tongue 73.902 mm2
+PASS  PW3: no layer islands printed -X end face (tools/islands.py)
+
+== assembly GRIP-9030 (saved .sc)
+PASS  assembly: 27 bodies (2 slot blocks + 25 inserts)
+PASS  assembly: timeline without errors (569 features)
+PASS  assembly: 25 inserts with the generator volume, placed as the layout (FR1 seated in block A, FR2 in block B, 23 parked)
+PASS  assembly: both GRIP-0234 copies = the v1 part (volume 1726.7524, bbox, offset by their placement)
+PASS  GRIP-0234 exports in v2 byte-identical to v1 (sha256, STEP / STL / 3MF): [True, True, True]
+PASS  print_orient.json: every insert as the generator says (P2a grip face down, the rest -X end face), GRIP-0234 palm face down (as v1)
+PASS  fasteners.json exists
+PASS  TPU plate: all 25 inserts on it, P2a with the lattice A per-object settings, the rest 100 % infill (plate_settings_finray.py)
+PASS  assembly: rebuilds with ins_len 17.6 and bump_d 1.85 (volume 34871.5 -> 34669.8, no timeline errors)
+
+Summary: ID, PN, ID number, depth, cells, volume (mm3), TPU 90A g (1.21), min wall measured (cells), back skin, seat gap, bump cell, peak bump overlap on the way in
+  FR1 GRIP-0243 1 4.5 4 1141.9 1.38 0.900 1.00 0.1000 3 0.414
+  FR2 GRIP-0244 2 6.5 4 1312.8 1.59 0.900 1.00 0.1000 3 0.414
+  FR3 GRIP-0245 3 8.5 4 1483.8 1.80 0.900 1.00 0.1000 3 0.414
+  FR4 GRIP-0246 4 4.5 6 1234.7 1.49 0.900 1.00 0.1000 5 0.414
+  FR5 GRIP-0247 5 4.5 4 1136.4 1.38 0.900 1.00 0.1000 3 0.414
+  FR6 GRIP-0248 6 4.5 4 1163.7 1.41 0.900 1.00 0.1000 3 0.414
+  FR7 GRIP-0249 7 4.5 4 1051.4 1.27 0.850 0.85 0.1000 3 0.414
+  FR8 GRIP-0250 8 4.5 4 1289.9 1.56 1.000 1.20 0.1000 3 0.414
+  P2a GRIP-0251 9 4.5 0 1824.5 2.21 nan 4.50 0.1000 None 0.414
+  P4a GRIP-0252 10 4.5 4 566.7 0.69 0.900 1.00 0.1000 3 0.414
+  P4b GRIP-0253 10 4.5 4 566.1 0.68 0.900 1.00 0.1000 None 0.000
+  P2b GRIP-0254 11 4.5 7 1326.6 1.61 0.900 1.00 0.1000 2 0.414
+  P2c GRIP-0255 12 4.5 0 1649.5 2.00 nan 3.80 0.1000 None 0.414
+  P2d GRIP-0256 13 4.5 0 1171.2 1.42 nan 2.50 0.1000 None 0.414
+  P2e GRIP-0257 14 4.5 0 1225.0 1.48 nan 2.50 0.1000 None 0.414
+  R1 GRIP-0258 15 4.5 5 1389.1 1.68 1.000 1.00 0.1000 4 0.414
+  R2 GRIP-0259 16 4.5 4 1378.9 1.67 1.011 1.01 0.1000 None 0.414
+  R3 GRIP-0260 17 4.5 4 1146.7 1.39 0.899 1.00 0.1000 3 0.414
+  R4 GRIP-0261 18 4.5 4 1155.3 1.40 0.899 1.00 0.1000 3 0.414
+  FR9 GRIP-0262 19 7.5 4 1401.4 1.70 0.900 1.00 0.1000 3 0.414
+  S2b65 GRIP-0263 20 6.5 7 1503.6 1.82 0.900 1.00 0.1000 2 0.414
+  S2b75 GRIP-0264 21 7.5 7 1611.1 1.95 0.899 1.00 0.1000 2 0.414
+  PW1 GRIP-0265 22 6.5 4 1263.3 1.53 0.900 1.00 0.1000 3 0.414
+  PW2 GRIP-0266 23 6.5 2 1103.6 1.34 0.900 1.00 0.1000 1 0.414
+  PW3 GRIP-0267 24 7.5 4 1320.7 1.60 0.900 1.00 0.1000 3 0.414
+
+473/473 PASS

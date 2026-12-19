@@ -1,0 +1,130 @@
+
+== model
+PASS  drumflex_results.json newer than drumflex.py, flexhinge.py and flexsway.py
+PASS  vectorised 2D FE = flexsway.Plane on XSC09 (GRIP-0280): torque20 65.753 / 65.753 N mm, shift 0.2333 / 0.2333, strain 0.863 / 0.863 %
+PASS  drum fits the v5e sway envelope: ring R_OUT 12.0 = R_max 12.00 (fork part |y| <= 12.00, z -13.00 .. 12.66; lane 24.0), length 20.8 = H 20.8
+PASS  D1: unloaded pivot shift over +-25.0 = 1.4e-12 mm (N-fold symmetric: pads drawn rigid)
+PASS  D1: FE-deformed leaves over 0 .. +-25.0 (every 5 deg): leaf-leaf 0.293, leaf-hub 0.578, leaf-ring 0.307 (>= 0.1: no contact)
+PASS  D1: drawn gap between neighbouring leaves 1.222 (>= 0.3, printable)
+PASS  D2_t0.6: unloaded pivot shift over +-25.0 = 2.0e-11 mm (N-fold symmetric: pads drawn rigid)
+PASS  D2_t0.6: FE-deformed leaves over 0 .. +-25.0 (every 5 deg): leaf-leaf 0.594, leaf-hub 0.728, leaf-ring 0.457 (>= 0.1: no contact)
+PASS  D2_t0.6: drawn gap between neighbouring leaves 1.522 (>= 0.3, printable)
+PASS  D2: unloaded pivot shift over +-25.0 = 2.1e-11 mm (N-fold symmetric: pads drawn rigid)
+PASS  D2: FE-deformed leaves over 0 .. +-25.0 (every 5 deg): leaf-leaf 0.394, leaf-hub 0.628, leaf-ring 0.357 (>= 0.1: no contact)
+PASS  D2: drawn gap between neighbouring leaves 1.322 (>= 0.3, printable)
+PASS  D2_t1.0: unloaded pivot shift over +-25.0 = 7.2e-14 mm (N-fold symmetric: pads drawn rigid)
+PASS  D2_t1.0: FE-deformed leaves over 0 .. +-25.0 (every 5 deg): leaf-leaf 0.194, leaf-hub 0.528, leaf-ring 0.257 (>= 0.1: no contact)
+PASS  D2_t1.0: drawn gap between neighbouring leaves 1.122 (>= 0.3, printable)
+PASS  D3: unloaded pivot shift over +-25.0 = 1.4e-12 mm (N-fold symmetric: pads drawn rigid)
+PASS  D3: FE-deformed leaves over 0 .. +-25.0 (every 5 deg): leaf-leaf 0.293, leaf-hub 0.578, leaf-ring 0.307 (>= 0.1: no contact)
+PASS  D3: drawn gap between neighbouring leaves 1.222 (>= 0.3, printable)
+PASS  D4: unloaded pivot shift over +-25.0 = 1.6e-11 mm (N-fold symmetric: pads drawn rigid)
+PASS  D4: FE-deformed leaves over 0 .. +-25.0 (every 5 deg): leaf-leaf 0.121, leaf-hub 0.662, leaf-ring 0.356 (>= 0.1: no contact)
+PASS  D4: drawn gap between neighbouring leaves 0.856 (>= 0.3, printable)
+PASS  rigid arm (no pivot shift) first contact at +25.00 deg (stop 25.0)
+PASS  rigid arm (no pivot shift) first contact at -25.00 deg (stop 25.0)
+PASS  arm, lever, pointer, plate, connector >= 0.3 clear of base, frame, ring, support up to +-23 (min 0.543)
+PASS  at +-25.0 the arm legs sit on the pads (< 0.01), lever / pointer / plate / connector > 0.3 clear of the base
+
+== same body (v3 outlines)
+PASS  arm outline (except the pocket bottom, y ZF) and base front / sides are v3's (flexhinge.py); frame, lever, pointer, holes, load slot, ticks, label place come from flexhinge.py itself; pads = the arm legs turned +-25 deg about (0, 0) (v3's pads include XSC09's FE pivot shift; the drums have none)
+
+== script
+PASS  fit_coupons/v3b_drum-flex/cad/GRIP-9034_assy-drum-flex-coupons.json == regenerated
+PASS  13 components, every one with component.metadata.set
+PASS  30 export steps (STEP / STL / 3MF of 10 PNs), all before the first occurrence.move
+
+== build (scratch copy with measures)
+PASS  verify build runs ()
+PASS  226 measures for 226 solid features
+PASS  13 model.faces results for 13 parts
+PASS  GRIP-0288_flex-coupon-drum-2leaf: one closed body after each of 45 features; joins add, cuts remove (analytic holes / slot / ticks); final 32395.6 mm3
+PASS  GRIP-0288_flex-coupon-drum-2leaf: label removes 28.78 mm3
+PASS  GRIP-0288_flex-coupon-drum-2leaf: 6 holes (B1, B2, S1, S2, A1, A2) are cylinder faces with the drawn radius on the drawn axes
+PASS  GRIP-0289_flex-coupon-drum-slot-base: one closed body after each of 30 features; joins add, cuts remove (analytic holes / slot / ticks; slots ring_slot0 34.49/34.49, ring_slot1 34.49/34.49); final 18531.9 mm3
+PASS  GRIP-0289_flex-coupon-drum-slot-base: label removes 23.79 mm3
+PASS  GRIP-0289_flex-coupon-drum-slot-base: 4 holes (B1, B2, S1, S2) are cylinder faces with the drawn radius on the drawn axes
+PASS  GRIP-0290_flex-coupon-drum-slot-hub: one closed body after each of 18 features; joins add, cuts remove (analytic holes / slot / ticks; slots hub_slot0 28.36/28.37, hub_slot1 28.36/28.37); final 12875.1 mm3
+PASS  GRIP-0290_flex-coupon-drum-slot-hub: label removes 8.61 mm3
+PASS  GRIP-0290_flex-coupon-drum-slot-hub: 2 holes (A1, A2) are cylinder faces with the drawn radius on the drawn axes
+PASS  GRIP-0291_flex-leaf-drum-t06: one closed body after each of 4 features; joins add, cuts remove (analytic holes / slot / ticks); final 339.1 mm3
+PASS  GRIP-0291_flex-leaf-drum-t06_F2: one closed body after each of 4 features; joins add, cuts remove (analytic holes / slot / ticks); final 339.1 mm3
+PASS  GRIP-0292_flex-leaf-drum-t08: one closed body after each of 5 features; joins add, cuts remove (analytic holes / slot / ticks); final 428.8 mm3
+PASS  GRIP-0292_flex-leaf-drum-t08_F2: one closed body after each of 5 features; joins add, cuts remove (analytic holes / slot / ticks); final 428.8 mm3
+PASS  GRIP-0293_flex-leaf-drum-t10: one closed body after each of 6 features; joins add, cuts remove (analytic holes / slot / ticks); final 518.6 mm3
+PASS  GRIP-0293_flex-leaf-drum-t10_F2: one closed body after each of 6 features; joins add, cuts remove (analytic holes / slot / ticks); final 518.6 mm3
+PASS  GRIP-0297_flex-jig-drum-dowels: one closed body after each of 6 features; joins add, cuts remove (analytic holes / slot / ticks); final 2341.5 mm3
+PASS  GRIP-0297_flex-jig-drum-dowels: label removes 9.97 mm3
+PASS  GRIP-0297_flex-jig-drum-dowels: 4 holes (A1, A2, B1, B2) are cylinder faces with the drawn radius on the drawn axes
+PASS  GRIP-0294_flex-coupon-drum-glue-base: one closed body after each of 32 features; joins add, cuts remove (analytic holes / slot / ticks; slots ring_slot1 40.29/40.30); final 19015.2 mm3
+PASS  GRIP-0294_flex-coupon-drum-glue-base: label removes 25.48 mm3
+PASS  GRIP-0294_flex-coupon-drum-glue-base: 4 holes (B1, B2, S1, S2) are cylinder faces with the drawn radius on the drawn axes
+PASS  GRIP-0295_flex-coupon-drum-glue-hub: one closed body after each of 20 features; joins add, cuts remove (analytic holes / slot / ticks; slots hub_slot0 31.93/31.93); final 13363.3 mm3
+PASS  GRIP-0295_flex-coupon-drum-glue-hub: label removes 8.66 mm3
+PASS  GRIP-0295_flex-coupon-drum-glue-hub: 2 holes (A1, A2) are cylinder faces with the drawn radius on the drawn axes
+PASS  GRIP-0296_flex-coupon-drum-clock: one closed body after each of 45 features; joins add, cuts remove (analytic holes / slot / ticks); final 32493.6 mm3
+PASS  GRIP-0296_flex-coupon-drum-clock: label removes 28.78 mm3
+PASS  GRIP-0296_flex-coupon-drum-clock: 6 holes (B1, B2, S1, S2, A1, A2) are cylinder faces with the drawn radius on the drawn axes
+
+== exports (STL in the coupon frame)
+PASS  GRIP-0288: STEP / STL / 3MF exist, newer than the script
+PASS  GRIP-0289: STEP / STL / 3MF exist, newer than the script
+PASS  GRIP-0290: STEP / STL / 3MF exist, newer than the script
+PASS  GRIP-0291: STEP / STL / 3MF exist, newer than the script
+PASS  GRIP-0292: STEP / STL / 3MF exist, newer than the script
+PASS  GRIP-0293: STEP / STL / 3MF exist, newer than the script
+PASS  GRIP-0294: STEP / STL / 3MF exist, newer than the script
+PASS  GRIP-0295: STEP / STL / 3MF exist, newer than the script
+PASS  GRIP-0296: STEP / STL / 3MF exist, newer than the script
+PASS  GRIP-0297: STEP / STL / 3MF exist, newer than the script
+PASS  D1 GRIP-0288: STL bbox [-29.0, -24.0, -0.0] .. [29.0, 53.0, 20.8] (= v3 coupon)
+PASS  D4 GRIP-0296: STL bbox [-29.0, -24.0, -0.0] .. [29.0, 53.0, 20.8] (= v3 coupon)
+PASS  D1 GRIP-0288: 10 leaf sections at z 5.0: thickness 0.8987 .. 0.8998 (drawn 0.9), centre on the drawn S-path (0.01)
+PASS  D1: leaf tops >= 0.6 below the cone underside (min 0.600)
+PASS  D4 GRIP-0296: 10 leaf sections at z 5.0: thickness 0.7990 .. 0.7999 (drawn 0.8), centre on the drawn S-path (0.01)
+PASS  D4: leaf tops >= 0.6 below the cone underside (min 0.600)
+PASS  D3 base GRIP-0294: 5 leaf sections at z 5.0: thickness 0.8987 .. 0.8998 (drawn 0.9), centre on the drawn S-path (0.01)
+PASS  D3 base: leaf tops >= 0.6 below the cone underside (min 0.600)
+PASS  D3 finger GRIP-0295: 5 leaf sections at z 5.0: thickness 0.8987 .. 0.8998 (drawn 0.9), centre on the drawn S-path (0.01)
+PASS  D3 finger: leaf tops >= 0.6 below the cone underside (min 0.600)
+PASS  D2 leaf t 0.6 GRIP-0291: 5 leaf sections at z 5.0: thickness 0.5991 .. 0.5998 (drawn 0.6), centre on the drawn S-path (0.01)
+PASS  D2 leaf t 0.6: leaf tops >= 0.6 below the cone underside (min 0.600)
+PASS  D2 leaf t 0.8 GRIP-0292: 5 leaf sections at z 5.0: thickness 0.7988 .. 0.7997 (drawn 0.8), centre on the drawn S-path (0.01)
+PASS  D2 leaf t 0.8: leaf tops >= 0.6 below the cone underside (min 0.600)
+PASS  D2 leaf t 1.0 GRIP-0293: 5 leaf sections at z 5.0: thickness 0.9986 .. 0.9997 (drawn 1.0), centre on the drawn S-path (0.01)
+PASS  D2 leaf t 1.0: leaf tops >= 0.6 below the cone underside (min 0.600)
+PASS  D1 GRIP-0288: ring inner circle centre (+0.0000, -0.0000) r 9.8992 (drawn 9.9); B holes within 0.0003 of drawn
+PASS  D4 GRIP-0296: ring inner circle centre (-0.0000, -0.0000) r 9.8997 (drawn 9.9); B holes within 0.0003 of drawn
+PASS  D2_base GRIP-0289: ring inner circle centre (-0.0000, +0.0000) r 9.9008 (drawn 9.9); B holes within 0.0003 of drawn
+PASS  D3_base GRIP-0294: ring inner circle centre (+0.0006, -0.0003) r 9.8995 (drawn 9.9); B holes within 0.0003 of drawn
+PASS  D1 GRIP-0288: hub post circle centre (-0.0001, -0.0001) r 3.4999 (drawn 3.5); A holes within 0.0003 of drawn: pivot to reference holes as v3
+PASS  D4 GRIP-0296: hub post circle centre (+0.0000, -0.0001) r 3.4999 (drawn 3.5); A holes within 0.0003 of drawn: pivot to reference holes as v3
+PASS  D2_hub GRIP-0290: hub post circle centre (-0.0001, -0.0001) r 3.4995 (drawn 3.5); A holes within 0.0000 of drawn: pivot to reference holes as v3
+PASS  D3_hub GRIP-0295: hub post circle centre (-0.0000, -0.0002) r 3.4996 (drawn 3.5); A holes within 0.0002 of drawn: pivot to reference holes as v3
+PASS  slot / pocket / tab widths on the STL sections: D2 ring slot 1.700..1.700; D2 hub slot 1.700..1.700; D3 ring pocket 1.800..1.800; D3 hub pocket 1.800..1.800; D2_leaf06 ring tab 1.600..1.600; D2_leaf06 hub tab 1.600..1.600; D2_leaf08 ring tab 1.600..1.600; D2_leaf08 hub tab 1.600..1.600; D2_leaf10 ring tab 1.600..1.600; D2_leaf10 hub tab 1.600..1.600; D3 base-half glue tab (hub end) 1.600..1.600; D3 finger-half glue tab (ring end) 1.600..1.600 (drawn: slot 1.70, pocket 1.80, tab 1.6)
+
+== assembly (D2 / D3)
+PASS  every D2 / D3 tab lies inside its slot / pocket, side clearance = drawn (0.05 / 0.1), end clearance (D2 0.05, D3 0.15)
+PASS  D2: the arm part goes on from above (pure -Z): plan overlap of its low parts (hub post minus slots, arm block, lever, pointer) with the base part and the loose leaves outside the slots = 0.000 mm2; its cone and plate pass over leaves and ring that end 0.6 below them
+PASS  D3: the arm part goes on from above (pure -Z): plan overlap of its low parts (hub post minus slots, arm block, lever, pointer, its own leaves) with the base part outside the slots = 0.000 mm2; its cone and plate pass over leaves and ring that end 0.6 below them
+PASS  D2: inspect.interference over 4 assembled bodies (6 candidate pairs, none unchecked): 0 interfering, 0.0 mm3
+PASS  D3: inspect.interference over 2 assembled bodies (1 candidate pairs, none unchecked): 0 interfering, 0.0 mm3
+
+== print
+PASS  print_orient.json: all 10 PNs bed face (-Z) down
+PASS  fasteners.json: no fasteners (test hardware and glue in the README)
+PASS  GRIP-0288: tools/islands.py finds no island, bed face down
+PASS  GRIP-0289: tools/islands.py finds no island, bed face down
+PASS  GRIP-0290: tools/islands.py finds no island, bed face down
+PASS  GRIP-0291: tools/islands.py finds no island, bed face down
+PASS  GRIP-0292: tools/islands.py finds no island, bed face down
+PASS  GRIP-0293: tools/islands.py finds no island, bed face down
+PASS  GRIP-0294: tools/islands.py finds no island, bed face down
+PASS  GRIP-0295: tools/islands.py finds no island, bed face down
+PASS  GRIP-0296: tools/islands.py finds no island, bed face down
+PASS  GRIP-0297: tools/islands.py finds no island, bed face down
+PASS  GRIP-9034_assy-drum-flex-coupons_pla_plate1-pla_X1.3mf: per-object brim (outer_and_inner, 3 mm) on all 6 loose leaves and nothing else (6 objects with it; plate_settings_drum.py)
+PASS  GRIP-9034_assy-drum-flex-coupons_plate1-petg_X1.3mf: per-object brim (outer_and_inner, 3 mm) on all 6 loose leaves and nothing else (6 objects with it; plate_settings_drum.py)
+PASS  printlist --check fit_coupons/v3b_drum-flex (ok      fit_coupons/v3b_drum-flex)
+
+114/114 PASS

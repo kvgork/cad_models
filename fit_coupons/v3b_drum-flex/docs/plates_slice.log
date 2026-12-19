@@ -1,0 +1,10 @@
+# 2026-12-18 ~12:58 tools/plates.py fit_coupons/v3b_drum-flex (PETG, default), run first
+fit_coupons/v3b_drum-flex/exports/plates/GRIP-9034_assy-drum-flex-coupons_plate1-petg_X1.3mf: 13 parts, PETG, Bambu project (Bambu Lab X2D 0.4 nozzle, Bambu PETG HF @BBL X2D 0.4 nozzle, Textured PEI Plate): ~89 g, ~205 min
+fit_coupons/v3b_drum-flex: 13 parts on 1 plate(s), printable area [20.5, 0.0, 256.0, 256.0]
+# tools/plates.py fit_coupons/v3b_drum-flex --only GRIP-0288..GRIP-0297 --tag pla --material PLA
+fit_coupons/v3b_drum-flex/exports/plates/GRIP-9034_assy-drum-flex-coupons_pla_plate1-pla_X1.3mf: 13 parts, PLA, Bambu project (Bambu Lab X2D 0.4 nozzle, Bambu PLA Basic @BBL X2D 0.4 nozzle, Textured PEI Plate): ~90 g, ~202 min
+fit_coupons/v3b_drum-flex: 13 parts on 1 plate(s), printable area [20.5, 0.0, 256.0, 256.0]
+# then (overwrites both projects + PNGs with the leaf brims; these are the shipped plates):
+# 2026-12-18T13:00:31 fit_coupons/tools/plate_settings_drum.py (Bambu Studio CLI slice of each project = the check)
+fit_coupons/v3b_drum-flex/exports/plates/GRIP-9034_assy-drum-flex-coupons_plate1-petg_X1.3mf: 13 parts, PETG; brim {'brim_type': 'outer_and_inner', 'brim_width': '3', 'brim_object_gap': '0'} on 6 leaves (keys checked in the project); leaf footprint box to nearest part 8.0 mm (brim 3); sliced ~89 g, ~207 min; slicer warnings: 0
+fit_coupons/v3b_drum-flex/exports/plates/GRIP-9034_assy-drum-flex-coupons_pla_plate1-pla_X1.3mf: 13 parts, PLA; brim {'brim_type': 'outer_and_inner', 'brim_width': '3', 'brim_object_gap': '0'} on 6 leaves (keys checked in the project); leaf footprint box to nearest part 8.0 mm (brim 3); sliced ~91 g, ~204 min; slicer warnings: 0
