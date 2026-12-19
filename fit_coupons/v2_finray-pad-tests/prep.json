@@ -1,0 +1,57 @@
+{
+ "before": "1. Take a GRIP-0234 slot block",
+ "intro": "Do this to the loose parts before step 1, so every insert can be slid in and compared without stopping.",
+ "tools": [
+  {
+   "tool": "Flush cutter and a deburring knife",
+   "for": "brims, supports, strings, bed-edge lips"
+  },
+  {
+   "tool": "Sharp knife",
+   "for": "TPU strings"
+  },
+  {
+   "tool": "The sorting sheet printed at 100 %",
+   "for": "laying the parts out"
+  }
+ ],
+ "parts": [
+  {
+   "pn": "GRIP-0234",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off; the block printed palm face (slot mouth) down: scrape the first-layer lip off both slot mouth edges and the two slot ends",
+     "tool": "flush cutter, deburring knife",
+     "check": "an insert's tongue enters the slot at the IN end by hand"
+    },
+    {
+     "action": "test-fit",
+     "feature": "FR1 (GRIP-0243) slid in from the IN end until it clicks, then pushed out",
+     "tool": "fingers",
+     "check": "it slides with thumb force, clicks into the dimple and pushes out with a thumb"
+    }
+   ]
+  },
+  {
+   "label": "TPU inserts GRIP-0243 … GRIP-0267 (one each, 25 parts)",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim and strings off with a sharp knife (TPU stretches: cut, do not pull); keep the ID dots and bars",
+     "tool": "flush cutter, deburring knife",
+     "check": "the tongue's flanks and the bump are clean; the ID marks are readable"
+    },
+    {
+     "action": "layout",
+     "feature": "sort them by ID (FR, P, R, S/PW) on the sorting sheet",
+     "tool": "",
+     "check": "each insert on its own outline"
+    }
+   ]
+  }
+ ],
+ "picture": {
+  "mode": "sortsheet"
+ }
+}

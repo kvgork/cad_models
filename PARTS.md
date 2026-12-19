@@ -243,7 +243,7 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | GRIP-0231 | fit-coupon-bushing-bore | X1 | COUPON, FIT, BUSHING BORE, GFM-0608-04, 8.0/8.1/8.2 (C5) | fit_coupons/v1_metal-hardware | PETG, FDM |
 | GRIP-0232 | fit-coupon-shaft-press | X1 | COUPON, FIT, SHAFT PRESS, D6 6.0/6.1/6.2, VERTICAL + HORIZONTAL (C6) | fit_coupons/v1_metal-hardware | PETG, FDM |
 | GRIP-0233 | fit-coupon-bed-edge | X1 | COUPON, FIT, BED EDGE, 3.1 AND 8.1 WITH / WITHOUT 0.3 CHAMFER (C7) | fit_coupons/v1_metal-hardware | PETG, FDM |
-| GRIP-0234 | fit-coupon-pad-slot | X1 | COUPON, FIT, PAD SLOT, V5 PROXIMAL DOVETAIL + DIMPLE (C8) | fit_coupons/v1_metal-hardware | PETG, FDM |
+| GRIP-0234 | fit-coupon-pad-slot | X1 | COUPON, FIT, PAD SLOT, V5 PROXIMAL DOVETAIL + DIMPLE (C8) | fit_coupons/v1_metal-hardware, fit_coupons/v2_finray-pad-tests | PETG, FDM |
 | GRIP-0235 | fit-coupon-pad-insert | X1 | COUPON, FIT, PAD INSERT, V5 PROXIMAL TONGUE + BUMP, FLAT (C8) | fit_coupons/v1_metal-hardware | TPU 95A, FDM |
 | GRIP-0236 | lever-hand-curl-hub | X1 | LEVER, HAND, CURL, SQUARE 7 PRESS HOLE, D14.2 HUB SLEEVE OVER THE DRUM TO 0.5 FROM THE FRAME (CURL SHAFT RETENTION), THUMB PAD, REPLACES ONE GRIP-0224 | articulated_finger/v5b_differential-manual, articulated_finger/v5d_metal-hardware, articulated_finger/v5e_flex-sway | PETG, FDM |
 | GRIP-0237 | pin-2f-mcp-glue | X1 | PIN, PRINTED, D3.1 X 4.15, HEAD D5 X 0.8, 2 FLATS, ELEPHANT-FOOT CHAMFERS, GLUED (CA) IN PROXIMAL ARM, TURNS IN FORK CHEEK D3.3 (MCP), REPLACES GRIP-0226 | articulated_finger/v5b_differential-manual, articulated_finger/v5c_thumb-manual | PETG, FDM |
@@ -252,6 +252,31 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | GRIP-0240 | knob-hand-square7 | X1 | KNOB, HAND, D14 X 8, 6 FLUTES, SQUARE 7 PRESS HOLE, ON THE KNUCKLE HAND SHAFTS (GRIP-0221 / 0222) | articulated_finger/v5c_thumb-manual | PETG, FDM |
 | GRIP-0241 | knob-hand-curl-sleeve | X1 | KNOB, HAND, CURL, D14.2 X 10, SLEEVE OVER THE D12 DRUM TO 0.5 FROM THE FRAME (CURL SHAFT RETENTION), SQUARE 7 PRESS HOLE, ON GRIP-0223 | articulated_finger/v5c_thumb-manual | PETG, FDM |
 | GRIP-0242 | base-thumb-t1 | X1 | BASE, THUMB T1, WEDGE FROM THE BRICK TO THE PALM SIDE FACE, 2 X M3 INSERTS ON THE PALM FACE, 3 X M3 INSERTS FOR THE BRICK SCREWS | articulated_finger/v5c_thumb-manual | PETG, FDM |
+| GRIP-0243 | finray-pad-fr1-baseline | X1 | PAD, TPU, FIN RAY TEST, FR1 BASELINE (P1): DEPTH 4.5, 3 RIBS, LEAN 15, FLANK 1.0, RIB 0.9, C8 TONGUE + SNAP BUMP, 17.8 X 20.5, ID MARKS | fit_coupons/v2_finray-pad-tests | TPU 90A, FDM |
+| GRIP-0244 | finray-pad-fr2-depth65 | X1 | PAD, TPU, FIN RAY TEST, FR2: AS FR1 WITH DEPTH 6.5, C8 TONGUE + SNAP BUMP, 17.8 X 20.5, ID MARKS | fit_coupons/v2_finray-pad-tests | TPU 90A, FDM |
+| GRIP-0245 | finray-pad-fr3-depth85 | X1 | PAD, TPU, FIN RAY TEST, FR3: AS FR1 WITH DEPTH 8.5 (12 MM SLIM FINGER PREVIEW), C8 TONGUE + SNAP BUMP, 17.8 X 20.5, ID MARKS | fit_coupons/v2_finray-pad-tests | TPU 90A, FDM |
+| GRIP-0246 | finray-pad-fr4-ribs5 | X1 | PAD, TPU, FIN RAY TEST, FR4: AS FR1 WITH 5 RIBS, C8 TONGUE + SNAP BUMP, 17.8 X 20.5, ID MARKS | fit_coupons/v2_finray-pad-tests | TPU 90A, FDM |
+| GRIP-0247 | finray-pad-fr5-lean0 | X1 | PAD, TPU, FIN RAY TEST, FR5: AS FR1 WITH RIBS SQUARE TO THE FACES (LEAN 0), C8 TONGUE + SNAP BUMP, 17.8 X 20.5, ID MARKS | fit_coupons/v2_finray-pad-tests | TPU 90A, FDM |
+| GRIP-0248 | finray-pad-fr6-lean30 | X1 | PAD, TPU, FIN RAY TEST, FR6: AS FR1 WITH LEAN 30, C8 TONGUE + SNAP BUMP, 17.8 X 20.5, ID MARKS | fit_coupons/v2_finray-pad-tests | TPU 90A, FDM |
+| GRIP-0249 | finray-pad-fr7-wall085 | X1 | PAD, TPU, FIN RAY TEST, FR7: AS FR1 WITH FLANKS AND RIBS 0.85, C8 TONGUE + SNAP BUMP, 17.8 X 20.5, ID MARKS | fit_coupons/v2_finray-pad-tests | TPU 90A, FDM |
+| GRIP-0250 | finray-pad-fr8-wall12 | X1 | PAD, TPU, FIN RAY TEST, FR8: AS FR1 WITH FLANKS AND RIBS 1.2, C8 TONGUE + SNAP BUMP, 17.8 X 20.5, ID MARKS | fit_coupons/v2_finray-pad-tests | TPU 90A, FDM |
+| GRIP-0251 | pad-test-p2a-lattice-gyroid | X1 | PAD, TPU, PAD TEST 9 (P2A): LATTICE A, SOLID 4.5 BLOCK, SLICER GYROID 15 % PER-OBJECT SETTING, C8 TONGUE + SNAP BUMP, 17.8 X 20.5, ID MARKS | fit_coupons/v2_finray-pad-tests | TPU 90A, FDM |
+| GRIP-0252 | pad-test-p4a-split-bump | X1 | PAD, TPU, PAD TEST 10 (P4A): FIN RAY P1 SPLIT, +X HALF 8.8 LONG, C8 TONGUE + SNAP BUMP, 8.8 X 20.5, ID MARKS | fit_coupons/v2_finray-pad-tests | TPU 90A, FDM |
+| GRIP-0253 | pad-test-p4b-split-plain | X1 | PAD, TPU, PAD TEST 10 (P4B): FIN RAY P1 SPLIT, -X HALF 8.8 LONG, NO BUMP (C8 HAS ONE DIMPLE), C8 TONGUE, 8.8 X 20.5, ID MARKS | fit_coupons/v2_finray-pad-tests | TPU 90A, FDM |
+| GRIP-0254 | pad-test-p2b-lattice-sheet | X1 | PAD, TPU, PAD TEST 11 (P2B): LATTICE B, SINUSOIDAL SHEET CORE PERIOD 6, C8 TONGUE + SNAP BUMP, 17.8 X 20.5, ID MARKS | fit_coupons/v2_finray-pad-tests | TPU 90A, FDM |
+| GRIP-0255 | pad-test-p2c-chevron | X1 | PAD, TPU, PAD TEST 12 (P2C): CHEVRON TREAD 0.9 X 0.7 PITCH 2.7 ON A 3.8 BASE, C8 TONGUE + SNAP BUMP, 17.8 X 20.5, ID MARKS | fit_coupons/v2_finray-pad-tests | TPU 90A, FDM |
+| GRIP-0256 | pad-test-p2d-pillars | X1 | PAD, TPU, PAD TEST 13 (P2D): SOFT PILLARS D1.2-0.9 X 2 HEX PITCH 3 ON A 2.5 BASE, C8 TONGUE + SNAP BUMP, 17.8 X 20.5, ID MARKS | fit_coupons/v2_finray-pad-tests | TPU 90A, FDM |
+| GRIP-0257 | pad-test-p2e-domes | X1 | PAD, TPU, PAD TEST 14 (P2E): HOLLOW DOMES D5.5 X 2 WALL 0.9 ON A 2.5 BASE, C8 TONGUE + SNAP BUMP, 17.8 X 20.5, ID MARKS | fit_coupons/v2_finray-pad-tests | TPU 90A, FDM |
+| GRIP-0258 | pad-test-r1-round-tubes | X1 | PAD, TPU, PAD TEST 15 (R1): 5 ROUND TUBE CELLS D2.5 ALONG THE SLOT, C8 TONGUE + SNAP BUMP, 17.8 X 20.5, ID MARKS | fit_coupons/v2_finray-pad-tests | TPU 90A, FDM |
+| GRIP-0259 | pad-test-r2-oval-cells | X1 | PAD, TPU, PAD TEST 16 (R2): 4 OVAL TUBE CELLS LEANING 25 DEG, C8 TONGUE + SNAP BUMP, 17.8 X 20.5, ID MARKS | fit_coupons/v2_finray-pad-tests | TPU 90A, FDM |
+| GRIP-0260 | pad-test-r3-arched-ribs | X1 | PAD, TPU, PAD TEST 17 (R3): FIN RAY FR1 WITH 3 ARCHED RIBS (BOW 0.6), C8 TONGUE + SNAP BUMP, 17.8 X 20.5, ID MARKS | fit_coupons/v2_finray-pad-tests | TPU 90A, FDM |
+| GRIP-0261 | pad-test-r4-wavy-ribs | X1 | PAD, TPU, PAD TEST 18 (R4): 3 WAVY RIBS (SINE, AMPLITUDE 0.45, ONE WAVE), C8 TONGUE + SNAP BUMP, 17.8 X 20.5, ID MARKS | fit_coupons/v2_finray-pad-tests | TPU 90A, FDM |
+| GRIP-0262 | finray-pad-fr9-depth75 | X1 | PAD, TPU, FIN RAY TEST, FR9: AS FR1 WITH DEPTH 7.5 (SLIM FINGER MIDDLE), C8 TONGUE + SNAP BUMP, 17.8 X 20.5, ID MARKS | fit_coupons/v2_finray-pad-tests | TPU 90A, FDM |
+| GRIP-0263 | pad-test-s2b-sheet-d65 | X1 | PAD, TPU, PAD TEST 20 (S2B 6.5): SLIM FINGER LATTICE B, SHEET CORE PERIOD 7, DEPTH 6.5, C8 TONGUE + SNAP BUMP, 17.8 X 20.5, ID MARKS | fit_coupons/v2_finray-pad-tests | TPU 90A, FDM |
+| GRIP-0264 | pad-test-s2b-sheet-d75 | X1 | PAD, TPU, PAD TEST 21 (S2B 7.5): SLIM FINGER LATTICE B, SHEET CORE PERIOD 7, DEPTH 7.5, C8 TONGUE + SNAP BUMP, 17.8 X 20.5, ID MARKS | fit_coupons/v2_finray-pad-tests | TPU 90A, FDM |
+| GRIP-0265 | pad-test-pw1-pillow-finray | X1 | PAD, TPU, PAD TEST 22 (PW1): PILLOW FIN RAY, GRIP FACE CROWN 1, CORNERS R2, DEPTH 6.5 (SLIM S5), C8 TONGUE + SNAP BUMP, 17.8 X 20.5, ID MARKS | fit_coupons/v2_finray-pad-tests | TPU 90A, FDM |
+| GRIP-0266 | pad-test-pw2-pillow-hollow | X1 | PAD, TPU, PAD TEST 23 (PW2): HOLLOW PILLOW, CROWN 1, CORNERS R2, DEPTH 6.5, SNAP CELL + ONE AIR CHAMBER (SLIM S6), C8 TONGUE + SNAP BUMP, 17.8 X 20.5, ID MARKS | fit_coupons/v2_finray-pad-tests | TPU 90A, FDM |
+| GRIP-0267 | pad-test-pw3-pillow-finray-c2 | X1 | PAD, TPU, PAD TEST 24 (PW3): PILLOW FIN RAY, CROWN 2, CORNERS R2, DEPTH 7.5 (SLIM S7), C8 TONGUE + SNAP BUMP, 17.8 X 20.5, ID MARKS | fit_coupons/v2_finray-pad-tests | TPU 90A, FDM |
 | GRIP-0268 | phalanx-proximal-dowel | X1 | PHALANX, PROXIMAL 45, DIFFERENTIAL KNUCKLE ROOT FOR D3 STEEL DOWELS (PRESS 3.1 / TURN 3.02) + M2 BALL STUDS (TILTED LUG SEATS TAPPED M2), Q ACCESS 3.4, M1 NOTCH, RELIEFS, ARTICULATED FINGER V5D | articulated_finger/v5d_metal-hardware, articulated_finger/v5e_flex-sway | PETG, FDM |
 | GRIP-0269 | phalanx-middle-dowel | X1 | PHALANX, MIDDLE 25, AS GRIP-0201 WITH D3 STEEL DOWEL HOLES (PRESS 3.1 / TURN 3.02), ARTICULATED FINGER V5D | articulated_finger/v5d_metal-hardware, articulated_finger/v5e_flex-sway | PETG, FDM |
 | GRIP-0270 | phalanx-distal-dowel | X1 | PHALANX, DISTAL 22, AS GRIP-0202 WITH D3 STEEL DOWEL HOLES (PRESS 3.1), ARTICULATED FINGER V5D | articulated_finger/v5d_metal-hardware, articulated_finger/v5e_flex-sway | PETG, FDM |
@@ -265,6 +290,29 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | GRIP-0278 | crankshaft-curl-stud | X1 | SHAFT, HAND, D12 DRUM + HORN R 6.5 (CURL INPUT), M2 TAPPED BALL STUD, LEVER SCREW PILOT, SQUARE 7 END, ARTICULATED FINGER V5D | articulated_finger/v5d_metal-hardware, articulated_finger/v5e_flex-sway | PETG, FDM |
 | GRIP-0279 | frame-brick-flex-slot | X1 | FRAME, AS GRIP-0220 WITHOUT SWAY TOWER / D8.2 BORE / PADS: FLEXURE FRAME BLOCK WITH SWAY STOP PADS (FE PIVOT SHIFT AT 20 DEG), FOOT SLOT 0.1 PER SIDE, 2 PT 2.5 PILOTS D1.9 X 7.5, ARTICULATED FINGER V5E | articulated_finger/v5e_flex-sway | PETG, FDM |
 | GRIP-0280 | fork-flexure-xsc | X1 | FORK, SWAY FLEXURE: GRIP-0275 MCP SIDE + COMB CROSS-SPRING XSC (5 STRIPS 1 2 1 2 1, +-30 DEG, L 20, T 0.9) + FOOT + FLANGE FOR 2 PT 2.5 X 8, ARTICULATED FINGER V5E | articulated_finger/v5e_flex-sway | PLA/PETG, FDM |
+| GRIP-0281 | flex-coupon-xsc-t09 | X1 | COUPON, FLEXURE HINGE, XSC COMB CROSS-SPRING AS GRIP-0280 (5 STRIPS 1 2 1 2 1, +-30 DEG, L 20, T 0.9), ARM WITH LOAD SLOT R 40, POINTER + ANGLE SCALE, STOPS +-25, 4 D3 REFERENCE HOLES | fit_coupons/v3_flex-hinges | PLA/PETG, FDM |
+| GRIP-0282 | flex-coupon-xsc-t08 | X1 | COUPON, FLEXURE HINGE, AS GRIP-0281 WITH LEAF T 0.8 | fit_coupons/v3_flex-hinges | PLA/PETG, FDM |
+| GRIP-0283 | flex-coupon-xsc-t10 | X1 | COUPON, FLEXURE HINGE, AS GRIP-0281 WITH LEAF T 1.0 | fit_coupons/v3_flex-hinges | PLA/PETG, FDM |
+| GRIP-0284 | flex-coupon-xsc45 | X1 | COUPON, FLEXURE HINGE, COMB CROSS-SPRING 7 STRIPS +-45 DEG, L 20, T 0.9, BODY AS GRIP-0281 | fit_coupons/v3_flex-hinges | PLA/PETG, FDM |
+| GRIP-0285 | flex-coupon-xs3 | X1 | COUPON, FLEXURE HINGE, SEPARATED CROSS-SPRING 3 LEAVES 1 2 1 +-45 DEG, L 20, T 0.9, BODY AS GRIP-0281 | fit_coupons/v3_flex-hinges | PLA/PETG, FDM |
+| GRIP-0286 | flex-coupon-cw | X1 | COUPON, FLEXURE HINGE, CARTWHEEL (2 LEAVES JOINED AT THE PIVOT), L 32, T 0.9, BODY AS GRIP-0281 | fit_coupons/v3_flex-hinges | PLA/PETG, FDM |
+| GRIP-0287 | flex-coupon-lh | X1 | COUPON, FLEXURE HINGE, SINGLE LEAF (LIVING HINGE), L 20, T 0.9, BODY AS GRIP-0281 | fit_coupons/v3_flex-hinges | PLA/PETG, FDM |
+| GRIP-0288 | flex-coupon-drum-2leaf | X1 | COUPON, DRUM FLEXURE D1, ONE PIECE: HUB + 2 S-SPIRAL LEAVES (T 0.9, WRAP 300 DEG) + RING R 12, CONE TO THE ARM, BODY AS GRIP-0281 | fit_coupons/v3b_drum-flex | PLA/PETG, FDM |
+| GRIP-0289 | flex-coupon-drum-slot-base | X1 | COUPON, DRUM FLEXURE D2, BASE PART: GRIP-0281 BASE + RING R 12 WITH 2 LEAF SLOTS | fit_coupons/v3b_drum-flex | PLA/PETG, FDM |
+| GRIP-0290 | flex-coupon-drum-slot-hub | X1 | COUPON, DRUM FLEXURE D2, ARM PART: GRIP-0281 ARM + CONE + HUB WITH 2 LEAF SLOTS | fit_coupons/v3b_drum-flex | PLA/PETG, FDM |
+| GRIP-0291 | flex-leaf-drum-t06 | X1 | LEAF, DRUM FLEXURE D2, S-SPIRAL T 0.6, TABS 1.6 BOTH ENDS, LOOSE | fit_coupons/v3b_drum-flex | PLA/PETG, FDM |
+| GRIP-0292 | flex-leaf-drum-t08 | X1 | LEAF, DRUM FLEXURE D2, AS GRIP-0291 WITH T 0.8 | fit_coupons/v3b_drum-flex | PLA/PETG, FDM |
+| GRIP-0293 | flex-leaf-drum-t10 | X1 | LEAF, DRUM FLEXURE D2, AS GRIP-0291 WITH T 1.0 | fit_coupons/v3b_drum-flex | PLA/PETG, FDM |
+| GRIP-0294 | flex-coupon-drum-glue-base | X1 | COUPON, DRUM FLEXURE D3 SPLIT, BASE HALF: GRIP-0281 BASE + RING + LEAF A T 0.9 WITH GLUE TAB + GLUE POCKET FOR LEAF B | fit_coupons/v3b_drum-flex | PLA/PETG, FDM |
+| GRIP-0295 | flex-coupon-drum-glue-hub | X1 | COUPON, DRUM FLEXURE D3 SPLIT, FINGER HALF: GRIP-0281 ARM + CONE + HUB + LEAF B T 0.9 WITH GLUE TAB + GLUE POCKET FOR LEAF A | fit_coupons/v3b_drum-flex | PLA/PETG, FDM |
+| GRIP-0296 | flex-coupon-drum-clock | X1 | COUPON, DRUM FLEXURE D4, ONE PIECE CLOCK SPRING: HUB + 2 S-SPIRAL ARMS (T 0.8, WRAP 380 DEG) + RING R 12, BODY AS GRIP-0281 | fit_coupons/v3b_drum-flex | PLA/PETG, FDM |
+| GRIP-0297 | flex-jig-drum-dowels | X1 | JIG, DRUM COUPONS D2 / D3: PLATE OVER THE 4 D3 REFERENCE DOWELS, HOLDS ARM AT 0 DEG WHILE LEAVES GO IN OR GLUE SETS | fit_coupons/v3b_drum-flex | PLA/PETG, FDM |
+| GRIP-0298 | flex-coupon-butterfly-a | X1 | COUPON, RIGID-PIVOT FLEXURE R1A, ONE PIECE: PLANAR BUTTERFLY PIVOT, 4 STAGES 8 LEAVES T 0.5 / 0.45, BODY AS GRIP-0281 | fit_coupons/v3c_rigid-pivot-flex | PLA/PETG, FDM |
+| GRIP-0299 | flex-coupon-butterfly-b | X1 | COUPON, RIGID-PIVOT FLEXURE R1B, AS GRIP-0298 WITH LEAVES T 0.55 / 0.5 | fit_coupons/v3c_rigid-pivot-flex | PLA/PETG, FDM |
+| GRIP-0300 | flex-coupon-cartwheel-long | X1 | COUPON, RIGID-PIVOT FLEXURE R2, ONE PIECE: CARTWHEEL, 2 LEAVES T 0.6 JOINED AT THE AXIS, ROOTS IN BASE / ARM SLOTS, BODY AS GRIP-0281 | fit_coupons/v3c_rigid-pivot-flex | PLA/PETG, FDM |
+| GRIP-0301 | flex-coupon-drum-pin | X1 | COUPON, RIGID-PIVOT FLEXURE R3: DRUM AS GRIP-0288 WITH D3 PIN BORE 3.02 ON THE AXIS AND 0.5 TOP RELIEF, 2 DOWEL HOLES FOR THE YOKE | fit_coupons/v3c_rigid-pivot-flex | PLA/PETG, FDM |
+| GRIP-0302 | flex-yoke-drum-pin | X1 | YOKE, RIGID-PIVOT FLEXURE R3: BAR ON THE ARM AXIS OVER THE PIVOT, ON 2 D3 X 10 DOWELS, PRESS HOLE FOR THE D3 X 16 PIN | fit_coupons/v3c_rigid-pivot-flex | PLA/PETG, FDM |
+| GRIP-0303 | flex-coupon-fourbar-v | X1 | COUPON, RIGID-PIVOT FLEXURE R4, ONE PIECE: TRAPEZOID FOUR-BAR, ARM TONGUE + 2 LEAVES T 0.45 TO THE BASE, LEAF LINES MEET AT THE AXIS, BODY AS GRIP-0281 | fit_coupons/v3c_rigid-pivot-flex | PLA/PETG, FDM |
 | GRIP-9001 | assy-tester-fit-check | X1 | ASSY, GRIPPER TESTER, FIT CHECK | gripper_tester | — |
 | GRIP-9002 | assy-single-finger | X1 | ASSY, FINGER, STRANDBEEST (v1: single finger + anvil) | strandbeest_gripper/v1_single-finger | — |
 | GRIP-9003 | assy-dual-finger | X1 | ASSY, GRIPPER, DUAL FINGER, STRANDBEEST V2 (feeder) | strandbeest_gripper/v2_dual-finger | — |
@@ -294,8 +342,12 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | GRIP-9027 | assy-finger-differential-servo | X1 | ASSY, ARTICULATED FINGER V5A, 3 MOTIONS, DIFFERENTIAL KNUCKLE + CURL CRANK, 3 X SCS0009 (BRICK) | articulated_finger/v5a_differential-servo | — |
 | GRIP-9028 | assy-finger-differential-manual | X1 | ASSY, ARTICULATED FINGER V5B, AS V5A WITH 3 PRINTED HAND SHAFTS + LEVERS, BRAKE SHOES, NO SERVOS, NO FASTENERS | articulated_finger/v5b_differential-manual | — |
 | GRIP-9029 | assy-thumb-manual | X1 | ASSY, ARTICULATED FINGER V5C, THUMB T1 (FIXED BASE), V5B X2 FINGER ON A 27 WIDE MANUAL BRICK, 3 KNOBS, SCREWED TO THE BASE | articulated_finger/v5c_thumb-manual | — |
+| GRIP-9030 | assy-finray-pad-tests | X1 | ASSY, FIT COUPONS V2, 25 TPU PAD TESTS (FR1-FR9, P2A-P2E, P4, R1-R4, S2B 6.5/7.5, PW1-PW3), 2 X GRIP-0234 C8 SLOT | fit_coupons/v2_finray-pad-tests | — |
 | GRIP-9031 | assy-finger-metal-hardware | X1 | ASSY, ARTICULATED FINGER V5D, V5B X2 WITH METAL HARDWARE: D3 / D2 STEEL DOWELS, M2 BALL JOINTS ON THREADED RODS, BALL STUDS, LEVER SCREWS; PRINTED D8 SWAY JOURNAL + CAP | articulated_finger/v5d_metal-hardware | — |
 | GRIP-9032 | assy-finger-flex-sway | X1 | ASSY, ARTICULATED FINGER V5E, V5D WITH THE D8 SWAY JOURNAL + CAP REPLACED BY A PRINTED COMB CROSS-SPRING FLEXURE (XSC) ON A FOOT SCREWED INTO THE FRAME | articulated_finger/v5e_flex-sway | — |
+| GRIP-9033 | assy-flex-hinge-coupons | X1 | ASSY, FIT COUPONS V3, FLEXURE HINGE TEST COUPONS: 2 X XSC T 0.9, XSC T 0.8, XSC T 1.0, XSC45, XS3, CW, LH | fit_coupons/v3_flex-hinges | — |
+| GRIP-9034 | assy-drum-flex-coupons | X1 | ASSY, FIT COUPONS V3B, DRUM FLEXURE TEST COUPONS: D1 2-LEAF DRUM, D2 SLOTTED DRUM + LEAF SETS T 0.6 / 0.8 / 1.0, D3 GLUED SPLIT DRUM, D4 CLOCK SPRING, DOWEL JIG | fit_coupons/v3b_drum-flex | — |
+| GRIP-9035 | assy-rigid-pivot-flex-coupons | X1 | ASSY, FIT COUPONS V3C, RIGID-PIVOT FLEXURE TEST COUPONS: R1A / R1B BUTTERFLY, R2 LONG CARTWHEEL, R3 DRUM + D3 PIN + YOKE, R4 TRAPEZOID FOUR-BAR | fit_coupons/v3c_rigid-pivot-flex | — |
 | SO101-0001 | tip-moving-jaw | X1 | TIP, JAW, MOVING, CALIBRATION | gripper_tips/v1_full-cap | red PLA/PETG, FDM |
 | SO101-0002 | tip-fixed-jaw | X1 | TIP, JAW, FIXED, CALIBRATION | gripper_tips/v1_full-cap | red PLA/PETG, FDM |
 | SO101-0003 | tip-moving-jaw-open | X1 | TIP, JAW, MOVING, CALIBRATION, OPEN GRIP FACE | gripper_tips/v2_open-inside | red PLA/PETG, FDM |

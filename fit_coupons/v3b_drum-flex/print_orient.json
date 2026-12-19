@@ -1,0 +1,53 @@
+{
+ "_note": "model direction that faces the bed (tools/plates.py, tools/sortsheet.py). Every part prints as built: bed face z 0 down (the jig: its underside z 20.8 down), so the drum axis is build Z and every leaf is an upright wall from the bed: each leaf is a stack of full layers in its own bending plane, no bridge, no crossing. The loose D2 leaves print standing on their bottom edge for the same reason (bending in the layers); they are free-standing curved walls 14.9 tall, so they get a per-object brim (inner + outer, 3 mm) and 4 mm extra room on the plates from fit_coupons/tools/plate_settings_drum.py, run after tools/plates.py (plates.py alone gives them neither: its slender rule needs height > 2 x the smaller footprint side). The cone over the leaves rises at 55 deg from the vertical from the hub post: no support.",
+ "GRIP-0288": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0289": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0290": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0291": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0292": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0293": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0294": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0295": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0296": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0297": [
+  0,
+  0,
+  -1
+ ]
+}

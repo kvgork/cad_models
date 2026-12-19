@@ -1,0 +1,124 @@
+
+== model
+PASS  flexhinge_results.json newer than flexhinge.py and flexsway.py
+PASS  flexsway_v5e_results.json has the kit's PLA numbers
+PASS  XSC09 coupon = GRIP-0280 in plane: torque20 65.75 / 65.75 N mm, shift 0.2333 / 0.2333, strain 0.863 / 0.863 %
+PASS  pivot-shift solver: exact case err 9.5e-15, caliper noise +-0.02 -> worst 0.073 mm (< 0.1)
+PASS  XSC09: first contact (rigid arm + FE shift) at +25.00 / -25.00 deg (stop 25.0)
+PASS  XSC09: arm >= 0.3 clear of base and frame up to +-23 deg (min 0.488)
+PASS  XSC09: FE-deformed leaves >= 0.2 from both blocks over +-25.0 (min 1.262)
+PASS  XSC08: first contact (rigid arm + FE shift) at +25.00 / -25.00 deg (stop 25.0)
+PASS  XSC08: arm >= 0.3 clear of base and frame up to +-23 deg (min 0.488)
+PASS  XSC08: FE-deformed leaves >= 0.2 from both blocks over +-25.0 (min 1.312)
+PASS  XSC10: first contact (rigid arm + FE shift) at +25.00 / -25.00 deg (stop 25.0)
+PASS  XSC10: arm >= 0.3 clear of base and frame up to +-23 deg (min 0.488)
+PASS  XSC10: FE-deformed leaves >= 0.2 from both blocks over +-25.0 (min 1.212)
+PASS  XSC45: first contact (rigid arm + FE shift) at +25.00 / -25.00 deg (stop 25.0)
+PASS  XSC45: arm >= 0.3 clear of base and frame up to +-23 deg (min 0.476)
+PASS  XSC45: FE-deformed leaves >= 0.2 from both blocks over +-25.0 (min 0.940)
+PASS  XS3: first contact (rigid arm + FE shift) at +25.00 / -25.00 deg (stop 25.0)
+PASS  XS3: arm >= 0.3 clear of base and frame up to +-23 deg (min 0.476)
+PASS  XS3: FE-deformed leaves >= 0.2 from both blocks over +-25.0 (min 0.940)
+PASS  CW: first contact (rigid arm + FE shift) at +25.00 / -25.00 deg (stop 25.0)
+PASS  CW: arm >= 0.3 clear of base and frame up to +-23 deg (min 0.562)
+PASS  CW: FE-deformed leaves >= 0.2 from both blocks over +-25.0 (min 0.657)
+PASS  LH: first contact (rigid arm + FE shift) at +25.00 / -25.00 deg (stop 25.0)
+PASS  LH: arm >= 0.3 clear of base and frame up to +-23 deg (min 0.495)
+PASS  LH: FE-deformed leaves >= 0.2 from both blocks over +-25.0 (min 0.550)
+PASS  XSC09: at +-25.0 the arm legs sit on the pads (leg corners < 0.01 from the pad face), lever / pointer > 0.3 clear
+PASS  XSC08: at +-25.0 the arm legs sit on the pads (leg corners < 0.01 from the pad face), lever / pointer > 0.3 clear
+PASS  XSC10: at +-25.0 the arm legs sit on the pads (leg corners < 0.01 from the pad face), lever / pointer > 0.3 clear
+PASS  XSC45: at +-25.0 the arm legs sit on the pads (leg corners < 0.01 from the pad face), lever / pointer > 0.3 clear
+PASS  XS3: at +-25.0 the arm legs sit on the pads (leg corners < 0.01 from the pad face), lever / pointer > 0.3 clear
+PASS  CW: at +-25.0 the arm legs sit on the pads (leg corners < 0.01 from the pad face), lever / pointer > 0.3 clear
+PASS  LH: at +-25.0 the arm legs sit on the pads (leg corners < 0.01 from the pad face), lever / pointer > 0.3 clear
+
+== same body
+PASS  frame, lever, pointer, arm outline (except the leaf root face) and base front identical in every coupon
+      pads (+x inner point) per coupon: XSC09 (12.774, -9.096), XSC08 (12.774, -9.096), XSC10 (12.774, -9.096), XSC45 (12.791, -9.020), XS3 (12.791, -9.020), CW (12.667, -9.579), LH (12.764, -9.142)
+
+== script
+PASS  fit_coupons/v3_flex-hinges/cad/GRIP-9033_assy-flex-hinge-coupons.json == regenerated
+PASS  8 components, every one with component.metadata.set
+PASS  21 export steps (STEP/STL/3MF of each of the 7 PNs)
+
+== build (scratch copy with measures)
+PASS  313 measures for 313 solid features
+PASS  8 model.faces results for 8 coupons
+PASS  GRIP-0281_flex-coupon-xsc-t09: one closed body after each of 40 features; joins add, cuts remove their analytic volume (ref hole 156.99, lead-in 0.467, slot 124.80, ticks)
+PASS  GRIP-0281_flex-coupon-xsc-t09: label 'XSC 0.9' removes 20.97 mm3 (> 0.5, < box 57.6)
+PASS  GRIP-0281_flex-coupon-xsc-t09: volume before cuts 30582.8 = rasterised outlines 30585.3 (-0.008 %)
+PASS  GRIP-0281_flex-coupon-xsc-t09: 4 reference holes D3.1 at A ((-8.0, 15.0), (8.0, 15.0)) B ((-8.0, -16.5), (8.0, -16.5)) and 2 screw holes D3.4: cylinder faces on the drawn axes (1e-4)
+PASS  GRIP-0281_flex-coupon-xsc-t09_F2: one closed body after each of 40 features; joins add, cuts remove their analytic volume (ref hole 156.99, lead-in 0.467, slot 124.80, ticks)
+PASS  GRIP-0281_flex-coupon-xsc-t09_F2: label 'XSC 0.9' removes 20.97 mm3 (> 0.5, < box 57.6)
+PASS  GRIP-0281_flex-coupon-xsc-t09_F2: volume before cuts 30582.8 = rasterised outlines 30585.3 (-0.008 %)
+PASS  GRIP-0281_flex-coupon-xsc-t09_F2: 4 reference holes D3.1 at A ((-8.0, 15.0), (8.0, 15.0)) B ((-8.0, -16.5), (8.0, -16.5)) and 2 screw holes D3.4: cylinder faces on the drawn axes (1e-4)
+PASS  GRIP-0282_flex-coupon-xsc-t08: one closed body after each of 40 features; joins add, cuts remove their analytic volume (ref hole 156.99, lead-in 0.467, slot 124.80, ticks)
+PASS  GRIP-0282_flex-coupon-xsc-t08: label 'XSC 0.8' removes 21.15 mm3 (> 0.5, < box 57.6)
+PASS  GRIP-0282_flex-coupon-xsc-t08: volume before cuts 30547.1 = rasterised outlines 30549.6 (-0.008 %)
+PASS  GRIP-0282_flex-coupon-xsc-t08: 4 reference holes D3.1 at A ((-8.0, 15.0), (8.0, 15.0)) B ((-8.0, -16.5), (8.0, -16.5)) and 2 screw holes D3.4: cylinder faces on the drawn axes (1e-4)
+PASS  GRIP-0283_flex-coupon-xsc-t10: one closed body after each of 40 features; joins add, cuts remove their analytic volume (ref hole 156.99, lead-in 0.467, slot 124.80, ticks)
+PASS  GRIP-0283_flex-coupon-xsc-t10: label 'XSC 1.0' removes 19.73 mm3 (> 0.5, < box 57.6)
+PASS  GRIP-0283_flex-coupon-xsc-t10: volume before cuts 30618.5 = rasterised outlines 30621.0 (-0.008 %)
+PASS  GRIP-0283_flex-coupon-xsc-t10: 4 reference holes D3.1 at A ((-8.0, 15.0), (8.0, 15.0)) B ((-8.0, -16.5), (8.0, -16.5)) and 2 screw holes D3.4: cylinder faces on the drawn axes (1e-4)
+PASS  GRIP-0284_flex-coupon-xsc45: one closed body after each of 42 features; joins add, cuts remove their analytic volume (ref hole 156.99, lead-in 0.467, slot 124.80, ticks)
+PASS  GRIP-0284_flex-coupon-xsc45: label 'XS45 0.9' removes 24.44 mm3 (> 0.5, < box 65.8)
+PASS  GRIP-0284_flex-coupon-xsc45: volume before cuts 32320.4 = rasterised outlines 32312.7 (+0.024 %)
+PASS  GRIP-0284_flex-coupon-xsc45: 4 reference holes D3.1 at A ((-8.0, 15.0), (8.0, 15.0)) B ((-8.0, -16.5), (8.0, -16.5)) and 2 screw holes D3.4: cylinder faces on the drawn axes (1e-4)
+PASS  GRIP-0285_flex-coupon-xs3: one closed body after each of 38 features; joins add, cuts remove their analytic volume (ref hole 156.99, lead-in 0.467, slot 124.80, ticks)
+PASS  GRIP-0285_flex-coupon-xs3: label 'XS3 0.9' removes 20.65 mm3 (> 0.5, < box 57.6)
+PASS  GRIP-0285_flex-coupon-xs3: volume before cuts 32378.0 = rasterised outlines 32369.8 (+0.025 %)
+PASS  GRIP-0285_flex-coupon-xs3: 4 reference holes D3.1 at A ((-8.0, 15.0), (8.0, 15.0)) B ((-8.0, -16.5), (8.0, -16.5)) and 2 screw holes D3.4: cylinder faces on the drawn axes (1e-4)
+PASS  GRIP-0286_flex-coupon-cw: one closed body after each of 37 features; joins add, cuts remove their analytic volume (ref hole 156.99, lead-in 0.467, slot 124.80, ticks)
+PASS  GRIP-0286_flex-coupon-cw: label 'CW 0.9' removes 19.29 mm3 (> 0.5, < box 49.4)
+PASS  GRIP-0286_flex-coupon-cw: volume before cuts 28259.8 = rasterised outlines 28245.4 (+0.051 %)
+PASS  GRIP-0286_flex-coupon-cw: 4 reference holes D3.1 at A ((-8.0, 15.0), (8.0, 15.0)) B ((-8.0, -16.5), (8.0, -16.5)) and 2 screw holes D3.4: cylinder faces on the drawn axes (1e-4)
+PASS  GRIP-0287_flex-coupon-lh: one closed body after each of 36 features; joins add, cuts remove their analytic volume (ref hole 156.99, lead-in 0.467, slot 124.80, ticks)
+PASS  GRIP-0287_flex-coupon-lh: label 'LH 0.9' removes 16.18 mm3 (> 0.5, < box 49.4)
+PASS  GRIP-0287_flex-coupon-lh: volume before cuts 29311.7 = rasterised outlines 29315.6 (-0.013 %)
+PASS  GRIP-0287_flex-coupon-lh: 4 reference holes D3.1 at A ((-8.0, 15.0), (8.0, 15.0)) B ((-8.0, -16.5), (8.0, -16.5)) and 2 screw holes D3.4: cylinder faces on the drawn axes (1e-4)
+
+== exports (STL in the coupon frame)
+PASS  XSC09: STEP / STL / 3MF exist, newer than the script
+PASS  XSC09: STL bbox [-29.0, -24.0, -0.0] .. [29.0, 53.0, 20.8]
+PASS  XSC09: 10 leaf sections: thickness 0.9000 .. 0.9000 (drawn 0.9), centre lines on the drawn roots (0.01)
+PASS  XSC09: pivot (leaf crossing) at (-0.0000, +0.0000); reference hole centres within 0.0003 of the drawn ones: same pivot-to-hole geometry in every coupon
+PASS  XSC08: STEP / STL / 3MF exist, newer than the script
+PASS  XSC08: STL bbox [-29.0, -24.0, -0.0] .. [29.0, 53.0, 20.8]
+PASS  XSC08: 10 leaf sections: thickness 0.8000 .. 0.8000 (drawn 0.8), centre lines on the drawn roots (0.01)
+PASS  XSC08: pivot (leaf crossing) at (+0.0000, +0.0000); reference hole centres within 0.0003 of the drawn ones: same pivot-to-hole geometry in every coupon
+PASS  XSC10: STEP / STL / 3MF exist, newer than the script
+PASS  XSC10: STL bbox [-29.0, -24.0, -0.0] .. [29.0, 53.0, 20.8]
+PASS  XSC10: 10 leaf sections: thickness 1.0000 .. 1.0000 (drawn 1.0), centre lines on the drawn roots (0.01)
+PASS  XSC10: pivot (leaf crossing) at (+0.0000, +0.0000); reference hole centres within 0.0003 of the drawn ones: same pivot-to-hole geometry in every coupon
+PASS  XSC45: STEP / STL / 3MF exist, newer than the script
+PASS  XSC45: STL bbox [-29.0, -24.0, -0.0] .. [29.0, 53.0, 20.8]
+PASS  XSC45: 14 leaf sections: thickness 0.9000 .. 0.9000 (drawn 0.9), centre lines on the drawn roots (0.01)
+PASS  XSC45: pivot (leaf crossing) at (+0.0000, -0.0000); reference hole centres within 0.0003 of the drawn ones: same pivot-to-hole geometry in every coupon
+PASS  XS3: STEP / STL / 3MF exist, newer than the script
+PASS  XS3: STL bbox [-29.0, -24.0, -0.0] .. [29.0, 53.0, 20.8]
+PASS  XS3: 6 leaf sections: thickness 0.9000 .. 0.9000 (drawn 0.9), centre lines on the drawn roots (0.01)
+PASS  XS3: pivot (leaf crossing) at (+0.0000, +0.0000); reference hole centres within 0.0003 of the drawn ones: same pivot-to-hole geometry in every coupon
+PASS  CW: STEP / STL / 3MF exist, newer than the script
+PASS  CW: STL bbox [-29.0, -24.0, -0.0] .. [29.0, 53.0, 20.8]
+PASS  CW: 8 leaf sections: thickness 0.9000 .. 0.9000 (drawn 0.9), centre lines on the drawn roots (0.01)
+PASS  CW: pivot (leaf crossing) at (+0.0000, +0.0000); reference hole centres within 0.0003 of the drawn ones: same pivot-to-hole geometry in every coupon
+PASS  LH: STEP / STL / 3MF exist, newer than the script
+PASS  LH: STL bbox [-29.0, -24.0, -0.0] .. [29.0, 53.0, 20.8]
+PASS  LH: 2 leaf sections: thickness 0.9000 .. 0.9000 (drawn 0.9), centre lines on the drawn roots (0.01)
+      LH root faces at y -10.0000 / 10.0000 (drawn -10 / 10)
+PASS  LH: pivot (leaf crossing / leaf line and root-face midpoint) at (-0.0000, +0.0000); reference hole centres within 0.0003 of the drawn ones: same pivot-to-hole geometry in every coupon
+
+== print
+PASS  print_orient.json: every PN bed face (-Z) down
+PASS  fasteners.json: no fasteners (test hardware in the README)
+PASS  XSC09: tools/islands.py finds no island, bed face down
+PASS  XSC08: tools/islands.py finds no island, bed face down
+PASS  XSC10: tools/islands.py finds no island, bed face down
+PASS  XSC45: tools/islands.py finds no island, bed face down
+PASS  XS3: tools/islands.py finds no island, bed face down
+PASS  CW: tools/islands.py finds no island, bed face down
+PASS  LH: tools/islands.py finds no island, bed face down
+PASS  printlist --check fit_coupons/v3_flex-hinges (ok      fit_coupons/v3_flex-hinges)
+
+108/108 PASS

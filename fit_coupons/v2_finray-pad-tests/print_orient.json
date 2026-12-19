@@ -1,0 +1,133 @@
+{
+ "_note": "model direction that faces the bed (tools/plates.py, tools/sortsheet.py). All inserts lie on their -X end face: every layer is the section, so ribs, cells, sheets and flanks print as upright walls with no bridges, and the grip load (along Z) and the bending lie in the layer plane (cad-print-kit: build Z perpendicular to load). P2d pillars and P2e domes also lie on the end face: grip face down would hang ~300 mm2 of base over air; on the end face only the pillar undersides (short 2 mm horizontal cantilevers, NEEDS PRINT TEST) and dome rims overhang. P2a (lattice A) prints grip face down with per-object slicer settings (gyroid 15 %, 2 walls, no bottom shell so the gyroid is the open grip face, 1.0 back skin; plate_settings_finray.py); its grip load crosses the layers (compression). Exception for all: sliding the insert in pulls the tongue along X. GRIP-0234 palm face down, as in v1.",
+ "GRIP-0243": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0244": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0245": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0246": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0247": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0248": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0249": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0250": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0251": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0252": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0253": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0254": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0255": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0256": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0257": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0258": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0259": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0260": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0261": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0262": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0263": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0264": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0265": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0266": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0267": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0234": [
+  0,
+  0,
+  -1
+ ]
+}
