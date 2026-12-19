@@ -79,7 +79,7 @@ Differences from v5a: the frame (GRIP-0220: 30 wide, three bores with brakes, no
 | GRIP-0238 | phalanx-proximal-diff-glue | 16.0 × 18.0 × 56.4 | as GRIP-0200 X3 without the MCP counterbores (X2 2026-12-11: the glued MCP pin grips the full 1.95 arm; Ø5 × 0.15 thrust rings kept); Q-pin access holes; MCP holes to lug holes R 7.5 at 135°, lugs ±8.5 from the centre plane; Q holes at (−3.37, +8.34) from the MCP |
 | GRIP-0201 | phalanx-middle-ears | 18.8 × 18.0 × 43.4 | two ears on the back with the M1 hole |
 | GRIP-0202 | phalanx-distal-curl90 | 16.0 × 18.0 × 32.4 | as v3 GRIP-0163, slots for PIP 0 … 90 |
-| GRIP-0203 | fork-sway-knuckle | 43.7 × 22.0 × 11.2 | **X2**: cheek holes Ø3.3 (X1 3.4), 0.3 elephant-foot chamfers on the journal's and the cheeks' bed edges; cheek holes ±6.5 … 8.5, Ø8 journal with two flats, two lobes with a thin lip under the cheeks |
+| GRIP-0203 | fork-sway-knuckle | 43.7 × 22.0 × 11.2 | **X3** (2026-12-14): bigger elephant-foot chamfers on the bed edges, journal 0.6 × 0.6 (in on the flat × down the round; X2 0.3 × 0.3) and cheek inner faces 0.5 (X2 0.3), because the printed X2 still had to be filed at its bed edge to enter the frame (user 2026-12-14); fit kept, X2 exports in `_superseded/`. X2: cheek holes Ø3.3 (X1 3.4); cheek holes ±6.5 … 8.5, Ø8 journal with two flats, two lobes with a thin lip under the cheeks |
 | GRIP-0204 | cap-journal-d8 | 3.0 × 12.0 × 12.0 | ring Ø12, hole Ø8.1 |
 | GRIP-0205 | crank-plate-curl-up1 | 14.2 × 4.1 × 18.8 | **X2**: two collars toward −Y, the small one on E and a Ø5 one on B that reaches over the dorsal link (X1: E collar only, see Crank X2 below); holes Q (turning), E and B (press) |
 | GRIP-0206 | crank-plate-curl-up2 | 14.2 × 1.7 × 18.8 | as GRIP-0205 X1 mirrored: E collar only |
@@ -118,6 +118,18 @@ Building v5b, the user found two collisions: the K2 pin head on the curl shaft r
 
 **Collision scan with play** (`python3 articulated_finger/tools/scan_v5.py b`, log `cad/GRIP-9028_assy-finger-differential-manual.scan.verify.log`): 8/8 PASS. 17 sway × 21 MCP × 24 crank = 8568 poses per case (steps ≤ 2.4 / 4.6 / 2.6°, sway inside the design envelope), case 0 drawn and cases 1 … 4 with the three hand shafts at the ends of their axial play (−0.5 / +0.1) in a covering array (every pair of shafts sees all four end combinations); rigid-body model `kin_v5.py` checked against SolidCraft bounding boxes at 2 driven poses (≤ 0.0075 mm). No overlap deeper than the 0.02 mesh tolerance between parts of different inputs. Min gaps (drawn / worst with play): **K2 head to 0222 arm 1.30 / 0.70** (target ≥ 1.3 / ≥ 0.7, met exactly; X1 had 0.30 drawn); **curl lever V2 to cap 0204 1.80 / 1.30**; curl lever to the fork 1.30 with play; curl lever / hub to the knuckle levers V0 13.7, V1 6.5; the lever-to-frame play-end stops are face contacts (frame x ≤ 35.8, levers x ≥ 36.3), proved from extents. **Open point, NEEDS PRINT TEST (user decision 2026-12-11: print and test as is):** the long rod 0208 now passes 0.17 … 0.24 in front of the 0222 arm (X1: 0.55) and touches it (0.000, depth 0.003, within mesh tolerance) whenever shaft 1 sits at its −0.5 end (cases 1 and 3, about 2160 poses, sway −19 … 0, MCP near 0): the re-layer that gave K2 its gap took it from the rod. If it rubs (input 0 drags input 1), the fixes worked out but not built are: short hubs on the knuckle levers (0224 X2, shaft play ±0.1) plus a 0.5 relief on the 0222 arm's palm face along the rod band (0222 X3), about 0.5 mm with play. Touches within tolerance, all known or bearing contacts: curl rod / proximal 0.015 at sway −19 (phase 1: 0.013), E tie pin in the curl rod eye 0.006.
 
+### Fork X3 (2026-12-14)
+
+The printed fork GRIP-0203 X2 (0.3 elephant-foot chamfers) still had to be filed at its **bottom edge (bed side)** before its journal went into the frame's sway bore (user 2026-12-14). The fork prints on its +Z face, so that edge is the journal's first layers, which the first-layer squash widens past the 0.1 per side clearance in the Ø8.2 bore. `tools/printer.json` has no elephant-foot compensation. **GRIP-0203 X3** (fit kept, so the same PN; v5b and v5c use it, v5a keeps X1):
+
+- Journal bed edge: chamfer **0.6 in on the flat × 0.6 down the round** (X2 0.3 × 0.3), all along the journal.
+- Cheek inner faces' bed edges: **0.5 × 45°** (X2 0.3); the proximal's heels land at y 6.5 … 7.0 on that edge at MCP −2, inside the chamfer, so the MCP extension stop is unchanged (verify: −1.94).
+- Nothing else changes (cheek holes, journal Ø8 with flats, lobes and lip as X2).
+
+Measured on the exported STL (journal to the frame bore, smallest surface gap per layer band below the bed face; drawn fit 0.10): **X3 0.369 / 0.260 / 0.104 / 0.095** for bands 0–0.2 / 0.2–0.4 / 0.4–0.6 / 0.6–0.8 mm (X2: 0.095 in every band). Across the layer tops that is 0.76 / 0.58 / 0.37 mm of room per side for the squashed first layers. Checks after the change: `verify_v5.py b` 19/19 PASS; collision scan with play re-run for every pair with the fork (`scan_v5.py b --pairs-with GRIP-0203`, the other 35 bodies' STLs byte-identical to the last scan) and merged: 8/8 PASS, fork gaps unchanged or larger (fork / proximal 0.016 → 0.018, fork / frame 0.069). X2 exports are in `exports/_superseded/`. **NEEDS PRINT TEST** (does it now slide in without filing).
+
+Reprint (PLA, for the kit you already built): `exports/plates/GRIP-9028_assy-finger-differential-manual_reprint-pla_plate1-pla_X1.3mf`, fork X3 only, ~2 g, ~7 min, no slicer warnings. The cap GRIP-0204 and everything else are reused.
+
 ## Print list
 
 <!-- printlist:start -->
@@ -132,7 +144,7 @@ Building v5b, the user found two collisions: the K2 pin head on the curl shaft r
 | 1 | `GRIP-0171_pin-2f-cheek-pivot_X1.stl` | PIN, PRINTED, D3.1 X 17.8, 2 FLATS, PRESS IN -Y CHEEK (B0, P1) | PETG, FDM |
 | 1 | `GRIP-0201_phalanx-middle-ears_X1.stl` | PHALANX, MIDDLE 25, TWIN TONGUES + DORSAL EARS (M1), PIP 0-90, ARTICULATED FINGER V5 | PETG, FDM |
 | 1 | `GRIP-0202_phalanx-distal-curl90_X1.stl` | PHALANX, DISTAL 22, AS GRIP-0163 WITH LINK SLOTS FOR PIP 0-90, ARTICULATED FINGER V5 | PETG, FDM |
-| 1 | `GRIP-0203_fork-sway-knuckle_X2.stl` | FORK, SWAY, MCP CHEEKS + RIBS, D8 JOURNAL WITH 2 FLATS, FLEX STOP LOBES, ARTICULATED FINGER V5 | PETG, FDM |
+| 1 | `GRIP-0203_fork-sway-knuckle_X3.stl` | FORK, SWAY, MCP CHEEKS + RIBS, D8 JOURNAL WITH 2 FLATS, FLEX STOP LOBES, ARTICULATED FINGER V5 | PETG, FDM |
 | 1 | `GRIP-0204_cap-journal-d8_X1.stl` | CAP, RETAINING, PRESS ON D8 JOURNAL END | PETG, FDM |
 | 1 | `GRIP-0205_crank-plate-curl-up1_X2.stl` | PLATE, BELL CRANK, CURL, +Y SIDE (UP1), E ARM 9, COLLAR TOWARD -Y, B COLLAR TO THE DORSAL LINK (X2) | PETG, FDM |
 | 1 | `GRIP-0206_crank-plate-curl-up2_X1.stl` | PLATE, BELL CRANK, CURL, -Y SIDE (UP2, MIRROR OF GRIP-0205), COLLAR TOWARD +Y | PETG, FDM |
@@ -162,7 +174,7 @@ No fasteners.
 
 ## Print plate
 
-`exports/plates/GRIP-9028_assy-finger-differential-manual_plate1-petg_X1.3mf` holds all 36 parts on one PETG plate (X2D, Textured PEI). Bambu Studio estimates **~60 g, ~143 min**, and its slice gave no warnings. Orientation (`print_orient.json`):
+`exports/plates/GRIP-9028_assy-finger-differential-manual_plate1-petg_X1.3mf` holds all 36 parts on one PETG plate (X2D, Textured PEI; fork X3 since 2026-12-14). Bambu Studio estimates **~60 g, ~142 min**, and its slice gave no warnings. Orientation (`print_orient.json`):
 - frame on its back (bores, brake leaves and the dovetail are vertical prisms); fork on its top face (stop lobes up);
 - proximal and middle on their palm, distal on its back (as v3, the middle turned over because of its ears);
 - links, curl rod, crank plates and levers flat; knuckle rods on their front face;
@@ -171,7 +183,7 @@ No fasteners.
 - the curl lever GRIP-0236 flat on its back, hub sleeve up.
 
 **Reprint of the X2 parts only (2026-12-11)**, for a kit already printed: the user prints the finger bodies in PLA and the pins in PETG for test prints, so two plates (`tools/plates.py … --only … --material PLA`):
-- `exports/plates/GRIP-9028_assy-finger-differential-manual_reprint-x2-bodies_plate1-pla_X1.3mf`: fork GRIP-0203 X2, proximal GRIP-0238, hand shafts GRIP-0221 X2 / 0222 X2 (4 parts, PLA Basic, ~13 g, ~37 min, no slicer warnings; shafts in PLA for the fit test, PETG for a finger to keep: they print standing and carry lever torque and brake friction across the layers). A PLA proximal also means the crank, middle and Q axle go into the new proximal again (build steps 1 … 4b).
+- `exports/plates/GRIP-9028_assy-finger-differential-manual_reprint-x2-bodies_plate1-pla_X1.3mf` (printed 2026-12-11; it still holds the **old fork X2**: for a new fork use the X3 reprint plate above, see [Fork X3](#fork-x3-2026-12-14)): fork GRIP-0203 X2, proximal GRIP-0238, hand shafts GRIP-0221 X2 / 0222 X2 (4 parts, PLA Basic, ~13 g, ~37 min, no slicer warnings; shafts in PLA for the fit test, PETG for a finger to keep: they print standing and carry lever torque and brake friction across the layers). A PLA proximal also means the crank, middle and Q axle go into the new proximal again (build steps 1 … 4b).
 - `exports/plates/GRIP-9028_assy-finger-differential-manual_reprint-x2-petg_plate1-petg_X1.3mf`: 2 MCP pins GRIP-0237 and 3 horn pins GRIP-0215 lying on a flat (5 parts, PETG HF, ~0 g, ~3 min, no slicer warnings). The 0215 pins are in it because the first v5b plate stood them on their head. Add a spare pin or two in the slicer (copy the part).
 Reused unchanged: frame 0220, cap 0204, rods 0208 / 0209 / 0210, curl shaft 0223, knuckle levers 0224, every other pin and the finger's other parts. Rods 0208 / 0209 are the same files: in the assembly they only tilt about 1° to the moved K pins.
 
@@ -190,11 +202,84 @@ Sorting sheet with 1:1 outlines: [docs/GRIP-9028_assy-finger-differential-manual
 
 Each picture colours the parts that step adds and names them on the right (part number, name, which one). Arrows show which way a part is pushed. Grey parts are already in place. Steps 1 to 4b build the finger in the hand, steps 5 to 8 the frame, steps 9 to 11 join them; no loose stack waits for a pin.
 
+<!-- prep:start -->
+<!-- generated by tools/prep.py from prep.json; edit that file -->
+### Step 0: Preparation (mise en place)
+Reference: v5b X2 is built and works (user 2026-12-12); this list is what that build needed before step 1, so the steps never stop for a drill, a knife or glue. Press fits: push straight with a flat tool or a small vice. The MCP pins are glued in step 9 during assembly (the pin passes the cheek into the arm, so it cannot be glued beforehand): here they are only dry-fitted and the glue is put ready.
+**NEEDS PRINT TEST:** this step-0 procedure (tools, checks, times) is new and has not been tried on a real build of this kit yet; note what fails or is missing and fix prep.json.
+**Tools:** Flush cutter and a deburring knife: brims, supports, strings, bed-edge lips; Needle files: bed-edge lips on fit faces; Small vice or a flat tool: press fits (push straight); Drill bits of the drawn hole size, turned by hand in a pin vise (never a power drill): cleaning a tight printed hole; Ø3.3 drill bit: MCP cheek holes if tight; Gel (medium) CA glue and a toothpick (not in the base/README.md stock list): glued pins; Digital calipers: checks; The sorting sheet printed at 100 %: laying the parts out.
+#### GRIP-0238 phalanx-proximal-diff-glue ×1
+- [ ] **Clean up:** brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2). Tool: flush cutter, deburring knife. Check: the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole.
+- [ ] **Test-fit:** Q axle GRIP-0225 into the proximal's +Y arm Q hole, by hand, about 1 mm, then pull it out. Tool: fingers. Check: it starts with firm thumb pressure. If it slides through by itself the arm hole is loose: step 2 then puts a drop of CA glue at the +Y arm.
+#### GRIP-0200 phalanx-proximal-diff X1 (only if you build with an old X1 print)
+- [ ] **Cut:** a notch about 3.5 mm wide and 1 mm high into the outer wall's lower edge above each Q hole (the X1 wall covers the top 0.9 mm of the Q axle's path). Do not drill through: the hole in the arm behind the wall is the press fit. Tool: knife or needle file. Check: the Q axle GRIP-0225 slides past the wall to the arm hole.
+#### GRIP-0203 fork-sway-knuckle ×1
+- [ ] **Clean up:** brim off; deburr the bed-side ends of the cheek holes and the journal. Do not file the journal: X3 has banded bed-side clearance for the elephant foot. Tool: flush cutter, deburring knife. Check: the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole.
+- [ ] **Ream:** the two Ø3.3 MCP cheek holes, only if the MCP pin GRIP-0237 binds in them. Tool: Ø3.3 drill bit turned by hand. Check: MCP pin GRIP-0237 turns in each cheek hole, no play you can feel.
+- [ ] **Test-fit:** the journal in the frame's Ø8.2 sway bore, from the front, then out again. Tool: fingers. Check: it turns freely by hand and slides in past the bore's bed-side edge.
+#### GRIP-0204 cap-journal-d8 ×1
+- [ ] **Clean up:** brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2). Tool: flush cutter, deburring knife. Check: the cap's bore is round; it is pressed on in step 8.
+#### GRIP-0220 frame-brick-manual ×1
+- [ ] **Clean up:** brim off; deburr the bed-side edges of the three Ø12.3 shaft bores and the Ø8.2 sway bore; the brake leaves stay as printed (no filing on the shoes). Tool: flush cutter, deburring knife. Check: no lip in the bores; each brake leaf moves when pressed and is not cracked.
+#### GRIP-0221 crankshaft-knuckle-low ×1
+- [ ] **Clean up:** brim off; the drum face stays as printed (brake surface). Tool: flush cutter, deburring knife. Check: no blob or seam bump on the drum.
+#### GRIP-0222 crankshaft-knuckle-high ×1
+- [ ] **Clean up:** brim off; the drum face stays as printed (brake surface). Tool: flush cutter, deburring knife. Check: no blob or seam bump on the drum.
+#### GRIP-0223 crankshaft-curl ×1
+- [ ] **Clean up:** brim off; the drum face stays as printed (brake surface). Tool: flush cutter, deburring knife. Check: no blob or seam bump on the drum.
+#### GRIP-0224 lever-hand-square7 ×2
+- [ ] **Clean up:** brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2). Tool: flush cutter, deburring knife. Check: the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole.
+- [ ] **Test-fit:** start it on its shaft's square end by hand (about 1 mm), then pull it off. Tool: fingers. Check: it goes on with thumb pressure and does not wobble on the square.
+#### GRIP-0236 lever-hand-curl-hub ×1
+- [ ] **Clean up:** brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2). Tool: flush cutter, deburring knife. Check: the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole.
+- [ ] **Test-fit:** start it on its shaft's square end by hand (about 1 mm), then pull it off (sleeve first, over the drum end of GRIP-0223). Tool: fingers. Check: the sleeve slides over the drum end; the lever does not wobble.
+#### GRIP-0237 pin-2f-mcp-glue ×2
+- [ ] **Check:** pin printed lying on a flat: flats clean, head round. Tool: deburring knife. Check: no blob on the shank.
+- [ ] **Test-fit:** each pin dry, loose parts: through a fork cheek hole (Ø3.3, GRIP-0203), then about 1 mm into a proximal arm bore (press fit, GRIP-0238); pull it out again. Tool: fingers. Check: it turns in the cheek with no binding and no play you can feel, and starts into the arm bore with thumb pressure.
+#### GRIP-0201 phalanx-middle-ears ×1
+- [ ] **Clean up:** brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2). Tool: flush cutter, deburring knife. Check: the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole.
+#### GRIP-0202 phalanx-distal-curl90 ×1
+- [ ] **Clean up:** brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2). Tool: flush cutter, deburring knife. Check: the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole.
+#### GRIP-0165 link-dip-inner ×1
+- [ ] **Clean up:** brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2). Tool: flush cutter, deburring knife. Check: the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole.
+#### GRIP-0205 crank-plate-curl-up1 ×1
+- [ ] **Clean up:** brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2). Tool: flush cutter, deburring knife. Check: collar flat, the plate lies flat on its outline.
+#### GRIP-0206 crank-plate-curl-up2 ×1
+- [ ] **Clean up:** brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2). Tool: flush cutter, deburring knife. Check: collar flat, the plate lies flat on its outline.
+#### GRIP-0207 link-dorsal-curl ×1
+- [ ] **Clean up:** brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2). Tool: flush cutter, deburring knife. Check: the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole.
+#### GRIP-0208 rod-knuckle-long ×1
+- [ ] **Clean up:** rod printed on its narrow foot: brim off, the eyes clean. Tool: flush cutter, deburring knife. Check: a Ø3.1 pin turns in each eye.
+#### GRIP-0209 rod-knuckle-short ×1
+- [ ] **Clean up:** rod printed on its narrow foot: brim off, the eyes clean. Tool: flush cutter, deburring knife. Check: a Ø3.1 pin turns in each eye.
+#### GRIP-0210 rod-curl ×1
+- [ ] **Clean up:** rod printed on its narrow foot: brim off, the eyes clean. Tool: flush cutter, deburring knife. Check: a Ø3.1 pin turns in each eye.
+#### GRIP-0169 pin-2f-knuckle-stub ×4
+- [ ] **Check:** pin printed lying on a flat: flats clean, no stringing. Tool: deburring knife. Check: flats clean; the pin turns freely in a Ø3.4 turning hole and starts by hand into a Ø3.2 press hole.
+#### GRIP-0170 pin-2f-tongue-pivot ×2
+- [ ] **Check:** pin printed lying on a flat: flats clean, no stringing. Tool: deburring knife. Check: flats clean; the pin turns freely in a Ø3.4 turning hole and starts by hand into a Ø3.2 press hole.
+#### GRIP-0171 pin-2f-cheek-pivot ×1
+- [ ] **Check:** pin printed lying on a flat: flats clean, no stringing. Tool: deburring knife. Check: flats clean; the pin turns freely in a Ø3.4 turning hole and starts by hand into a Ø3.2 press hole.
+#### GRIP-0212 pin-2f-crank-tie ×2
+- [ ] **Check:** pin printed lying on a flat: flats clean, no stringing. Tool: deburring knife. Check: flats clean; the pin turns freely in a Ø3.4 turning hole and starts by hand into a Ø3.2 press hole.
+#### GRIP-0213 pin-2f-lug-head ×2
+- [ ] **Check:** pin printed lying on a flat: flats clean, no stringing. Tool: deburring knife. Check: flats clean; the pin turns freely in a Ø3.4 turning hole and starts by hand into a Ø3.2 press hole.
+#### GRIP-0215 pin-2f-horn-head ×3
+- [ ] **Check:** pin printed lying on a flat: flats clean, no stringing. Tool: deburring knife. Check: flats clean; the pin turns freely in a Ø3.4 turning hole and starts by hand into a Ø3.2 press hole.
+#### GRIP-0225 pin-2f-crank-axle ×1
+- [ ] **Check:** pin printed lying on a flat: flats clean, no stringing. Tool: deburring knife. Check: flats clean; the pin turns freely in a Ø3.4 turning hole and starts by hand into a Ø3.2 press hole.
+#### Glue for step 9 (gel CA)
+- [ ] **Pre-glue:** put the gel CA and a toothpick next to the bench and read the bottle's open time (step 9 pushes both pins home within it). Tool: gel (medium) CA. Check: the nozzle is not blocked: a drop comes out on scrap.
+#### Lay out
+- [ ] **Lay out:** Lay every part on its outline on the sorting sheet ([PDF](docs/GRIP-9028_assy-finger-differential-manual_sort-sheet_A4.pdf), print at 100 %), the prepared ones with their checks done. Check: no outline is left empty.
+![Step 0: the parts laid out, the ones with preparation work coloured and named](docs/build/step0_prep.png)
+<!-- prep:end -->
+
 **1. Bench: the curl crank.** Lay crank plate UP2 (GRIP-0206) down with its collar up. Put the curl rod (GRIP-0210) on the collar by its big eye (the one bored across the bar) and the dorsal link (GRIP-0207) beside it, lay crank plate UP1 (GRIP-0205) on top, collars down: its big B collar sits on the dorsal link's eye and holds the crank at its full 8 mm width. Press the two crank tie pins (GRIP-0212) through from +Y: one through the E holes and the rod eye, one through the B holes and the link. Rod and link must swing freely. The plates cannot be swapped: the collars only fit facing each other.
 
 ![step1_crank-bench](docs/build/step1_crank-bench.png)
 
-**2. Bench: crank into the proximal.** Slide the crank between the two root arms of the proximal (GRIP-0238) from the back (+X side), curl rod hanging down between the arms, dorsal link up inside the phalanx. Line up the plates' Q holes with the arms' Q holes and push the Q axle (GRIP-0225, the plain 12.2 mm pin) in from +Y through the round hole in the outer wall: through the +Y arm, both crank plates and into the −Y arm, until its end is flush with the +Y arm's face (push it the last mm with a Ø3 rod or a 2.5 mm Allen key through the wall hole). It is a press fit in both arms; the plates turn on it. A loose axle gets a drop of CA glue at the +Y arm. **A printed GRIP-0200 X1** has no hole there: its wall comes down to 0.7 mm above the Q axis and covers the top 0.9 mm of the pin's path. Cut a small notch, about 3.5 mm wide and 1 mm high, into the wall's lower edge above each Q hole (knife or needle file) until the pin slides past; do not drill through, the hole in the arm behind the wall is the press fit.
+**2. Bench: crank into the proximal.** Slide the crank between the two root arms of the proximal (GRIP-0238) from the back (+X side), curl rod hanging down between the arms, dorsal link up inside the phalanx. Line up the plates' Q holes with the arms' Q holes and push the Q axle (GRIP-0225, the plain 12.2 mm pin) in from +Y through the round hole in the outer wall: through the +Y arm, both crank plates and into the −Y arm, until its end is flush with the +Y arm's face (push it the last mm with a Ø3 rod or a 2.5 mm Allen key through the wall hole). It is a press fit in both arms; the plates turn on it. If step 0 found the axle loose in the arm hole, put a drop of CA glue at the +Y arm (prepared in step 0: the test fit). An old **GRIP-0200 X1** print has no hole in the outer wall; its notches are cut in step 0 (prepared in step 0).
 
 ![step2_proximal-bench](docs/build/step2_proximal-bench.png)
 
@@ -226,7 +311,7 @@ Each picture colours the parts that step adds and names them on the right (part 
 
 ![step8_fork](docs/build/step8_fork.png)
 
-**9. Finger into the fork, MCP pins glued.** Dry-fit first: lower the finger (from 4b) between the fork cheeks, curl rod hanging down in front of the frame, push an MCP pin (GRIP-0237) in from each side through the Ø3.3 cheek hole into the proximal's arm until the head sits on the cheek, and check the finger rotates freely (0.1 per side in the cheeks; the arm bore is a press fit). Pull the pins and the finger out again. Then with a toothpick put a small drop of **gel (medium) CA glue** into each arm bore from the arm's outer face, lower the finger in and push both pins home at once, within the glue's open time. Wipe off what squeezes out at the cheek and move the finger through its rotation a few times while the glue sets, so no glue holds a pin in its cheek. The pins are glued in the arms and turn in the cheeks (the pin end sits 0.05 inside the arm's inner face, 0.4 from the crank plate: there is no way to reach it with glue afterwards). Taking it apart is not designed: drill the pins out. **NEEDS PRINT TEST** (glue hold in PLA / PETG, open time).
+**9. Finger into the fork, MCP pins glued** (prepared in step 0: pins test-fitted loose, gel CA ready). Dry-fit first: lower the finger (from 4b) between the fork cheeks, curl rod hanging down in front of the frame, push an MCP pin (GRIP-0237) in from each side through the Ø3.3 cheek hole into the proximal's arm until the head sits on the cheek, and check the finger rotates freely (0.1 per side in the cheeks; the arm bore is a press fit). Pull the pins and the finger out again. Then with a toothpick put a small drop of **gel (medium) CA glue** into each arm bore from the arm's outer face, lower the finger in and push both pins home at once, within the glue's open time. Wipe off what squeezes out at the cheek and move the finger through its rotation a few times while the glue sets, so no glue holds a pin in its cheek. The pins are glued in the arms and turn in the cheeks (the pin end sits 0.05 inside the arm's inner face, 0.4 from the crank plate: there is no way to reach it with glue afterwards). Taking it apart is not designed: drill the pins out. **NEEDS PRINT TEST** (glue hold in PLA / PETG, open time).
 
 ![step9_finger](docs/build/step9_finger.png)
 

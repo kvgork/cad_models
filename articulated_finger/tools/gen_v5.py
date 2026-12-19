@@ -191,6 +191,15 @@ LEVER_A0 = list(M_A._a0)        # levers and the shafts' squares keep v5a's cloc
 CURL_HUB = dict(d=14.2, bore=12.4, gap=0.5)   # curl lever hub sleeve: OD (0.9 wall), bore over the D12 drum, gap to the frame back
 MCP_GLUE_HOLE = 3.3             # v5b X2 fork cheek hole for the glued MCP pin (0.10 per side)
 EF = 0.3                        # elephant-foot chamfer legs on bed-face fit edges (cad-print-kit; printer.json has no compensation)
+# Fork X3 (user 2026-12-14: GRIP-0203 X2, printed 12-11 with the EF chamfers, "still needed filing" at the bed-side edge
+# to fit the frame GRIP-0220). The journal sits 0.1 per side in the D8.2 bore; near the flat (the bed face) the round
+# runs nearly upright, so a 0.3 chamfer only cleared the first layer: layers 2-3 kept 0.13-0.16 of horizontal gap to the
+# bore, less than the first layers' squish. X3 narrows the first three layers instead: the chamfer runs from 0.6 in on
+# the flat to the round 0.6 below the bed face (horizontal gap to the bore 0.76 / 0.58 / 0.37 at layers 1 / 2 / 3); the
+# cheek inner faces (0.3 off the proximal arms) get 0.5 x 45 deg. Fit faces and every other number unchanged (fit kept).
+FORK_X3 = True
+EF_J = (0.6, 0.6) if FORK_X3 else (EF, None)   # journal bed-edge chamfer: in on the flat, down from the bed face
+EF_CHK = 0.5 if FORK_X3 else EF                 # cheek inner faces' bed edge (45 deg)
 SHAFT_PLAY = {'a': None, 'b': ((-0.5, 0.1), (-0.5, 0.1), (-0.5, 0.1))}   # axial play of each input (x): lever hub / flange
 
 
@@ -427,14 +436,18 @@ def fork(A):
         # not go into the D8.2 sway bore. Journal: the flat's two edges, EF on the flat and EF along the round.
         rj = c5.L_JOURNAL_D / 2
         ye = math.sqrt(rj ** 2 - CHK_R ** 2)
-        a1 = math.atan2(CHK_R, ye) - EF / rj
-        pc = (rj * math.cos(a1), rj * math.sin(a1))
+        if FORK_X3:                 # X3: from EF_J[0] in on the flat to the round EF_J[1] below the bed face
+            pc = (math.sqrt(rj ** 2 - (CHK_R - EF_J[1]) ** 2), CHK_R - EF_J[1])
+        else:
+            a1 = math.atan2(CHK_R, ye) - EF / rj
+            pc = (rj * math.cos(a1), rj * math.sin(a1))
         for s, sg in (("n", -1), ("p", 1)):
-            pts = [(ye - EF, CHK_R + 0.5), (ye - EF, CHK_R), pc, (rj + 0.5, pc[1]), (rj + 0.5, CHK_R + 0.5)]
+            pts = [(ye - EF_J[0], CHK_R + 0.5), (ye - EF_J[0], CHK_R), pc, (rj + 0.5, pc[1]), (rj + 0.5, CHK_R + 0.5)]
             pts = [(sg * y, ZM + z) for y, z in pts]
             prism_yz(pts if sg > 0 else pts[::-1], br[1] + 0.01, c5.L_CAP[1] + 0.5, "cut", n, f"{n}_journal_ef_{s}")
-            # cheek inner faces (0.3 from the proximal's arms): 45 deg, EF x EF, from the round to the inner rib
-            pc2 = [(CHK[0] - 0.5, CHK_R - EF), (CHK[0], CHK_R - EF), (CHK[0] + EF, CHK_R), (CHK[0] + EF, CHK_R + 0.5), (CHK[0] - 0.5, CHK_R + 0.5)]
+            # cheek inner faces (0.3 from the proximal's arms): 45 deg, EF_CHK x EF_CHK, from the round to the inner rib
+            e_ = EF_CHK
+            pc2 = [(CHK[0] - 0.5, CHK_R - e_), (CHK[0], CHK_R - e_), (CHK[0] + e_, CHK_R), (CHK[0] + e_, CHK_R + 0.5), (CHK[0] - 0.5, CHK_R + 0.5)]
             pc2 = [(sg * y, ZM + z) for y, z in pc2]
             prism_yz(pc2 if sg > 0 else pc2[::-1], -0.5, RIB_IN_X0 - 0.1, "cut", n, f"{n}_cheek_ef_{s}")
     cp = A.new('cap', 'U')

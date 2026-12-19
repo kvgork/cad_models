@@ -1,0 +1,18 @@
+{
+ "_note": "model direction that faces the bed (tools/plates.py, tools/sortsheet.py, verify_v5d islands check). Main load of each part and why (user rule 2026-12-11: build Z perpendicular to the load, layers never sheared). As v5b X2 for the same shapes: proximal GRIP-0268 and middle GRIP-0269 on their palm (-X): the dowels lie in the layer plane, joint loads (dowel bearing, lug stud tension along Y) in the layers. Distal GRIP-0270 on its back (+X). Links GRIP-0271 / 0272 flat on +Y (tension between their two dowels in the layer plane). Crank plates GRIP-0273 / 0274 on their outer faces (dowel bearing in the plate plane). Fork GRIP-0275 on its +Z face (cheeks, ribs, bridge and the D8 journal's flat on one plane: journal bending in the layer plane; GRIP-0203 X3 bed-edge chamfers). Hand shafts GRIP-0276 / 0278 standing on the arm front (-X: D12 drum and square up; torsion about the shaft axis = across the layers, as v5b, accepted: no other face prints the drum round without support). GRIP-0277 stands on its K1 stud boss (the lowest face): its arm is 2.2 above the bed and carried by per-object tree support (plate_settings_v5d.py), README. Frame GRIP-0220 on its back (+X), cap GRIP-0204 and levers GRIP-0224 / 0236 flat on +X (v5b). No printed pins in v5d (all steel dowels).",
+ "GRIP-0268": [-1, 0, 0],
+ "GRIP-0269": [-1, 0, 0],
+ "GRIP-0270": [1, 0, 0],
+ "GRIP-0271": [0, 1, 0],
+ "GRIP-0272": [0, 1, 0],
+ "GRIP-0273": [0, 1, 0],
+ "GRIP-0274": [0, -1, 0],
+ "GRIP-0275": [0, 0, 1],
+ "GRIP-0276": [-1, 0, 0],
+ "GRIP-0277": [-1, 0, 0],
+ "GRIP-0278": [-1, 0, 0],
+ "GRIP-0220": [1, 0, 0],
+ "GRIP-0204": [1, 0, 0],
+ "GRIP-0224": [1, 0, 0],
+ "GRIP-0236": [1, 0, 0]
+}

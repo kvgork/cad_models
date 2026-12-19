@@ -261,7 +261,9 @@ def add_hub(lv):
     BODIES['HUB'] = ('drive2', meshes.Body('HUB', None, 0.25, tri=B.tri[keep]))
 
 
-def scan_case(key, case, workers, only_report=False):
+def scan_case(key, case, workers, only_report=False, pairs_with=None):
+    """pairs_with (a PN): rescan only the pairs with that part and merge them into the case's existing results (after a
+    change to that one part; export() must show every other STL unchanged, see --pairs-with)."""
     rp, lv = report_pairs()
     if case == 0:
         play = {}
@@ -275,6 +277,8 @@ def scan_case(key, case, workers, only_report=False):
         pairs = list(PAIRS)
     else:
         pairs = [p for p in PAIRS if BODIES[p[0]][0] in MOVING or BODIES[p[1]][0] in MOVING]
+    if pairs_with:
+        pairs = [p for p in pairs if p[0].startswith(pairs_with) or p[1].startswith(pairs_with)]
     poses = grid(key)
     t0 = time.time()
     res, fails = {}, []
@@ -295,6 +299,14 @@ def scan_case(key, case, workers, only_report=False):
                 print(f'  case {case}: {i}/{len(poses)} {time.time() - t0:.0f} s', flush=True)
     js = {'case': case, 'play': play, 'n_poses': len(poses), 'n_pairs': len(pairs), 'fails': fails, 'seconds': time.time() - t0,
           'pairs': {f'{p[0]}|{p[1]}': v for p, v in sorted(res.items(), key=lambda kv: kv[1]['min'])}}
+    if pairs_with:
+        old = json.load(open(os.path.join(wdir(key), f'case{case}.json')))
+        assert old['n_poses'] == len(poses) and old['play'] == play, 'merge needs the same grid and play'
+        kept = {k: v for k, v in old['pairs'].items() if not any(n.startswith(pairs_with) for n in k.split('|'))}
+        js['pairs'] = dict(sorted({**kept, **js['pairs']}.items(), key=lambda kv: kv[1]['min']))
+        js['n_pairs'], js['fails'] = old['n_pairs'], old['fails'] + fails
+        js['seconds'] = old['seconds'] + js['seconds']
+        js['merged'] = old.get('merged', []) + [{'pn': pairs_with, 'pairs': len(pairs), 'seconds': round(time.time() - t0)}]
     json.dump(js, open(os.path.join(wdir(key), f'case{case}.json'), 'w'))
     print(f'case {case} done {time.time() - t0:.0f} s, {len(pairs)} pairs, {len(fails)} unreachable', flush=True)
 
@@ -390,6 +402,8 @@ def main():
     ap.add_argument('--stage', default='all')
     ap.add_argument('--workers', type=int, default=8)
     ap.add_argument('--cases', default='0,1,2,3,4')
+    ap.add_argument('--pairs-with', default=None, help='PN: rescan only its pairs and merge (one changed part; export first and '
+                    'check that every other STL in <wdir>/stl is byte-identical to the last scan)')
     a = ap.parse_args()
     os.makedirs(wdir(a.key), exist_ok=True)
     st = a.stage
@@ -401,7 +415,7 @@ def main():
     if st in ('all', 'scan'):
         load(a.key)
         for c in map(int, a.cases.split(',')):
-            scan_case(a.key, c, a.workers, only_report=(c == 0))
+            scan_case(a.key, c, a.workers, only_report=(c == 0), pairs_with=a.pairs_with)
     if st in ('all', 'report'):
         report(a.key)
 

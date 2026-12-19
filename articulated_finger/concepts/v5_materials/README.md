@@ -1,5 +1,12 @@
 # v5m: the v5b finger with metal hardware (concept)
 
+> **Now a print kit: [v5d_metal-hardware](../../v5d_metal-hardware/README.md) (GRIP-9031, 2026-12-14).** The user picked
+> option A for the sway joint ("yes go for A"): v5b's printed Ø8 journal on the fork + pressed cap GRIP-0204, so v5d has
+> **no Ø6 × 22 shaft (LIB-0027), no igus GFM-0608-04 bushings (LIB-0026 ×2), no clamp collar and no 2.5 × 8 PT screw
+> (LIB-0028)**. v5d is built on the current v5b X2 parts (curl lever hub GRIP-0236, fork GRIP-0203 X3) and closes this
+> concept's open MCP-dowel retention point (glued, as v5b X2's GRIP-0237). **Buy from v5d's fastener BOM**, not from the
+> table on this page. This page and its model stay as the concept record (unchanged).
+
 Concept model only: **no part numbers for the printed parts, no exports, no plates, no sort sheet.** The bought items
 are real, reusable base parts (`base/`, LIB numbers). Every fit, press, tap, screw engagement, swing and friction on
 this page is a draft: **NEEDS PRINT TEST**.
@@ -104,6 +111,9 @@ knuckle pair only. My assumption, not your decision: (a) for a hand-driven test 
 
 ## Bought parts (counted from the assembly)
 
+> **Shopping:** use [v5d's fastener BOM](../../v5d_metal-hardware/README.md). v5d drops the rows marked *not in v5d*
+> below (sway option A, 2026-12-14); the counts in this table are the concept model's.
+
 | PN | Name | Description | Qty | Base folder |
 |---|---|---|---|---|
 | LIB-0011 | dowel-pin-d3x4 | PIN, DOWEL, D3 X 4, HARDENED, M6 | 4 | [`base/iso8734_dowel-pin-d3`](../../../base/iso8734_dowel-pin-d3/SOURCE.md) |
@@ -120,9 +130,9 @@ knuckle pair only. My assumption, not your decision: (a) for a hand-driven test 
 | LIB-0023 | nut-m2 | NUT, HEX, M2, ISO 4032 / DIN 934 | 5 | [`base/iso4032_nut-m2`](../../../base/iso4032_nut-m2/SOURCE.md) |
 | LIB-0024 | screw-button-m2x8 | SCREW, BUTTON HEAD, HEX SOCKET, M2 X 8, ISO 7380 | 5 | [`base/iso7380_screw-m2`](../../../base/iso7380_screw-m2/SOURCE.md) |
 | LIB-0025 | washer-m2 | WASHER, PLAIN, M2, ISO 7089 | 2 | [`base/iso7089_washer-m2`](../../../base/iso7089_washer-m2/SOURCE.md) |
-| LIB-0026 | bushing-gfm-0608-04 | BUSHING, FLANGED, IGLIDUR G, ID6 OD8 FL12 L4, IGUS GFM-0608-04 | 2 | [`base/igus_gfm-0608-04`](../../../base/igus_gfm-0608-04/SOURCE.md) |
-| LIB-0027 | shaft-d6x22 | SHAFT, D6 X 22, STEEL, H6 / M6 | 1 | [`base/shaft_d6`](../../../base/shaft_d6/SOURCE.md) |
-| LIB-0028 | screw-pt-k25x8 | SCREW, THERMOPLASTICS, 2.5 X 8, PAN WASHER HEAD, WN 1411 | 1 | [`base/ejot_pt-screw-k25`](../../../base/ejot_pt-screw-k25/SOURCE.md) |
+| LIB-0026 | bushing-gfm-0608-04 | BUSHING, FLANGED, IGLIDUR G, ID6 OD8 FL12 L4, IGUS GFM-0608-04 *(not in v5d)* | 2 | [`base/igus_gfm-0608-04`](../../../base/igus_gfm-0608-04/SOURCE.md) |
+| LIB-0027 | shaft-d6x22 | SHAFT, D6 X 22, STEEL, H6 / M6 *(not in v5d)* | 1 | [`base/shaft_d6`](../../../base/shaft_d6/SOURCE.md) |
+| LIB-0028 | screw-pt-k25x8 | SCREW, THERMOPLASTICS, 2.5 X 8, PAN WASHER HEAD, WN 1411 *(not in v5d)* | 1 | [`base/ejot_pt-screw-k25`](../../../base/ejot_pt-screw-k25/SOURCE.md) |
 | LIB-0029 | screw-pt-k25x6 | SCREW, THERMOPLASTICS, 2.5 X 6, PAN WASHER HEAD, WN 1411 | 3 | [`base/ejot_pt-screw-k25`](../../../base/ejot_pt-screw-k25/SOURCE.md) |
 | LIB-0030 | washer-large-m2-5 | WASHER, LARGE, M2.5, OD 8, DIN 9021 | 3 | [`base/din9021_washer-m2-5`](../../../base/din9021_washer-m2-5/SOURCE.md) |
 | | | **Total** | **44** | |

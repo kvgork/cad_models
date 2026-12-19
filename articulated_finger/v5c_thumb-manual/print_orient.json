@@ -1,0 +1,138 @@
+{
+ "_note": "model direction that faces the bed (tools/plates.py, tools/sortsheet.py). Every v5b X2 part as in v5b (frame-type parts on their back, proximal and middle on their palm, distal on its back, links / curl rod / crank plates flat, knuckle rods on their front face, hand shafts standing on the arm's front face, fork on its +Z face). Frame GRIP-0239 on its back (+X: bores, brake leaves vertical; the base-screw holes run along Y as teardrops). Knobs GRIP-0240 / 0241 on their back face (+X: square hole / drum bore open upward; the knob torque acts in the layer plane). Base GRIP-0242 on its palm face (the hand interface, flattest on the bed; no face overhangs more than 27 deg; palm inserts vertical, brick inserts 27 deg off vertical): its screw / insert loads cross the layers (accepted: no orientation has the palm face flat, no overhang and in-layer screw loads; the wedge is 5 mm or more round every insert). Every pin on a flat (Y pins: flats on +-X; horn pins GRIP-0215 along X: flats on +-Z), laid height 2.6 = flat to flat; never on the head (user 2026-12-11).",
+ "GRIP-0165": [
+  0,
+  1,
+  0
+ ],
+ "GRIP-0169": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0170": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0171": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0201": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0202": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0203": [
+  0,
+  0,
+  1
+ ],
+ "GRIP-0204": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0205": [
+  0,
+  1,
+  0
+ ],
+ "GRIP-0206": [
+  0,
+  -1,
+  0
+ ],
+ "GRIP-0207": [
+  0,
+  1,
+  0
+ ],
+ "GRIP-0208": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0209": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0210": [
+  0,
+  -1,
+  0
+ ],
+ "GRIP-0212": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0213": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0215": [
+  0,
+  0,
+  1
+ ],
+ "GRIP-0221": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0222": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0223": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0225": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0237": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0238": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0239": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0240": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0241": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0242": [
+  0.036247,
+  0.892892,
+  0.44881
+ ]
+}
