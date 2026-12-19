@@ -4,6 +4,9 @@ washers, igus bushing, shaft). First used by articulated_finger/concepts/v5_mate
     python3 tools/gen_base_hardware.py            write every part's script base/<folder>/cad/<PN>_<name>.json
     python3 tools/gen_base_hardware.py --build    ... then run each (.sc + STEP/STL next to SOURCE.md), eval, and
                                                   write base/<folder>/SOURCE.md with the measured volume / bbox
+    python3 tools/gen_base_hardware.py --build KEY ...   only those parts; the other parts of their folders are eval'd
+                                                  (not rebuilt) for SOURCE.md
+Threaded rod of any cut length: SPECS[key] = rod_spec('M2' | 'M3', L) (see rod_spec).
 
 Each part: one SolidCraft script (metadata first, named parameters with the design intent, named features, export
 steps). The STEP / STL sit next to SOURCE.md as `<PN>_<name>.step` (no revision: a bought part does not change; a
@@ -104,12 +107,64 @@ SPECS = {
                          src="DIN 9021 / ISO 7093 M2.5: d1 2.7, d2 8.0, h 0.8 (U, from memory; AmazingHand BOM 'washer M2.5 OD 8').",
                          desc='WASHER, LARGE, M2.5, OD 8, DIN 9021'),
 }
+ROD_STOCK = 300.0              # both rod sizes are bought as 300 mm lengths (user, 2026-12-18) and cut per design
+ROD = {   # size -> folder, major Ø, source text of the thread (thread not modelled: plain cylinder at the major Ø)
+    'M2': dict(folder='m2_threaded-rod', d=2.0,
+               thread="M2 x 0.4 threaded rod (DIN 975 / 976-1). Pitch 0.4, pitch Ø 1.740, internal minor Ø 1.567 (V, "
+                      "machiningdoctor / amesweb thread charts). Modelled as a plain Ø2.0 cylinder."),
+    'M3': dict(folder='m3_threaded-rod', d=3.0,
+               thread="M3 x 0.5 threaded rod (DIN 975 / 976-1). Pitch 0.5, pitch Ø 2.675, internal minor Ø 2.459, tap drill "
+                      "2.5 (U, ISO 724 / ISO 2306 values from memory). Modelled as a plain Ø3.0 cylinder."),
+}
+
+
+def rod_spec(size, L):
+    """SPECS entry for a threaded rod of `size` ('M2' / 'M3') cut to L mm from the 300 stock (L == ROD_STOCK: the
+    uncut stock length). Any cut length: register it with SPECS[key] = rod_spec(size, L), add a PARTS.md row with the
+    returned name (LIB number, folder base/<size>_threaded-rod), then run `gen_base_hardware.py --build <key>`."""
+    r = ROD[size]
+    ls = f"{L:g}"
+    sz = size.lower()
+    if L == ROD_STOCK:
+        src = (f"{size} threaded rod, {ls} mm stock length as bought (user, 2026-12-18: '{sz} threaded rods', "
+               f"300 mm stock). {r['thread']}")
+        desc = f"ROD, THREADED, {size} X {ls}, STOCK LENGTH"
+    elif size == 'M2':     # wording of the first M2 cuts (v5m, LIB-0020 .. 0022), kept so their scripts stay identical
+        src = (f"M2 x 0.4 threaded rod (DIN 975 / 976-1), cut to {L} from 300 mm stock (AmazingHand BOM 'M2 threaded "
+               "rod 300 mm'). Pitch 0.4, pitch Ø 1.740, internal minor Ø 1.567 (V, machiningdoctor / amesweb thread "
+               "charts). Modelled as a plain Ø2.0 cylinder.")
+        desc = f"ROD, THREADED, M2 X {L}, CUT FROM 300 STOCK"
+    else:
+        src = f"{size} threaded rod cut to {ls} from the 300 mm stock. {r['thread']}"
+        desc = f"ROD, THREADED, {size} X {ls}, CUT FROM 300 STOCK"
+    name = f"threaded-rod-{sz}x{(str(L) if size == 'M2' and L != ROD_STOCK else ls).replace('.', '-')}"
+    return dict(folder=r['folder'], name=name, kind='rod', d=r['d'], l=L, src=src, desc=desc)
+
+
 for _k, _L in (('rod_k0', 36.7), ('rod_k1', 20.3), ('rod_curl', 11.5)):
-    SPECS[_k] = dict(folder='m2_threaded-rod', name=f"threaded-rod-m2x{str(_L).replace('.', '-')}", kind='rod', d=2.0, l=_L,
-                     src=f"M2 x 0.4 threaded rod (DIN 975 / 976-1), cut to {_L} from 300 mm stock (AmazingHand BOM 'M2 threaded "
-                         "rod 300 mm'). Pitch 0.4, pitch Ø 1.740, internal minor Ø 1.567 (V, machiningdoctor / amesweb thread "
-                         "charts). Modelled as a plain Ø2.0 cylinder.",
-                     desc=f"ROD, THREADED, M2 X {_L}, CUT FROM 300 STOCK")
+    SPECS[_k] = rod_spec('M2', _L)
+SPECS['rod_m2_300'] = rod_spec('M2', ROD_STOCK)
+SPECS['rod_m3_300'] = rod_spec('M3', ROD_STOCK)
+
+# Dowels added 2026-12-18 (in stock: user 'm3 pins in length 4,6,8,10,12,14 and 16 mm, m2 pins in length 12 mm';
+# confirmed hardened dowels ISO 8734 m6)
+SPECS['dowel_3x14'] = dict(folder='iso8734_dowel-pin-d3', name='dowel-pin-d3x14', kind='dowel', d=3.0, l=14.0, c=0.5,
+                           src=DOWEL_SRC, desc='PIN, DOWEL, D3 X 14, HARDENED, M6, ISO 8734')
+SPECS['dowel_3x16'] = dict(folder='iso8734_dowel-pin-d3', name='dowel-pin-d3x16', kind='dowel', d=3.0, l=16.0, c=0.5,
+                           src=DOWEL_SRC, desc='PIN, DOWEL, D3 X 16, HARDENED, M6, ISO 8734')
+SPECS['dowel_2x12'] = dict(folder='iso8734_dowel-pin-d2', name='dowel-pin-d2x12', kind='dowel', d=2.0, l=12.0, c=0.35,
+                           src=SPECS['dowel_2x8']['src'], desc='PIN, DOWEL, D2 X 12, HARDENED, M6, ISO 8734')
+
+# In stock (user, 2026-12-18): True = the user has it, a string = what applies instead; keys left out: not stated.
+STOCK = {'dowel_3x4': True, 'dowel_3x6': True, 'dowel_3x8': True, 'dowel_3x10': True, 'dowel_3x12': True,
+         'dowel_3x14': True, 'dowel_3x16': True, 'dowel_3x18': 'NO (use 3 x 16)', 'dowel_2x12': True,
+         'ball_joint': True, 'ball_joint_cut': 'cut from an L19', 'rod_k0': 'cut from 300', 'rod_k1': 'cut from 300',
+         'rod_curl': 'cut from 300', 'rod_m2_300': True, 'rod_m3_300': True}
+
+
+def stock_text(key):
+    v = STOCK.get(key)
+    return v if isinstance(v, str) else ('yes' if v else 'not stated')
 
 CONV = {
     'dowel': "origin at the pin's centre (half length), axis +Z; ends at z = +-l/2.",
@@ -351,17 +406,28 @@ def build(key):
     return dict(key=key, analytic=vol, built=got, bbox=bb, errors=errs)
 
 
+def evaluate(key):
+    """Eval the part's existing .sc without rebuilding it (its script and files stay untouched): used to fill SOURCE.md
+    for the other parts of a folder when only some parts are built."""
+    _, vol, bb = script(key)
+    ev = json.loads(subprocess.run(CAP + ['solidcraft-cli', 'eval', path(key, 'sc')], cwd=ROOT, capture_output=True, text=True,
+                                   check=True).stdout)
+    got = {b['name']: (b['volume_mm3'], b.get('bbox')) for b in ev['bodies']}
+    errs = [(t['name'], t['error'] or t['warning']) for t in ev['timeline'] if t.get('error') or t.get('warning')]
+    return dict(key=key, analytic=vol, built=got, bbox=bb, errors=errs)
+
+
 def source_md(folder, results):
-    keys = [k for k in SPECS if SPECS[k]['folder'] == folder]
+    keys = sorted((k for k in SPECS if SPECS[k]['folder'] == folder), key=lambda k: SPECS[k].get('l', 0))
     s0 = SPECS[keys[0]]
     lines = [f"# {folder}: our model of a standard bought part (base/)", "",
              "Generated by `tools/gen_base_hardware.py` (do not hand-edit; rerun `python3 tools/gen_base_hardware.py --build`). "
              "First used by `articulated_finger/concepts/v5_materials` (v5m). Threads are not modelled.", "",
-             "| PN | Name | Description | Script | STEP / STL |", "|---|---|---|---|---|"]
+             "| PN | Name | Description | In stock (2026-12-18) | Script | STEP / STL |", "|---|---|---|---|---|---|"]
     for k in keys:
         pn = pn_of(k) or 'LIB-XXXX'
         files = ', '.join(f"[{fname(k)}{sb}.step]({fname(k)}{sb}.step) / [.stl]({fname(k)}{sb}.stl)" for sb in subs(k))
-        lines.append(f"| {pn} | {SPECS[k]['name']} | {SPECS[k]['desc']} | [cad/{fname(k)}.json](cad/{fname(k)}.json) | {files} |")
+        lines.append(f"| {pn} | {SPECS[k]['name']} | {SPECS[k]['desc']} | {stock_text(k)} | [cad/{fname(k)}.json](cad/{fname(k)}.json) | {files} |")
     lines += ["", "## Source and dimensions", "", "V = from a standard table, datasheet or the vendor's model; U = UNVERIFIED "
               "(shop listing, memory or derived). Check every U value on the real part before relying on it.", ""]
     for src in dict.fromkeys(SPECS[k]['src'] for k in keys):
@@ -410,6 +476,9 @@ def main(argv):
             bad += e > 0.005 or bool(r['errors'])
             print(f"{k:14} {body:44} built {v:9.3f} analytic {a if a is None else round(a, 3)} err {e * 100:.3f} % {r['errors'] or ''}")
     for folder in dict.fromkeys(SPECS[k]['folder'] for k in keys):
+        for k in SPECS:            # parts of this folder not built now: eval their existing .sc (not rebuilt)
+            if SPECS[k]['folder'] == folder and k not in res:
+                res[k] = evaluate(k)
         source_md(folder, res)
     print('FAIL' if bad else 'all base parts: volume == analytic (<= 0.5 %), no timeline errors')
     return 1 if bad else 0

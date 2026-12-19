@@ -14,6 +14,10 @@ Use: render_step(sc, png, bodies(sc), title, placed, new, labels, pushes, cam(..
 example: articulated_finger/tools/build_guide_v4.py (steps_b_named / main_b_named).
 
 Labels are placed from the rendered picture itself (the pixels of each part's colour), so no camera model is needed.
+
+Record-only mode (for the animated manuals, tools/manuals.py): with BUILD_GUIDE_RECORD=<file.jsonl> set, render_step
+renders nothing and writes no picture; it appends one JSON line per step with its arguments (and the colours it would
+use) to that file. Without the variable the pictures are made exactly as before.
 """
 import colorsys
 import json
@@ -91,7 +95,15 @@ def _mask(img, hexc, tol=11.0):
     return (dh < tol) & (s > 0.35) & (mx > 0.18)
 
 
+def _record(**step):
+    """Record-only mode: one JSON line per step (no snapshot, no picture written)."""
+    with open(os.environ['BUILD_GUIDE_RECORD'], 'a', encoding='utf-8') as fh:
+        fh.write(json.dumps(step) + '\n')
+
+
 def _snap(sc, cmds, out, camera, colours, w, h, extra=()):
+    if os.environ.get('BUILD_GUIDE_RECORD'):
+        raise RuntimeError('build_guide_named: snapshot called in record-only mode (BUILD_GUIDE_RECORD set)')
     with tempfile.TemporaryDirectory() as td:
         s = os.path.join(td, 's.json')
         json.dump(cmds, open(s, 'w'))
@@ -131,14 +143,22 @@ def axis_inset(sc, allb, camera, out):
     return img
 
 
-def render_step(sc, out_png, allb, title, placed, new, labels, pushes, camera, drive=(), leaders=False, legend_font=26):
+def render_step(sc, out_png, allb, title, placed, new, labels, pushes, camera, drive=(), leaders=False, legend_font=26,
+                helpers=()):
     """placed: bodies already in place (grey); new: bodies added now (each its own colour, labelled);
     labels: {body: text}; pushes: [(body, unit axis vector)] -> an arrow in the body's colour.
     Default (user 2026-12-06: "make default"): legend only (colour swatch + text, 26 px), no lines from the parts;
-    leaders=True draws the old leader lines. The side panel widens to fit the longest legend line."""
+    leaders=True draws the old leader lines. The side panel widens to fit the longest legend line.
+    helpers: bodies the drive commands create (in allb for their bbox, left out of the axis inset, which has no drive)."""
     vis = set(placed) | set(new)
     hide = [b for b in allb if b not in vis]
     colours = {b: PALETTE[i % len(PALETTE)] for i, b in enumerate(new)}
+    if os.environ.get('BUILD_GUIDE_RECORD'):
+        _record(sc=sc, out_png=out_png, title=title, placed=list(placed), new=list(new),
+                labels={b: labels[b] for b in new}, pushes=[[b, list(d)] for b, d in pushes], camera=camera,
+                drive=list(drive), colours=colours, bbox={b: allb[b] for b in vis if b in allb})
+        print(out_png, '(recorded)')
+        return
     cmds = list(drive)
     if hide:
         cmds.append({"command": "browser.visibility", "params": {"visible": False, "items": hide}})
@@ -151,7 +171,7 @@ def render_step(sc, out_png, allb, title, placed, new, labels, pushes, camera, d
     with tempfile.TemporaryDirectory() as td:
         main = os.path.join(td, 'm.png')
         _snap(sc, cmds, main, camera, {**colours, **acol}, W, H)
-        inset = axis_inset(sc, list(allb), camera, os.path.join(td, 'ax.png'))
+        inset = axis_inset(sc, [b for b in allb if b not in helpers], camera, os.path.join(td, 'ax.png'))
         img = Image.open(main).convert('RGB')
         fl = ImageFont.truetype(FONT, legend_font)
         lh = int(legend_font * 1.25)

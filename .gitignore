@@ -6,3 +6,5 @@
 # Scratch
 *.tmp
 __pycache__/
+# Generated assembly-manual data (tools/manuals.py): never committed
+/build/

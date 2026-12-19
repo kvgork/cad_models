@@ -72,7 +72,7 @@ PARTS.md                               part register (PN, name, folder); TOOLS.m
   - Component and body names in assemblies use the same `<PN>_<name>` (+ `_F1`/`_F2` instance suffixes).
   - Generators get names from `tools/parts.py`, never typed by hand.
 - **Part numbers:** `<PROJ>-<NNNN>`.
-  - PROJ is `SO101`, `JTNK`, `GRIP`, `STOR` or `LIB`.
+  - PROJ is `SO101`, `JTNK`, `GRIP`, `STOR`, `DESK` (desk display, 2026-12-17) or `LIB`.
   - 0001–8999 are parts and 9000–9999 are assemblies.
   - Never reuse or renumber a part number.
 - **New part number:** take the next free one from `PARTS.md`, add a row there **with a name and folder**, and tell the user it was allocated. **Re-read `PARTS.md` right before allocating** (2026-11-15: another session had taken GRIP-0098…0106 in the working tree while v8 was being designed).
@@ -101,7 +101,7 @@ PARTS.md                               part register (PN, name, folder); TOOLS.m
 - `cad/*.json` use `diff merge=binary`: never let git auto-merge a command script.
 - Commit **before** every export that will be printed; the export and the print log refer to that commit.
 - Commit the script and its regenerated `.sc`/exports together.
-- Before every commit: `python3 tools/audit.py -q` (no FAIL) and `tools/printlist.py --check`. How to commit (branch per product): skill `cad-ship`.
+- Before every commit: `python3 tools/audit.py -q` (no FAIL), `tools/printlist.py --check` and `tools/prep.py --check` (every build plan starts with a generated Step 0: Preparation, user rule 2026-12-19). How to commit (branch per product): skill `cad-ship`.
 - A SolidCraft version bump is its own commit. Ignored: `.agent-state/`, `*.bak`, `.~*.lock`.
 
 ## Modelling with SolidCraft

@@ -43,6 +43,7 @@ def group(check, kind, folder):
 def flush_groups():
     for (check, kind), fs in GROUPS.items():
         report('WARN', check, f'{kind}: {len(fs)} folders: ' + ', '.join(fs))
+    GROUPS.clear()
 
 
 def report(level, check, msg):
@@ -182,6 +183,34 @@ def check_index(folders):
         if os.path.exists(pr) and f'{ver}/' not in open(pr, encoding='utf-8').read():
             bad.append(f)
     report('FAIL' if bad else 'PASS', 'index', f'product README does not link {bad}' if bad else 'every version linked from its product README')
+
+
+# ---------------------------------------------------------------- prep (build-plan step 0)
+def check_prep():
+    """Every build plan starts with "Step 0: Preparation (mise en place)" (tools/prep.py, user 2026-12-19). A README
+    with a build plan and no prep block is a WARN (older plans get it when next touched); a stale block too."""
+    import prep
+    import serve_docs
+    miss, stale, n = [], [], 0
+    for r in serve_docs.readmes():
+        try:
+            bp = serve_docs.build_plan(r)
+        except OSError:
+            continue
+        t = open(r, encoding='utf-8').read()
+        folder = os.path.dirname(r)
+        if prep.START in t:
+            n += 1
+            data = prep.load(folder)
+            if data is None or prep.place(t, prep.build_block(folder, data, t), data, folder) != t:
+                stale.append(folder)
+        elif bp:
+            miss.append(folder)
+    for f in miss:
+        group('prep', 'build plan without a step 0 (tools/prep.py)', f)
+    if stale:
+        report('WARN', 'prep', f'stale or orphan step-0 block (run tools/prep.py): {stale}')
+    report('PASS', 'prep', f'{n} READMEs carry a step-0 preparation block')
 
 
 # ---------------------------------------------------------------- lfs
@@ -341,6 +370,8 @@ def main(argv):
     flush_groups()
     check_verify(folders)
     check_links()
+    check_prep()
+    flush_groups()
     check_index(allf)
     check_lfs()
     check_tools()

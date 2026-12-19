@@ -9,7 +9,7 @@ User rule (2026-11-15): "commit and push and merge new commits, a branch per pro
 
 ## Before
 
-1. `python3 tools/audit.py` and `python3 tools/printlist.py --check`: fix every FAIL first (or tell the user and leave that product out).
+1. `python3 tools/audit.py`, `python3 tools/printlist.py --check` and `python3 tools/prep.py --check` (step 0 current, later steps pointer-only): fix every FAIL first (or tell the user and leave that product out).
 2. `git status --short`: sort every change by product. Unfinished work (a WIP version) stays uncommitted. Products finished in earlier sessions but never committed go in their own branch too (say so).
 3. Read HEAD's TOOLS.md before writing a version-bump message (2026-12-06: the 0.52 bump had never been committed, so the bump was 0.41 → 0.55).
 4. New file types: every big binary needs an LFS pattern in `.gitattributes` before it is added (`.gif` was missing until 2026-12-06). `audit.py` checks this.

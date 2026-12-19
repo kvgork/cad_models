@@ -9,5 +9,7 @@
 *.[Pp][Dd][Ff]     filter=lfs diff=lfs merge=lfs -text
 *.png              filter=lfs diff=lfs merge=lfs -text
 *.gif              filter=lfs diff=lfs merge=lfs -text
+# --- vendored three.js for /manuals (big minified JS)
+tools/web/three/*.js filter=lfs diff=lfs merge=lfs -text
 # --- SolidCraft command scripts (source of truth): readable diffs, never auto-merge
 **/cad/*.json  diff merge=binary
