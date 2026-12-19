@@ -1,0 +1,8 @@
+[
+ {"command":"document.metadata.set","params":{"values":{"part_number":"LIB-0036","description":"ROD, THREADED, M3 X 300, STOCK LENGTH","revision":"-","project":"base"}}},
+ {"command":"parameters.add","params":{"name":"d_nominal","expression":"3.0 mm","comment":"nominal diameter"}},
+ {"command":"parameters.add","params":{"name":"length","expression":"300.0 mm","comment":"nominal length"}},
+ {"command":"solid.cylinder","params":{"diameter":"3.0 mm","height":"300.0 mm","operation":"new","name":"Body","base":[0.0,0.0,-150.0],"axis":[0,0,1],"body_name":"LIB-0036_threaded-rod-m3x300"}},
+ {"command":"file.export_step","params":{"path":"base/m3_threaded-rod/LIB-0036_threaded-rod-m3x300.step","bodies":["LIB-0036_threaded-rod-m3x300"]}},
+ {"command":"file.export_stl","params":{"path":"base/m3_threaded-rod/LIB-0036_threaded-rod-m3x300.stl","bodies":["LIB-0036_threaded-rod-m3x300"],"quality":"fine"}}
+]
