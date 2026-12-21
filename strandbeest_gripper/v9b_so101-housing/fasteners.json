@@ -1,0 +1,41 @@
+{
+ "note": "The mechanism is fully printed as v9 (snap pins, press pins, double-D crank shafts). Screws only where it meets the SO-101 hardware: the housing on the wrist-roll horn (the stock gripper body's 4 screws, same D3.4 holes and counterbore floor as LIB-0005), the gripper STS3215 in the housing (2 of its 4 stock servo screws, through a 2.2 mm bulkhead wall as in LIB-0005, so the stock length fits), the horn hub on the STS3215 horn (as v9) and the frame tab on the housing wing (tab 4 + wing 6 + nut 2.4 = 12.4 -> M3x14). On the gripper tester (GRIP-0002 adapter) use M3x8 instead of the stock roll-horn screws: M3x6 reach only about 2.9 mm into its inserts (gripper_tester README). Stock screw sizes: from the SO-101 kit, NEEDS CHECK against your kit.",
+ "lines": [
+  {
+   "qty": 4,
+   "where": "housing GRIP-0313 roll hub onto the SO-101 wrist-roll horn, D14 circle at 45 deg, heads in the D6.5 counterbores (2 reached through the bulkhead access bores) - the stock gripper body's screws, reused",
+   "items": [
+    "M3×6 socket head screw (ISO 4762), SO-101 stock (NEEDS CHECK)"
+   ]
+  },
+  {
+   "qty": 2,
+   "where": "gripper STS3215 into the housing bulkhead (servo's far-end top-face holes), heads in the D4.4 counterbores on the front face - 2 of the stock body's 4 servo screws, reused",
+   "items": [
+    "M2 self-tapping servo screw, STS3215 / SO-101 stock (length NEEDS CHECK: same 2.2 wall as the stock body)"
+   ]
+  },
+  {
+   "qty": 4,
+   "where": "horn hub (GRIP-0189) onto the STS3215 horn, D14 circle, heads in the hub counterbores (as v9)",
+   "items": [
+    "M3×10 socket head screw (ISO 4762)"
+   ]
+  },
+  {
+   "qty": 2,
+   "where": "frame tab (GRIP-0187) on the housing wing, nut on the wing's back face",
+   "items": [
+    "M3×14 socket head screw (ISO 4762)",
+    "M3 hex nut (ISO 4032)"
+   ]
+  },
+  {
+   "qty": 4,
+   "where": "OPTIONAL, gripper tester only: housing on the GRIP-0002 adapter inserts instead of the 4 stock M3×6",
+   "items": [
+    "M3×8 socket head screw (ISO 4762)"
+   ]
+  }
+ ]
+}
