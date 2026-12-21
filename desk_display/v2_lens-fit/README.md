@@ -37,6 +37,8 @@ python3 desk_display/tools/gen_v2.py && tools/build.sh desk_display/v2_lens-fit 
 - It only goes into a bigger ring: set `LENS_D` = (that ring) − 0.5 and rebuild.
 - It rattles even in 38.5: the glass is smaller than drawn. Measure it (number 1) and set `LENS_D`.
 
+**Coupon result (printed, user 2026-12-20): 39.0 fits best.** That is the bezel's drawn bore, so `LENS_D` stays and the kit prints as it is. The lens bore is print-tested; the rest of the kit is still NEEDS PRINT TEST.
+
 ## Spec (written before the build) and measured
 
 Frames: puck frame P (display centre at the bezel front, +Z out of the display, +Y up along it, USB-C at −Y). Desk frame W (Z up, −Y toward you; z 0 = the base bottom = the module bottom; the desk is 1.7 lower, under the bump-ons). Numbers come from `cad/DESK-9002.verify.log` (**70/70 PASS**) and `eval`.
