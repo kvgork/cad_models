@@ -1,0 +1,19 @@
+{
+ "note": "Only R3 has bought hardware: the pin on the axis and the 2 yoke dowels (all in stock). R3 holes: yoke dowel holes 3.1 (press; blind 5.3 from below in the yoke, through in the base), yoke pin hole 3.1 (press, from the top), hub pin bore printed 3.02: ream 3.0 H7 so the pin turns. Fits from the model, not printed: NEEDS PRINT TEST. One set per material: a PLA and a PETG set need this twice. Test hardware for every coupon (4 D3 x 10 reference dowels, weights, binder clip) is in the README under Test hardware.",
+ "lines": [
+  {
+   "qty": 1,
+   "where": "R3 axis: pressed in the yoke GRIP-0311 from the top (2.5 under its top face, 7.5 in the yoke), turning in the reamed hub bore of GRIP-0310 (8 mm engagement)",
+   "items": [
+    "Dowel pin D3 x 16, hardened, m6, ISO 8734 (LIB-0033)"
+   ]
+  },
+  {
+   "qty": 2,
+   "where": "R3 yoke on the base, side by side at x -3 and +3: 5 mm in the yoke's blind holes, 5 mm in the base (through holes)",
+   "items": [
+    "Dowel pin D3 x 10, hardened, m6, ISO 8734 (LIB-0014)"
+   ]
+  }
+ ]
+}

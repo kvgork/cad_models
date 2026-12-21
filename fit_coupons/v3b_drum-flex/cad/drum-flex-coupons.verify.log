@@ -93,10 +93,10 @@ PASS  D2 leaf t 0.8 GRIP-0292: 5 leaf sections at z 5.0: thickness 0.7988 .. 0.7
 PASS  D2 leaf t 0.8: leaf tops >= 0.6 below the cone underside (min 0.600)
 PASS  D2 leaf t 1.0 GRIP-0293: 5 leaf sections at z 5.0: thickness 0.9986 .. 0.9997 (drawn 1.0), centre on the drawn S-path (0.01)
 PASS  D2 leaf t 1.0: leaf tops >= 0.6 below the cone underside (min 0.600)
-PASS  D1 GRIP-0288: ring inner circle centre (+0.0000, -0.0000) r 9.8992 (drawn 9.9); B holes within 0.0003 of drawn
+PASS  D1 GRIP-0288: ring inner circle centre (-0.0000, +0.0000) r 9.8992 (drawn 9.9); B holes within 0.0003 of drawn
 PASS  D4 GRIP-0296: ring inner circle centre (-0.0000, -0.0000) r 9.8997 (drawn 9.9); B holes within 0.0003 of drawn
 PASS  D2_base GRIP-0289: ring inner circle centre (-0.0000, +0.0000) r 9.9008 (drawn 9.9); B holes within 0.0003 of drawn
-PASS  D3_base GRIP-0294: ring inner circle centre (+0.0006, -0.0003) r 9.8995 (drawn 9.9); B holes within 0.0003 of drawn
+PASS  D3_base GRIP-0294: ring inner circle centre (+0.0008, -0.0004) r 9.8996 (drawn 9.9); B holes within 0.0003 of drawn
 PASS  D1 GRIP-0288: hub post circle centre (-0.0001, -0.0001) r 3.4999 (drawn 3.5); A holes within 0.0003 of drawn: pivot to reference holes as v3
 PASS  D4 GRIP-0296: hub post circle centre (+0.0000, -0.0001) r 3.4999 (drawn 3.5); A holes within 0.0003 of drawn: pivot to reference holes as v3
 PASS  D2_hub GRIP-0290: hub post circle centre (-0.0001, -0.0001) r 3.4995 (drawn 3.5); A holes within 0.0000 of drawn: pivot to reference holes as v3

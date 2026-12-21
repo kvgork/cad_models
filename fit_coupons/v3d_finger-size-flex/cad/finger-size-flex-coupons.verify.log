@@ -1,0 +1,148 @@
+
+== model
+PASS  fingerflex_results.json newer than fingerflex.py, pivotflex.py, flexhinge.py, drumflex.py (+ results), flexsway.py
+PASS  caliper readout with this body's holes (A x +-6.5 y 15.5, B x +-10 y -16): exact 7.5e-15 mm, +-0.02 caliper noise -> worst 0.077 mm
+PASS  R1a: torque20 136.1 / strain20 1.77 % = v3c's R 12 numbers 135.7 / 1.78 % within 2.0 % (P2 / P3 lines moved 35 -> 45 deg)
+PASS  R1b: torque20 183.4 / strain20 1.93 % = v3c's R 12 numbers 182.9 / 1.95 % within 2.0 % (P2 / P3 lines moved 35 -> 45 deg)
+PASS  R2: torque20 159.4 / strain20 1.90 % = v3c's R 12 numbers 159.5 / 1.90 % within 0.5 %
+PASS  XSC = v3 XSC09 (GRIP-0280 leaves): torque20 65.8 N mm, Fz14 shift 0.220 (v3c table 0.22)
+PASS  R1a: flexure (leaves + EXT, free bodies) inside R 12.00 <= 12.0 (the v5e envelope)
+PASS  R1b: flexure (leaves + EXT, free bodies) inside R 12.00 <= 12.0 (the v5e envelope)
+PASS  R2: flexure (leaves + EXT, free bodies) inside R 12.00 <= 12.0 (the v5e envelope)
+PASS  R3: flexure (leaves + EXT, free bodies) inside R 12.00 <= 12.0 (the v5e envelope) ; drum top plate R 13.2 joins the coupon arm, coupon only
+PASS  XSC: flexure (leaves + EXT, free bodies) inside R 10.60 <= 12.0 (the v5e envelope)
+PASS  README step 4b holds the arm angle ('binder clip', 19 mm) at 14 N; the shift table says its numbers are angle held
+PASS  README step 4b quotes the as-tested predictions (clip at r 30.0): R1a 0.01 / 0.04; R1b 0.01 / 0.04; R2 0.01 / 0.06; R3 0.01 / 0.01; XSC 0.01 / 0.22
+PASS  R1a: PETG torque at 20 deg 77.8 N mm < brake hold 121.0 (PLA 136.1, ABOVE: README says so)
+PASS  R1a: strain at 20 deg 1.77 % <= PETG limit 2 % (25 deg 2.21 %)
+PASS  R1a: strain at 20 deg 1.77 % is ABOVE the PLA 1 % target: the README summary names it and says the PLA set is expected to crack
+PASS  R1a: loaded paths (angle prescribed) converge: Fz14 0.036, Fy5 0.062 mm
+INFO  R1a: Fz60 0.059 mm max shift (reported)
+PASS  R1a: step 4b (14 N along the arm, angle clipped at r 30.0) below half the clipped buckling load 678 N (free 54.2 N; held 674 N)
+PASS  R1a: reference-hole walls (lead-in radius) to outlines / leaves: A1 0.84, A2 0.84, B1 4.15, B2 4.15 (>= 0.5)
+PASS  R1b: PETG torque at 20 deg 104.8 N mm < brake hold 121.0 (PLA 183.4, ABOVE: README says so)
+PASS  R1b: strain at 20 deg 1.93 % <= PETG limit 2 % (25 deg 2.42 %)
+PASS  R1b: strain at 20 deg 1.93 % is ABOVE the PLA 1 % target: the README summary names it and says the PLA set is expected to crack
+PASS  R1b: loaded paths (angle prescribed) converge: Fz14 0.038, Fy5 0.060 mm
+INFO  R1b: Fz60 0.045 mm max shift (reported)
+PASS  R1b: step 4b (14 N along the arm, angle clipped at r 30.0) below half the clipped buckling load 905 N (free 72.9 N; held 898 N)
+PASS  R1b: reference-hole walls (lead-in radius) to outlines / leaves: A1 0.84, A2 0.84, B1 4.15, B2 4.15 (>= 0.5)
+PASS  R2: PETG torque at 20 deg 91.1 N mm < brake hold 121.0 (PLA 159.4, ABOVE: README says so)
+PASS  R2: strain at 20 deg 1.90 % <= PETG limit 2 % (25 deg 2.38 %)
+PASS  R2: strain at 20 deg 1.90 % is ABOVE the PLA 1 % target: the README summary names it and says the PLA set is expected to crack
+PASS  R2: loaded paths (angle prescribed) converge: Fz14 0.064, Fy5 0.057 mm
+INFO  R2: Fz60 0.090 mm max shift (reported)
+PASS  R2: step 4b (14 N along the arm, angle clipped at r 30.0) below half the clipped buckling load 312 N (free 28.9 N; held 312 N)
+PASS  R2: reference-hole walls (lead-in radius) to outlines / leaves: A1 0.84, A2 0.84, B1 4.15, B2 4.15 (>= 0.5)
+PASS  R3: PETG torque at 20 deg 39.6 N mm < brake hold 121.0 (PLA 69.4)
+PASS  R3: strain at 20 deg 0.91 % <= PETG limit 2 % (25 deg 1.18 %)
+INFO  R3: strain at 20 deg 0.91 % <= PLA 1 %
+PASS  R3: loaded paths (angle prescribed) converge: Fz14 0.006, Fy5 0.004 mm
+INFO  R3: Fz60 0.026 mm max shift (reported)
+PASS  R3: reference-hole walls (lead-in radius) to outlines / leaves: A1 0.84, A2 0.84, B1 3.22, B2 3.22 (>= 0.5)
+PASS  XSC: PETG torque at 20 deg 37.6 N mm < brake hold 121.0 (PLA 65.8)
+PASS  XSC: strain at 20 deg 0.86 % <= PETG limit 2 % (25 deg 1.10 %)
+INFO  XSC: strain at 20 deg 0.86 % <= PLA 1 %
+PASS  XSC: loaded paths (angle prescribed) converge: Fz14 0.220, Fy5 0.235 mm
+INFO  XSC: Fz60 0.172 mm max shift (reported)
+PASS  XSC: step 4b (14 N along the arm, angle clipped at r 30.0) below half the clipped buckling load 252 N (free 24.0 N, BELOW 2 x the test load: README warns; held 252 N)
+PASS  XSC: reference-hole walls (lead-in radius) to outlines / leaves: A1 0.84, A2 0.84, B1 4.15, B2 4.15 (>= 0.5)
+PASS  R1a: drawn gaps at rest: leaf-leaf 1.684, leaf-body 0.600, body-body 0.596 (>= 0.3 / 0.2 / 0.3)
+PASS  R1a: FE-deformed over 0 .. +-25.0 (every 5 deg): leaf-leaf 1.594, leaf-body 0.207, body-body 0.447 (>= 0.3 / 0.2 / 0.2)
+PASS  R1a: all 27 drawn outlines are simple polygons
+PASS  R1b: drawn gaps at rest: leaf-leaf 1.634, leaf-body 0.600, body-body 0.596 (>= 0.3 / 0.2 / 0.3)
+PASS  R1b: FE-deformed over 0 .. +-25.0 (every 5 deg): leaf-leaf 1.545, leaf-body 0.214, body-body 0.438 (>= 0.3 / 0.2 / 0.2)
+PASS  R1b: all 27 drawn outlines are simple polygons
+PASS  R2: drawn gaps at rest: leaf-leaf 3.558, leaf-body 1.833, body-body n/a (>= 0.3 / 0.2 / 0.3)
+PASS  R2: FE-deformed over 0 .. +-25.0 (every 5 deg): leaf-leaf 3.501, leaf-body 1.831, body-body n/a (>= 0.3 / 0.2 / 0.2)
+PASS  R2: all 4 drawn outlines are simple polygons
+PASS  XSC: FE-deformed strips >= 0.2 from the base root face and the moved arm over 0 .. +-25.0 (min 1.262); strips of the two orientations lie at different heights (no 2D contact)
+PASS  XSC: base / arm outlines are simple polygons
+PASS  R3: base / arm / support outlines simple
+
+== stops (arm moved by the FE: rotation + pivot shift)
+PASS  R1a: first contact arm / base at +25.00, -25.00 deg (stop 25.0, pads moved by the FE shift [[-0.02, 0.089], [0.02, 0.089]]); >= 0.3 clear to +-20 (min 0.943)
+PASS  R1b: first contact arm / base at +25.00, -25.00 deg (stop 25.0, pads moved by the FE shift [[-0.019, 0.086], [0.019, 0.086]]); >= 0.3 clear to +-20 (min 0.944)
+PASS  R2: first contact arm / base at +24.93, -25.00 deg (stop 25.0, pads moved by the FE shift [[0.019, -0.085], [-0.019, -0.085]]); >= 0.3 clear to +-20 (min 1.000)
+PASS  XSC: first contact arm / base at +25.00, -25.00 deg (stop 25.0, pads moved by the FE shift [[-0.079, 0.355], [0.078, 0.355]]); >= 0.3 clear to +-20 (min 0.769)
+PASS  R3: first contact arm / base at +25.00, -25.00 deg (stop 25.0, pads moved by the FE shift [[0.0, 0.0], [0.0, 0.0]]); >= 0.3 clear to +-20 (min 1.000)
+
+== compact body
+PASS  footprint 47.0 x 57.0 mm = 2679 mm2 (v3c 58 x 77 = 4466 mm2: 60 %)
+PASS  turning arm / lever / pointer over +-25.0 stay 1.00 from the rails, scale arc and low pieces (>= 0.9: room for 0.4 pivot shift + 0.5)
+PASS  base label box (+-5.5 x 4.0 at (0.0, -18.5)) clear of the B holes (x +-10.0) and >= 1 from the base front
+
+== R3 pin, yoke, relief
+PASS  pin D3 x 16: z 12.3 .. 28.3; 8.0 in the hub bore, 7.5 in the yoke (>= 2 d), 0.5 air between, top 2.5 under the yoke top
+PASS  yoke footprint outside the relief R 13.5 lies on the base top except over the 0.3 gap to the root arc R 13.8 (3.55 mm2); 0.00 mm2 elsewhere
+PASS  yoke stays 2.70 from the B reference dowels: caliper jaws reach them (>= 1.5)
+PASS  over +-25.0 deg the arm / lever / connector (top z 20.8) stay >= 0.3 from the yoke footprint outside the relief (min 5.19); inside R 13.5 all of it is 0.5 under the yoke
+PASS  yoke dowel holes: walls to the base / yoke outlines, the B / screw holes and each other >= 0.8 (min 0.95)
+INFO  R3 pin model (yoke 11.6 wide): shift Fz14 0.0062, Fz60 0.0264, Fy5 0.0041 mm; friction 6.3 N mm at 14 N
+
+== script
+PASS  fit_coupons/v3d_finger-size-flex/cad/GRIP-9037_assy-finger-size-flex-coupons.json == regenerated
+PASS  6 components, every one with component.metadata.set
+PASS  18 export steps (STEP / STL / 3MF of 6 PNs), all before the first occurrence.move
+
+== build (scratch copy with measures)
+PASS  verify build runs ()
+PASS  263 measures for 263 solid features
+PASS  6 model.faces results for 6 parts
+PASS  GRIP-0307_flex-coupon-finger-butterfly-a: one closed body after each of 61 features; joins add, cuts remove (26 cuts = analytic volume: holes, lead-ins, bore, slot, ticks); final 25216.6 mm3
+PASS  GRIP-0307_flex-coupon-finger-butterfly-a: label removes 12.28 mm3
+PASS  GRIP-0307_flex-coupon-finger-butterfly-a: 6 holes (B1, B2, S1, S2, A1, A2) are cylinder faces with the drawn radius on the drawn axes
+PASS  GRIP-0308_flex-coupon-finger-butterfly-b: one closed body after each of 61 features; joins add, cuts remove (26 cuts = analytic volume: holes, lead-ins, bore, slot, ticks); final 25259.3 mm3
+PASS  GRIP-0308_flex-coupon-finger-butterfly-b: label removes 13.73 mm3
+PASS  GRIP-0308_flex-coupon-finger-butterfly-b: 6 holes (B1, B2, S1, S2, A1, A2) are cylinder faces with the drawn radius on the drawn axes
+PASS  GRIP-0309_flex-coupon-finger-cartwheel: one closed body after each of 38 features; joins add, cuts remove (26 cuts = analytic volume: holes, lead-ins, bore, slot, ticks); final 20834.5 mm3
+PASS  GRIP-0309_flex-coupon-finger-cartwheel: label removes 8.84 mm3
+PASS  GRIP-0309_flex-coupon-finger-cartwheel: 6 holes (B1, B2, S1, S2, A1, A2) are cylinder faces with the drawn radius on the drawn axes
+PASS  GRIP-0310_flex-coupon-finger-drum-pin: one closed body after each of 54 features; joins add, cuts remove (33 cuts = analytic volume: holes, lead-ins, bore, slot, ticks); final 24852.7 mm3
+PASS  GRIP-0310_flex-coupon-finger-drum-pin: label removes 8.88 mm3
+PASS  GRIP-0310_flex-coupon-finger-drum-pin: 9 holes (B1, B2, S1, S2, A1, A2, bore, D1, D2) are cylinder faces with the drawn radius on the drawn axes
+PASS  GRIP-0311_flex-yoke-finger-drum-pin: one closed body after each of 8 features; joins add, cuts remove (6 cuts = analytic volume: holes, lead-ins, bore, slot, ticks); final 2913.1 mm3
+PASS  GRIP-0311_flex-yoke-finger-drum-pin: label removes 8.88 mm3
+PASS  GRIP-0311_flex-yoke-finger-drum-pin: 3 holes (pin, D1, D2) are cylinder faces with the drawn radius on the drawn axes
+PASS  GRIP-0312_flex-coupon-finger-xsc: one closed body after each of 41 features; joins add, cuts remove (26 cuts = analytic volume: holes, lead-ins, bore, slot, ticks); final 21016.8 mm3
+PASS  GRIP-0312_flex-coupon-finger-xsc: label removes 12.37 mm3
+PASS  GRIP-0312_flex-coupon-finger-xsc: 6 holes (B1, B2, S1, S2, A1, A2) are cylinder faces with the drawn radius on the drawn axes
+
+== exports (STL in the coupon frame)
+PASS  GRIP-0307: STEP / STL / 3MF exist, newer than the script
+PASS  GRIP-0308: STEP / STL / 3MF exist, newer than the script
+PASS  GRIP-0309: STEP / STL / 3MF exist, newer than the script
+PASS  GRIP-0310: STEP / STL / 3MF exist, newer than the script
+PASS  GRIP-0311: STEP / STL / 3MF exist, newer than the script
+PASS  GRIP-0312: STEP / STL / 3MF exist, newer than the script
+PASS  R1a: STL bbox [-23.5, -22.0, -0.0] .. [23.5, 35.0, 20.8] (compact body 47.0 x 57.0 x 20.8)
+PASS  R1b: STL bbox [-23.5, -22.0, -0.0] .. [23.5, 35.0, 20.8] (compact body 47.0 x 57.0 x 20.8)
+PASS  R2: STL bbox [-23.5, -22.0, -0.0] .. [23.5, 35.0, 20.8] (compact body 47.0 x 57.0 x 20.8)
+PASS  R3: STL bbox [-23.5, -22.0, -0.0] .. [23.5, 35.0, 20.8] (compact body 47.0 x 57.0 x 20.8)
+PASS  XSC: STL bbox [-23.5, -22.0, -0.0] .. [23.5, 35.0, 20.8] (compact body 47.0 x 57.0 x 20.8)
+PASS  yoke: STL bbox [-5.8, -22.0, 20.8] .. [5.8, 5.8, 30.8] (mounted pose)
+PASS  R1a: 72 leaf sections (3 heights x 3 points x 8 leaves): thickness = drawn [0.45, 0.5] (0.01), centre on the drawn line (0.01); min 0.4500 max 0.5000
+PASS  R1b: 72 leaf sections (3 heights x 3 points x 8 leaves): thickness = drawn [0.5, 0.55] (0.01), centre on the drawn line (0.01); min 0.5001 max 0.5500
+PASS  R2: 36 leaf sections (3 heights x 3 points x 4 leaves): thickness = drawn [0.6] (0.01), centre on the drawn line (0.01); min 0.6001 max 0.6001
+PASS  XSC: 10 strip sections (mid-height of each of 5 strips x 2 points): thickness 0.9 (0.01), centre on the drawn line; min 0.9000 max 0.9000
+PASS  R1a: 4 dowel holes on their drawn centres, radius 1.55 (0.02; worst 0.0006)
+PASS  R1b: 4 dowel holes on their drawn centres, radius 1.55 (0.02; worst 0.0006)
+PASS  R2: 4 dowel holes on their drawn centres, radius 1.55 (0.02; worst 0.0004)
+PASS  R3: 6 dowel holes on their drawn centres, radius 1.55 (0.02; worst 0.0006); pin bore at z 5: centre [0.0, -0.0001], r 1.5093
+PASS  XSC: 4 dowel holes on their drawn centres, radius 1.55 (0.02; worst 0.0004)
+
+== assembly (R3 + yoke)
+PASS  R3 coupon + yoke: inspect.interference (1 candidate pairs, none unchecked): 0 interfering, 0.0 mm3
+
+== print
+PASS  print_orient.json: all 6 PNs bed face (-Z) down
+PASS  fasteners.json: R3 pin (1 x D3 x 16, LIB-0033) and yoke dowels (2 x D3 x 10, LIB-0014), as generated
+PASS  GRIP-0307: tools/islands.py finds no island, bed face down
+PASS  GRIP-0308: tools/islands.py finds no island, bed face down
+PASS  GRIP-0309: tools/islands.py finds no island, bed face down
+PASS  GRIP-0310: tools/islands.py finds no island, bed face down
+PASS  GRIP-0311: tools/islands.py finds no island, bed face down
+PASS  GRIP-0312: tools/islands.py finds no island, bed face down
+PASS  printlist --check fit_coupons/v3d_finger-size-flex (ok      fit_coupons/v3d_finger-size-flex)
+
+120/120 PASS

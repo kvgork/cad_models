@@ -1,0 +1,33 @@
+{
+ "_note": "model direction that faces the bed (tools/plates.py, tools/sortsheet.py). Every coupon prints as built: bed face z 0 down, so the pivot axis is build Z and every leaf is an upright wall 20.8 tall from the bed (XSC: the strips above the bed start on a bridge between the blocks, as GRIP-0280): each leaf is a stack of full layers bending in its own plane. The planar coupons (R1a, R1b, R2) are prisms: no overhang. R3 = v3b D1 (cone at 55 deg from the vertical, no support). The R3 yoke prints on its underside (z 20.8 face down): its pin and dowel holes are vertical and the pin's side load bends it in the layer plane.",
+ "GRIP-0307": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0308": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0309": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0310": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0311": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0312": [
+  0,
+  0,
+  -1
+ ]
+}
