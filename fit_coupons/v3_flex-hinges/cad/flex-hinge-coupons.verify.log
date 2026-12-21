@@ -43,6 +43,7 @@ PASS  8 components, every one with component.metadata.set
 PASS  21 export steps (STEP/STL/3MF of each of the 7 PNs)
 
 == build (scratch copy with measures)
+PASS  verify build runs ()
 PASS  313 measures for 313 solid features
 PASS  8 model.faces results for 8 coupons
 PASS  GRIP-0281_flex-coupon-xsc-t09: one closed body after each of 40 features; joins add, cuts remove their analytic volume (ref hole 156.99, lead-in 0.467, slot 124.80, ticks)
@@ -121,4 +122,4 @@ PASS  CW: tools/islands.py finds no island, bed face down
 PASS  LH: tools/islands.py finds no island, bed face down
 PASS  printlist --check fit_coupons/v3_flex-hinges (ok      fit_coupons/v3_flex-hinges)
 
-108/108 PASS
+109/109 PASS

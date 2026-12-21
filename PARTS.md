@@ -316,6 +316,12 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | GRIP-0304 | horn-knuckle-low-stud | X1 | HORN, SCS0009 SPLINE, R 10.5, LOWER KNUCKLE SERVO, M2 SCREW SEAT, M2 TAPPED BALL STUD (ARM AS GRIP-0276), ARTICULATED FINGER V5F | articulated_finger/v5f_metal-servo | PETG, FDM |
 | GRIP-0305 | horn-knuckle-high-stud | X1 | HORN, SCS0009 SPLINE, R 10.5, UPPER KNUCKLE SERVO, M2 SCREW SEAT, D3.4 BOSS 2.2 PROUD WITH M2 TAPPED BALL STUD AND K2 CLEARANCE FLAT (ARM AS GRIP-0277), ARTICULATED FINGER V5F | articulated_finger/v5f_metal-servo | PETG, FDM |
 | GRIP-0306 | horn-curl-stud | X1 | HORN, SCS0009 SPLINE, R 6.5, CURL SERVO, M2 SCREW SEAT, M2 TAPPED BALL STUD (ARM AS GRIP-0278), ARTICULATED FINGER V5F | articulated_finger/v5f_metal-servo | PETG, FDM |
+| GRIP-0307 | flex-coupon-finger-butterfly-a | X1 | COUPON, FINGER-SIZE FLEXURE R1A (V5E ENVELOPE R 12): PLANAR BUTTERFLY PIVOT, 4 STAGES 8 LEAVES T 0.5 / 0.45, COMPACT BODY | fit_coupons/v3d_finger-size-flex | PLA/PETG, FDM |
+| GRIP-0308 | flex-coupon-finger-butterfly-b | X1 | COUPON, FINGER-SIZE FLEXURE R1B, AS GRIP-0307 WITH LEAVES T 0.55 / 0.5 | fit_coupons/v3d_finger-size-flex | PLA/PETG, FDM |
+| GRIP-0309 | flex-coupon-finger-cartwheel | X1 | COUPON, FINGER-SIZE FLEXURE R2 (R 12): CARTWHEEL, 2 LEAVES T 0.6 JOINED AT THE AXIS, ROOTS IN THE ROOT ARCS, COMPACT BODY | fit_coupons/v3d_finger-size-flex | PLA/PETG, FDM |
+| GRIP-0310 | flex-coupon-finger-drum-pin | X1 | COUPON, FINGER-SIZE FLEXURE R3: DRUM AS GRIP-0288 WITH D3 PIN BORE 3.02 ON THE AXIS AND 0.5 TOP RELIEF, 2 YOKE DOWEL HOLES, COMPACT BODY | fit_coupons/v3d_finger-size-flex | PLA/PETG, FDM |
+| GRIP-0311 | flex-yoke-finger-drum-pin | X1 | YOKE, FINGER-SIZE FLEXURE R3: 11.6 WIDE BAR OVER THE PIVOT ON 2 D3 X 10 DOWELS SIDE BY SIDE, PRESS HOLE FOR THE D3 X 16 PIN | fit_coupons/v3d_finger-size-flex | PLA/PETG, FDM |
+| GRIP-0312 | flex-coupon-finger-xsc | X1 | COUPON, FINGER-SIZE FLEXURE XSC: COMB CROSS-SPRING LEAVES AS GRIP-0280 (5 STRIPS, +-30 DEG, L 20, T 0.9), COMPACT BODY | fit_coupons/v3d_finger-size-flex | PLA/PETG, FDM |
 | GRIP-9001 | assy-tester-fit-check | X1 | ASSY, GRIPPER TESTER, FIT CHECK | gripper_tester | — |
 | GRIP-9002 | assy-single-finger | X1 | ASSY, FINGER, STRANDBEEST (v1: single finger + anvil) | strandbeest_gripper/v1_single-finger | — |
 | GRIP-9003 | assy-dual-finger | X1 | ASSY, GRIPPER, DUAL FINGER, STRANDBEEST V2 (feeder) | strandbeest_gripper/v2_dual-finger | — |
@@ -352,6 +358,7 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | GRIP-9034 | assy-drum-flex-coupons | X1 | ASSY, FIT COUPONS V3B, DRUM FLEXURE TEST COUPONS: D1 2-LEAF DRUM, D2 SLOTTED DRUM + LEAF SETS T 0.6 / 0.8 / 1.0, D3 GLUED SPLIT DRUM, D4 CLOCK SPRING, DOWEL JIG | fit_coupons/v3b_drum-flex | — |
 | GRIP-9035 | assy-rigid-pivot-flex-coupons | X1 | ASSY, FIT COUPONS V3C, RIGID-PIVOT FLEXURE TEST COUPONS: R1A / R1B BUTTERFLY, R2 LONG CARTWHEEL, R3 DRUM + D3 PIN + YOKE, R4 TRAPEZOID FOUR-BAR | fit_coupons/v3c_rigid-pivot-flex | — |
 | GRIP-9036 | assy-finger-metal-servo | X1 | ASSY, ARTICULATED FINGER V5F, V5D FINGER (STEEL DOWELS, M2 BALL JOINTS ON THREADED RODS, PRINTED D8 SWAY JOURNAL + CAP) ON THE V5A SERVO FRAME WITH 3 SCS0009 AND M2 BALL-STUD HORNS | articulated_finger/v5f_metal-servo | — |
+| GRIP-9037 | assy-finger-size-flex-coupons | X1 | ASSY, FIT COUPONS V3D, FINGER-SIZE FLEXURE TEST COUPONS (V5E ENVELOPE R 12 X 20.8) ON A COMPACT BODY: R1A / R1B BUTTERFLY, R2 CARTWHEEL, R3 DRUM + D3 PIN + YOKE, XSC REFERENCE | fit_coupons/v3d_finger-size-flex | — |
 | SO101-0001 | tip-moving-jaw | X1 | TIP, JAW, MOVING, CALIBRATION | gripper_tips/v1_full-cap | red PLA/PETG, FDM |
 | SO101-0002 | tip-fixed-jaw | X1 | TIP, JAW, FIXED, CALIBRATION | gripper_tips/v1_full-cap | red PLA/PETG, FDM |
 | SO101-0003 | tip-moving-jaw-open | X1 | TIP, JAW, MOVING, CALIBRATION, OPEN GRIP FACE | gripper_tips/v2_open-inside | red PLA/PETG, FDM |
