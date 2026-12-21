@@ -1,0 +1,16 @@
+{
+ "_note": "model direction that faces the bed (tools/plates.py, tools/sortsheet.py, verify_v5f islands check). Main load of each part and why (user rule 2026-12-11: build Z perpendicular to the load, layers never sheared). Finger parts and cap exactly as v5d (same parts, same files): proximal GRIP-0268 and middle GRIP-0269 on their palm (-X), distal GRIP-0270 on its back (+X), links GRIP-0271 / 0272 flat on +Y, crank plates GRIP-0273 / 0274 on their outer faces, fork GRIP-0275 on its +Z face (journal bending in the layer plane), cap GRIP-0204 flat (+X). Frame GRIP-0216 on its back (+X) as v5a (pockets, bores and dovetail vertical prisms). Horns: the rod force at the ball stud bends the arm in its own plane (YZ) and the servo torque twists the hub about X: both in the layer plane when X is the build direction. GRIP-0304 on its arm front (-X, hub up) as v5a's knuckle horns; GRIP-0305 on the same face, so it stands on its K1 stud boss like v5d's GRIP-0277 and gets per-object tree support under the arm (tools/plate_settings_v5f.py); GRIP-0306 on its back (+X) as v5a's curl horn (its screw web stands 1.2 in front of the arm). No printed pins in v5f (all steel dowels).",
+ "GRIP-0268": [-1, 0, 0],
+ "GRIP-0269": [-1, 0, 0],
+ "GRIP-0270": [1, 0, 0],
+ "GRIP-0271": [0, 1, 0],
+ "GRIP-0272": [0, 1, 0],
+ "GRIP-0273": [0, 1, 0],
+ "GRIP-0274": [0, -1, 0],
+ "GRIP-0275": [0, 0, 1],
+ "GRIP-0204": [1, 0, 0],
+ "GRIP-0216": [1, 0, 0],
+ "GRIP-0304": [-1, 0, 0],
+ "GRIP-0305": [-1, 0, 0],
+ "GRIP-0306": [1, 0, 0]
+}

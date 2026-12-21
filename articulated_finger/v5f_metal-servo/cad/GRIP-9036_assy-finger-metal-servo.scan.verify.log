@@ -1,0 +1,41 @@
+# scan_v5f.py: GRIP-9036, script sha 76807e53bf43c62d, .sc sha cad9d42dfa3e2b09
+# closest 30 pairs (drawn, no play):
+#   0.069 depth 0.000 at (-19.0, -1.5, 30.2)  GRIP-0275_fork-sway-knuckle-dowel_U|GRIP-0216_frame-brick-servo_G
+#   0.095 depth 0.000 at (-19.0, 12.1, -1.2)  LIB-0019_ball-joint-m2-l19-cut12_socket_2a|GRIP-0305_horn-knuckle-high-stud_S
+#   0.200 depth 0.000 at (-19.0, -1.5, 30.2)  GRIP-0204_cap-journal-d8_U|GRIP-0216_frame-brick-servo_G
+#   0.229 depth 0.000 at (-8.1, 89.5, -1.2)  GRIP-0306_horn-curl-stud_S|LIB-0019_ball-joint-m2-l19-cut12_socket_2a
+#   0.400 depth 0.000 at (-19.0, -1.5, 30.2)  GRIP-0304_horn-knuckle-low-stud_S|SERVO0_TOPCASE
+#   0.400 depth 0.000 at (-19.0, -1.5, 30.2)  GRIP-0305_horn-knuckle-high-stud_S|SERVO1_TOPCASE
+#   0.400 depth 0.000 at (-19.0, -1.5, 30.2)  GRIP-0306_horn-curl-stud_S|SERVO2_TOPCASE
+#   0.547 depth 0.000 at (-19.0, -1.5, -1.2)  LIB-0024_screw-button-m2x8_K2|GRIP-0305_horn-knuckle-high-stud_S
+#   0.733 depth 0.000 at (19.0, -1.5, 38.0)  LIB-0024_screw-button-m2x8_K2|LIB-0020_threaded-rod-m2x36-7_R
+#   0.800 depth 0.000 at (14.2, -1.5, 59.0)  LIB-0024_screw-button-m2x8_K2|LIB-0019_ball-joint-m2-l19-cut12_socket_2a
+#   0.898 depth 0.000 at (-19.0, -1.5, -1.2)  LIB-0018_ball-joint-m2-l19_ball_K2|GRIP-0305_horn-knuckle-high-stud_S
+#   0.941 depth 0.000 at (-16.6, -1.5, 9.2)  LIB-0023_nut-m2_0a|GRIP-0305_horn-knuckle-high-stud_S
+#   1.005 depth 0.000 at (-19.0, -1.5, -1.2)  LIB-0024_screw-button-m2x8_K1|LIB-0024_screw-button-m2x8_K2
+#   1.029 depth 0.000 at (7.1, -1.5, -1.2)  LIB-0018_ball-joint-m2-l19_socket_0a|GRIP-0305_horn-knuckle-high-stud_S
+#   1.031 depth 0.000 at (19.0, -1.5, 9.2)  LIB-0024_screw-button-m2x8_K1|LIB-0018_ball-joint-m2-l19_socket_1a
+#   1.050 depth 0.000 at (7.9, 44.0, 56.4)  LIB-0024_screw-button-m2x8_K2|SERVO2_TOPCASE
+#   1.116 depth 0.000 at (7.1, 89.5, -1.2)  LIB-0023_nut-m2_1a|LIB-0024_screw-button-m2x8_K2
+#   1.148 depth 0.000 at (9.5, -1.5, -1.2)  LIB-0024_screw-button-m2x8_K0|LIB-0018_ball-joint-m2-l19_socket_0a
+#   1.253 depth 0.000 at (-19.0, -1.5, 59.0)  LIB-0024_screw-button-m2x8_K2|LIB-0018_ball-joint-m2-l19_socket_1a
+#   1.324 depth 0.000 at (-11.9, 25.8, 30.2)  SERVO1_OUTPUTGEAR|SERVO2_TOPCASE
+#   1.324 depth 0.000 at (4.2, 71.3, -1.2)  SERVO1_TOPCASE|SERVO0_OUTPUTGEAR
+#   1.432 depth 0.000 at (-8.1, 89.5, 9.2)  LIB-0018_ball-joint-m2-l19_socket_0a|GRIP-0304_horn-knuckle-low-stud_S
+#   1.454 depth 0.000 at (-9.5, -1.5, 30.2)  LIB-0018_ball-joint-m2-l19_socket_1a|GRIP-0305_horn-knuckle-high-stud_S
+#   1.475 depth 0.000 at (-8.1, 89.5, 9.2)  LIB-0020_threaded-rod-m2x36-7_R|GRIP-0305_horn-knuckle-high-stud_S
+#   1.527 depth 0.000 at (19.0, -1.5, 9.2)  LIB-0018_ball-joint-m2-l19_ball_K1|LIB-0018_ball-joint-m2-l19_socket_0a
+#   1.628 depth 0.000 at (-19.0, -1.5, -1.2)  LIB-0024_screw-button-m2x8_K1|LIB-0018_ball-joint-m2-l19_ball_K2
+#   1.760 depth 0.000 at (-8.9, 85.0, -1.2)  LIB-0019_ball-joint-m2-l19-cut12_socket_2a|SERVO2_OUTPUTGEAR
+#   1.851 depth 0.000 at (19.0, -1.5, 40.7)  LIB-0018_ball-joint-m2-l19_ball_K2|LIB-0020_threaded-rod-m2x36-7_R
+#   2.600 depth 0.000 at (4.8, 12.1, 9.2)  LIB-0022_threaded-rod-m2x11-5_R|GRIP-0306_horn-curl-stud_S
+#   2.601 depth 0.000 at (-5.1, 89.5, 43.3)  LIB-0023_nut-m2_0b|LIB-0024_screw-button-m2x8_K2
+PASS  scan inputs are the current build (sha256 of the assembly script and .sc as exported)  script 76807e53bf43c62d .sc cad9d42dfa3e2b09
+PASS  kin_v5 == SolidCraft: every printed and bought body's bounding box at 2 driven poses (<= 0.02 mm)  (12.0, 40.0, 35.0): 0.0068 LIB-0024_screw-button-m2x8_L0; (-8.0, 75.0, 50.0): 0.0084 LIB-0024_screw-button-m2x8_L1
+PASS  servo STLs: 12 bodies (4 per SCS0009); each output gear centred on the drive axis it turns with (<= 0.05 in y, z), so the insertion order K0, K1, curl is right  [(0, 0.0, 0.0), (1, 0.0, 0.0), (2, 0.0, 0.0)]
+PASS  grid: 17 sway x 21 MCP x 24 crank = 8568 poses, all reached; 1102 pairs with a base body (frame, servos, horns, horn hardware), 3 designed bearings left out (ball in socket, dowel in its part)  {'pairs': 1102, 'seconds': 7250, 'bearings': ['LIB-0018_ball-joint-m2-l19_ball_K0|LIB-0018_ball-joint-m2-l19_socket_0a', 'LIB-0018_ball-joint-m2-l19_ball_K1|LIB-0018_ball-joint-m2-l19_socket_1a', 'LIB-0018_ball-joint-m2-l19_ball_K2|LIB-0019_ball-joint-m2-l19-cut12_socket_2a']}
+PASS  no overlap deeper than 0.02 (mesh tolerance) between base bodies and anything that moves relative to them, servo cases included  none; touches within tolerance (0): []
+PASS  the three inputs (horn + its gear + its stud hardware) stay >= 0.5 apart over the grid (lesson: inputs >= 0.5 apart)  {'LIB-0024_screw-button-m2x8_K2|GRIP-0305_horn-knuckle-high-stud_S': (0.547, [-19.0, -1.5, -1.2]), 'LIB-0018_ball-joint-m2-l19_ball_K2|GRIP-0305_horn-knuckle-high-stud_S': (0.898, [-19.0, -1.5, -1.2]), 'LIB-0024_screw-button-m2x8_K1|LIB-0024_screw-button-m2x8_K2': (1.005, [-19.0, -1.5, -1.2]), 'LIB-0024_screw-button-m2x8_K1|LIB-0018_ball-joint-m2-l19_ball_K2': (1.628, [-19.0, -1.5, -1.2]), 'GRIP-0304_horn-knuckle-low-stud_S|GRIP-0305_horn-knuckle-high-stud_S': (3.074, [19.0, -1.5, 9.2]), 'LIB-0018_ball-joint-m2-l19_ball_K0|GRIP-0305_horn-knuckle-high-stud_S': (4.361, [19.0, -1.5, 9.2])}
+PASS  servo cases against the finger side (rods, sockets, nuts, finger, fork): closest >= 0.5 over the grid  {'LIB-0019_ball-joint-m2-l19-cut12_socket_2a|SERVO2_OUTPUTGEAR': (1.76, [-8.9, 85.0, -1.2]), 'LIB-0019_ball-joint-m2-l19-cut12_socket_2a|SERVO2_TOPCASE': (3.671, [19.0, -1.5, 43.3]), 'LIB-0022_threaded-rod-m2x11-5_R|SERVO2_OUTPUTGEAR': (3.831, [-10.4, 75.8, -1.2]), 'LIB-0022_threaded-rod-m2x11-5_R|SERVO2_TOPCASE': (4.481, [19.0, -1.5, 32.8]), 'LIB-0023_nut-m2_2a|SERVO2_TOPCASE': (5.83, [19.0, -1.5, 35.4]), 'LIB-0019_ball-joint-m2-l19-cut12_socket_2b|SERVO2_TOPCASE': (6.109, [-8.1, 89.5, -1.2])}
+PASS  swap: with the 3 horn stud screws and the cap off, the finger (fork + finger + rods with their K balls + dowels) slides straight out -X 45.0 mm in 0.1 steps off BOTH bases with no overlap deeper than 0.02 (v5f servo base; v5d manual base from scan_v5d's STLs)  [('v5f servo base', 45, 16, [], [[0.05, 0.0, 'LIB-0018_ball-joint-m2-l19_ball_K0', 'GRIP-0304_horn-knuckle-low-stud_S'], [0.05, 0.0, 'LIB-0018_ball-joint-m2-l19_ball_K1', 'GRIP-0305_horn-knuckle-high-stud_S'], [0.05, 0.0, 'LIB-0018_ball-joint-m2-l19_ball_K2', 'GRIP-0306_horn-curl-stud_S'], [0.09, 0.4, 'GRIP-0275_fork-sway-knuckle-dowel_U', 'GRIP-0216_frame-brick-servo_G']]), ('v5d manual base (scan_v5d STLs, read only)', 45, 13, [], [[0.05, 0.0, 'LIB-0018_ball-joint-m2-l19_ball_K0', 'GRIP-0276_crankshaft-knuckle-low-stud_S'], [0.05, 0.0, 'LIB-0018_ball-joint-m2-l19_ball_K1', 'GRIP-0277_crankshaft-knuckle-high-stud_S'], [0.05, 0.0, 'LIB-0018_ball-joint-m2-l19_ball_K2', 'GRIP-0278_crankshaft-curl-stud_S'], [0.09, 0.4, 'GRIP-0275_fork-sway-knuckle-dowel_U', 'GRIP-0220_frame-brick-manual_G']])]
+8/8 PASS
