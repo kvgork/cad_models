@@ -1,5 +1,12 @@
 # Strandbeest gripper v9: small four-bar on the SO-101 gripper (GRIP-9026)
 
+> [!WARNING]
+> **Do not build v9; use [v9b](../v9b_so101-housing/README.md) instead** (found 2026-12-20, confirmed by two methods).
+> - **Servo placement wrong:** the gripper STS3215 is drawn through the SO-101 gripper body (≈2100 mm³ overlap). The "0 overlap" claim below is wrong, so v9 can't be driven on a real SO-101 as drawn.
+> - **Snap pins upright on the plate:** the GRIP-0139 idler caps print standing on their head (8.7 mm tall), the same mistake that broke GRIP-0226.
+>
+> v9b has its own servo housing (GRIP-0313) that sets the servo position, and it prints those pins on their flat. v9 is otherwise left unchanged.
+
 X1, CAD-checked, not printed yet. **NEEDS PRINT TEST.** This is [v8b](../v8b_idler-post/README.md)'s four-bar gripper, made as small as the real parts allow and built **onto the SO-101 follower gripper**. It is **driven by the gripper's own STS3215**: take the stock moving jaw off, screw the hub onto the servo horn, and hang the module on the gripper's −Y wall. LeRobot drives it like the normal gripper, one servo, no extra wiring. It is sized for **RJ45 / UTP plugs**: the jaws close to a 10 mm clamp gap (the plug is 11.7 wide) and open to 17.25 mm. The flat clamp-and-pull stroke (10.6 mm) can pull a plug out of a socket.
 
 | On the SO-101 (iso) | Side (from the gripper's +Y) |

@@ -1,0 +1,53 @@
+{
+ "_note": "model direction that faces the bed (tools/plates.py, tools/sortsheet.py). As v9 for the reused parts. Housing GRIP-0313 on its bulkhead front face (leg +z = SO-101 mount -Y down): the bulkhead, the tab wing and the roll hub's D-flat share that plane, the servo pocket and the horn bore open upward, so it prints without support; the roll interface (recess, 4 screw holes) is a vertical face. Pins and shafts on a flat (lay-flat guess, as v8 / v9). GRIP-0139 snap pin on its flat (-Y), added 2026-12-20: the lay-flat guess stood it on its head (8.7 tall), like GRIP-0226.",
+ "GRIP-0187": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0188": [
+  0,
+  0,
+  1
+ ],
+ "GRIP-0189": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0190": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0191": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0192": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0193": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0194": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0313": [
+  0,
+  0,
+  1
+ ],
+ "GRIP-0139": [
+  0,
+  -1,
+  0
+ ]
+}
