@@ -1,0 +1,120 @@
+== model
+PASS  fit_coupons/tools/strengthcoupons_results.json == a fresh strengthcoupons.results()
+PASS  fit_coupons/tools/strengthcoupons_table.json == strengthcoupons.table()
+PASS  process values = Bambu preset '0.20mm Standard @BBL X2D' (wall loops 2, lines 0.42 / 0.45, shells 3 + 5)
+PASS  S-F: t 1.6 <= 1.6 (top + bottom shells): the section is walls / skins only, no sparse infill
+PASS  S-F PLA: 17 EUR 2 coins to the 15 mm full scale, 0.91 mm per coin (<= 10 % of full scale)
+PASS  S-F PLA: root stress at full scale 20.6 MPa <= 1/3 TDS bending strength 25.3
+PASS  S-F PLA: reachable 95 % CI on E +-3.8 % (<= 10 %)
+PASS  S-F PLA: loads rise with the target (50, 102, 157 g); the cup alone (17.8 g) moves the hook 1.84 mm < the first tick target
+PASS  S-F PETG: 12 EUR 2 coins to the 15 mm full scale, 1.28 mm per coin (<= 10 % of full scale)
+PASS  S-F PETG: root stress at full scale 15.4 MPa <= 1/3 TDS bending strength 21.3
+PASS  S-F PETG: reachable 95 % CI on E +-4.0 % (<= 10 %)
+PASS  S-F PETG: loads rise with the target (37, 76, 117 g); the cup alone (17.8 g) moves the hook 2.47 mm < the first tick target
+PASS  S-E: t 1.6 <= 1.654 (2 x 2 wall loops): the section is walls / skins only, no sparse infill
+PASS  S-E PLA: 17 EUR 2 coins to the 15 mm full scale, 0.91 mm per coin (<= 10 % of full scale)
+PASS  S-E PLA: root stress at full scale 20.6 MPa <= 1/3 TDS bending strength 25.3
+PASS  S-E PLA: reachable 95 % CI on E +-3.8 % (<= 10 %)
+PASS  S-E PLA: loads rise with the target (50, 102, 157 g); the cup alone (17.8 g) moves the hook 1.85 mm < the first tick target
+PASS  S-E PETG: 12 EUR 2 coins to the 15 mm full scale, 1.28 mm per coin (<= 10 % of full scale)
+PASS  S-E PETG: root stress at full scale 15.4 MPa <= 1/3 TDS bending strength 21.3
+PASS  S-E PETG: reachable 95 % CI on E +-4.0 % (<= 10 %)
+PASS  S-E PETG: loads rise with the target (37, 76, 117 g); the cup alone (17.8 g) moves the hook 2.48 mm < the first tick target
+PASS  S-Z: t 1.6 <= 1.654 (2 x 2 wall loops): the section is walls / skins only, no sparse infill
+PASS  S-Z PLA: 32 EUR 2 coins to the 6.5 mm full scale, 0.20 mm per coin (<= 10 % of full scale)
+PASS  S-Z PLA: root stress at full scale 18.4 MPa <= 1/3 TDS bending strength 19.7
+INFO  S-Z PLA: reachable 95 % CI on E +-4.4 % (XY vs Z differ ~14-15 %: a 2-sigma split needs CI < ~7 %)
+PASS  S-Z PLA: loads rise with the target (108, 219, 288 g); the cup alone (17.8 g) moves the hook 0.42 mm < the first tick target
+PASS  S-Z PETG: 24 EUR 2 coins to the 6.5 mm full scale, 0.27 mm per coin (<= 10 % of full scale)
+PASS  S-Z PETG: root stress at full scale 14.1 MPa <= 1/3 TDS bending strength 16.0
+INFO  S-Z PETG: reachable 95 % CI on E +-4.7 % (XY vs Z differ ~14-15 %: a 2-sigma split needs CI < ~7 %)
+PASS  S-Z PETG: loads rise with the target (83, 167, 220 g); the cup alone (17.8 g) moves the hook 0.56 mm < the first tick target
+PASS  fit_materials.fit_strip on exact synthetic S-F PETG readings: E 2050 (model 2050), CI +-3.98 % vs strengthcoupons +-3.98 %
+PASS  ladder: 6 prongs, strains 2.00, 3.01, 3.99, 5.01, 5.97, 7.04 % (targets 2 .. 7 %; U1: v4b barbs 2.93 %)
+PASS  ladder: L / t >= 6 for every prong (shortest 6.1)
+PASS  v3d: TDS torque = legacy x E_tds / E_legacy for 5 coupons x 2 materials; one EUR 2 coin <= 11 % of every load (lightest 78 g)
+
+== fit tool (tools/fit_materials.py)
+PASS  measurements.json: template, 0 rows, its 9 coupon ids all in the table
+PASS  fit_materials --dry-run fit_coupons/v4_strength-coupons/measurements.json: exit 0, '0 rows from 1 file(s)'
+PASS  fit_materials --dry-run on a v3d row: exit 0, '['skip v3d-R1a: v3d rows not fitted']'
+PASS  measurements.json: its 4 example rows (example_row_strip, example_row_strip_null, example_row_ladder, example_row_v3d) are all accepted by fit_materials (no 'row skipped'); strip examples carry repeat
+
+== script
+PASS  fit_coupons/v4_strength-coupons/cad/GRIP-9039_assy-strength-coupons.json == regenerated
+PASS  9 components, every one with component.metadata.set
+PASS  components per PN {'GRIP-0314': 2, 'GRIP-0315': 2, 'GRIP-0316': 2, 'GRIP-0317': 1, 'GRIP-0318': 1, 'GRIP-0319': 1} = QTY
+PASS  18 export steps (STEP / STL / 3MF of 6 PNs), all before the first occurrence.move
+
+== build (scratch copy with measures)
+PASS  167 measures for 167 solid features
+PASS  9 model.faces results for 9 parts
+PASS  GRIP-0314_strength-strip-flat: one closed body after each of 25 features; joins add; 20 cuts = analytic volume; final 5253.339 mm3 = drawn solid 5283.200 - cuts 21.838 - labels 8.023 (5253.339)
+PASS  GRIP-0314_strength-strip-flat: 1 hole(s) hook_hole [70.0, 0.0, -0.3] Z are cylinder faces with the drawn radius on the drawn axis
+PASS  GRIP-0314_strength-strip-flat_F2: one closed body after each of 25 features; joins add; 20 cuts = analytic volume; final 5253.339 mm3 = drawn solid 5283.200 - cuts 21.838 - labels 8.023 (5253.339)
+PASS  GRIP-0314_strength-strip-flat_F2: 1 hole(s) hook_hole [70.0, 0.0, -0.3] Z are cylinder faces with the drawn radius on the drawn axis
+PASS  GRIP-0315_strength-strip-edge: one closed body after each of 27 features; joins add; 22 cuts = analytic volume; final 4613.543 mm3 = drawn solid 4674.240 - cuts 51.622 - labels 9.075 (4613.543)
+PASS  GRIP-0315_strength-strip-edge: 1 hole(s) hook_hole [70.0, -1.1, 7.1] Y are cylinder faces with the drawn radius on the drawn axis
+PASS  GRIP-0315_strength-strip-edge_F2: one closed body after each of 27 features; joins add; 22 cuts = analytic volume; final 4613.543 mm3 = drawn solid 4674.240 - cuts 51.622 - labels 9.075 (4613.543)
+PASS  GRIP-0315_strength-strip-edge_F2: 1 hole(s) hook_hole [70.0, -1.1, 7.1] Y are cylinder faces with the drawn radius on the drawn axis
+PASS  GRIP-0316_strength-stub-upright: one closed body after each of 16 features; joins add; 12 cuts = analytic volume; final 6718.104 mm3 = drawn solid 6744.800 - cuts 18.488 - labels 8.207 (6718.104)
+PASS  GRIP-0316_strength-stub-upright: 1 hole(s) hook_hole [-1.1, 0.0, 53.0] X are cylinder faces with the drawn radius on the drawn axis
+PASS  GRIP-0316_strength-stub-upright_F2: one closed body after each of 16 features; joins add; 12 cuts = analytic volume; final 6718.104 mm3 = drawn solid 6744.800 - cuts 18.488 - labels 8.207 (6718.104)
+PASS  GRIP-0316_strength-stub-upright_F2: 1 hole(s) hook_hole [-1.1, 0.0, 53.0] X are cylinder faces with the drawn radius on the drawn axis
+PASS  GRIP-0317_strength-snap-ladder: one closed body after each of 21 features; joins add; 0 cuts = analytic volume; final 3392.285 mm3 = drawn solid 3420.990 - cuts 0.000 - labels 28.705 (3392.285)
+PASS  GRIP-0318_coin-cup: one closed body after each of 5 features; joins add; 2 cuts = analytic volume; final 13890.162 mm3 = drawn solid 81427.524 - cuts 67537.361 - labels 0.000 (13890.162)
+PASS  GRIP-0318_coin-cup: 2 hole(s) bore1 [-13.9, 0.0, 1.2] Z, bore2 [13.9, 0.0, 1.2] Z are cylinder faces with the drawn radius on the drawn axis
+PASS  GRIP-0319_hook-v3d-slot: one closed body after each of 5 features; joins add; 1 cuts = analytic volume; final 157.116 mm3 = drawn solid 168.376 - cuts 11.259 - labels 0.000 (157.116)
+PASS  GRIP-0319_hook-v3d-slot: 1 hole(s) eye_hole [11.5, -14.5, -0.3] Z are cylinder faces with the drawn radius on the drawn axis
+PASS  eval of the built .sc: 9 bodies, no timeline warnings or errors
+PASS  built .sc volumes = the scratch build's (9 bodies)
+
+== stl
+PASS  18 exports newer than the script
+PASS  GRIP-0314 S-F: STL bbox [-14.0, -9.4, 0.0] .. [78.0, 10.0, 21.0] (drawn [-14.0, -9.4, 0.0] .. [78.0, 10.0, 21.0])
+PASS  GRIP-0315 S-E: STL bbox [-14.0, -21.0, 0.0] .. [77.0, 4.2, 12.0] (drawn [-14.0, -21.0, 0.0] .. [77.0, 4.2, 12.0])
+PASS  GRIP-0316 S-Z: STL bbox [-14.0, -11.4, 0.0] .. [6.0, 11.0, 58.0] (drawn [-14.0, -11.4, 0.0] .. [6.0, 11.0, 58.0])
+PASS  GRIP-0318 cup: STL bbox [-28.4, -14.5, 0.0] .. [28.4, 14.5, 61.95] (drawn [-28.4, -14.5, 0.0] .. [28.4, 14.5, 61.95])
+PASS  GRIP-0317 P-L: STL bbox [-10.0, -8.0, 0.0] .. [51.9, 15.15, 4.0] (drawn [-10.0, -8.0, 0.0] .. [51.9, 15.15, 4.0])
+PASS  GRIP-0319 hook: STL bbox [-1.9, -18.5, 0.0] .. [15.5, 6.3, 1.4] (drawn [-1.9, -18.5, 0.0] .. [15.5, 6.3, 1.4])
+PASS  S-F: strip t at x 20 / 40 / 60 = 1.600, 1.600, 1.600 (drawn 1.6); b 12.000 (drawn 12.0)
+PASS  S-E: strip t at x 20 / 40 / 60 = 1.600, 1.600, 1.600 (drawn 1.6); b 12.000 (drawn 12.0)
+PASS  S-Z: stub t at z +10 / +25 / +40 = 1.600, 1.600, 1.600; b 16.000
+PASS  S-F ticks: 19 grooves, zero at z 1.60 (strip's loaded face 1.6), pitch 1.000, centred on x 70.00 (hook 70.0)
+PASS  S-E ticks: 20 grooves, zero at y -0.80 (strip's loaded face -0.8), pitch 1.000, centred on x 70.00 (hook 70.0)
+PASS  S-Z ticks: 11 grooves, zero at x -0.80 (stub's loaded face -0.8), pitch 1.000, centred on z 53.00 (hook 53.0)
+PASS  ladder prongs: L 13.15, 10.70, 9.30, 8.30, 7.60, 7.00 (drawn [13.15, 10.7, 9.3, 8.3, 7.6, 7.0]), t 1.150; gauge gap 2.0 each side
+PASS  ladder gauge: prong to slot wall 2.000, 2.000, 2.000, 2.000, 2.000, 2.000 mm (= the tip deflection y 2.0)
+
+== v3d hook and coin cup
+PASS  v3d load slot on all 5 coupons (STL faces): walls at y 23.0 / 25.0 (width 2.0, centre r 24.0), floor z 10.4 across x 6.0, lever faces x +-3.0 under it
+PASS  hook GRIP-0319 (STL thickness 1.400) in the v3d slot: slot side (each) 0.300, bar over the lever face 0.300, leg past the slot floor 0.300, lip behind the lever bed face 0.300; leg inside the slot depth (u 12.3 < 20.8), leg ends 8.0 below the lever; load line at r 24.0 = the prediction radius
+PASS  cup GRIP-0318: 2 bore floors at z 1.2 (STL), bores 26.6 for 25.75 coins, 55.50 deep under the bail >= 25 x 2.2 = 55: 50 coins
+
+== readme
+PASS  README block pred-strips == strengthcoupons.py output (predictions = results JSON)
+PASS  README block pred-stub == strengthcoupons.py output (predictions = results JSON)
+PASS  README block pred-ladder == strengthcoupons.py output (predictions = results JSON)
+PASS  README block pred-v3d == strengthcoupons.py output (predictions = results JSON)
+PASS  README: NEEDS PRINT TEST present; '€ 2' 17 times
+
+== plates (docs/plates_slice.log from mixed_plate_strength.py)
+PASS  log newer than the 2 plate projects (re-running tools/plates.py drops the per-object settings)
+PASS  mixed PLA + PETG plate recorded NOT feasible: bed temperature ranges do not overlap (step 5b criterion)
+PASS  2 plates: ~54.3 g ~110 min, warning '', ~38.5 g ~70 min, warning ''; per-object {'wall_loops': '6'} kept; 0 sparse-infill moves in loaded sections on 2/2 plates
+PASS  GRIP-9039_assy-strength-coupons_pla_plate1-pla_X1.3mf: per-object {'wall_loops': '6'} on all 7 objects in the shipped project
+PASS  GRIP-9039_assy-strength-coupons_plate1-petg_X1.3mf: per-object {'wall_loops': '6'} on all 9 objects in the shipped project
+PASS  fit_coupons/v4_strength-coupons/post_plates.sh: re-makes the PLA plate (GRIP-0314,GRIP-0315,GRIP-0316,GRIP-0317) then runs mixed_plate_strength.py; tools/build.sh runs it after tools/plates.py (a rebuild re-applies {'wall_loops': '6'})
+
+== print
+PASS  print_orient.json: all 6 PNs bed face (-Z) down
+PASS  fasteners.json: no fasteners, as generated
+PASS  GRIP-0314: tools/islands.py finds no island, bed face down
+PASS  GRIP-0315: tools/islands.py finds no island, bed face down
+PASS  GRIP-0316: tools/islands.py finds no island, bed face down
+PASS  GRIP-0317: tools/islands.py finds no island, bed face down
+PASS  GRIP-0318: tools/islands.py finds no island, bed face down
+PASS  GRIP-0319: tools/islands.py finds no island, bed face down
+PASS  printlist --check fit_coupons/v4_strength-coupons (ok      fit_coupons/v4_strength-coupons)
+
+99/99 PASS

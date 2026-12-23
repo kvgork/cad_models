@@ -1,0 +1,33 @@
+{
+ "_note": "model direction that faces the bed (tools/plates.py, tools/sortsheet.py). Orientation IS the test variable for the strips: S-F (GRIP-0314) lies flat, its bending stress runs through the +-45 deg top / bottom skin (layout XY-skin45); S-E (GRIP-0315) stands on its long edge, the stress runs along its 4 perimeters (XY-perimeter); S-Z (GRIP-0316) is printed upright so its root bends ACROSS the layers (layout Z, the only test of the TDS Z values: cross-layer load on purpose). The snap ladder (GRIP-0317) lies on the bed with its prongs on edge, so they flex in the layer plane like the snap pins' barb halves. Cup (GRIP-0318) upright: its walls carry ~0.1 MPa across the layers. Hook (GRIP-0319) flat: its bending stays in the layer plane.",
+ "GRIP-0314": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0315": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0316": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0317": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0318": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0319": [
+  0,
+  0,
+  -1
+ ]
+}

@@ -1,0 +1,3907 @@
+[
+ {
+  "command": "document.metadata.set",
+  "params": {
+   "values": {
+    "part_number": "GRIP-9039",
+    "description": "ASSY, FIT COUPONS V4, STRENGTH COUPONS: STRIPS FLAT / ON EDGE, UPRIGHT STUB, SNAP STRAIN LADDER, COIN CUP AND V3D SLOT HOOK, PLA AND PETG SETS",
+    "revision": "X1",
+    "project": "fit_coupons"
+   }
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "strip_t",
+   "expression": "1.6 mm",
+   "comment": "S-F / S-E thickness in the bending direction: one full walls + skins section (no sparse infill)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "strip_b",
+   "expression": "12.0 mm",
+   "comment": "S-F / S-E width: sized for >= 10 EUR 2 coin steps to 15 mm in PETG"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "strip_hook_a",
+   "expression": "70.0 mm",
+   "comment": "block face to the hook: load and reading point (fit_materials reads delta at a)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "stub_t",
+   "expression": "1.6 mm",
+   "comment": "S-Z thickness across the layers' bending direction"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "stub_b",
+   "expression": "16.0 mm",
+   "comment": "S-Z width"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "stub_hook_a",
+   "expression": "45.0 mm",
+   "comment": "block top to the stub hook"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tick_pitch",
+   "expression": "1.0 mm",
+   "comment": "scale pitch; read to half a tick"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "fin_gap",
+   "expression": "1.0 mm",
+   "comment": "strip / stub to its fin, rail or tick plate"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "hook_hole_d",
+   "expression": "2.4 mm",
+   "comment": "thread / wire hook hole"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ladder_gauge",
+   "expression": "2.0 mm",
+   "comment": "slot gap each side of a prong = the snap deflection a prong gets at the wall"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ladder_prong_t",
+   "expression": "1.15 mm",
+   "comment": "snap barb half: (3.1 - 0.8 slot) / 2"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "cup_id",
+   "expression": "26.6 mm",
+   "comment": "EUR 2 coin 25.75 + 0.85"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "hook_t",
+   "expression": "1.4 mm",
+   "comment": "v3d load slot 2.0 - 2 x 0.3 play"
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "component.create",
+  "params": {
+   "name": "GRIP-0314_strength-strip-flat",
+   "activate": true,
+   "grounded": true
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "14.0 mm",
+   "width": "19.4 mm",
+   "height": "8.0 mm",
+   "center": [
+    -7.0,
+    0.3,
+    4.0
+   ],
+   "operation": "new",
+   "name": "SF_block",
+   "body_name": "GRIP-0314_strength-strip-flat"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "73.8 mm",
+   "width": "12.0 mm",
+   "height": "1.6 mm",
+   "center": [
+    36.6,
+    0.0,
+    0.8
+   ],
+   "operation": "join",
+   "name": "SF_strip",
+   "targets": [
+    "GRIP-0314_strength-strip-flat"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "62.6 mm",
+   "width": "2.4 mm",
+   "height": "6.0 mm",
+   "center": [
+    31.0,
+    -8.2,
+    3.0
+   ],
+   "operation": "join",
+   "name": "SF_rail",
+   "targets": [
+    "GRIP-0314_strength-strip-flat"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "16.0 mm",
+   "width": "2.4 mm",
+   "height": "21.0 mm",
+   "center": [
+    70.0,
+    -8.2,
+    10.5
+   ],
+   "operation": "join",
+   "name": "SF_fin",
+   "targets": [
+    "GRIP-0314_strength-strip-flat"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "2.4 mm",
+   "height": "2.2 mm",
+   "base": [
+    70.0,
+    0.0,
+    -0.3
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "SF_hook_hole",
+   "targets": [
+    "GRIP-0314_strength-strip-flat"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "7.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    1.6
+   ],
+   "operation": "cut",
+   "name": "SF_tick00",
+   "targets": [
+    "GRIP-0314_strength-strip-flat"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    2.6
+   ],
+   "operation": "cut",
+   "name": "SF_tick01",
+   "targets": [
+    "GRIP-0314_strength-strip-flat"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    3.6
+   ],
+   "operation": "cut",
+   "name": "SF_tick02",
+   "targets": [
+    "GRIP-0314_strength-strip-flat"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    4.6
+   ],
+   "operation": "cut",
+   "name": "SF_tick03",
+   "targets": [
+    "GRIP-0314_strength-strip-flat"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    5.6
+   ],
+   "operation": "cut",
+   "name": "SF_tick04",
+   "targets": [
+    "GRIP-0314_strength-strip-flat"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "7.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    6.6
+   ],
+   "operation": "cut",
+   "name": "SF_tick05",
+   "targets": [
+    "GRIP-0314_strength-strip-flat"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    7.6
+   ],
+   "operation": "cut",
+   "name": "SF_tick06",
+   "targets": [
+    "GRIP-0314_strength-strip-flat"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    8.6
+   ],
+   "operation": "cut",
+   "name": "SF_tick07",
+   "targets": [
+    "GRIP-0314_strength-strip-flat"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    9.6
+   ],
+   "operation": "cut",
+   "name": "SF_tick08",
+   "targets": [
+    "GRIP-0314_strength-strip-flat"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    10.6
+   ],
+   "operation": "cut",
+   "name": "SF_tick09",
+   "targets": [
+    "GRIP-0314_strength-strip-flat"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "7.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    11.6
+   ],
+   "operation": "cut",
+   "name": "SF_tick10",
+   "targets": [
+    "GRIP-0314_strength-strip-flat"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    12.6
+   ],
+   "operation": "cut",
+   "name": "SF_tick11",
+   "targets": [
+    "GRIP-0314_strength-strip-flat"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    13.6
+   ],
+   "operation": "cut",
+   "name": "SF_tick12",
+   "targets": [
+    "GRIP-0314_strength-strip-flat"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    14.6
+   ],
+   "operation": "cut",
+   "name": "SF_tick13",
+   "targets": [
+    "GRIP-0314_strength-strip-flat"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    15.6
+   ],
+   "operation": "cut",
+   "name": "SF_tick14",
+   "targets": [
+    "GRIP-0314_strength-strip-flat"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "7.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    16.6
+   ],
+   "operation": "cut",
+   "name": "SF_tick15",
+   "targets": [
+    "GRIP-0314_strength-strip-flat"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    17.6
+   ],
+   "operation": "cut",
+   "name": "SF_tick16",
+   "targets": [
+    "GRIP-0314_strength-strip-flat"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    18.6
+   ],
+   "operation": "cut",
+   "name": "SF_tick17",
+   "targets": [
+    "GRIP-0314_strength-strip-flat"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    19.6
+   ],
+   "operation": "cut",
+   "name": "SF_tick18",
+   "targets": [
+    "GRIP-0314_strength-strip-flat"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "7.4 mm",
+   "name": "SF_label_SF_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text": "SF",
+   "at": [
+    -7.0,
+    0.3
+   ],
+   "height": "4.0 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.9 mm",
+   "operation": "cut",
+   "name": "SF_label_SF",
+   "targets": [
+    "GRIP-0314_strength-strip-flat"
+   ]
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "fit_coupons/v4_strength-coupons/exports/GRIP-0314_strength-strip-flat_X1.step",
+   "bodies": [
+    "GRIP-0314_strength-strip-flat"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "fit_coupons/v4_strength-coupons/exports/GRIP-0314_strength-strip-flat_X1.stl",
+   "bodies": [
+    "GRIP-0314_strength-strip-flat"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_3mf",
+  "params": {
+   "path": "fit_coupons/v4_strength-coupons/exports/GRIP-0314_strength-strip-flat_X1.3mf",
+   "bodies": [
+    "GRIP-0314_strength-strip-flat"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "component.create",
+  "params": {
+   "name": "GRIP-0314_strength-strip-flat_F2",
+   "activate": true,
+   "grounded": false
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "14.0 mm",
+   "width": "19.4 mm",
+   "height": "8.0 mm",
+   "center": [
+    -7.0,
+    0.3,
+    4.0
+   ],
+   "operation": "new",
+   "name": "SF2_block",
+   "body_name": "GRIP-0314_strength-strip-flat_F2"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "73.8 mm",
+   "width": "12.0 mm",
+   "height": "1.6 mm",
+   "center": [
+    36.6,
+    0.0,
+    0.8
+   ],
+   "operation": "join",
+   "name": "SF2_strip",
+   "targets": [
+    "GRIP-0314_strength-strip-flat_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "62.6 mm",
+   "width": "2.4 mm",
+   "height": "6.0 mm",
+   "center": [
+    31.0,
+    -8.2,
+    3.0
+   ],
+   "operation": "join",
+   "name": "SF2_rail",
+   "targets": [
+    "GRIP-0314_strength-strip-flat_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "16.0 mm",
+   "width": "2.4 mm",
+   "height": "21.0 mm",
+   "center": [
+    70.0,
+    -8.2,
+    10.5
+   ],
+   "operation": "join",
+   "name": "SF2_fin",
+   "targets": [
+    "GRIP-0314_strength-strip-flat_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "2.4 mm",
+   "height": "2.2 mm",
+   "base": [
+    70.0,
+    0.0,
+    -0.3
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "SF2_hook_hole",
+   "targets": [
+    "GRIP-0314_strength-strip-flat_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "7.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    1.6
+   ],
+   "operation": "cut",
+   "name": "SF2_tick00",
+   "targets": [
+    "GRIP-0314_strength-strip-flat_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    2.6
+   ],
+   "operation": "cut",
+   "name": "SF2_tick01",
+   "targets": [
+    "GRIP-0314_strength-strip-flat_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    3.6
+   ],
+   "operation": "cut",
+   "name": "SF2_tick02",
+   "targets": [
+    "GRIP-0314_strength-strip-flat_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    4.6
+   ],
+   "operation": "cut",
+   "name": "SF2_tick03",
+   "targets": [
+    "GRIP-0314_strength-strip-flat_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    5.6
+   ],
+   "operation": "cut",
+   "name": "SF2_tick04",
+   "targets": [
+    "GRIP-0314_strength-strip-flat_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "7.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    6.6
+   ],
+   "operation": "cut",
+   "name": "SF2_tick05",
+   "targets": [
+    "GRIP-0314_strength-strip-flat_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    7.6
+   ],
+   "operation": "cut",
+   "name": "SF2_tick06",
+   "targets": [
+    "GRIP-0314_strength-strip-flat_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    8.6
+   ],
+   "operation": "cut",
+   "name": "SF2_tick07",
+   "targets": [
+    "GRIP-0314_strength-strip-flat_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    9.6
+   ],
+   "operation": "cut",
+   "name": "SF2_tick08",
+   "targets": [
+    "GRIP-0314_strength-strip-flat_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    10.6
+   ],
+   "operation": "cut",
+   "name": "SF2_tick09",
+   "targets": [
+    "GRIP-0314_strength-strip-flat_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "7.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    11.6
+   ],
+   "operation": "cut",
+   "name": "SF2_tick10",
+   "targets": [
+    "GRIP-0314_strength-strip-flat_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    12.6
+   ],
+   "operation": "cut",
+   "name": "SF2_tick11",
+   "targets": [
+    "GRIP-0314_strength-strip-flat_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    13.6
+   ],
+   "operation": "cut",
+   "name": "SF2_tick12",
+   "targets": [
+    "GRIP-0314_strength-strip-flat_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    14.6
+   ],
+   "operation": "cut",
+   "name": "SF2_tick13",
+   "targets": [
+    "GRIP-0314_strength-strip-flat_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    15.6
+   ],
+   "operation": "cut",
+   "name": "SF2_tick14",
+   "targets": [
+    "GRIP-0314_strength-strip-flat_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "7.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    16.6
+   ],
+   "operation": "cut",
+   "name": "SF2_tick15",
+   "targets": [
+    "GRIP-0314_strength-strip-flat_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    17.6
+   ],
+   "operation": "cut",
+   "name": "SF2_tick16",
+   "targets": [
+    "GRIP-0314_strength-strip-flat_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    18.6
+   ],
+   "operation": "cut",
+   "name": "SF2_tick17",
+   "targets": [
+    "GRIP-0314_strength-strip-flat_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "0.8 mm",
+   "height": "0.4 mm",
+   "center": [
+    70.0,
+    -7.1,
+    19.6
+   ],
+   "operation": "cut",
+   "name": "SF2_tick18",
+   "targets": [
+    "GRIP-0314_strength-strip-flat_F2"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "7.4 mm",
+   "name": "SF2_label_SF_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text": "SF",
+   "at": [
+    -7.0,
+    0.3
+   ],
+   "height": "4.0 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.9 mm",
+   "operation": "cut",
+   "name": "SF2_label_SF",
+   "targets": [
+    "GRIP-0314_strength-strip-flat_F2"
+   ]
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "component.create",
+  "params": {
+   "name": "GRIP-0315_strength-strip-edge",
+   "activate": true,
+   "grounded": false
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "14.0 mm",
+   "width": "12.2 mm",
+   "height": "12.0 mm",
+   "center": [
+    -7.0,
+    -1.9,
+    6.0
+   ],
+   "operation": "new",
+   "name": "SE_block",
+   "body_name": "GRIP-0315_strength-strip-edge"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "77.3 mm",
+   "width": "1.6 mm",
+   "height": "12.0 mm",
+   "center": [
+    38.35,
+    0.0,
+    6.0
+   ],
+   "operation": "join",
+   "name": "SE_strip",
+   "targets": [
+    "GRIP-0315_strength-strip-edge"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "offset": "-1.1 mm",
+   "name": "SE_arch_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     64.0,
+     0.3
+    ],
+    [
+     66.5,
+     -2.2
+    ],
+    [
+     73.5,
+     -2.2
+    ],
+    [
+     76.0,
+     0.3
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "2.2 mm",
+   "operation": "cut",
+   "name": "SE_arch",
+   "targets": [
+    "GRIP-0315_strength-strip-edge"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "72.3 mm",
+   "width": "2.4 mm",
+   "height": "6.0 mm",
+   "center": [
+    35.85,
+    3.0,
+    3.0
+   ],
+   "operation": "join",
+   "name": "SE_rail",
+   "targets": [
+    "GRIP-0315_strength-strip-edge"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "4.0 mm",
+   "width": "23.1 mm",
+   "height": "1.2 mm",
+   "center": [
+    70.0,
+    -9.45,
+    0.6
+   ],
+   "operation": "join",
+   "name": "SE_plate",
+   "targets": [
+    "GRIP-0315_strength-strip-edge"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "2.4 mm",
+   "height": "2.2 mm",
+   "base": [
+    70.0,
+    -1.1,
+    7.1
+   ],
+   "axis": "Y",
+   "operation": "cut",
+   "name": "SE_hook_hole",
+   "targets": [
+    "GRIP-0315_strength-strip-edge"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "4.6 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -0.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE_tick00",
+   "targets": [
+    "GRIP-0315_strength-strip-edge"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.0 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -1.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE_tick01",
+   "targets": [
+    "GRIP-0315_strength-strip-edge"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.0 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -2.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE_tick02",
+   "targets": [
+    "GRIP-0315_strength-strip-edge"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.0 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -3.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE_tick03",
+   "targets": [
+    "GRIP-0315_strength-strip-edge"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.0 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -4.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE_tick04",
+   "targets": [
+    "GRIP-0315_strength-strip-edge"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "4.6 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -5.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE_tick05",
+   "targets": [
+    "GRIP-0315_strength-strip-edge"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.0 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -6.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE_tick06",
+   "targets": [
+    "GRIP-0315_strength-strip-edge"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.0 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -7.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE_tick07",
+   "targets": [
+    "GRIP-0315_strength-strip-edge"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.0 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -8.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE_tick08",
+   "targets": [
+    "GRIP-0315_strength-strip-edge"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.0 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -9.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE_tick09",
+   "targets": [
+    "GRIP-0315_strength-strip-edge"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "4.6 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -10.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE_tick10",
+   "targets": [
+    "GRIP-0315_strength-strip-edge"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.0 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -11.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE_tick11",
+   "targets": [
+    "GRIP-0315_strength-strip-edge"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.0 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -12.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE_tick12",
+   "targets": [
+    "GRIP-0315_strength-strip-edge"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.0 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -13.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE_tick13",
+   "targets": [
+    "GRIP-0315_strength-strip-edge"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.0 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -14.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE_tick14",
+   "targets": [
+    "GRIP-0315_strength-strip-edge"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "4.6 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -15.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE_tick15",
+   "targets": [
+    "GRIP-0315_strength-strip-edge"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.0 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -16.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE_tick16",
+   "targets": [
+    "GRIP-0315_strength-strip-edge"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.0 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -17.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE_tick17",
+   "targets": [
+    "GRIP-0315_strength-strip-edge"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.0 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -18.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE_tick18",
+   "targets": [
+    "GRIP-0315_strength-strip-edge"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.0 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -19.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE_tick19",
+   "targets": [
+    "GRIP-0315_strength-strip-edge"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "11.4 mm",
+   "name": "SE_label_SE_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text": "SE",
+   "at": [
+    -7.0,
+    -1.9
+   ],
+   "height": "4.0 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.9 mm",
+   "operation": "cut",
+   "name": "SE_label_SE",
+   "targets": [
+    "GRIP-0315_strength-strip-edge"
+   ]
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "fit_coupons/v4_strength-coupons/exports/GRIP-0315_strength-strip-edge_X1.step",
+   "bodies": [
+    "GRIP-0315_strength-strip-edge"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "fit_coupons/v4_strength-coupons/exports/GRIP-0315_strength-strip-edge_X1.stl",
+   "bodies": [
+    "GRIP-0315_strength-strip-edge"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_3mf",
+  "params": {
+   "path": "fit_coupons/v4_strength-coupons/exports/GRIP-0315_strength-strip-edge_X1.3mf",
+   "bodies": [
+    "GRIP-0315_strength-strip-edge"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "component.create",
+  "params": {
+   "name": "GRIP-0315_strength-strip-edge_F2",
+   "activate": true,
+   "grounded": false
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "14.0 mm",
+   "width": "12.2 mm",
+   "height": "12.0 mm",
+   "center": [
+    -7.0,
+    -1.9,
+    6.0
+   ],
+   "operation": "new",
+   "name": "SE2_block",
+   "body_name": "GRIP-0315_strength-strip-edge_F2"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "77.3 mm",
+   "width": "1.6 mm",
+   "height": "12.0 mm",
+   "center": [
+    38.35,
+    0.0,
+    6.0
+   ],
+   "operation": "join",
+   "name": "SE2_strip",
+   "targets": [
+    "GRIP-0315_strength-strip-edge_F2"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "offset": "-1.1 mm",
+   "name": "SE2_arch_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     64.0,
+     0.3
+    ],
+    [
+     66.5,
+     -2.2
+    ],
+    [
+     73.5,
+     -2.2
+    ],
+    [
+     76.0,
+     0.3
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "2.2 mm",
+   "operation": "cut",
+   "name": "SE2_arch",
+   "targets": [
+    "GRIP-0315_strength-strip-edge_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "72.3 mm",
+   "width": "2.4 mm",
+   "height": "6.0 mm",
+   "center": [
+    35.85,
+    3.0,
+    3.0
+   ],
+   "operation": "join",
+   "name": "SE2_rail",
+   "targets": [
+    "GRIP-0315_strength-strip-edge_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "4.0 mm",
+   "width": "23.1 mm",
+   "height": "1.2 mm",
+   "center": [
+    70.0,
+    -9.45,
+    0.6
+   ],
+   "operation": "join",
+   "name": "SE2_plate",
+   "targets": [
+    "GRIP-0315_strength-strip-edge_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "2.4 mm",
+   "height": "2.2 mm",
+   "base": [
+    70.0,
+    -1.1,
+    7.1
+   ],
+   "axis": "Y",
+   "operation": "cut",
+   "name": "SE2_hook_hole",
+   "targets": [
+    "GRIP-0315_strength-strip-edge_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "4.6 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -0.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE2_tick00",
+   "targets": [
+    "GRIP-0315_strength-strip-edge_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.0 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -1.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE2_tick01",
+   "targets": [
+    "GRIP-0315_strength-strip-edge_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.0 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -2.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE2_tick02",
+   "targets": [
+    "GRIP-0315_strength-strip-edge_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.0 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -3.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE2_tick03",
+   "targets": [
+    "GRIP-0315_strength-strip-edge_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.0 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -4.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE2_tick04",
+   "targets": [
+    "GRIP-0315_strength-strip-edge_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "4.6 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -5.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE2_tick05",
+   "targets": [
+    "GRIP-0315_strength-strip-edge_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.0 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -6.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE2_tick06",
+   "targets": [
+    "GRIP-0315_strength-strip-edge_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.0 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -7.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE2_tick07",
+   "targets": [
+    "GRIP-0315_strength-strip-edge_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.0 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -8.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE2_tick08",
+   "targets": [
+    "GRIP-0315_strength-strip-edge_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.0 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -9.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE2_tick09",
+   "targets": [
+    "GRIP-0315_strength-strip-edge_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "4.6 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -10.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE2_tick10",
+   "targets": [
+    "GRIP-0315_strength-strip-edge_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.0 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -11.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE2_tick11",
+   "targets": [
+    "GRIP-0315_strength-strip-edge_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.0 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -12.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE2_tick12",
+   "targets": [
+    "GRIP-0315_strength-strip-edge_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.0 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -13.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE2_tick13",
+   "targets": [
+    "GRIP-0315_strength-strip-edge_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.0 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -14.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE2_tick14",
+   "targets": [
+    "GRIP-0315_strength-strip-edge_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "4.6 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -15.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE2_tick15",
+   "targets": [
+    "GRIP-0315_strength-strip-edge_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.0 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -16.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE2_tick16",
+   "targets": [
+    "GRIP-0315_strength-strip-edge_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.0 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -17.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE2_tick17",
+   "targets": [
+    "GRIP-0315_strength-strip-edge_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.0 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -18.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE2_tick18",
+   "targets": [
+    "GRIP-0315_strength-strip-edge_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "2.0 mm",
+   "width": "0.5 mm",
+   "height": "0.8 mm",
+   "center": [
+    70.0,
+    -19.8,
+    1.1
+   ],
+   "operation": "cut",
+   "name": "SE2_tick19",
+   "targets": [
+    "GRIP-0315_strength-strip-edge_F2"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "11.4 mm",
+   "name": "SE2_label_SE_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text": "SE",
+   "at": [
+    -7.0,
+    -1.9
+   ],
+   "height": "4.0 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.9 mm",
+   "operation": "cut",
+   "name": "SE2_label_SE",
+   "targets": [
+    "GRIP-0315_strength-strip-edge_F2"
+   ]
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "component.create",
+  "params": {
+   "name": "GRIP-0316_strength-stub-upright",
+   "activate": true,
+   "grounded": false
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "20.0 mm",
+   "width": "22.4 mm",
+   "height": "8.0 mm",
+   "center": [
+    -4.0,
+    -0.2,
+    4.0
+   ],
+   "operation": "new",
+   "name": "SZ_block",
+   "body_name": "GRIP-0316_strength-stub-upright"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "1.6 mm",
+   "width": "16.0 mm",
+   "height": "48.3 mm",
+   "center": [
+    0.0,
+    0.0,
+    31.85
+   ],
+   "operation": "join",
+   "name": "SZ_stub",
+   "targets": [
+    "GRIP-0316_strength-stub-upright"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "16.1 mm",
+   "width": "2.4 mm",
+   "height": "50.3 mm",
+   "center": [
+    -4.25,
+    -10.2,
+    32.85
+   ],
+   "operation": "join",
+   "name": "SZ_fin",
+   "targets": [
+    "GRIP-0316_strength-stub-upright"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "2.4 mm",
+   "height": "2.2 mm",
+   "base": [
+    -1.1,
+    0.0,
+    53.0
+   ],
+   "axis": "X",
+   "operation": "cut",
+   "name": "SZ_hook_hole",
+   "targets": [
+    "GRIP-0316_strength-stub-upright"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "0.5 mm",
+   "width": "0.8 mm",
+   "height": "7.0 mm",
+   "center": [
+    -0.8,
+    -9.1,
+    53.0
+   ],
+   "operation": "cut",
+   "name": "SZ_tick00",
+   "targets": [
+    "GRIP-0316_strength-stub-upright"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "0.5 mm",
+   "width": "0.8 mm",
+   "height": "3.0 mm",
+   "center": [
+    -1.8,
+    -9.1,
+    53.0
+   ],
+   "operation": "cut",
+   "name": "SZ_tick01",
+   "targets": [
+    "GRIP-0316_strength-stub-upright"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "0.5 mm",
+   "width": "0.8 mm",
+   "height": "3.0 mm",
+   "center": [
+    -2.8,
+    -9.1,
+    53.0
+   ],
+   "operation": "cut",
+   "name": "SZ_tick02",
+   "targets": [
+    "GRIP-0316_strength-stub-upright"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "0.5 mm",
+   "width": "0.8 mm",
+   "height": "3.0 mm",
+   "center": [
+    -3.8,
+    -9.1,
+    53.0
+   ],
+   "operation": "cut",
+   "name": "SZ_tick03",
+   "targets": [
+    "GRIP-0316_strength-stub-upright"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "0.5 mm",
+   "width": "0.8 mm",
+   "height": "3.0 mm",
+   "center": [
+    -4.8,
+    -9.1,
+    53.0
+   ],
+   "operation": "cut",
+   "name": "SZ_tick04",
+   "targets": [
+    "GRIP-0316_strength-stub-upright"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "0.5 mm",
+   "width": "0.8 mm",
+   "height": "7.0 mm",
+   "center": [
+    -5.8,
+    -9.1,
+    53.0
+   ],
+   "operation": "cut",
+   "name": "SZ_tick05",
+   "targets": [
+    "GRIP-0316_strength-stub-upright"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "0.5 mm",
+   "width": "0.8 mm",
+   "height": "3.0 mm",
+   "center": [
+    -6.8,
+    -9.1,
+    53.0
+   ],
+   "operation": "cut",
+   "name": "SZ_tick06",
+   "targets": [
+    "GRIP-0316_strength-stub-upright"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "0.5 mm",
+   "width": "0.8 mm",
+   "height": "3.0 mm",
+   "center": [
+    -7.8,
+    -9.1,
+    53.0
+   ],
+   "operation": "cut",
+   "name": "SZ_tick07",
+   "targets": [
+    "GRIP-0316_strength-stub-upright"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "0.5 mm",
+   "width": "0.8 mm",
+   "height": "3.0 mm",
+   "center": [
+    -8.8,
+    -9.1,
+    53.0
+   ],
+   "operation": "cut",
+   "name": "SZ_tick08",
+   "targets": [
+    "GRIP-0316_strength-stub-upright"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "0.5 mm",
+   "width": "0.8 mm",
+   "height": "3.0 mm",
+   "center": [
+    -9.8,
+    -9.1,
+    53.0
+   ],
+   "operation": "cut",
+   "name": "SZ_tick09",
+   "targets": [
+    "GRIP-0316_strength-stub-upright"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "0.5 mm",
+   "width": "0.8 mm",
+   "height": "7.0 mm",
+   "center": [
+    -10.8,
+    -9.1,
+    53.0
+   ],
+   "operation": "cut",
+   "name": "SZ_tick10",
+   "targets": [
+    "GRIP-0316_strength-stub-upright"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "7.4 mm",
+   "name": "SZ_label_SZ_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text": "SZ",
+   "at": [
+    -7.0,
+    4.5
+   ],
+   "height": "4.0 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.9 mm",
+   "operation": "cut",
+   "name": "SZ_label_SZ",
+   "targets": [
+    "GRIP-0316_strength-stub-upright"
+   ]
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "fit_coupons/v4_strength-coupons/exports/GRIP-0316_strength-stub-upright_X1.step",
+   "bodies": [
+    "GRIP-0316_strength-stub-upright"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "fit_coupons/v4_strength-coupons/exports/GRIP-0316_strength-stub-upright_X1.stl",
+   "bodies": [
+    "GRIP-0316_strength-stub-upright"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_3mf",
+  "params": {
+   "path": "fit_coupons/v4_strength-coupons/exports/GRIP-0316_strength-stub-upright_X1.3mf",
+   "bodies": [
+    "GRIP-0316_strength-stub-upright"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "component.create",
+  "params": {
+   "name": "GRIP-0316_strength-stub-upright_F2",
+   "activate": true,
+   "grounded": false
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "20.0 mm",
+   "width": "22.4 mm",
+   "height": "8.0 mm",
+   "center": [
+    -4.0,
+    -0.2,
+    4.0
+   ],
+   "operation": "new",
+   "name": "SZ2_block",
+   "body_name": "GRIP-0316_strength-stub-upright_F2"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "1.6 mm",
+   "width": "16.0 mm",
+   "height": "48.3 mm",
+   "center": [
+    0.0,
+    0.0,
+    31.85
+   ],
+   "operation": "join",
+   "name": "SZ2_stub",
+   "targets": [
+    "GRIP-0316_strength-stub-upright_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "16.1 mm",
+   "width": "2.4 mm",
+   "height": "50.3 mm",
+   "center": [
+    -4.25,
+    -10.2,
+    32.85
+   ],
+   "operation": "join",
+   "name": "SZ2_fin",
+   "targets": [
+    "GRIP-0316_strength-stub-upright_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "2.4 mm",
+   "height": "2.2 mm",
+   "base": [
+    -1.1,
+    0.0,
+    53.0
+   ],
+   "axis": "X",
+   "operation": "cut",
+   "name": "SZ2_hook_hole",
+   "targets": [
+    "GRIP-0316_strength-stub-upright_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "0.5 mm",
+   "width": "0.8 mm",
+   "height": "7.0 mm",
+   "center": [
+    -0.8,
+    -9.1,
+    53.0
+   ],
+   "operation": "cut",
+   "name": "SZ2_tick00",
+   "targets": [
+    "GRIP-0316_strength-stub-upright_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "0.5 mm",
+   "width": "0.8 mm",
+   "height": "3.0 mm",
+   "center": [
+    -1.8,
+    -9.1,
+    53.0
+   ],
+   "operation": "cut",
+   "name": "SZ2_tick01",
+   "targets": [
+    "GRIP-0316_strength-stub-upright_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "0.5 mm",
+   "width": "0.8 mm",
+   "height": "3.0 mm",
+   "center": [
+    -2.8,
+    -9.1,
+    53.0
+   ],
+   "operation": "cut",
+   "name": "SZ2_tick02",
+   "targets": [
+    "GRIP-0316_strength-stub-upright_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "0.5 mm",
+   "width": "0.8 mm",
+   "height": "3.0 mm",
+   "center": [
+    -3.8,
+    -9.1,
+    53.0
+   ],
+   "operation": "cut",
+   "name": "SZ2_tick03",
+   "targets": [
+    "GRIP-0316_strength-stub-upright_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "0.5 mm",
+   "width": "0.8 mm",
+   "height": "3.0 mm",
+   "center": [
+    -4.8,
+    -9.1,
+    53.0
+   ],
+   "operation": "cut",
+   "name": "SZ2_tick04",
+   "targets": [
+    "GRIP-0316_strength-stub-upright_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "0.5 mm",
+   "width": "0.8 mm",
+   "height": "7.0 mm",
+   "center": [
+    -5.8,
+    -9.1,
+    53.0
+   ],
+   "operation": "cut",
+   "name": "SZ2_tick05",
+   "targets": [
+    "GRIP-0316_strength-stub-upright_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "0.5 mm",
+   "width": "0.8 mm",
+   "height": "3.0 mm",
+   "center": [
+    -6.8,
+    -9.1,
+    53.0
+   ],
+   "operation": "cut",
+   "name": "SZ2_tick06",
+   "targets": [
+    "GRIP-0316_strength-stub-upright_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "0.5 mm",
+   "width": "0.8 mm",
+   "height": "3.0 mm",
+   "center": [
+    -7.8,
+    -9.1,
+    53.0
+   ],
+   "operation": "cut",
+   "name": "SZ2_tick07",
+   "targets": [
+    "GRIP-0316_strength-stub-upright_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "0.5 mm",
+   "width": "0.8 mm",
+   "height": "3.0 mm",
+   "center": [
+    -8.8,
+    -9.1,
+    53.0
+   ],
+   "operation": "cut",
+   "name": "SZ2_tick08",
+   "targets": [
+    "GRIP-0316_strength-stub-upright_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "0.5 mm",
+   "width": "0.8 mm",
+   "height": "3.0 mm",
+   "center": [
+    -9.8,
+    -9.1,
+    53.0
+   ],
+   "operation": "cut",
+   "name": "SZ2_tick09",
+   "targets": [
+    "GRIP-0316_strength-stub-upright_F2"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "0.5 mm",
+   "width": "0.8 mm",
+   "height": "7.0 mm",
+   "center": [
+    -10.8,
+    -9.1,
+    53.0
+   ],
+   "operation": "cut",
+   "name": "SZ2_tick10",
+   "targets": [
+    "GRIP-0316_strength-stub-upright_F2"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "7.4 mm",
+   "name": "SZ2_label_SZ_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text": "SZ",
+   "at": [
+    -7.0,
+    4.5
+   ],
+   "height": "4.0 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.9 mm",
+   "operation": "cut",
+   "name": "SZ2_label_SZ",
+   "targets": [
+    "GRIP-0316_strength-stub-upright_F2"
+   ]
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "component.create",
+  "params": {
+   "name": "GRIP-0317_strength-snap-ladder",
+   "activate": true,
+   "grounded": false
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "61.9 mm",
+   "width": "8.0 mm",
+   "height": "4.0 mm",
+   "center": [
+    20.95,
+    -4.0,
+    2.0
+   ],
+   "operation": "new",
+   "name": "PL_base",
+   "body_name": "GRIP-0317_strength-snap-ladder"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "15.45 mm",
+   "height": "4.0 mm",
+   "center": [
+    1.5,
+    7.425,
+    2.0
+   ],
+   "operation": "join",
+   "name": "PL_finger1",
+   "targets": [
+    "GRIP-0317_strength-snap-ladder"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "1.15 mm",
+   "width": "13.45 mm",
+   "height": "2.6 mm",
+   "center": [
+    5.575,
+    6.425,
+    1.3
+   ],
+   "operation": "join",
+   "name": "PL_prong1",
+   "targets": [
+    "GRIP-0317_strength-snap-ladder"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "15.45 mm",
+   "height": "4.0 mm",
+   "center": [
+    9.65,
+    7.425,
+    2.0
+   ],
+   "operation": "join",
+   "name": "PL_finger2",
+   "targets": [
+    "GRIP-0317_strength-snap-ladder"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "1.15 mm",
+   "width": "11.0 mm",
+   "height": "2.6 mm",
+   "center": [
+    13.725,
+    5.2,
+    1.3
+   ],
+   "operation": "join",
+   "name": "PL_prong2",
+   "targets": [
+    "GRIP-0317_strength-snap-ladder"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "15.45 mm",
+   "height": "4.0 mm",
+   "center": [
+    17.8,
+    7.425,
+    2.0
+   ],
+   "operation": "join",
+   "name": "PL_finger3",
+   "targets": [
+    "GRIP-0317_strength-snap-ladder"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "1.15 mm",
+   "width": "9.6 mm",
+   "height": "2.6 mm",
+   "center": [
+    21.875,
+    4.5,
+    1.3
+   ],
+   "operation": "join",
+   "name": "PL_prong3",
+   "targets": [
+    "GRIP-0317_strength-snap-ladder"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "15.45 mm",
+   "height": "4.0 mm",
+   "center": [
+    25.95,
+    7.425,
+    2.0
+   ],
+   "operation": "join",
+   "name": "PL_finger4",
+   "targets": [
+    "GRIP-0317_strength-snap-ladder"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "1.15 mm",
+   "width": "8.6 mm",
+   "height": "2.6 mm",
+   "center": [
+    30.025,
+    4.0,
+    1.3
+   ],
+   "operation": "join",
+   "name": "PL_prong4",
+   "targets": [
+    "GRIP-0317_strength-snap-ladder"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "15.45 mm",
+   "height": "4.0 mm",
+   "center": [
+    34.1,
+    7.425,
+    2.0
+   ],
+   "operation": "join",
+   "name": "PL_finger5",
+   "targets": [
+    "GRIP-0317_strength-snap-ladder"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "1.15 mm",
+   "width": "7.9 mm",
+   "height": "2.6 mm",
+   "center": [
+    38.175,
+    3.65,
+    1.3
+   ],
+   "operation": "join",
+   "name": "PL_prong5",
+   "targets": [
+    "GRIP-0317_strength-snap-ladder"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "15.45 mm",
+   "height": "4.0 mm",
+   "center": [
+    42.25,
+    7.425,
+    2.0
+   ],
+   "operation": "join",
+   "name": "PL_finger6",
+   "targets": [
+    "GRIP-0317_strength-snap-ladder"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "1.15 mm",
+   "width": "7.3 mm",
+   "height": "2.6 mm",
+   "center": [
+    46.325,
+    3.35,
+    1.3
+   ],
+   "operation": "join",
+   "name": "PL_prong6",
+   "targets": [
+    "GRIP-0317_strength-snap-ladder"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "3.0 mm",
+   "width": "15.45 mm",
+   "height": "4.0 mm",
+   "center": [
+    50.4,
+    7.425,
+    2.0
+   ],
+   "operation": "join",
+   "name": "PL_finger7",
+   "targets": [
+    "GRIP-0317_strength-snap-ladder"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "3.4 mm",
+   "name": "PL_label_2_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text": "2",
+   "at": [
+    5.575,
+    -4.0
+   ],
+   "height": "4.0 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.9 mm",
+   "operation": "cut",
+   "name": "PL_label_2",
+   "targets": [
+    "GRIP-0317_strength-snap-ladder"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "3.4 mm",
+   "name": "PL_label_3_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text": "3",
+   "at": [
+    13.725,
+    -4.0
+   ],
+   "height": "4.0 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.9 mm",
+   "operation": "cut",
+   "name": "PL_label_3",
+   "targets": [
+    "GRIP-0317_strength-snap-ladder"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "3.4 mm",
+   "name": "PL_label_4_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text": "4",
+   "at": [
+    21.875,
+    -4.0
+   ],
+   "height": "4.0 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.9 mm",
+   "operation": "cut",
+   "name": "PL_label_4",
+   "targets": [
+    "GRIP-0317_strength-snap-ladder"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "3.4 mm",
+   "name": "PL_label_5_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text": "5",
+   "at": [
+    30.025,
+    -4.0
+   ],
+   "height": "4.0 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.9 mm",
+   "operation": "cut",
+   "name": "PL_label_5",
+   "targets": [
+    "GRIP-0317_strength-snap-ladder"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "3.4 mm",
+   "name": "PL_label_6_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text": "6",
+   "at": [
+    38.175,
+    -4.0
+   ],
+   "height": "4.0 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.9 mm",
+   "operation": "cut",
+   "name": "PL_label_6",
+   "targets": [
+    "GRIP-0317_strength-snap-ladder"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "3.4 mm",
+   "name": "PL_label_7_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text": "7",
+   "at": [
+    46.325,
+    -4.0
+   ],
+   "height": "4.0 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.9 mm",
+   "operation": "cut",
+   "name": "PL_label_7",
+   "targets": [
+    "GRIP-0317_strength-snap-ladder"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "3.4 mm",
+   "name": "PL_label_PL_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text": "PL",
+   "at": [
+    -5.0,
+    -4.0
+   ],
+   "height": "4.0 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.9 mm",
+   "operation": "cut",
+   "name": "PL_label_PL",
+   "targets": [
+    "GRIP-0317_strength-snap-ladder"
+   ]
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "fit_coupons/v4_strength-coupons/exports/GRIP-0317_strength-snap-ladder_X1.step",
+   "bodies": [
+    "GRIP-0317_strength-snap-ladder"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "fit_coupons/v4_strength-coupons/exports/GRIP-0317_strength-snap-ladder_X1.stl",
+   "bodies": [
+    "GRIP-0317_strength-snap-ladder"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_3mf",
+  "params": {
+   "path": "fit_coupons/v4_strength-coupons/exports/GRIP-0317_strength-snap-ladder_X1.3mf",
+   "bodies": [
+    "GRIP-0317_strength-snap-ladder"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "component.create",
+  "params": {
+   "name": "GRIP-0318_coin-cup",
+   "activate": true,
+   "grounded": false
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "29.0 mm",
+   "height": "61.95 mm",
+   "base": [
+    -13.9,
+    0.0,
+    0.0
+   ],
+   "axis": "Z",
+   "operation": "new",
+   "name": "CUP_tube1",
+   "body_name": "GRIP-0318_coin-cup"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "29.0 mm",
+   "height": "61.95 mm",
+   "base": [
+    13.9,
+    0.0,
+    0.0
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CUP_tube2",
+   "targets": [
+    "GRIP-0318_coin-cup"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "26.6 mm",
+   "height": "61.05 mm",
+   "base": [
+    -13.9,
+    0.0,
+    1.2
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "CUP_bore1",
+   "targets": [
+    "GRIP-0318_coin-cup"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "26.6 mm",
+   "height": "61.05 mm",
+   "base": [
+    13.9,
+    0.0,
+    1.2
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "CUP_bore2",
+   "targets": [
+    "GRIP-0318_coin-cup"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "2.5 mm",
+   "height": "58.8 mm",
+   "base": [
+    -29.4,
+    0.0,
+    57.95
+   ],
+   "axis": "X",
+   "operation": "cut",
+   "name": "CUP_bail",
+   "targets": [
+    "GRIP-0318_coin-cup"
+   ]
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "fit_coupons/v4_strength-coupons/exports/GRIP-0318_coin-cup_X1.step",
+   "bodies": [
+    "GRIP-0318_coin-cup"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "fit_coupons/v4_strength-coupons/exports/GRIP-0318_coin-cup_X1.stl",
+   "bodies": [
+    "GRIP-0318_coin-cup"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_3mf",
+  "params": {
+   "path": "fit_coupons/v4_strength-coupons/exports/GRIP-0318_coin-cup_X1.3mf",
+   "bodies": [
+    "GRIP-0318_coin-cup"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "component.create",
+  "params": {
+   "name": "GRIP-0319_hook-v3d-slot",
+   "activate": true,
+   "grounded": false
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "14.2 mm",
+   "width": "3.0 mm",
+   "height": "1.4 mm",
+   "center": [
+    5.2,
+    4.8,
+    0.7
+   ],
+   "operation": "new",
+   "name": "HK_bar",
+   "body_name": "GRIP-0319_hook-v3d-slot"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "1.6 mm",
+   "width": "3.6 mm",
+   "height": "1.4 mm",
+   "center": [
+    -1.1,
+    1.8,
+    0.7
+   ],
+   "operation": "join",
+   "name": "HK_lip",
+   "targets": [
+    "GRIP-0319_hook-v3d-slot"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "1.6 mm",
+   "width": "14.6 mm",
+   "height": "1.4 mm",
+   "center": [
+    11.5,
+    -3.7,
+    0.7
+   ],
+   "operation": "join",
+   "name": "HK_leg",
+   "targets": [
+    "GRIP-0319_hook-v3d-slot"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "8.0 mm",
+   "height": "1.4 mm",
+   "base": [
+    11.5,
+    -14.5,
+    0.0
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "HK_eye",
+   "targets": [
+    "GRIP-0319_hook-v3d-slot"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "3.2 mm",
+   "height": "2.0 mm",
+   "base": [
+    11.5,
+    -14.5,
+    -0.3
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "HK_eye_hole",
+   "targets": [
+    "GRIP-0319_hook-v3d-slot"
+   ]
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "fit_coupons/v4_strength-coupons/exports/GRIP-0319_hook-v3d-slot_X1.step",
+   "bodies": [
+    "GRIP-0319_hook-v3d-slot"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "fit_coupons/v4_strength-coupons/exports/GRIP-0319_hook-v3d-slot_X1.stl",
+   "bodies": [
+    "GRIP-0319_hook-v3d-slot"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_3mf",
+  "params": {
+   "path": "fit_coupons/v4_strength-coupons/exports/GRIP-0319_hook-v3d-slot_X1.3mf",
+   "bodies": [
+    "GRIP-0319_hook-v3d-slot"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "GRIP-0314_strength-strip-flat_F2:1",
+   "translate": [
+    0.0,
+    -30.0,
+    0.0
+   ]
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "GRIP-0315_strength-strip-edge:1",
+   "translate": [
+    0.0,
+    40.0,
+    0.0
+   ]
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "GRIP-0315_strength-strip-edge_F2:1",
+   "translate": [
+    0.0,
+    10.0,
+    0.0
+   ]
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "GRIP-0316_strength-stub-upright:1",
+   "translate": [
+    110.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "GRIP-0316_strength-stub-upright_F2:1",
+   "translate": [
+    110.0,
+    -30.0,
+    0.0
+   ]
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "GRIP-0317_strength-snap-ladder:1",
+   "translate": [
+    110.0,
+    40.0,
+    0.0
+   ]
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "GRIP-0318_coin-cup:1",
+   "translate": [
+    190.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "GRIP-0319_hook-v3d-slot:1",
+   "translate": [
+    180.0,
+    40.0,
+    0.0
+   ]
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "GRIP-0314_strength-strip-flat",
+   "part_number": "GRIP-0314",
+   "description": "COUPON, STRENGTH STRIP FLAT (S-F): 1.6 X 12 X 70 CANTILEVER LYING FLAT ON A CLAMP BLOCK, HOOK HOLE, 1 MM TICK FIN BESIDE THE HOOK",
+   "revision": "X1",
+   "bom_type": "normal"
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "GRIP-0314_strength-strip-flat_F2",
+   "part_number": "GRIP-0314",
+   "description": "COUPON, STRENGTH STRIP FLAT (S-F): 1.6 X 12 X 70 CANTILEVER LYING FLAT ON A CLAMP BLOCK, HOOK HOLE, 1 MM TICK FIN BESIDE THE HOOK",
+   "revision": "X1",
+   "bom_type": "normal"
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "GRIP-0315_strength-strip-edge",
+   "part_number": "GRIP-0315",
+   "description": "COUPON, STRENGTH STRIP ON EDGE (S-E): 1.6 X 12 X 70 CANTILEVER ON ITS LONG EDGE ON A CLAMP BLOCK, ARCHED OVER A 1 MM TICK PLATE AT THE HOOK HOLE",
+   "revision": "X1",
+   "bom_type": "normal"
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "GRIP-0315_strength-strip-edge_F2",
+   "part_number": "GRIP-0315",
+   "description": "COUPON, STRENGTH STRIP ON EDGE (S-E): 1.6 X 12 X 70 CANTILEVER ON ITS LONG EDGE ON A CLAMP BLOCK, ARCHED OVER A 1 MM TICK PLATE AT THE HOOK HOLE",
+   "revision": "X1",
+   "bom_type": "normal"
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "GRIP-0316_strength-stub-upright",
+   "part_number": "GRIP-0316",
+   "description": "COUPON, STRENGTH STUB UPRIGHT (S-Z): 1.6 X 16 X 45 COLUMN PRINTED ALONG Z ON A CLAMP BLOCK, TESTED HORIZONTAL, HOOK HOLE, 1 MM TICK FIN",
+   "revision": "X1",
+   "bom_type": "normal"
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "GRIP-0316_strength-stub-upright_F2",
+   "part_number": "GRIP-0316",
+   "description": "COUPON, STRENGTH STUB UPRIGHT (S-Z): 1.6 X 16 X 45 COLUMN PRINTED ALONG Z ON A CLAMP BLOCK, TESTED HORIZONTAL, HOOK HOLE, 1 MM TICK FIN",
+   "revision": "X1",
+   "bom_type": "normal"
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "GRIP-0317_strength-snap-ladder",
+   "part_number": "GRIP-0317",
+   "description": "COUPON, SNAP STRAIN LADDER (P-L): 6 PRONGS 1.15 X 2.6 (SNAP BARB HALF) IN 2 MM GAUGE SLOTS, 2 TO 7 PERCENT ROOT STRAIN",
+   "revision": "X1",
+   "bom_type": "normal"
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "GRIP-0318_coin-cup",
+   "part_number": "GRIP-0318",
+   "description": "CUP, COIN, TWIN BORE: 2 X 25 EUR 2 COINS (D25.75), BAIL HOLE ACROSS BOTH BORES FOR A THREAD",
+   "revision": "X1",
+   "bom_type": "normal"
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "GRIP-0319_hook-v3d-slot",
+   "part_number": "GRIP-0319",
+   "description": "HOOK, LOAD, FLAT 1.4 THICK: STRADDLES THE V3D LEVER IN ITS 2.0 LOAD SLOT AT R 24, EYE FOR THE CUP BAIL",
+   "revision": "X1",
+   "bom_type": "normal"
+  }
+ }
+]

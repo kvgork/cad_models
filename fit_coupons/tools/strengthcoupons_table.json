@@ -1,0 +1,139 @@
+{
+ "_note": "Coupon geometry for tools/fit_materials.py, written by fit_coupons/tools/strengthcoupons.py. Lengths in mm as drawn; L = block face to strip tip, a = block face to the hook (load and reading point).",
+ "coupons": {
+  "S-F": {
+   "kind": "strip",
+   "layout": "XY-skin45",
+   "L_mm": 73.5,
+   "b_mm": 12.0,
+   "t_mm": 1.6,
+   "a_mm": 70.0,
+   "tick_mm": 1.0,
+   "pn": "GRIP-0314"
+  },
+  "S-E": {
+   "kind": "strip",
+   "layout": "XY-perimeter",
+   "L_mm": 77.0,
+   "b_mm": 12.0,
+   "t_mm": 1.6,
+   "a_mm": 70.0,
+   "tick_mm": 1.0,
+   "pn": "GRIP-0315"
+  },
+  "S-Z": {
+   "kind": "strip",
+   "layout": "Z",
+   "L_mm": 48.0,
+   "b_mm": 16.0,
+   "t_mm": 1.6,
+   "a_mm": 45.0,
+   "tick_mm": 1.0,
+   "pn": "GRIP-0316"
+  },
+  "P-L": {
+   "kind": "ladder",
+   "layout": "XY-perimeter",
+   "pn": "GRIP-0317",
+   "prongs": [
+    {
+     "id": "P1",
+     "t_mm": 1.15,
+     "L_mm": 13.15,
+     "y_mm": 2.0,
+     "shape": "rect"
+    },
+    {
+     "id": "P2",
+     "t_mm": 1.15,
+     "L_mm": 10.7,
+     "y_mm": 2.0,
+     "shape": "rect"
+    },
+    {
+     "id": "P3",
+     "t_mm": 1.15,
+     "L_mm": 9.3,
+     "y_mm": 2.0,
+     "shape": "rect"
+    },
+    {
+     "id": "P4",
+     "t_mm": 1.15,
+     "L_mm": 8.3,
+     "y_mm": 2.0,
+     "shape": "rect"
+    },
+    {
+     "id": "P5",
+     "t_mm": 1.15,
+     "L_mm": 7.6,
+     "y_mm": 2.0,
+     "shape": "rect"
+    },
+    {
+     "id": "P6",
+     "t_mm": 1.15,
+     "L_mm": 7.0,
+     "y_mm": 2.0,
+     "shape": "rect"
+    }
+   ]
+  },
+  "v3d-R1a": {
+   "kind": "v3d",
+   "layout": "XY-perimeter",
+   "pn": "GRIP-0307",
+   "R_load_mm": 24.0,
+   "angles_deg": [
+    10,
+    20
+   ],
+   "note": "torque model in fit_coupons/tools/fingerflex.py; tools/fit_materials.py prints \"v3d rows not fitted\""
+  },
+  "v3d-R1b": {
+   "kind": "v3d",
+   "layout": "XY-perimeter",
+   "pn": "GRIP-0308",
+   "R_load_mm": 24.0,
+   "angles_deg": [
+    10,
+    20
+   ],
+   "note": "torque model in fit_coupons/tools/fingerflex.py; tools/fit_materials.py prints \"v3d rows not fitted\""
+  },
+  "v3d-R2": {
+   "kind": "v3d",
+   "layout": "XY-perimeter",
+   "pn": "GRIP-0309",
+   "R_load_mm": 24.0,
+   "angles_deg": [
+    10,
+    20
+   ],
+   "note": "torque model in fit_coupons/tools/fingerflex.py; tools/fit_materials.py prints \"v3d rows not fitted\""
+  },
+  "v3d-R3": {
+   "kind": "v3d",
+   "layout": "XY-perimeter",
+   "pn": "GRIP-0310",
+   "R_load_mm": 24.0,
+   "angles_deg": [
+    10,
+    20
+   ],
+   "note": "torque model in fit_coupons/tools/fingerflex.py; tools/fit_materials.py prints \"v3d rows not fitted\""
+  },
+  "v3d-XSC": {
+   "kind": "v3d",
+   "layout": "XY-perimeter",
+   "pn": "GRIP-0312",
+   "R_load_mm": 24.0,
+   "angles_deg": [
+    10,
+    20
+   ],
+   "note": "torque model in fit_coupons/tools/fingerflex.py; tools/fit_materials.py prints \"v3d rows not fitted\""
+  }
+ }
+}

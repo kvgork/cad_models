@@ -323,6 +323,12 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | GRIP-0311 | flex-yoke-finger-drum-pin | X1 | YOKE, FINGER-SIZE FLEXURE R3: 11.6 WIDE BAR OVER THE PIVOT ON 2 D3 X 10 DOWELS SIDE BY SIDE, PRESS HOLE FOR THE D3 X 16 PIN | fit_coupons/v3d_finger-size-flex | PLA/PETG, FDM |
 | GRIP-0312 | flex-coupon-finger-xsc | X1 | COUPON, FINGER-SIZE FLEXURE XSC: COMB CROSS-SPRING LEAVES AS GRIP-0280 (5 STRIPS, +-30 DEG, L 20, T 0.9), COMPACT BODY | fit_coupons/v3d_finger-size-flex | PLA/PETG, FDM |
 | GRIP-0313 | housing-so101-strandbeest | X1 | HOUSING, SO-101 GRIPPER BODY REPLACEMENT: WRIST-ROLL HORN HUB (D20 RECESS + 4 M3 AS LIB-0005), STS3215 POCKET, BULKHEAD + TAB WING FOR THE V9 FRAME, STRANDBEEST V9B | strandbeest_gripper/v9b_so101-housing | PETG, FDM |
+| GRIP-0314 | strength-strip-flat | X1 | COUPON, STRENGTH STRIP FLAT (S-F): 1.6 X 12 X 70 CANTILEVER LYING FLAT ON A CLAMP BLOCK, HOOK HOLE, 1 MM TICK FIN BESIDE THE HOOK | fit_coupons/v4_strength-coupons | PLA/PETG, FDM |
+| GRIP-0315 | strength-strip-edge | X1 | COUPON, STRENGTH STRIP ON EDGE (S-E): 1.6 X 12 X 70 CANTILEVER ON ITS LONG EDGE ON A CLAMP BLOCK, ARCHED OVER A 1 MM TICK PLATE AT THE HOOK HOLE | fit_coupons/v4_strength-coupons | PLA/PETG, FDM |
+| GRIP-0316 | strength-stub-upright | X1 | COUPON, STRENGTH STUB UPRIGHT (S-Z): 1.6 X 16 X 45 COLUMN PRINTED ALONG Z ON A CLAMP BLOCK, TESTED HORIZONTAL, HOOK HOLE, 1 MM TICK FIN | fit_coupons/v4_strength-coupons | PLA/PETG, FDM |
+| GRIP-0317 | strength-snap-ladder | X1 | COUPON, SNAP STRAIN LADDER (P-L): 6 PRONGS 1.15 X 2.6 (SNAP BARB HALF) IN 2 MM GAUGE SLOTS, 2 TO 7 PERCENT ROOT STRAIN | fit_coupons/v4_strength-coupons | PLA/PETG, FDM |
+| GRIP-0318 | coin-cup | X1 | CUP, COIN, TWIN BORE: 2 X 25 EUR 2 COINS (D25.75), BAIL HOLE ACROSS BOTH BORES FOR A THREAD | fit_coupons/v4_strength-coupons | PETG, FDM |
+| GRIP-0319 | hook-v3d-slot | X1 | HOOK, LOAD, FLAT 1.4 THICK: STRADDLES THE V3D LEVER IN ITS 2.0 LOAD SLOT AT R 24, EYE FOR THE CUP BAIL | fit_coupons/v4_strength-coupons | PETG, FDM |
 | GRIP-9001 | assy-tester-fit-check | X1 | ASSY, GRIPPER TESTER, FIT CHECK | gripper_tester | — |
 | GRIP-9002 | assy-single-finger | X1 | ASSY, FINGER, STRANDBEEST (v1: single finger + anvil) | strandbeest_gripper/v1_single-finger | — |
 | GRIP-9003 | assy-dual-finger | X1 | ASSY, GRIPPER, DUAL FINGER, STRANDBEEST V2 (feeder) | strandbeest_gripper/v2_dual-finger | — |
@@ -361,6 +367,7 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | GRIP-9036 | assy-finger-metal-servo | X1 | ASSY, ARTICULATED FINGER V5F, V5D FINGER (STEEL DOWELS, M2 BALL JOINTS ON THREADED RODS, PRINTED D8 SWAY JOURNAL + CAP) ON THE V5A SERVO FRAME WITH 3 SCS0009 AND M2 BALL-STUD HORNS | articulated_finger/v5f_metal-servo | — |
 | GRIP-9037 | assy-finger-size-flex-coupons | X1 | ASSY, FIT COUPONS V3D, FINGER-SIZE FLEXURE TEST COUPONS (V5E ENVELOPE R 12 X 20.8) ON A COMPACT BODY: R1A / R1B BUTTERFLY, R2 CARTWHEEL, R3 DRUM + D3 PIN + YOKE, XSC REFERENCE | fit_coupons/v3d_finger-size-flex | — |
 | GRIP-9038 | assy-strandbeest-so101-housing | X1 | ASSY, STRANDBEEST V9B, V9 FOUR-BAR ON A PRINTED HOUSING THAT REPLACES THE SO-101 GRIPPER BODY, DRIVEN BY ITS STS3215, ON THE WRIST ROLL HORN OR THE TESTER ADAPTER GRIP-0002 | strandbeest_gripper/v9b_so101-housing | — |
+| GRIP-9039 | assy-strength-coupons | X1 | ASSY, FIT COUPONS V4, STRENGTH COUPONS: STRIPS FLAT / ON EDGE, UPRIGHT STUB, SNAP STRAIN LADDER, COIN CUP AND V3D SLOT HOOK, PLA AND PETG SETS | fit_coupons/v4_strength-coupons | — |
 | SO101-0001 | tip-moving-jaw | X1 | TIP, JAW, MOVING, CALIBRATION | gripper_tips/v1_full-cap | red PLA/PETG, FDM |
 | SO101-0002 | tip-fixed-jaw | X1 | TIP, JAW, FIXED, CALIBRATION | gripper_tips/v1_full-cap | red PLA/PETG, FDM |
 | SO101-0003 | tip-moving-jaw-open | X1 | TIP, JAW, MOVING, CALIBRATION, OPEN GRIP FACE | gripper_tips/v2_open-inside | red PLA/PETG, FDM |
@@ -422,4 +429,4 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | LIB-0036 | threaded-rod-m3x300 | — | ROD, THREADED, M3 X 300, STOCK LENGTH | base/m3_threaded-rod | steel, purchased 300 mm stock, cut per design (in stock 2026-12-18) |
 | LIB-0037 | touch-lcd-1-28-module | — | DISPLAY MODULE, WAVESHARE 1.28IN TOUCH LCD SKU 24155, LENS D38.51 (VENDOR STEP; PANEL OF THE RP2350-TOUCH-LCD-1.28) | base/waveshare_1-28inch-touch-lcd | purchased/vendor (reference model only) |
 
-Next free: GRIP-0314, GRIP-9039, SO101-0005, JTNK-0002, JTNK-9002, LIB-0038, STOR-0006, DESK-0009, DESK-9003, STOR-9003.
+Next free: GRIP-0320, GRIP-9040, SO101-0005, JTNK-0002, JTNK-9002, LIB-0038, STOR-0006, DESK-0009, DESK-9003, STOR-9003.

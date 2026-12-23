@@ -1,0 +1,37 @@
+{
+ "assembly": "GRIP-9039",
+ "intro": "Do this before any test, once per material set (PLA and PETG), so a test never stops for a knife or a scale. Every check here is drawn, not printed: **NEEDS PRINT TEST**.",
+ "tools": [
+  {"tool": "Flush cutter and a sharp deburring knife", "for": "brims, elephant foot at the strip roots and in the ladder slots"},
+  {"tool": "Digital calipers", "for": "strip thickness t at 4-5 places, width b, ladder gauge gaps"},
+  {"tool": "Kitchen scale (1 g)", "for": "the empty cup (cup_g), the hook, 10 coins as a check"},
+  {"tool": "€ 2 coins (up to 50), thread, a small bench vise or clamp, eye protection", "ref": "household items, not in the base/README.md stock list", "for": "the tests"},
+  {"tool": "The sorting sheet printed at 100 %", "for": "laying the parts out"}
+ ],
+ "parts": [
+  {"pn": "GRIP-0314", "items": [
+   {"action": "supports", "feature": "brim off; deburr only the block edges. Never scrape, sand or bend the strip (its thickness sets E as t³)", "tool": "flush cutter, deburring knife", "check": "the strip is flat and free of the rail and the fin along its full length (1.0 gap)"},
+   {"action": "check", "feature": "strip thickness t at 5 places from root to hook, width b once; write them in measurements.json", "tool": "calipers", "check": "t 1.5-1.7 everywhere (drawn 1.6); the elephant foot on the bed face shows as a lip at the edges: measure between the lips"}
+  ]},
+  {"pn": "GRIP-0315", "items": [
+   {"action": "supports", "feature": "brim off; cut the first layer free where elephant foot joined the strip to the tick plate under the arch or to the rail", "tool": "sharp knife", "check": "the strip moves sideways by a light push and springs back to the 0 tick"},
+   {"action": "check", "feature": "strip thickness t (the 1.6 across the wall lines) at 5 places, width b once", "tool": "calipers", "check": "t 1.5-1.7, b 11.8-12.2"}
+  ]},
+  {"pn": "GRIP-0316", "items": [
+   {"action": "supports", "feature": "brim off the block; never bend the stub to break a brim", "tool": "flush cutter", "check": "the stub is straight and clear of the fin (1.0 gap) up to its tip"},
+   {"action": "check", "feature": "stub thickness t at 5 heights, width b once", "tool": "calipers", "check": "t 1.5-1.7, b 15.8-16.2"}
+  ]},
+  {"pn": "GRIP-0317", "items": [
+   {"action": "cut", "feature": "the first layer free in each of the 12 slots beside the 6 prongs, where elephant foot joined a prong to a slot wall", "tool": "sharp knife", "check": "every prong stands free: calipers read 1.9-2.1 between prong and slot wall at the tip, on both sides"}
+  ]},
+  {"pn": "GRIP-0318", "items": [
+   {"action": "deburr", "feature": "the 2 bail holes and the rim", "tool": "deburring knife", "check": "a € 2 coin drops to the bottom of each bore; the thread runs through both bail holes"},
+   {"action": "check", "feature": "weigh the empty cup with its thread loop (cup_g)", "tool": "kitchen scale", "check": "about 18 g (drawn 17.8 g at full density); write the weighed value in measurements.json"}
+  ]},
+  {"pn": "GRIP-0319", "items": [
+   {"action": "test-fit", "feature": "the hook into the load slot of one v3d coupon: leg in the 2.0 slot, bar over the lever face, lip behind the bed face", "tool": "fingers", "check": "it slides in without force and does not fall out when the arm swings to 20°; weigh it (0.2 g drawn: extra_g)"}
+  ]}
+ ],
+ "before": "| **1. S-F in the vise.**",
+ "picture": {"mode": "render", "highlight": ["GRIP-0314", "GRIP-0315", "GRIP-0317", "GRIP-0318", "GRIP-0319"]}
+}
