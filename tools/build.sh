@@ -58,6 +58,14 @@ done
 python3 tools/printlist.py "${PRODUCTS[@]}" || fail=1
 # ready-to-slice build plates (exports/plates/*.3mf, 256 mm bed) from the same quantities
 python3 tools/plates.py "${PRODUCTS[@]}" >/dev/null || fail=1
+# per-folder post-plate hook: <folder>/post_plates.sh re-applies what plates.py drops (extra plates, per-object
+# slicer settings; e.g. fit_coupons/v4_strength-coupons). Runs from the repo root, one at a time.
+for p in "${PRODUCTS[@]}"; do
+  if [ -f "$p/post_plates.sh" ]; then
+    echo "== $p/post_plates.sh"
+    bash "$p/post_plates.sh" || { echo "FAILED: $p/post_plates.sh"; fail=1; }
+  fi
+done
 # A4 sorting sheet: 1:1 outline of every part with its part number (docs/*_sort-sheet_A4.pdf)
 python3 tools/sortsheet.py "${PRODUCTS[@]}" >/dev/null || fail=1
 exit $fail

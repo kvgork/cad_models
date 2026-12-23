@@ -1,0 +1,144 @@
+{
+ "_note": "Filament properties for strength / stiffness checks (tools/materials.py reads this; tools/checks.py, flexure tools and fit_coupons v4 use it). One entry per filament in tools/printer.json. Values are copied from the Bambu Lab technical data sheets (TDS) as printed: {value, sd} in MPa (moduli, strengths) or % (elongation). TDS specimens are 100 % infill and annealed/dried before the test, so every TDS value is an UPPER BOUND for as-printed parts. XY = specimen printed flat, Z = loaded across the layers. Layout keys used by materials.py: XY-perimeter (bending stress along perimeters: on-edge strips, flexure leaves), XY-skin45 (flat strips, +-45 deg top/bottom skin), Z (across layers); TDS XY serves both XY keys until a fit exists. 'fitted' is written only by tools/fit_materials.py from printed-coupon measurements (keys E_bending and eps_crack_oneoff only). A fitted XY-skin45 E (flat strip S-F) is an EFFECTIVE E of the whole printed section, not a pure +-45 deg skin modulus: perimeter lines run along both long edges of the strip (default 2 wall loops: 2 x (0.42 + 0.45) / 12 mm = ~15 % of the width, the ~15-20 % stiffness share of the review; the shipped v4 plates use per-object 6 wall loops, 2 x 2.67 / 12 = ~44 % of the width), so it lies between the skin and the perimeter value. Fitted E values carry the coupon's process with them. 'legacy' is the flexsway.py assumption (E PLA 3500 / PETG 2000) that every v3..v3d and v5e result was computed with: kept so those results stay reproducible (user decision D1, 2026-12-23).",
+ "index_page": "https://bambulab.com/en-eu/filament/collections",
+ "index_fetch": "HTTP 403 to automated fetch 2026-12-23 (planning session); TDS PDFs fetched directly from the Bambu store CDN instead",
+ "nu_note": "Poisson ratio is not on any Bambu TDS: 0.35 assumed for PLA/PETG (typical amorphous thermoplastic), 0.45 for TPU (near-incompressible elastomer).",
+ "eps_allow_note": "eps_allow XY = the repo's design strain limits (articulated_finger/tools/flexsway.py EPS_ALLOW: PLA 1 %, PETG 2 %; for repeated flexing, not a break strain). Z is DERIVED: XY x (TDS elongation at break Z / XY), e.g. PLA 7.5 / 12.2 = 0.615. The v4 snap ladder does NOT replace them: it measures eps_crack_oneoff (highest strain without a crack after ONE 60 s hold, stored under fitted.<layout>.eps_crack_oneoff), a one-off insertion guide that tools/checks.snap_check reports as extra information only. TPU has no limit here (elongation > 350 %).",
+ "materials": {
+  "PLA": {
+   "product": "Bambu PLA Basic",
+   "slicer_filament": "Bambu PLA Basic @BBL X2D 0.4 nozzle",
+   "provenance": {
+    "tds_url": "https://cdn.shopify.com/s/files/1/0645/5876/0155/files/Bambu_PLA_Basic_Technical_Data_Sheet.pdf",
+    "tds_fetched": "2026-12-23",
+    "tds_version": "V3.0",
+    "tds_pdf_date": "2023-09-20",
+    "tds_sha256": "44c00d8398cba7fbdb8fdcd13886ab904f78826d9eefa531a95118b6891201b3",
+    "test_standard": "ISO 527 (tensile, GB/T 1040), ISO 178 (bending, GB/T 9341), ISO 1183 (density)",
+    "specimen": "nozzle 220 C, bed 35 C, 200 mm/s, 100 % infill; annealed and dried 55 C 8 h before testing",
+    "cross_check": "matches vault 05-Wiki/research/2026-11-17-bambu-lab-filaments-and-alternatives.md (PLA Basic M-001, TDS V3.0) value for value",
+    "older_versions": "V2.0 (https://cdn.shopify.com/s/files/1/0380/5149/files/Bambu_PLA_Basic_Technical_Data_Sheet.pdf, 2023-05-11): E XY 2680 +-130 / Z 2160 +-90, tensile 39 / 35, bending strength 76 / 68; superseded by V3.0, not used"
+   },
+   "density": {"value": 1.24, "unit": "g/cm3"},
+   "nu": {"value": 0.35, "assumed": true},
+   "XY": {
+    "E_tensile": {"value": 2580, "sd": 220},
+    "E_bending": {"value": 2750, "sd": 160},
+    "tensile_strength": {"value": 35, "sd": 4},
+    "bending_strength": {"value": 76, "sd": 5},
+    "elongation_break": {"value": 12.2, "sd": 1.8}
+   },
+   "Z": {
+    "E_tensile": {"value": 2060, "sd": 170},
+    "E_bending": {"value": 2370, "sd": 150},
+    "tensile_strength": {"value": 31, "sd": 3},
+    "bending_strength": {"value": 59, "sd": 6},
+    "elongation_break": {"value": 7.5, "sd": 1.3}
+   },
+   "eps_allow_XY": 0.010,
+   "legacy": {"E": 3500.0, "note": "flexsway.py assumption, used by v3..v3d and v5e results"},
+   "fitted": {}
+  },
+  "PETG": {
+   "product": "Bambu PETG HF",
+   "slicer_filament": "Bambu PETG HF @BBL X2D 0.4 nozzle",
+   "provenance": {
+    "tds_url": "https://cdn.shopify.com/s/files/1/0584/7236/6216/files/Bambu_PETG_HF_Technical_Data_Sheet.pdf",
+    "tds_fetched": "2026-12-23",
+    "tds_version": "V1.0",
+    "tds_pdf_date": "2024-07-18",
+    "tds_sha256": "51981f734b941947f3fe696cc370c1a4b7419f4eb4cffa77ea97c3d5d4b53ab4",
+    "test_standard": "ISO 527 (tensile, GB/T 1040), ISO 178 (bending, GB/T 9341), ISO 1183 (density)",
+    "specimen": "nozzle 255 C, bed 70 C, 200 mm/s, 100 % infill; annealed and dried 75 C 8 h before testing",
+    "cross_check": "matches vault 05-Wiki/research/2026-11-17-bambu-lab-filaments-and-alternatives.md (PETG HF M-021) value for value"
+   },
+   "density": {"value": 1.28, "unit": "g/cm3"},
+   "nu": {"value": 0.35, "assumed": true},
+   "XY": {
+    "E_tensile": {"value": 1810, "sd": 190},
+    "E_bending": {"value": 2050, "sd": 120},
+    "tensile_strength": {"value": 34, "sd": 4},
+    "bending_strength": {"value": 64, "sd": 3},
+    "elongation_break": {"value": 8.6, "sd": 1.2}
+   },
+   "Z": {
+    "E_tensile": {"value": 1540, "sd": 130},
+    "E_bending": {"value": 1810, "sd": 140},
+    "tensile_strength": {"value": 23, "sd": 4},
+    "bending_strength": {"value": 48, "sd": 4},
+    "elongation_break": {"value": 5.1, "sd": 0.8}
+   },
+   "eps_allow_XY": 0.020,
+   "legacy": {"E": 2000.0, "note": "flexsway.py assumption, used by v3..v3d and v5e results"},
+   "fitted": {}
+  },
+  "TPU 90A": {
+   "product": "Bambu TPU 90A",
+   "slicer_filament": "Bambu TPU 90A @BBL X2D 0.4 nozzle",
+   "provenance": {
+    "tds_url": "https://cdn.shopify.com/s/files/1/0645/5876/0155/files/Bambu_TPU_90A_Technical_Data_Sheet.pdf",
+    "tds_fetched": "2026-12-23",
+    "tds_version": "V1.0",
+    "tds_pdf_date": "2025-03-05",
+    "tds_sha256": "fd160900bdf915179d236b18a79dfc036c9a7cfcf7ce00a8e5c8281b1a9b1385",
+    "test_standard": "ISO 527 (tensile, GB/T 1040), ISO 1183 (density); bending N/A on the sheet",
+    "specimen": "nozzle 225 C, bed 35 C, 34 mm/s, 100 % infill; dried 70 C 12 h before testing",
+    "cross_check": "matches vault 05-Wiki/research/2026-11-14-tpu-filaments-for-grippers.md (5.3 / 4.4, 12.5 / 10.1)"
+   },
+   "unverified": "E 5.3 MPa looks too low for Shore 90A (Gent relation gives ~20-30 MPa; Bambu's own TPU 85A sheet gives 6.8): datasheet moduli depend on the strain window. Measure before using it for a design number.",
+   "density": {"value": 1.24, "unit": "g/cm3"},
+   "nu": {"value": 0.45, "assumed": true},
+   "XY": {
+    "E_tensile": {"value": 5.3, "sd": 0.7},
+    "E_bending": null,
+    "tensile_strength": {"value": 12.5, "sd": 0.8},
+    "bending_strength": null,
+    "elongation_break": {"value": 650, "sd": null, "bound": "lower"}
+   },
+   "Z": {
+    "E_tensile": {"value": 4.4, "sd": 0.6},
+    "E_bending": null,
+    "tensile_strength": {"value": 10.1, "sd": 0.6},
+    "bending_strength": null,
+    "elongation_break": {"value": 350, "sd": null, "bound": "lower"}
+   },
+   "eps_allow_XY": null,
+   "legacy": null,
+   "fitted": {}
+  },
+  "TPU 95A": {
+   "product": "Bambu TPU 95A",
+   "slicer_filament": "Bambu TPU 95A @BBL X2D 0.4 nozzle",
+   "provenance": {
+    "tds_url": "https://cdn.shopify.com/s/files/1/0645/5876/0155/files/Bambu_TPU_95A_Technical_Data_Sheet.pdf",
+    "tds_fetched": "2026-12-23",
+    "tds_version": "V3.0",
+    "tds_pdf_date": "2023-09-20",
+    "tds_sha256": "3c55328a8b93c89b93414638d6e13cd073c5f14a19bfee6f14af0e9955a7e1d6",
+    "test_standard": "ISO 527 (tensile, GB/T 1040), ISO 1183 (density); bending N/A on the sheet",
+    "specimen": "nozzle 230 C, bed 35 C, 80 mm/s, 100 % infill; annealed and dried 70 C 12 h before testing",
+    "cross_check": "matches vault 05-Wiki/research/2026-11-14-tpu-filaments-for-grippers.md (legacy TPU 95A: 9.2 / 7.8, 29.6 / 23.2). This is the legacy (non-HF) grade that tools/printer.json names; TPU 95A HF is a different sheet (9.8 / 7.4)."
+   },
+   "unverified": "E 9.2 MPa looks low for Shore 95A (datasheet strain window); measure before using it for a design number.",
+   "density": {"value": 1.20, "unit": "g/cm3"},
+   "nu": {"value": 0.45, "assumed": true},
+   "XY": {
+    "E_tensile": {"value": 9.2, "sd": 0.4},
+    "E_bending": null,
+    "tensile_strength": {"value": 29.6, "sd": 0.6},
+    "bending_strength": null,
+    "elongation_break": {"value": 700, "sd": null, "bound": "lower"}
+   },
+   "Z": {
+    "E_tensile": {"value": 7.8, "sd": 0.5},
+    "E_bending": null,
+    "tensile_strength": {"value": 23.2, "sd": 0.5},
+    "bending_strength": null,
+    "elongation_break": {"value": 500, "sd": null, "bound": "lower"}
+   },
+   "eps_allow_XY": null,
+   "legacy": null,
+   "fitted": {}
+  }
+ }
+}

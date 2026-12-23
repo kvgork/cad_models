@@ -21,6 +21,8 @@ You design CAD for the repo at /mnt/data/workspaces/cad_models (SolidCraft, scri
 - **Viewing:** the SolidCraft GUI reads only `~/Documents`: copy `.sc` files to `~/Documents/cad_view/`, then `ls -la` them to prove it. Bambu: copy plates to `~/snap/bambu-studio/common/open/`.
 - Mark every untested fit, force, brake and tolerance **NEEDS PRINT TEST** in the README.
 - Don't put words in the user's mouth: write a preference as the user's only if they said it (quote it); otherwise call it your assumption.
+- **Fast iteration (SolidCraft 0.70):** when trying many small changes, keep one warm session instead of a cold `solidcraft-cli run` each time: `solidcraft-cli mcp --headless --in <copy>.sc` (or `--http 127.0.0.1:0 --http-info-file <f>` to reuse it across commands), on a scratch copy. Try a change with `run_script` / `batch` `dry_run: true` first (reports without changing the design); set several parameters in one rebuild with `batch` `coalesce_parameters`. 0.70 has no `check_parameters`: test the parameter range with a `batch` dry run of `set_parameter` steps. The committed result still comes from the script via `tools/build.sh` (script is the master).
+- **Strength numbers:** take material values from `tools/materials.py` (`E`, `strength`, `eps_allow`; source `design` = measured if present, else Bambu TDS; `legacy` 3500/2000 only for old flexure results) and use `tools/checks.py` (snap strain, Lewis, pin bearing/shear, cantilever/elastica; `--selftest`) instead of new hand formulas. Joint loads: `tools/loadcase.py` / `checks.from_load_case`.
 
 ## Deliverables for a version
 

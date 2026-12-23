@@ -4,7 +4,8 @@
     python3 tools/audit.py                    all checks, every version folder
     python3 tools/audit.py <folder> ...       per-folder checks only for these folders (repo checks still run)
     python3 tools/audit.py --geometry [stl …] also print-geometry checks (islands, slender features) on the given
-                                              STLs, or on every new/changed export STL when none are given
+                                              STLs, or on every new/changed export STL when none are given; plus thin
+                                              walls / overhangs (SolidCraft) on the folders' parts or given .step/.sc
     -q                                        print only WARN and FAIL lines
 
 Exit status 1 if any FAIL. WARN = look at it, it may be fine (heuristics, older versions made before a rule).
@@ -20,6 +21,13 @@ Checks (each one comes from a real miss in this repo, see .claude/agents/cad-che
   tools       TOOLS.md / CLAUDE.md SolidCraft version = installed solidcraft-cli
   view        ~/Documents/cad_view copies of repo .sc files are not stale
   geometry    (--geometry) layer islands and tall slender features in print orientation (voxel heuristic)
+  thin        (--geometry) walls under 0.9 mm on each printed part (SolidCraft inspect.thickness): WARN / INFO only
+  overhang    (--geometry) faces over 45 deg in print orientation (inspect.overhang.report): WARN / INFO only
+              parts = export STEPs of the named folders (or named .step/.sc files; default: changed ones, max 10),
+              cached in .agent-state/audit-geometry-cache; --no-thin switches both off; <folder>/thin_ok.json
+              {PN: {min_mm, reason}} marks intended thin walls (flexure leaves) as INFO; readings under 0.3 mm on a
+              sharp STL edge are edge artefacts (INFO), away from every edge WARN "thin (possible artefact)"; a failed
+              eval / inspect run WARNs "not checked" (never cached); never FAIL
 """
 import glob, json, os, re, subprocess, sys
 
@@ -354,13 +362,355 @@ def check_geometry(paths):
             report('PASS', 'geometry', f'{p}: no islands, no slender features')
 
 
+# ---------------------------------------------------------------- thin walls + overhangs (SolidCraft 0.70)
+THIN_MIN = 0.9          # mm: 2 perimeters at 0.45 (cad-print-kit walls); thinner = WARN unless in <folder>/thin_ok.json
+THIN_ARTEFACT = 0.3     # mm: readings below this are usually rays starting at a sharp edge (0.70 reads 0.001-0.3 there)
+EDGE_NEAR = 0.1         # mm: a sub-THIN_ARTEFACT reading this close to a sharp STL edge (dihedral > EDGE_DEG) is an edge
+EDGE_DEG = 30.0         #     reading (INFO); farther away it is WARNed as "thin (possible artefact)"
+OVH_ANGLE = 45          # deg from vertical (cad-print-kit: overhangs <= 45-60 deg without supports)
+OVH_TOL = 1.0           # deg added to the limit: the repo's 45 deg chamfers and undersides are by design
+OVH_WARN_MM2 = 1.0      # smaller overhang areas only INFO
+THIN_CAP = 10           # parts per run in the default (changed files) scope; more are listed as not checked
+THIN_TIMEOUT = 60       # s per part
+CACHE = os.path.join(ROOT, '.agent-state', 'audit-geometry-cache')
+
+
+def _sc_version():
+    try:
+        return subprocess.run(['solidcraft-cli', '--version'], capture_output=True, text=True, timeout=30).stdout.strip()
+    except Exception:  # noqa: BLE001
+        return 'unknown'
+
+
+def _bed_dir(folder, path):
+    """Bed-facing model direction: <folder>/print_orient.json by PN, else tools/plates.py's lay-flat guess on the part's
+    STL (same stem), else -Z. Returns (dir, how)."""
+    import numpy as np
+    import plates
+    pn = os.path.basename(path).split('_')[0]
+    o = plates.orient_overrides(folder).get(pn)
+    if o is not None:
+        return [float(v) for v in o], 'print_orient.json'
+    stl = os.path.splitext(path)[0] + '.stl'
+    if os.path.exists(stl):
+        from scipy.spatial import ConvexHull
+        tris = plates.read_stl(stl).astype(float)
+        pts = tris.reshape(-1, 3)
+        hull = ConvexHull(pts)
+        planes = {}
+        for simplex, eq in zip(hull.simplices, hull.equations):
+            a, b, c = pts[simplex]
+            planes[tuple(np.round(eq, 3))] = planes.get(tuple(np.round(eq, 3)), 0.0) + np.linalg.norm(np.cross(b - a, c - a)) / 2
+        nrm = np.cross(tris[:, 1] - tris[:, 0], tris[:, 2] - tris[:, 0])
+        tri_area = np.linalg.norm(nrm, axis=1) / 2
+
+        def contact(k):
+            on = np.all(np.abs(tris @ np.array(k[:3]) + k[3]) < 0.02, axis=1)
+            return tri_area[on].sum()
+        best = max(sorted(planes, key=planes.get, reverse=True)[:12], key=lambda k: (round(contact(k), 1), k[2] < 0))
+        n = np.array(best[:3]) / np.linalg.norm(best[:3])
+        return [round(float(v), 6) for v in n], 'lay-flat guess (plates.py)'
+    return [0.0, 0.0, -1.0], 'default -Z'
+
+
+def _write_json_atomic(path, obj):
+    """json.dump to a temp file in the same folder, then os.replace: a killed run never leaves half a cache file."""
+    import tempfile
+    d = os.path.dirname(path)
+    os.makedirs(d, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix='.tmp-', suffix='.json', dir=d)
+    try:
+        with os.fdopen(fd, 'w', encoding='utf-8') as f:
+            json.dump(obj, f)
+        os.replace(tmp, path)
+    except BaseException:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+        raise
+
+
+def _read_cache(cf, valid):
+    """Cached object, or None when missing or malformed (a malformed entry is deleted, so it is recomputed)."""
+    if not os.path.exists(cf):
+        return None
+    try:
+        with open(cf, encoding='utf-8') as f:
+            obj = json.load(f)
+        if valid(obj):
+            return obj
+    except (OSError, ValueError):
+        pass
+    try:
+        os.remove(cf)
+    except OSError:
+        pass
+    return None
+
+
+def _sc_bodies(path, ver):
+    """Body count of a .sc from a capped `solidcraft-cli eval` (cached by sha256 of file + tool version).
+    Returns ('assembly', None) for -9xxx assembly files (no eval), ('ok', n) or ('error', message); errors are never
+    cached."""
+    import hashlib
+    if re.search(r'-9\d{3}_', os.path.basename(path)):
+        return 'assembly', None
+    key = hashlib.sha256(open(path, 'rb').read() + json.dumps(['eval-bodies', ver]).encode()).hexdigest()
+    cf = os.path.join(CACHE, key + '.json')
+    c = _read_cache(cf, lambda o: isinstance(o, dict) and isinstance(o.get('bodies'), int))
+    if c is not None:
+        return 'ok', c['bodies']
+    cmd = ['systemd-run', '--user', '--scope', '-q', '-p', 'MemoryMax=4G', '-p', 'MemoryHigh=3.2G', '-p', 'MemorySwapMax=0',
+           '--', 'timeout', str(THIN_TIMEOUT), 'solidcraft-cli', 'eval', path]
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=THIN_TIMEOUT + 30)
+        out = p.stdout
+        n = json.JSONDecoder().raw_decode(out[out.index('{'):])[0].get('body_count')
+    except Exception as e:  # noqa: BLE001
+        return 'error', f'eval failed ({type(e).__name__}: {str(e)[:120]})'
+    if not isinstance(n, int):
+        return 'error', f'eval gave no body_count ({n!r})'
+    _write_json_atomic(cf, {'bodies': n})
+    return 'ok', n
+
+
+def _edge_dist(stl, pts):
+    """Distance (mm) from each point to the nearest sharp edge of the STL (dihedral > EDGE_DEG, or an open /
+    non-manifold edge). None if the STL cannot be read."""
+    import numpy as np
+    import plates
+    try:
+        T = plates.read_stl(stl).astype(float)
+    except Exception:  # noqa: BLE001
+        return None
+    V, inv = np.unique(np.round(T.reshape(-1, 3), 4), axis=0, return_inverse=True)
+    F = inv.reshape(-1, 3)
+    n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
+    ln = np.linalg.norm(n, axis=1)
+    keep = ln > 1e-12
+    F, n = F[keep], n[keep] / ln[keep, None]
+    e = np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]])
+    fi = np.tile(np.arange(len(F)), 3)
+    e.sort(axis=1)
+    order = np.lexsort((e[:, 1], e[:, 0]))
+    e, fi = e[order], fi[order]
+    uniq, start, cnt = np.unique(e, axis=0, return_index=True, return_counts=True)
+    sharp = cnt != 2
+    two = np.where(cnt == 2)[0]
+    a, b = fi[start[two]], fi[start[two] + 1]
+    cosang = np.clip(np.einsum('ij,ij->i', n[a], n[b]), -1, 1)
+    sharp[two] = cosang < np.cos(np.radians(EDGE_DEG))
+    E = uniq[sharp]
+    if not len(E):
+        return [float('inf')] * len(pts)
+    A, B = V[E[:, 0]], V[E[:, 1]]
+    AB = B - A
+    L2 = np.maximum(np.einsum('ij,ij->i', AB, AB), 1e-18)
+    out = []
+    for p in np.asarray(pts, float):
+        t = np.clip(np.einsum('ij,ij->i', p - A, AB) / L2, 0, 1)
+        out.append(float(np.min(np.linalg.norm(A + t[:, None] * AB - p, axis=1))))
+    return out
+
+
+_THIN_OK = {}
+
+
+def _thin_ok(folder):
+    """<folder>/thin_ok.json as {PN: {min_mm, reason}}; a malformed file or entry is dropped with a WARN (once)."""
+    if folder not in _THIN_OK:
+        _THIN_OK[folder] = _thin_ok_read(folder)
+    return _THIN_OK[folder]
+
+
+def _thin_ok_read(folder):
+    tj = f'{folder}/thin_ok.json'
+    if not os.path.exists(tj):
+        return tj, {}
+    try:
+        raw = json.load(open(tj, encoding='utf-8'))
+        if not isinstance(raw, dict):
+            raise ValueError('not a JSON object')
+    except (OSError, ValueError) as e:
+        report('WARN', 'thin', f'{tj}: unreadable, ignored ({e})')
+        return tj, {}
+    ok = {}
+    for k, v in raw.items():
+        if k.startswith('_'):
+            continue
+        try:
+            ok[k] = {'min_mm': float(v.get('min_mm', 0)), 'reason': str(v.get('reason', ''))}
+        except (AttributeError, TypeError, ValueError):
+            report('WARN', 'thin', f'{tj}: entry {k!r} malformed ({v!r}), dropped')
+    return tj, ok
+
+
+def _thin_targets(sel, explicit):
+    """(folder, path) pairs: explicit .step/.sc args; else export STEPs of the selected folders (a folder without STEP
+    exports: its cad/*.sc); else STEPs / .sc changed in git status (capped at THIN_CAP)."""
+    if explicit:
+        return [(p.split('/exports/')[0].split('/cad/')[0], p) for p in explicit], False
+    if sel:
+        out = []
+        for f in sel:
+            steps = sorted(p for p in glob.glob(f'{f}/exports/*.step') + glob.glob(f'{f}/exports/*.stp'))
+            out += [(f, p) for p in steps] or [(f, p) for p in sorted(glob.glob(f'{f}/cad/*.sc'))]
+        return out, False
+    st = git('status', '--porcelain', '--untracked-files=all').splitlines()
+    ch = [l[3:].split(' -> ')[-1] for l in st if l[:2].strip() != 'D']
+    out = [(p.split('/exports/')[0], p) for p in ch if p.lower().endswith(('.step', '.stp')) and '/exports/' in p
+           and '_superseded' not in p]
+    out += [(p.split('/cad/')[0], p) for p in ch if p.endswith('.sc') and '/cad/' in p]
+    return out, True
+
+
+def _inspect_steps(up):
+    """The inspect commands of one thin / overhang run (also the cache key: any parameter change re-runs)."""
+    return [{'command': 'inspect.thickness', 'params': {'min': f'{THIN_MIN} mm', 'method': 'ray', 'places': 256}},
+            {'command': 'inspect.overhang.report', 'params': {'direction': up, 'angle': OVH_ANGLE, 'angle_tolerance_deg': OVH_TOL}}]
+
+
+def _thin_run(path, up, workdir):
+    """One inspect-only SolidCraft run on a copy: thickness (ray, no edge_margin) + overhang report. Memory-capped."""
+    import shutil
+    ext = os.path.splitext(path)[1].lower()
+    cp = os.path.join(workdir, 'part' + ext)
+    shutil.copyfile(path, cp)
+    script = [] if ext == '.sc' else [{'command': 'file.insert_step', 'params': {'path': cp}}]
+    script += _inspect_steps(up)
+    sp, out = os.path.join(workdir, 'probe.json'), os.path.join(workdir, 'out.json')
+    with open(sp, 'w') as f:
+        json.dump(script, f)
+    cmd = ['systemd-run', '--user', '--scope', '-q', '-p', 'MemoryMax=4G', '-p', 'MemoryHigh=3.2G', '-p', 'MemorySwapMax=0',
+           '--', 'timeout', str(THIN_TIMEOUT), 'solidcraft-cli', 'run', sp] + (['--in', cp] if ext == '.sc' else []) + \
+          ['--results', '--json-out', out]
+    p = subprocess.run(cmd, capture_output=True, text=True, timeout=THIN_TIMEOUT + 30)
+    if not os.path.exists(out):
+        raise RuntimeError(f'exit {p.returncode}: {(p.stderr or p.stdout).strip()[-200:]}')
+    with open(out, encoding='utf-8') as f:
+        res = json.load(f)
+    if isinstance(res, dict) and res.get('error'):
+        raise RuntimeError(str(res['error'])[:200])
+    return res[-2], res[-1]
+
+
+def check_thin_overhang(sel, explicit):
+    """WARN (never FAIL) on walls thinner than THIN_MIN and on overhangs steeper than OVH_ANGLE in print orientation,
+    with SolidCraft 0.70 inspect.thickness / inspect.overhang.report on each printed part (export STEP, or a part .sc).
+    0.70 findings (2026-12-23 probes): thickness edge_margin (even 0.001) leaves ~1 point measured (all near_edge), so
+    it is not used; method 'ball' reads 0.0 everywhere; ray samples ~1100 points per part ('about a second') and reads
+    0.001-0.3 mm where a ray starts at a sharp edge: a thin place below THIN_ARTEFACT within EDGE_NEAR of a sharp edge
+    of the part's STL is counted as an edge reading (INFO when they are all there is); one farther from every sharp
+    edge (or with no STL to test against) is WARNed as "thin (possible artefact)": it may be a real sliver. Overhang
+    reports come back complete: false with trimmed faces unchecked: INFO. Assemblies (.sc with > 3 bodies) are skipped;
+    a .sc whose eval fails is WARNed "not checked". Cached by sha256 of the file + the full inspect commands + bed-up
+    direction + tool version; cache files are written atomically and a malformed one is dropped and recomputed."""
+    import hashlib
+    import shutil
+    import tempfile
+    targets, default_scope = _thin_targets(sel, explicit)
+    if default_scope and len(targets) > THIN_CAP:
+        report('INFO', 'thin', f'{len(targets) - THIN_CAP} changed parts over the per-run cap {THIN_CAP} not checked '
+                               f'(name the folder or files to check them): {[p for _, p in targets[THIN_CAP:]][:6]} ...')
+        targets = targets[:THIN_CAP]
+    os.makedirs(CACHE, exist_ok=True)
+    ver = _sc_version()
+    for folder, p in targets:
+        if not os.path.exists(p):
+            continue
+        pn = os.path.basename(p).split('_')[0]
+        if p.endswith('.sc'):
+            st, nb = _sc_bodies(p, ver)
+            if st == 'error':
+                report('WARN', 'thin', f'{p}: not checked ({nb})')
+                continue
+            if st == 'assembly' or nb > 3:
+                report('INFO', 'thin', f'{p}: {nb if nb is not None else "assembly (-9xxx)"} bodies (assembly or concept), skipped')
+                continue
+        try:
+            bed, how = _bed_dir(folder, p)
+        except Exception as e:  # noqa: BLE001
+            bed, how = [0.0, 0.0, -1.0], f'default -Z ({e})'
+        up = [-v for v in bed]
+        key = hashlib.sha256(open(p, 'rb').read() + json.dumps(['thin-overhang', _inspect_steps(up), ver],
+                                                               sort_keys=True).encode()).hexdigest()
+        cf = os.path.join(CACHE, key + '.json')
+        c = _read_cache(cf, lambda o: isinstance(o, list) and len(o) == 2 and all(isinstance(x, dict) for x in o))
+        if c is not None:
+            th, ov = c
+        else:
+            wd = tempfile.mkdtemp(prefix='audit_thin_')
+            try:
+                th, ov = _thin_run(p, up, wd)
+            except Exception as e:  # noqa: BLE001
+                report('WARN', 'thin', f'{p}: not checked ({e})')
+                continue
+            finally:
+                shutil.rmtree(wd, ignore_errors=True)
+            if not (isinstance(th, dict) and isinstance(ov, dict)):
+                report('WARN', 'thin', f'{p}: not checked (unexpected inspect result)')
+                continue
+            _write_json_atomic(cf, [th, ov])
+        bodies = th.get('bodies', [])
+        if len(bodies) > 3:
+            report('INFO', 'thin', f'{p}: {len(bodies)} bodies (assembly or concept), skipped')
+            continue
+        tj, ok_thin = _thin_ok(folder)
+        real, low = [], []
+        for b in bodies:
+            for t in b.get('thin_places', []):
+                (low if t['thickness'] < THIN_ARTEFACT else real).append(t)
+        art, susp = 0, []
+        if low:
+            stl = os.path.splitext(p)[0] + '.stl'
+            dist = _edge_dist(stl, [t['point'] for t in low]) if os.path.exists(stl) else None
+            for i, t in enumerate(low):
+                if dist is not None and dist[i] <= EDGE_NEAR:
+                    art += 1
+                else:
+                    susp.append((t, None if dist is None else dist[i]))
+        if susp:
+            ts, dd = min(susp, key=lambda x: x[0]['thickness'])
+            report('WARN', 'thin', f'{p}: {len(susp)} readings under {THIN_ARTEFACT} mm away from every sharp edge: thin '
+                                   f'(possible artefact), thinnest {ts["thickness"]:.3f} at {[round(v, 2) for v in ts["point"]]} '
+                                   f'({ts.get("face_name")}; ' + (f'{dd:.2f} mm from the nearest sharp STL edge' if dd is not None
+                                                                  else 'no STL to test edges against') + '): look in the GUI')
+        meas = sum(b.get('measured', 0) for b in bodies)
+        if real:
+            tmin = min(real, key=lambda t: t['thickness'])
+            msg = (f'{p}: {len(real)} faces thinner than {THIN_MIN} mm, thinnest {tmin["thickness"]:.2f} at '
+                   f'{[round(v, 2) for v in tmin["point"]]} ({tmin["face_name"]}); {meas} points sampled, {art} more faces under {THIN_ARTEFACT} mm (edge readings)')
+            lim = ok_thin.get(pn)
+            if lim is not None and tmin['thickness'] >= float(lim.get('min_mm', 0)) - 1e-6:
+                report('INFO', 'thin', f'{msg}; intended ({tj}: {lim.get("reason", "")})')
+            else:
+                report('WARN', 'thin', msg)
+        elif art:
+            report('INFO', 'thin', f'{p}: no wall between {THIN_ARTEFACT} and {THIN_MIN} mm; {art} faces read under '
+                                   f'{THIN_ARTEFACT} mm (sharp-edge rays, likely artefacts: look in the GUI if unsure)')
+        else:
+            report('PASS', 'thin', f'{p}: no wall under {THIN_MIN} mm ({meas} points sampled)')
+        area = ov.get('total_area_mm2') or 0.0
+        unc = len(ov.get('unchecked', []))
+        where = f'build-up {[round(v, 3) for v in up]} from {how}'
+        if area >= OVH_WARN_MM2:
+            report('WARN', 'overhang', f'{p}: {area:.1f} mm2 over {OVH_ANGLE} deg, steepest {ov.get("steepest_angle_deg") or 0:.0f} deg '
+                                       f'at {ov.get("steepest_point_mm")} ({ov.get("face_count")} faces; {where})')
+        elif area > 0:
+            report('INFO', 'overhang', f'{p}: {area:.2f} mm2 over {OVH_ANGLE} deg ({where})')
+        else:
+            report('PASS', 'overhang', f'{p}: no overhang over {OVH_ANGLE} deg on measured faces ({where})')
+        if not ov.get('complete', True):
+            report('INFO', 'overhang', f'{p}: report incomplete, {unc} trimmed faces unchecked by SolidCraft')
+
+
 def main(argv):
     global QUIET
     QUIET = '-q' in argv
     geo = '--geometry' in argv
     args = [a.rstrip('/') for a in argv if not a.startswith('-')]
     stls = [a for a in args if a.endswith('.stl')]
-    sel = [a for a in args if not a.endswith('.stl')]
+    parts = [a for a in args if a.lower().endswith(('.step', '.stp', '.sc'))]
+    sel = [a for a in args if not a.lower().endswith(('.stl', '.step', '.stp', '.sc'))]
     allf = printlist.folders()
     folders = [f for f in allf if not sel or any(f == s or f.startswith(s + '/') for s in sel)]
     check_parts()
@@ -378,6 +728,8 @@ def main(argv):
     check_view()
     if geo:
         check_geometry(stls)
+        if '--no-thin' not in argv:
+            check_thin_overhang(sel, parts)
     n = {k: sum(1 for r in RESULTS if r[0] == k) for k in ('PASS', 'WARN', 'FAIL')}
     print(f"\naudit: {n['PASS']} PASS, {n['WARN']} WARN, {n['FAIL']} FAIL")
     return 1 if n['FAIL'] else 0

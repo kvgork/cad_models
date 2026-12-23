@@ -11,7 +11,7 @@ If a rule here conflicts with those notes, the notes win; update this file to ma
 
 ## Tools (pinned, see TOOLS.md; never upgrade without asking)
 
-- SolidCraft 0.68.0 (user Flatpak, upgraded from 0.61.0 on 2026-12-19, see TOOLS.md; `solidcraft-cli` in `~/.local/bin` runs its native binary, see TOOLS.md). It writes format 78 (older versions can't open those); format-75, -55 and -48 files still open. It warns on cuts that remove no material (0.41 was silent); a swept slot built from many small-step cuts has some by design, so verifiers accept that warning only on `_sweep_` cuts (`finger_common.sweep_noop`). No nightly or RC builds for committed files. The GUI (Flatpak) reads only `~/Documents`: stage view files there. 0.55 also refuses two features with the same name (0.52 allowed it): helpers called twice in one script need a per-body prefix (v4 frames: `FrameDovetail`, `Frame…`). **After any upgrade, rebuild and verify every version**, not just one smoke test: v4a/b/c did not build on 0.55, found only by `audit.py`'s stale-log check (2026-12-06).
+- SolidCraft 0.70.0 (user Flatpak, upgraded from 0.68.0 on 2026-12-23, see TOOLS.md; `solidcraft-cli` in `~/.local/bin` runs its native binary, see TOOLS.md). It writes format 78 (older versions can't open those); format-75, -55 and -48 files still open. It warns on cuts that remove no material (0.41 was silent); a swept slot built from many small-step cuts has some by design, so verifiers accept that warning only on `_sweep_` cuts (`finger_common.sweep_noop`). No nightly or RC builds for committed files. The GUI (Flatpak) reads only `~/Documents`: stage view files there. 0.55 also refuses two features with the same name (0.52 allowed it): helpers called twice in one script need a per-body prefix (v4 frames: `FrameDovetail`, `Frame…`). **After any upgrade, rebuild and verify every version**, not just one smoke test: v4a/b/c did not build on 0.55, found only by `audit.py`'s stale-log check (2026-12-06).
   - **Probe a new CLI only with `eval` or on a copy:** `run` executes the script's export steps and overwrote committed exports (2026-11-17, restored with `git restore`).
 - git with git-lfs (patterns in `.gitattributes`).
 
@@ -131,7 +131,7 @@ PARTS.md                               part register (PN, name, folder); TOOLS.m
    - MCP: `batch` with `expect` (bodies, bbox, `volume_mm3`).
    - CLI: `eval` after each stage.
 3. **Measure:** `measure`/`eval` after each stage. Get hole and boss positions from `body_topology` (cylinder origin, axis, radius), never from volume or a picture. A cut that leaves the volume unchanged missed.
-4. **Parameter range:** `check_parameters` (MCP) or a `parameters.change` run confirms the model rebuilds across the parameter range.
+4. **Parameter range:** a `batch` dry run with `set_parameter` steps (MCP; 0.70 has no `check_parameters`) or a `parameters.change` run confirms the model rebuilds across the parameter range.
 5. **Fit and motion:** `inspect.clearance` / `inspect.section` for fit; `joint.sweep` for mechanisms.
 6. **Screenshot last:** a sanity check, never proof. Never claim a dimension from an image.
 7. **Export:** re-eval the export, report the numbers against the spec in a table, and say plainly what was not checked.
@@ -142,7 +142,7 @@ Lessons for these are in the skills `cad-mechanism`, `cad-verify` and `cad-print
 
 ## SolidCraft MCP server
 
-- **Tools:** `skill_reference {"skill":"solidcraft-modeling"}` first, then `inspect_design`, `batch`, `measure`, `body_topology`, `check_parameters`, `screenshot`.
+- **Tools:** `skill_reference {"skill":"solidcraft-modeling"}` first, then `inspect_design`, `batch`, `measure`, `body_topology`, `run_script` (`dry_run`), `screenshot`. Strength: `tools/materials.py` + `tools/checks.py` (see agent cad-designer).
 - **Path sandbox:** MCP `open` and `save` only work inside `/tmp/solidcraft-mcp-<pid>-*`.
   - Build with the CLI in the repo, then copy the `.sc` there to view it in the GUI.
   - To fix this permanently, start the server with `--allow-path /mnt/data/workspaces/cad_models`.

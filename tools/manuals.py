@@ -55,6 +55,7 @@ GUIDES = [
     ('strandbeest_gripper/tools/build_guide_v9.py', [], 'GRIP-9026'),
     ('strandbeest_gripper/tools/build_guide_v9b.py', [], 'GRIP-9038'),
     ('fit_coupons/tools/docs_finger_flex.py', ['--steps'], 'GRIP-9037'),   # --steps: R3 render_step pictures only
+    ('fit_coupons/tools/docs_strength_coupons.py', ['--steps'], 'GRIP-9039'),   # --steps: test-pose render_step pictures only
 ]
 # render_step guides left out on purpose (their scripts also rewrite README text and other pictures when run, and the
 # fit_coupons folder may be in use by another session): they get the README slideshow instead.
