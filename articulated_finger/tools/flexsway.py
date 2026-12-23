@@ -37,7 +37,20 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-E = {'PLA': 3500.0, 'PETG': 2000.0}
+
+def _legacy_E():
+    """E PLA 3500 / PETG 2000 MPa: the 'legacy' block of tools/materials.json (user decision D1, 2026-12-23: every
+    v3..v3d / v5e result keeps these; new work uses materials.E(..., source='design')). Loaded by file path so this
+    folder's modules never shadow the repo tools/."""
+    import importlib.util
+    p = os.path.join(HERE, '..', '..', 'tools', 'materials.py')
+    spec = importlib.util.spec_from_file_location('_repo_materials', p)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return {m: mod.E(m, source='legacy') for m in ('PLA', 'PETG')}
+
+
+E = _legacy_E()
 NU = 0.35
 EPS_ALLOW = {'PLA': 0.010, 'PETG': 0.020}
 T_LEAF = 0.9                    # 2 perimeters of 0.45 at the 0.4 nozzle

@@ -131,7 +131,7 @@ PARTS.md                               part register (PN, name, folder); TOOLS.m
    - MCP: `batch` with `expect` (bodies, bbox, `volume_mm3`).
    - CLI: `eval` after each stage.
 3. **Measure:** `measure`/`eval` after each stage. Get hole and boss positions from `body_topology` (cylinder origin, axis, radius), never from volume or a picture. A cut that leaves the volume unchanged missed.
-4. **Parameter range:** `check_parameters` (MCP) or a `parameters.change` run confirms the model rebuilds across the parameter range.
+4. **Parameter range:** a `batch` dry run with `set_parameter` steps (MCP; 0.70 has no `check_parameters`) or a `parameters.change` run confirms the model rebuilds across the parameter range.
 5. **Fit and motion:** `inspect.clearance` / `inspect.section` for fit; `joint.sweep` for mechanisms.
 6. **Screenshot last:** a sanity check, never proof. Never claim a dimension from an image.
 7. **Export:** re-eval the export, report the numbers against the spec in a table, and say plainly what was not checked.
@@ -142,7 +142,7 @@ Lessons for these are in the skills `cad-mechanism`, `cad-verify` and `cad-print
 
 ## SolidCraft MCP server
 
-- **Tools:** `skill_reference {"skill":"solidcraft-modeling"}` first, then `inspect_design`, `batch`, `measure`, `body_topology`, `check_parameters`, `screenshot`.
+- **Tools:** `skill_reference {"skill":"solidcraft-modeling"}` first, then `inspect_design`, `batch`, `measure`, `body_topology`, `run_script` (`dry_run`), `screenshot`. Strength: `tools/materials.py` + `tools/checks.py` (see agent cad-designer).
 - **Path sandbox:** MCP `open` and `save` only work inside `/tmp/solidcraft-mcp-<pid>-*`.
   - Build with the CLI in the repo, then copy the `.sc` there to view it in the GUI.
   - To fix this permanently, start the server with `--allow-path /mnt/data/workspaces/cad_models`.
