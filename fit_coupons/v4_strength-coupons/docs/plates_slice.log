@@ -1,0 +1,27 @@
+# fit_coupons/v4_strength-coupons plates, written by fit_coupons/tools/mixed_plate_strength.py
+# printer Bambu Lab X2D 0.4 nozzle, process 0.20mm Standard @BBL X2D, bed Textured PEI Plate, printable [20.5, 0, 256, 256]
+== 1. mixed PLA + PETG probe (plan U2 step 5a / 5b)
+  yes  fits one plate: 16 parts (7 PLA + 9 PETG) -> 1 plate(s) in the printable area [20.5, 0.0, 256.0, 256.0]
+  NO   one bed temperature in both ranges: Bambu presets on Textured PEI Plate (textured_plate_temp): PLA 55 C (first layer 55), PETG HF 70 C (first layer 70); vault TDS bed ranges: PLA 35-45 C (PLA Basic (M-001), table line 110), PETG HF 65-75 C (PETG HF (M-021), table line 130): overlap none
+  NO   slice OK: return code -11 / None (negative = the CLI crashed; tools/plates.bambu_run retries a crash 6 times), error '' []
+  NO   no slicer warning: warning_message ''
+  NO   time < 180 min: 0 min, filament grams {}
+  NO   prime tower inside the printable area: G-code features []; textured_plate_temp in G-code '?', filament_map '?' (filament 1 PLA, filament 2 PETG; extruder types ['Direct Drive', 'Bowden'])
+  mixed plate feasible: NO (fails: one bed temperature in both ranges, slice OK, no slicer warning, time < 180 min, prime tower inside the printable area)
+
+== 2. shipped plates: per-object {'wall_loops': '6'}, sliced, G-code checked
+  fit_coupons/v4_strength-coupons/exports/plates/GRIP-9039_assy-strength-coupons_plate1-petg_X1.3mf: 9 parts (GRIP-0314_strength-strip-flat, GRIP-0315_strength-strip-edge, GRIP-0316_strength-stub-upright, GRIP-0317_strength-snap-ladder, GRIP-0318_coin-cup, GRIP-0319_hook-v3d-slot), Bambu PETG HF @BBL X2D 0.4 nozzle, 0.20mm Standard @BBL X2D, Textured PEI Plate
+    slice: ~54.3 g, ~110 min; warning_message ''; project slice ~54.3 g ~110 min, new Bambu warnings []
+    per-object {'wall_loops': '6'} kept in the project for 9/9 objects
+    G-code features (blocks): {'Bottom surface': 8, 'Bridge': 19, 'Custom': 2, 'Floating vertical shell': 46, 'Gap infill': 631, 'Inner wall': 1867, 'Internal solid infill': 101, 'Outer wall': 1974, 'Overhang wall': 90, 'Sparse infill': 248, 'Top surface': 69}
+    'Sparse infill' extrusions mapped back into each part's model frame: 3686 moves, 0 inside a loaded strip / stub / prong section (root + 0.3 to hook - 4.0; prong tip - 1), 0 outside every part; per part (in beam, elsewhere = blocks / base): {'GRIP-0318_coin-cup_X1#1': (0, 30), 'GRIP-0315_strength-strip-edge_X1#1': (0, 477), 'GRIP-0315_strength-strip-edge_X1#2': (0, 503), 'GRIP-0317_strength-snap-ladder_X1#1': (0, 260), 'GRIP-0316_strength-stub-upright_X1#1': (0, 699), 'GRIP-0316_strength-stub-upright_X1#2': (0, 722), 'GRIP-0314_strength-strip-flat_X1#1': (0, 505), 'GRIP-0314_strength-strip-flat_X1#2': (0, 490), 'GRIP-0319_hook-v3d-slot_X1#1': (0, 0)}
+    -> the loaded bending sections are walls + skins only (no sparse infill): YES
+  fit_coupons/v4_strength-coupons/exports/plates/GRIP-9039_assy-strength-coupons_pla_plate1-pla_X1.3mf: 7 parts (GRIP-0314_strength-strip-flat, GRIP-0315_strength-strip-edge, GRIP-0316_strength-stub-upright, GRIP-0317_strength-snap-ladder), Bambu PLA Basic @BBL X2D 0.4 nozzle, 0.20mm Standard @BBL X2D, Textured PEI Plate
+    slice: ~38.5 g, ~70 min; warning_message ''; project slice ~38.5 g ~70 min, new Bambu warnings []
+    per-object {'wall_loops': '6'} kept in the project for 7/7 objects
+    G-code features (blocks): {'Bottom surface': 7, 'Bridge': 20, 'Custom': 2, 'Floating vertical shell': 47, 'Gap infill': 287, 'Inner wall': 1535, 'Internal solid infill': 95, 'Outer wall': 1631, 'Overhang wall': 84, 'Sparse infill': 249, 'Top surface': 50}
+    'Sparse infill' extrusions mapped back into each part's model frame: 3670 moves, 0 inside a loaded strip / stub / prong section (root + 0.3 to hook - 4.0; prong tip - 1), 0 outside every part; per part (in beam, elsewhere = blocks / base): {'GRIP-0315_strength-strip-edge_X1#1': (0, 491), 'GRIP-0315_strength-strip-edge_X1#2': (0, 502), 'GRIP-0317_strength-snap-ladder_X1#1': (0, 274), 'GRIP-0316_strength-stub-upright_X1#1': (0, 702), 'GRIP-0316_strength-stub-upright_X1#2': (0, 713), 'GRIP-0314_strength-strip-flat_X1#1': (0, 501), 'GRIP-0314_strength-strip-flat_X1#2': (0, 487)}
+    -> the loaded bending sections are walls + skins only (no sparse infill): YES
+
+== decision
+  two plates (plan step 5d): PETG GRIP-9039_assy-strength-coupons_plate1-petg_X1.3mf ~54 g ~110 min OK; PLA GRIP-9039_assy-strength-coupons_pla_plate1-pla_X1.3mf ~39 g ~70 min OK

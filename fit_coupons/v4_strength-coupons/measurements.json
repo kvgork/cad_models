@@ -1,0 +1,140 @@
+{
+ "_note": "Measurements for fit_coupons/v4_strength-coupons (and the v3d coupons hung with the v4 hook). Copy an example row into 'rows' for every reading; tools/fit_materials.py reads only 'rows' (rows with null / empty values, an unknown prong or unknown load keys are skipped and listed). Every strip row: coupon, specimen ('A' / 'B'), repeat (1, 2, 3: increments are taken within one repeat), material, layout, method, measured, load, reading. measured.t_mm: caliper readings along the strip at 4-5 places (a list; E goes with 1/t^3); b_mm, L_mm once. load: coins {EUR2: n, EUR1: n, EUR0.50: n, EUR0.05: n} + cup_g (the empty cup with its thread, weighed) + hook_g (only when the v4 hook GRIP-0319 is hung, weighed) + extra_g (a weighed bag or bottle in the cup); no other keys. reading: {value, unit 'mm', zero}: zero = the tick where the hook hangs with ONLY the cup (and hook) on, read 30 s after hanging it at the start of that repeat; write the same zero into every row of that repeat. INCREMENT method (README Test procedure): one row with only the cup (coins {}), then one row per added coin step, value = the tick read 30 s after the step (dwell_s 30); unload, re-read the zero, next repeat; 3 repeats per specimen. NULL method: one row per target tick (5 / 10 / 15 mm on the strips, 2.5 / 5 / 6.5 mm on S-Z): value = the target tick, coins = the coins it took to bring the hook there (finish with small coins), zero as above; the cup-only state is added by the tool as an implicit row (reading = zero), so 3 targets give 3 increments. Without zero the values are taken as relative to the cup-only position. layout: XY-skin45 (S-F), XY-perimeter (S-E, P-L, v3d), Z (S-Z). LADDER (P-L): one row per prong, method 'ladder', measured {prong P1..P6, t_mm, L_mm}, cracked true / false after ONE 60 s hold at the slot wall; whitened and set_after_unload (mm) recorded separately. The fit is eps_crack_oneoff (one-off crack strain), NOT the repeated-flexing design limit eps_allow, which stays as it is. Coin masses: EUR2 8.50 g, EUR1 7.50 g, EUR0.50 7.80 g, EUR0.05 3.92 g. nozzle: 'left' / 'right' as the printer used it. v3d rows are not fitted (compared by hand).",
+ "coupons": [
+  "S-F",
+  "S-E",
+  "S-Z",
+  "P-L",
+  "v3d-R1a",
+  "v3d-R1b",
+  "v3d-R2",
+  "v3d-R3",
+  "v3d-XSC"
+ ],
+ "rows": [],
+ "example_row_strip": {
+  "coupon": "S-F",
+  "specimen": "A",
+  "repeat": 1,
+  "material": "PETG",
+  "filament": "Bambu PETG HF",
+  "print_date": "",
+  "plate": "GRIP-9039_assy-strength-coupons_plate1-petg_X1",
+  "layout": "XY-skin45",
+  "nozzle": "",
+  "process": "0.20mm Standard @BBL X2D, per-object 6 wall loops, 15 % infill (as shipped plates)",
+  "measured": {
+   "t_mm": [
+    1.6,
+    1.6,
+    1.6,
+    1.6,
+    1.6
+   ],
+   "b_mm": 12.0,
+   "L_mm": 73.5
+  },
+  "method": "increment",
+  "load": {
+   "coins": {
+    "EUR2": 4
+   },
+   "cup_g": 16.3,
+   "hook_g": 0,
+   "extra_g": 0
+  },
+  "reading": {
+   "value": 5.5,
+   "unit": "mm",
+   "zero": 1.5
+  },
+  "dwell_s": 30,
+  "room_C": 21,
+  "date": "",
+  "notes": "increment method: coin step 4 of repeat 1"
+ },
+ "example_row_strip_null": {
+  "coupon": "S-F",
+  "specimen": "A",
+  "repeat": 1,
+  "material": "PETG",
+  "filament": "Bambu PETG HF",
+  "print_date": "",
+  "plate": "GRIP-9039_assy-strength-coupons_plate1-petg_X1",
+  "layout": "XY-skin45",
+  "nozzle": "",
+  "process": "0.20mm Standard @BBL X2D, per-object 6 wall loops, 15 % infill (as shipped plates)",
+  "measured": {
+   "t_mm": [
+    1.6,
+    1.6,
+    1.6,
+    1.6,
+    1.6
+   ],
+   "b_mm": 12.0,
+   "L_mm": 73.5
+  },
+  "method": "null",
+  "load": {
+   "coins": {
+    "EUR2": 3,
+    "EUR0.05": 2
+   },
+   "cup_g": 16.3,
+   "hook_g": 0,
+   "extra_g": 0
+  },
+  "reading": {
+   "value": 5,
+   "unit": "mm",
+   "zero": 1.5
+  },
+  "dwell_s": 30,
+  "room_C": 21,
+  "date": "",
+  "notes": "null method: coins that brought the hook to the 5 mm tick (targets 5 / 10 / 15 = 3 rows per repeat)"
+ },
+ "example_row_ladder": {
+  "coupon": "P-L",
+  "specimen": "A",
+  "material": "PLA",
+  "layout": "XY-perimeter",
+  "method": "ladder",
+  "measured": {
+   "prong": "P3",
+   "t_mm": 1.15,
+   "L_mm": 9.3
+  },
+  "cracked": false,
+  "whitened": false,
+  "set_after_unload": 0.0,
+  "dwell_s": 60,
+  "date": "",
+  "notes": "cracked after one 60 s hold -> eps_crack_oneoff (not eps_allow)"
+ },
+ "example_row_v3d": {
+  "coupon": "v3d-R1a",
+  "specimen": "A",
+  "material": "PETG",
+  "layout": "XY-perimeter",
+  "method": "null",
+  "measured": {},
+  "load": {
+   "coins": {
+    "EUR2": 18
+   },
+   "cup_g": 16.3,
+   "hook_g": 0.2,
+   "extra_g": 0
+  },
+  "reading": {
+   "value": 10,
+   "unit": "deg",
+   "zero": 0.0
+  },
+  "dwell_s": 30,
+  "date": "",
+  "notes": "hook_g = hook GRIP-0319 (weighed)"
+ }
+}
