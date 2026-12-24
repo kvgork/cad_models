@@ -20,6 +20,14 @@
    "for": "cleaning a tight printed hole"
   },
   {
+   "tool": "2.5 mm hex key",
+   "for": "the M3 socket head screws (pinion screw, holder screws)"
+  },
+  {
+   "tool": "10 mm spanner",
+   "for": "the M6 nyloc nut on the knob screw (step 2; ISO 10511 M6 is 10 across flats)"
+  },
+  {
    "tool": "The sorting sheet printed at 100 %",
    "for": "laying the parts out"
   }
@@ -36,9 +44,9 @@
     },
     {
      "action": "test-fit",
-     "feature": "pin fit, flats clean (no stringing, no blob on the flat)",
-     "tool": "fingers; a drill of the hole size turned by hand for a tight hole",
-     "check": "the pin turns freely in its turning hole and starts by hand into its press hole"
+     "feature": "the pinion bore on the base post (no pin: the pinion runs on the printed Ø6 post with 0.15 play per side, gen_finray POST_D / pin_fit)",
+     "tool": "fingers; a 6.3 mm drill turned by hand for a tight bore",
+     "check": "the pinion drops onto the post by hand and spins freely; no first-layer lip in the bore"
     }
    ]
   },
@@ -67,6 +75,12 @@
      "feature": "4 M3 hex nuts into the hex pockets under the base where the pull brackets go (x = ±35 and ±45 for a 40 mm gap; any two pockets 10 mm apart)",
      "tool": "flat-nose pliers, or pull each nut in with an M3 screw from the top",
      "check": "each nut sits flat at the pocket bottom and stays in when the base is turned upright (else a strip of tape over the pockets until step 1)"
+    },
+    {
+     "action": "tap",
+     "feature": "form the M3 thread in the pinion post's Ø2.5 pilot (9 deep, gen_finray `tap_m3` / `post_tap`): turn the M3×8 pinion screw (or an M3 tap) in by hand to its full length once and back out",
+     "tool": "2.5 mm hex key (or an M3 tap in a tap wrench)",
+     "check": "the screw turns in by hand to its full length and comes out cleanly; nothing cracked in the post"
     }
    ]
   },
