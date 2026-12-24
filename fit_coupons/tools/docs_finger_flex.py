@@ -216,7 +216,8 @@ def build_steps(only=None):
     steps['1'] = lambda: bg.render_step(
         SC, f'{gen.VDIR}/docs/r3_step1_yoke.png', lb1, 'R3 step 1: yoke with its 2 dowels down onto the base (-Z)',
         [r3], [yk, 'DOWEL_1', 'DOWEL_2'], {yk: label(gen.PN['R3_yoke']), **dlab},
-        [(yk, [0, 0, -1])], bg.cam([cx, -10, 28], -40, 14, 135), drive=d1, helpers=('DOWEL_1', 'DOWEL_2'))
+        [(yk, [0, 0, -1])], bg.cam([cx, -10, 28], -40, 14, 135), drive=d1, helpers=('DOWEL_1', 'DOWEL_2'),
+        groups={yk: ['DOWEL_1', 'DOWEL_2']})   # record-only: the dowels pressed in step 0 go down with the yoke
     lb2 = dict(allb)
     d2 = [act] + dowels(lb2, 0.0)
     c, lb2['PIN'] = _cyl('PIN', cx, 0.0, gm['pin_bot'] + 22.0, gen.DP['pin_len'], gen.DP['pin_d'])

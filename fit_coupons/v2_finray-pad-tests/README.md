@@ -1,4 +1,4 @@
-# fit_coupons v2 pad tests: 25 TPU pad inserts for the C8 pad slot
+# fit_coupons v2 pad tests (GRIP-9030): 25 TPU pad inserts for the C8 pad slot
 
 User requests (2026-12-13):
 
@@ -193,6 +193,8 @@ the same block, then repeat the best two side by side in the two blocks. P4a + P
    - a loose tongue;
    - domes that stay dented (P2e).
 
+## Recording the results
+
 Write this down for each ID:
 
 | ID | Slides in (1 = jams … 5 = smooth) | Click (y/n) | Holds when shaken (y/n) | Push-out (thumb / tool) | Stiffness rank (1 = softest) | Scale g at ~1 mm | Ink width on the pen (mm) | Wraps / dents | Slide angle (°) | Damage after 20 presses |
@@ -304,7 +306,7 @@ No fasteners: the slot blocks and TPU inserts are test pieces held by the doveta
 There is nothing to assemble apart from sliding an insert into a block. Directions:
 
 - **+X** = the block's `IN` end (debossed on its top);
-- **+Y** = the side with the `C8` / `IN` labels and the dimple, which is the bump end of the insert;
+- **+Y** = the label / dimple side (the side with the `C8` / `IN` labels and the dimple). "Bump end" below always means the insert's +X end, the end that goes in last;
 - **+Z** = from the block's palm face up to its labelled top. The insert hangs under the palm face, grip face down.
 
 <!-- prep:start -->
@@ -378,7 +380,7 @@ Do this to the loose parts before step 1, so every insert can be slid in and com
     3MF before the conversion.
   - It slices it as a check and confirms the keys are in the saved project.
 - **Verifier:** [`../tools/verify_finray_pads.py`](../tools/verify_finray_pads.py), log
-  [`cad/finray-pad-tests.verify.log`](cad/finray-pad-tests.verify.log): **473/473 PASS** (2026-12-14, all 25 inserts). Per insert, it checks:
+  [`cad/finray-pad-tests.verify.log`](cad/finray-pad-tests.verify.log): **473/473 PASS** (2026-12-14, all 25 inserts; committed log. The working-tree rebuild currently ends 472/473 with `FAIL GRIP-0234 exports in v2 byte-identical to v1`: the known fit_coupons v2 regression, held back, not a build-plan change). Per insert, it checks:
   - every solid feature (section, each cell, each chevron ridge, pillar and dome, the move into the coupon frame, tongue,
     bump, each ID mark) changes the volume by its analytic amount; volume and bbox;
   - **seat** in GRIP-0234: no interference, exact min distance 0.1;
