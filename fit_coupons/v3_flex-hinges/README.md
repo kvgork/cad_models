@@ -44,7 +44,7 @@ Not included:
 | Angle scale | Pointer on the arm against a debossed scale on the base, ±25°, 5° ticks | Pointer tip at r 47. Scale ring r 48–53, ±32°. Ticks every 5° (3.5 long at 0 / ±10 / ±20, 2.0 long at the others), 0.6 wide, 0.6 deep. At r 48, 1° = 0.84 mm. The pointer and the ticks are both at z 5, so there is no parallax. | brief |
 | Stops | Hard stops at ~±25°, so the leaves cannot be overbent | The arm's legs land flat on two base pads at **±25.00°** (rigid arm with each hinge's FE pivot shift). The arm stays ≥ 0.48 clear of the base and frame up to ±23°. | brief |
 | Pivot shift readable to ~0.2 mm | A method that really resolves it | 4 D3 dowels in reference holes A1 A2 (arm) and B1 B2 (base). Calipers over the dowels, then `flexhinge.py shift`. A synthetic test with ±0.02 caliper noise gives a worst error of **0.073 mm**, so a 0.2 mm shift can be resolved. This depends on tight dowels. | brief, my method |
-| Clamp | Base clamps in a small vise or screws to a board | The base block is 20.8 thick (bed face and top face are the jaw faces), 44 wide. Two Ø3.4 holes (M3) in the low base plate. | brief |
+| Clamp | Base clamps in a small vise or screws to a board (as specified; the tests now use a G-clamp on a table edge, user decision 2026-12-24: see Step 2) | The base block is 20.8 thick (bed face and top face are the jaw faces), 44 wide. Two Ø3.4 holes (M3) in the low base plate. | brief |
 | Label | Debossed type + t on each coupon | `XSC 0.9` … `LH 0.9`, Liberation Sans Bold, 4 mm high, 0.6 deep, on the base top face. Each label cut removes 17–21 mm³ (log). | brief |
 | Size | 8 coupons on one 256 bed (X2D printable x ≥ 20.5) | Each coupon is 58 × 77 × 20.8. 8 fit on one plate per material (see below). | brief |
 
@@ -93,6 +93,10 @@ What you should feel:
 
 The buckling numbers are for a push along the arm toward the base with the arm free to swing. They are a different load case from v5e's MCP loads, so they cannot be compared directly with v5e's 18 / 43 N. Arm self-weight: the solid arm is about 15–17 g with its centre at r ~17, which gives at most 2.6 N·mm. Zeroing the scale with no weight takes it out (see Test 1).
 
+Stops at ±25° with the FE pivot shift (the arm's legs land flat on the pads):
+
+![stops](docs/flex-hinges_stops.png)
+
 ## Build plan and test procedure (all NEEDS PRINT TEST)
 
 Each coupon is one printed part, so there is nothing to assemble: the steps below fit the test hardware and run the tests. The pictures are drawn from the exported STLs and the generator outlines (the parts are single bodies, so `tools/build_guide_named.py` has no separate parts to colour); the sorting sheet is under [Sorting sheet](#sorting-sheet).
@@ -101,7 +105,7 @@ Each coupon is one printed part, so there is nothing to assemble: the steps belo
 - 4 × D3 × 10 dowel pins (LIB-0014), moved from coupon to coupon. 3 mm drill bit shanks also work.
 - Digital calipers.
 - Test weights: coins, nuts, or a bag of water weighed on a kitchen scale, roughly 50 g to 1.1 kg. Thread or a wire hook.
-- A small vise. Optionally 2 × M3 screws to a board instead.
+- A G-clamp or quick clamp, used on a table edge (user decision 2026-12-24: no vise), and a small flat scrap (wood) for its pad.
 - A luggage scale for the hand loads (optional).
 
 <!-- prep:start -->
@@ -134,12 +138,12 @@ Do this to the loose coupons before step 1, so the tests run without stopping to
 
 ![step 1](docs/step1_dowels.png)
 
-**Step 2: torque at 10° and 20° (weights).** Clamp the base block in the vise by its bed face and top face, with the hinge axis horizontal and the arm horizontal.
+**Step 2: torque at 10° and 20° (weights).** Clamp the coupon on a table edge with a G-clamp or quick clamp (user decision 2026-12-24; the picture still shows vise jaws: re-render planned). Lay it on its side: one rail face (x = ±29, a flat strip 5 mm high, z 0 … 5, from the base front y −24 to the rail end y 43.5) flat on the table, the table edge under the hinge (about y 0), so the arm, the load slot (r 40) and the scale reach out past the edge. The hinge axis and the arm are then horizontal, and the reference dowels (top face, z 20.8 … 24.8) point sideways, away from the clamp. Clamp pad on the upper rail face over the low base plate only: y −24 … −11 (13 × 5 mm, `flexhinge.BASE_Y0 / LOW_Y`), so the force goes straight through the plate into the table. **USER CHECK:** the pad area is small: a flat scrap under the pad, tighten gently, and check that the coupon does not tilt on its 5 mm strip when you push the arm.
 1. Read the angle with no weight: θ0, the arm's own weight.
-2. Hang weights from a thread in the load slot. The slot bottom is at the hinge's mid-height, and the thread passes over the 5 mm-high low rail.
-3. Read θ, and add weight until Δθ = θ − θ0 reaches 10° and 20°. Write down the mass.
+2. Hang weights from a thread in the load slot. The slot bottom is at the hinge's mid-height, and the thread passes beside the 5 mm-high low rail and down past the table edge.
+3. Read θ 30 s after each weight, and add weight until Δθ = θ − θ0 reaches 10° and 20°. Write down the mass.
 4. Torque = m × 9.81 × 40 × cos θ / 1000 N·mm.
-5. Repeat with the coupon turned over, for the other direction.
+5. Repeat with the coupon turned over (the other rail face down), for the other direction.
 
 The predicted masses are in the table above.
 
@@ -155,15 +159,11 @@ The predicted masses are in the table above.
 
 With ±0.02 caliper repeatability the worst error is 0.073 mm (synthetic test in the results JSON), so the predicted 0.06 / 0.23 / 0.36 mm (XSC at 10 / 20 / 25°) can be told apart. **NEEDS PRINT TEST** (dowel tightness, holding the angle while reading).
 
-![step 3](docs/step3_pivot.png)
+![step 4 (the picture's own title still says Step 3: re-render planned)](docs/step3_pivot.png)
 
-**Step 5: side stiffness by hand.** With the base clamped, push the arm at the load slot out of the plane (along the hinge axis), then twist the lever about its own axis. Compare with the table above: only LH should move noticeably. Optionally hang 1 N (102 g) out of plane from the slot and read the deflection with a dial gauge or calipers against the frame. Push gently along the hinge axis: that load tries to slide the layers (see print notes).
+**Step 5: side stiffness by hand.** With the coupon clamped on the table edge as in Step 2, push the arm at the load slot out of the plane (along the hinge axis), then twist the lever about its own axis. Compare with the table above: only LH should move noticeably. Optionally hang 1 N (102 g) out of plane from the slot and read the deflection with a dial gauge or calipers against the frame. Push gently along the hinge axis: that load tries to slide the layers (see print notes).
 
-**Step 6 (optional, destructive, use the second XSC09): cycles to failure.** Swing the arm stop to stop by hand and count the cycles until the first crack or until 5 % torque loss. Also push along the arm toward the base until the comb buckles (about 24 N predicted, arm free to swing).
-
-Stops at ±25° with the FE pivot shift (the arm's legs land flat on the pads):
-
-![stops](docs/flex-hinges_stops.png)
+**Step 6: cycles to failure (optional, destructive, use the second XSC09).** Swing the arm stop to stop by hand and count the cycles until the first crack or until 5 % torque loss. Also push along the arm toward the base until the comb buckles (about 24 N predicted, arm free to swing).
 
 ## Results (fill in)
 
@@ -213,7 +213,7 @@ Print notes (**NEEDS PRINT TEST**):
 
 <!-- fasteners:start -->
 <!-- generated by tools/printlist.py from fasteners.json; edit that file -->
-No fasteners: the coupons are one-piece test parts. The test hardware (4 D3 x 10 dowels for the pivot-shift readings, test weights, optional M3 screws or a vise) is listed in the README under Test hardware.
+No fasteners: the coupons are one-piece test parts. The test hardware (4 D3 x 10 dowels for the pivot-shift readings, test weights, a G-clamp or quick clamp for the table edge) is listed in the README under Test hardware.
 
 <!-- fasteners:end -->
 

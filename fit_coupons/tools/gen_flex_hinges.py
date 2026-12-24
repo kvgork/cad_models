@@ -231,8 +231,8 @@ def write_orient():
 
 def write_fasteners():
     write_json('fasteners.json', {"note": ("No fasteners: the coupons are one-piece test parts. The test hardware (4 D3 x 10 "
-                                           "dowels for the pivot-shift readings, test weights, optional M3 screws or a "
-                                           "vise) is listed in the README under Test hardware."), "lines": []})
+                                           "dowels for the pivot-shift readings, test weights, a G-clamp or quick clamp "
+                                           "for the table edge) is listed in the README under Test hardware."), "lines": []})
 
 
 def main():

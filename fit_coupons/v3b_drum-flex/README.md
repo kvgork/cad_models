@@ -116,7 +116,7 @@ The 4-leaf drum at 320° would have been the better spring (radial shift under 1
 
 D1 and D4 are single parts. D2 and D3 assemble by pure −Z moves: the base part stays on the table and everything goes on from above.
 
-**Directions:** ±X / ±Y / ±Z are coupon axes. +Z is the drum axis: up from the bed face to the top face (label side). +Y runs from the pivot along the arm to the load slot and scale. −Y is the base block (the part clamped in the vise). ±X runs across the coupon, with the M3 holes at ±25.7. Each picture has an axis inset seen from its own camera.
+**Directions:** ±X / ±Y / ±Z are coupon axes. +Z is the drum axis: up from the bed face to the top face (label side). +Y runs from the pivot along the arm to the load slot and scale. −Y is the base block (the part held by the clamp on the table edge). ±X runs across the coupon, with the M3 holes at ±25.7. Each picture has an axis inset seen from its own camera.
 
 **Parts (to tell them apart; sizes measured on the STLs by `docs_drum_flex.py`):**
 
@@ -140,7 +140,7 @@ D1 and D4 are single parts. D2 and D3 assemble by pure −Z moves: the base part
 - 4 × D3 × 10 dowel pins (LIB-0014), moved from coupon to coupon, as in v3.
 - Digital calipers.
 - Test weights from ~20 g to ~250 g (coins, nuts, a bag of water on a kitchen scale). Thread.
-- A small vise, or 2 × M3 screws to a board.
+- A G-clamp or quick clamp, used on a table edge (user decision 2026-12-24: no vise), and a small flat scrap (wood) for its pad. For Test 4b also a 19 mm binder clip and a 1.4 kg weight.
 - D3 only: thin CA glue (or 5-min epoxy). Optional: a fine wire to spread glue.
 
 <!-- prep:start -->
@@ -175,7 +175,7 @@ Do this to the loose parts before D2 step 1, so the coupons go together without 
 - [ ] **Clean up:** brim off; deburr the bed edges of the blocks. Leaves and spiral arms: brim off with a knife only, no filing (a nick changes the spring). Tool: flush cutter, deburring knife. Check: the leaves are whole and straight; the part lies flat.
 - [ ] **Test-fit:** the jig's four Ø3.25 holes over the dowels. Tool: fingers. Check: a slip fit: it drops over the dowels and lifts off by hand.
 #### Glue for D3 step 2
-- [ ] **Pre-glue:** put thin CA (or 5-min epoxy), masking tape and the vise ready; D3 step 2 wicks the glue in with the jig taped on. Tool: thin CA glue (not in the base/README.md stock list). Check: a drop wicks into a scrap gap.
+- [ ] **Pre-glue:** put thin CA (or 5-min epoxy), masking tape and the G-clamp (or quick clamp) for the table edge ready; D3 step 2 wicks the glue in with the jig taped on and the coupon clamped on its side. Tool: thin CA glue (not in the base/README.md stock list). Check: a drop wicks into a scrap gap.
 #### Lay out
 - [ ] **Lay out:** Lay every part on its outline on the sorting sheet ([PDF](docs/GRIP-9034_assy-drum-flex-coupons_sort-sheet_A4.pdf), print at 100 %), the prepared ones with their checks done. Check: no outline is left empty.
 ![Step 0: the parts laid out, the ones with preparation work coloured and named](docs/build/step0_prep.png)
@@ -198,7 +198,7 @@ The slots were test-fitted with a leaf in step 0 (prepared in step 0): a tab sho
 
 ![D2 step 3](docs/d2_step3_jig.png)
 
-**D3 step 1: join the halves (dry).** Put the base half GRIP-0294 on the table. Lower the finger half GRIP-0295 from above (−Z):
+**D3 step 1: join the halves (dry).** (Alternative to the thin CA of step 2: a drop of 5-min epoxy in each pocket now, before the halves go together (prepared in step 0: epoxy put ready with the CA). Messier, but a fuller joint.) Put the base half GRIP-0294 on the table. Lower the finger half GRIP-0295 from above (−Z):
 - leaf B's tab (ring end) goes down into the through pocket in the ring;
 - the hub's pocket (open at the bottom) goes down over leaf A's tab (hub end).
 
@@ -209,22 +209,48 @@ The finger half sits on the table. Gaps are 0.1 per side and 0.15 at the end, wh
 **D3 step 2: locate, then glue** (prepared in step 0: dowels, jig, tape and CA ready).
 1. Dowels in A1, A2, B1, B2 (prepared in step 0, or moved over from D2), then the jig over them. This sets the pivot and the 0° angle; the glue gap does not.
 2. Tie the jig to the coupon so it cannot slip off: one strip of masking tape over the jig onto the arm block, and one onto the base block. The jig holes are a slip fit over the dowels.
-3. Hold the base block in the vise by its two side faces (x ±22), bed face up. The coupon is now upside down: the taped jig hangs below it and holds the finger half at 0° with the pivot centred. Nothing rests on the loose jig.
-4. Wick thin CA (prepared in step 0) into both pockets from the bed face, which now faces up. Both pockets are open there.
+3. Clamp the coupon on its side on a table edge, as for the tests (user decision 2026-12-24: no vise; the picture still shows the coupon top face up: re-render planned): one rail face (x = ±29, z 0 … 5) flat on the table, the G-clamp's pad on the upper rail face over the low base plate only (y −24 … −11, `flexhinge.BASE_Y0 / LOW_Y`), with a flat scrap under the pad. The bed face and the taped jig now face sideways; nothing rests on the jig, and the jig holds the finger half at 0° with the pivot centred.
+4. Put one small drop of thin CA (prepared in step 0) at each pocket opening on the bed face (both pockets are open there) and let it wick in. One drop only: more runs on through the pocket toward the top face and the jig.
 5. Leave it clamped with the jig on until the glue has set (CA ~1 min, epoxy ~15 min) (prepared in step 0: the glue put ready; the join itself is made in this step).
-6. Check that no glue has run onto a leaf: a glued leaf face changes the spring.
-
-Alternative: a drop of epoxy in each pocket before step 1 (prepared in step 0: 5-min epoxy put ready with the CA). That is messier, but it gives a fuller joint.
+6. Check that no glue has run onto a leaf (a glued leaf face changes the spring), that the jig lifts off the dowels and that the arm swings once the jig is off. **USER CHECK:** where thin CA goes in the 0.1 gaps is not measured.
+7. **Wait 1 h (CA) or 24 h (epoxy) before any test** (prepared in step 0: the glue; this is only the wait): the set times above only hold the parts; the tests load the tabs.
 
 ![D3 step 2](docs/d3_step2_jig.png)
 
-## Test procedure (same as v3)
+## Test procedure (all NEEDS PRINT TEST)
 
-Use [v3's test procedure](../v3_flex-hinges/README.md#build-plan-and-test-procedure-all-needs-print-test): dowels, weights at r 40 for 10° / 20°, return to zero, pivot shift with calipers (`python3 fit_coupons/tools/flexhinge.py shift readings.json`; the holes are in the same places), side stiffness by hand, and optional cycles to failure. Added for the drums:
-- **Step 4b: pivot shift under load.** The model's Fz14 is 14 N along the arm toward the base. To apply it, clamp the base with the arm pointing straight up and stand 1.4 kg on the lever end. Steady it sideways by hand without lifting. Read the 4 caliper distances. Predicted: D1 3.1 mm, D4 3.7 mm, XSC09 0.22 mm. Only do this on a spare: D1 strains to ~1.5 % under that load.
-- **Step 5b: D2 leaf sets.** Run Step 2 with each leaf set (t 0.6 / 0.8 / 1.0) and in both materials (PLA set, PETG set). Torque should scale with t³ × E: about 20 / 47 / 92 N·mm at 20° in PLA, ×0.57 in PETG.
-- **Step 5c: D2 play.** With the arm free, rock it by hand and look for a dead band at 0°. The model says up to ±1° with the drawn 0.05 play; most likely 0 as printed.
-- **Step 5d: D3 joint.** After the glue from D3 step 2 has set (prepared in step 0: glue put ready; joined in D3 step 2), hold 25° for 60 s and check that no tab has come loose (it would click and lose torque).
+As [v3's test procedure](../v3_flex-hinges/README.md#build-plan-and-test-procedure-all-needs-print-test) (same body:
+load slot r 40, pointer tip r 47, lever end r 44, `flexhinge.py`): dowels, weights at r 40 for 10° / 20°, return to
+zero, pivot shift with calipers (`python3 fit_coupons/tools/flexhinge.py shift readings.json`; the holes are in the same
+places), side stiffness by hand, and optional cycles to failure. Each **Test N** paragraph below is also a step of the
+3D manual and the print page.
+
+**Test 1. Clamp on the table edge.** As v3 Step 2 (user decision 2026-12-24; no vise): the coupon on its side, one rail
+face (x = ±29, z 0 … 5) flat on the table, the table edge under the drum (about y 0), the G-clamp's pad on the upper
+rail face over the low base plate only (y −24 … −11, 13 × 5 mm) with a flat scrap under it; the reference dowels (top
+face) point sideways, away from the pad. **USER CHECK:** the pad area is small: check that the coupon does not tilt
+on its 5 mm strip. **D2:** its arm part and leaves only slip in from above (−Z) and nothing holds them along the axis:
+put one strip of masking tape across the hub and the ring on the top face before turning it on its side, and skip
+v3's push along the hinge axis on D2. **D3:** only after the 1 h (CA) / 24 h (epoxy) wait of D3 step 2 (prepared in step 0).
+
+**Test 4b. Pivot shift under load.** The model's Fz14 is 14 N along the arm toward the base. **Warning:** the drums'
+buckling load with the angle free is not computed (UNVERIFIED; v3c's R2 buckles at 7.7 N, v3d's XSC at 24 N), so clip
+the angle as in v3c / v3d: stand the coupon on its base front face (y −24: 58 × 20.8 mm outline; the full-height flat part is 44 mm wide, the rest are the 5 mm side pieces) on the table, arm
+pointing straight up, no clamp needed; pinch a 19 mm binder clip over the pointer tip and the scale arc at the 0° tick
+(both z 0 … 5). Stand 1.4 kg on the lever end and steady it sideways by hand without lifting. Read the 4 caliper
+distances. Predicted (pure 14 N, no clip force): D1 3.1 mm, D4 3.7 mm, XSC09 0.22 mm. Only do this on a spare: D1
+strains to ~1.5 % under that load. **NEEDS PRINT TEST** (the clip's slip and its force are not modelled for the
+drums).
+
+**Test 5b. D2 leaf sets.** Run v3 Step 2 with each leaf set (t 0.6 / 0.8 / 1.0) and in both materials (PLA set, PETG
+set). Torque should scale with t³ × E: about 20 / 47 / 92 N·mm at 20° in PLA, ×0.57 in PETG.
+
+**Test 5c. D2 play.** With the arm free, rock it by hand and look for a dead band at 0°. The model says up to ±1° with
+the drawn 0.05 play; most likely 0 as printed.
+
+**Test 5d. D3 joint.** (prepared in step 0: glue put ready; joined in D3 step 2) Wait 1 h (CA) / 24 h (epoxy) after
+D3 step 2 before this test. Then hold 25° for 60 s and check that no tab has come loose (it would click and lose
+torque).
 
 ## Results (fill in)
 
@@ -286,7 +312,7 @@ Print notes (**NEEDS PRINT TEST**):
 
 <!-- fasteners:start -->
 <!-- generated by tools/printlist.py from fasteners.json; edit that file -->
-No fasteners: the coupons are printed parts (D3 glued with CA or 5-min epoxy). The test hardware (4 D3 x 10 dowels for the pivot-shift readings and the jig, test weights, optional M3 screws or a vise) is listed in the README under Test hardware.
+No fasteners: the coupons are printed parts (D3 glued with CA or 5-min epoxy). The test hardware (4 D3 x 10 dowels for the pivot-shift readings and the jig, test weights, a G-clamp or quick clamp for the table edge) is listed in the README under Test hardware.
 
 <!-- fasteners:end -->
 

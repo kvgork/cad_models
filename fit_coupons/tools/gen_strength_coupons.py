@@ -290,8 +290,8 @@ def write_if_changed(path, text):
             f.write(text)
 
 
-FASTENERS = {"note": ("No fasteners. Test gear (not in this BOM): euro coins, thread, a kitchen scale, calipers, a small vise "
-                      "or clamp; see 'What you need' in the README."), "lines": []}
+FASTENERS = {"note": ("No fasteners. Test gear (not in this BOM): euro coins, thread, a kitchen scale, calipers, a G-clamp or "
+                      "quick clamp for the table edge; see 'What you need' in the README."), "lines": []}
 
 ORIENT = {
     "_note": ("model direction that faces the bed (tools/plates.py, tools/sortsheet.py). Orientation IS the test variable "

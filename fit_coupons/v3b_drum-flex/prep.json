@@ -173,7 +173,7 @@
    "items": [
     {
      "action": "glue",
-     "feature": "put thin CA (or 5-min epoxy), masking tape and the vise ready; D3 step 2 wicks the glue in with the jig taped on",
+     "feature": "put thin CA (or 5-min epoxy), masking tape and the G-clamp (or quick clamp) for the table edge ready; D3 step 2 wicks the glue in with the jig taped on and the coupon clamped on its side",
      "tool": "thin CA glue (not in the base/README.md stock list)",
      "check": "a drop wicks into a scrap gap"
     }

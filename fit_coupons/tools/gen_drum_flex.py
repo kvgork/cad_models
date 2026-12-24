@@ -360,7 +360,7 @@ def main():
     write_if_changed(os.path.join(ROOT, VDIR, 'print_orient.json'), json.dumps(orient, indent=1) + '\n')
     write_if_changed(os.path.join(ROOT, VDIR, 'fasteners.json'), json.dumps({"note": (
         "No fasteners: the coupons are printed parts (D3 glued with CA or 5-min epoxy). The test hardware (4 D3 x 10 dowels "
-        "for the pivot-shift readings and the jig, test weights, optional M3 screws or a vise) is listed in the README "
+        "for the pivot-shift readings and the jig, test weights, a G-clamp or quick clamp for the table edge) is listed in the README "
         "under Test hardware."), "lines": []}, indent=1) + '\n')
 
 
