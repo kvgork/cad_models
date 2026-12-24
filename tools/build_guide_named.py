@@ -17,7 +17,9 @@ Labels are placed from the rendered picture itself (the pixels of each part's co
 
 Record-only mode (for the animated manuals, tools/manuals.py): with BUILD_GUIDE_RECORD=<file.jsonl> set, render_step
 renders nothing and writes no picture; it appends one JSON line per step with its arguments (and the colours it would
-use) to that file. Without the variable the pictures are made exactly as before.
+use) to that file. Without the variable the pictures are made exactly as before. The arguments groups / substeps /
+moves / hardware only go into that record (move-with groups, authored sub-steps, 3D-only fly-in directions, fasteners
+drawn by the viewer): they never change a picture.
 """
 import colorsys
 import json
@@ -101,6 +103,64 @@ def _record(**step):
         fh.write(json.dumps(step) + '\n')
 
 
+def _record_extra(groups, substeps, moves, vis):
+    """The record-only arguments, checked: every body named must be drawn in the step."""
+    out = {}
+    if groups:
+        out['groups'] = {k: list(v) for k, v in groups.items() if v}
+    if substeps:
+        out['substeps'] = [list(g) for g in substeps if g]
+    if moves:
+        out['moves'] = [[b, list(d)] for b, d in moves]
+    named = list(out.get('groups', {})) + [b for v in out.get('groups', {}).values() for b in v] + \
+        [b for g in out.get('substeps', []) for b in g] + [b for b, _ in out.get('moves', [])]
+    bad = sorted({b for b in named if b not in vis})
+    if bad:
+        raise ValueError(f'render_step: groups/substeps/moves name bodies not drawn in this step: {bad}')
+    return out
+
+
+HW_KINDS = ('button', 'cap', 'pan', 'pt', 'nut', 'washer', 'dowel', 'insert')
+
+
+def _record_hardware(hardware, vis):
+    """Record-only fasteners for the 3D viewer (drawn there from kind + size, never in the picture), checked.
+    Each item: {kind, d, l, at: [x, y, z], axis: [dx, dy, dz]} plus optional head ('cap', 'button', ...: the head shape
+    when it differs from the kind), substep (items with the same value are one sub-step; default kind + size), label,
+    bom (a text that picks the item's line in fasteners.json, e.g. 'M3×10 socket head'), host ([bodies it fastens]:
+    the viewer keeps it on in later steps that draw all of them).
+    at = the seat: a screw's head underside, a nut's or washer's face against the part, a dowel's or insert's outer end
+    face; axis = the direction it moves going in (head to tip). Head, nut and washer lie behind `at`, shank ahead."""
+    out = []
+    for k, h in enumerate(hardware or ()):
+        h = dict(h)
+        miss = [f for f in ('kind', 'd', 'at', 'axis') if f not in h]
+        if miss:
+            raise ValueError(f'render_step: hardware item {k} lacks {miss}: {h}')
+        if h['kind'] not in HW_KINDS:
+            raise ValueError(f'render_step: hardware item {k} kind {h["kind"]!r} not in {HW_KINDS}')
+        if h['kind'] not in ('nut', 'washer') and not h.get('l'):
+            raise ValueError(f'render_step: hardware item {k} ({h["kind"]}) needs a length l')
+        at, ax = [float(v) for v in h['at']], [float(v) for v in h['axis']]
+        n = math.sqrt(sum(v * v for v in ax))
+        if len(at) != 3 or len(ax) != 3 or abs(n - 1) > 1e-6:
+            raise ValueError(f'render_step: hardware item {k}: at needs 3 numbers, axis a unit vector: {h}')
+        bad = [b for b in h.get('host', ()) if b not in vis]
+        if bad:
+            raise ValueError(f'render_step: hardware item {k} host bodies not drawn in this step: {bad}')
+        h.update(at=[round(v, 4) for v in at], axis=[round(v, 6) for v in ax], d=float(h['d']),
+                 l=float(h['l']) if h.get('l') else None, host=list(h.get('host', ())))
+        out.append(h)
+    return {'hardware': out} if out else {}
+
+
+def carried(members, pushes):
+    """groups for a sub-assembly made earlier (a bench step) that goes in now: its one pushed member leads, the other
+    members follow. {} if not exactly one member is pushed."""
+    led = [b for b, _ in pushes if b in members]
+    return {led[0]: [m for m in members if m != led[0]]} if len(led) == 1 else {}
+
+
 def _snap(sc, cmds, out, camera, colours, w, h, extra=()):
     if os.environ.get('BUILD_GUIDE_RECORD'):
         raise RuntimeError('build_guide_named: snapshot called in record-only mode (BUILD_GUIDE_RECORD set)')
@@ -144,19 +204,30 @@ def axis_inset(sc, allb, camera, out):
 
 
 def render_step(sc, out_png, allb, title, placed, new, labels, pushes, camera, drive=(), leaders=False, legend_font=26,
-                helpers=()):
+                helpers=(), groups=None, substeps=None, moves=(), hardware=()):
     """placed: bodies already in place (grey); new: bodies added now (each its own colour, labelled);
     labels: {body: text}; pushes: [(body, unit axis vector)] -> an arrow in the body's colour.
     Default (user 2026-12-06: "make default"): legend only (colour swatch + text, 26 px), no lines from the parts;
     leaders=True draws the old leader lines. The side panel widens to fit the longest legend line.
-    helpers: bodies the drive commands create (in allb for their bbox, left out of the axis inset, which has no drive)."""
+    helpers: bodies the drive commands create (in allb for their bbox, left out of the axis inset, which has no drive).
+    Record-only (animated manual, tools/manuals.py; the picture is the same with or without them):
+      groups: {leader body: [follower bodies]}: a sub-assembly that goes in as one. Followers take the leader's fly-in
+        offset in the 3D viewer (grey if placed, own colour if new). The leader needs a push or a move.
+      substeps: [[bodies], ...]: the build order of the new bodies inside the step (authored sub-steps); new bodies not
+        listed follow as automatic sub-steps (same PN + same push direction = one sub-step).
+      moves: [(body, unit axis vector)]: a fly-in direction for the 3D viewer only (no arrow in the picture), e.g. a
+        group leader that the picture shows without an arrow.
+      hardware: [{kind, d, l, at, axis, ...}]: screws, nuts, washers, dowels, inserts drawn by the 3D viewer from kind
+        + size (illustrative), inserted along their axis as their own sub-steps (see _record_hardware). Positions
+        come from the generator's constants, never guessed."""
     vis = set(placed) | set(new)
     hide = [b for b in allb if b not in vis]
     colours = {b: PALETTE[i % len(PALETTE)] for i, b in enumerate(new)}
     if os.environ.get('BUILD_GUIDE_RECORD'):
         _record(sc=sc, out_png=out_png, title=title, placed=list(placed), new=list(new),
                 labels={b: labels[b] for b in new}, pushes=[[b, list(d)] for b, d in pushes], camera=camera,
-                drive=list(drive), colours=colours, bbox={b: allb[b] for b in vis if b in allb})
+                drive=list(drive), colours=colours, bbox={b: allb[b] for b in vis if b in allb},
+                **_record_extra(groups, substeps, moves, vis), **_record_hardware(hardware, vis))
         print(out_png, '(recorded)')
         return
     cmds = list(drive)

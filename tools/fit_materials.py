@@ -12,6 +12,7 @@
     python3 tools/fit_materials.py --demo-wide --materials PATH  a synthetic set too weak to fit: refused, "CI too wide"
     python3 tools/fit_materials.py --demo-bound --materials PATH an E outside the search range: refused, "E at the
         search bound"
+    python3 tools/fit_materials.py --selftest      input guards + the 4 demos (temp files only); "selftest: N/N PASS"
 
 What is fitted
   E_bending per (material, layout) from cantilever strips / stubs: least squares over load INCREMENTS of one series
@@ -32,7 +33,12 @@ What is fitted
   15 mm) give 3 increments; record reading.zero = the tick where the hook hangs with the empty cup, else the values
   are taken as relative to that position. 'increment' rows get the implicit cup-only row only when every row of the
   repeat gives reading.zero (else the measured cup-only row is the base).
-  Rows with missing / null values, an unknown prong or unknown load keys are skipped and listed ('skip ...').
+  Rows with missing / null values, an unknown prong or unknown load keys are skipped and listed ('skip ...'), and so
+  are implausible rows (row_problem guards, 2026-12-24): a layout that is not the coupon's; measured L more than 3 %
+  from the drawn L (S-F 73.5, S-E 77.0, S-Z 48.0: an example row copied to the wrong coupon puts the hook in the wrong
+  place and E ~13 % off); t / b outside 0.75 .. 1.33 x drawn (wrong unit or part); coin counts that are negative or not
+  whole; cup_g outside 5 .. 60 g, hook_g outside 0 .. 5 g; a reading over half the strip length (not mm); a ladder
+  gauge gap y_mm outside 1.5 .. 2.5.
   v3d flexure rows: NOT fitted here ("v3d rows not fitted"): their torque model lives in fit_coupons/tools/fingerflex.py;
   the v4 README compares them by hand (E_eff = E_legacy x M_meas / M_pred_legacy).
 
@@ -47,7 +53,7 @@ materials.json is written atomically (temp file in the same folder + os.replace)
 are re-serialised: the rest of the file keeps its layout, so a fit gives a small diff.
 
 Measurements file (fit_coupons/v4_*/measurements.json, made by U2): {"rows": [{coupon, specimen?, material, layout,
-repeat?, measured: {t_mm, b_mm, L_mm} (or for a ladder prong {prong, t_mm, L_mm}), method: increment|null|ladder, load:
+repeat?, measured: {t_mm, b_mm, L_mm} (or for a ladder prong {prong, t_mm, L_mm, y_mm?}), method: increment|null|ladder, load:
 {coins: {EUR2: n, ...}, cup_g, hook_g, extra_g} (other load keys are refused), reading: {value, unit: mm|deg, zero?},
 cracked?, ...}]}.
 Table (strengthcoupons_table.json, made by U2's model): {"coupons": {<id>: {"kind": "strip"|"ladder"|"v3d", "layout",
@@ -132,27 +138,67 @@ def _num(v):
     return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
 
 
+# input guards (review R4-39-4 / 39-7 / 39-8, 2026-12-24): a row copied from another coupon's example or typed in the
+# wrong unit is refused with the reason, never fitted
+L_TOL = 0.03              # measured L (block face to strip tip) vs the drawn L: S-F 73.5 / S-E 77.0 (4.8 % apart)
+SIZE_RANGE = (0.75, 1.33)  # measured t / b (and a ladder prong's t / L) vs drawn: outside = wrong unit or wrong part
+CUP_G = (5.0, 60.0)       # empty coin cup GRIP-0318 with its thread: 17.8 g drawn at full density
+HOOK_G_MAX = 5.0          # hook GRIP-0319: 0.2 g drawn (a 1 g scale cannot weigh it: write 0.2)
+GAUGE_Y = (1.5, 2.5)      # ladder gauge gap measured beside a prong: 2.0 drawn (step 0 reads 1.9-2.1)
+
+
+def _vals(v):
+    return v if isinstance(v, (list, tuple)) else [v]
+
+
 def row_problem(r, geo):
     """Why a row cannot be used (str), or None. Catches template rows with null / empty values, an unknown prong,
-    unknown load keys."""
+    unknown load keys, and implausible inputs: a layout that is not the coupon's, L more than L_TOL from the drawn
+    length (an example row copied from another coupon), t / b / prong sizes outside SIZE_RANGE of the drawn value
+    (inches, cm, the wrong part), negative or fractional coin counts, a cup or hook mass outside its range, a reading
+    larger than half the strip, a ladder gauge gap outside GAUGE_Y."""
     kind = geo.get('kind')
     m = r.get('measured')
     if not isinstance(m, dict):
         return 'measured missing'
     if r.get('material') not in M.names():
         return f'material {r.get("material")!r} not in materials.json'
+    if r.get('layout') is not None and geo.get('layout') and r['layout'] != geo['layout']:
+        return f'layout {r["layout"]!r} is not this coupon\'s ({geo["layout"]!r})'
     if kind == 'strip':
         for k in ('t_mm', 'b_mm', 'L_mm'):
             v = m.get(k)
-            vals = v if isinstance(v, (list, tuple)) else [v]
+            vals = _vals(v)
             if not vals or not all(_num(x) and x > 0 for x in vals):
                 return f'measured.{k} {v!r} is not a positive number (or list of them)'
+        for k in ('t_mm', 'b_mm'):
+            ref = geo.get(k)
+            if _num(ref) and not all(SIZE_RANGE[0] <= x / ref <= SIZE_RANGE[1] for x in _vals(m[k])):
+                return (f'measured.{k} {m[k]!r} is implausible for this coupon (drawn {ref} mm): wrong unit or wrong '
+                        f'part? (accepted {SIZE_RANGE[0] * ref:.2f} .. {SIZE_RANGE[1] * ref:.2f})')
+        Lref = geo.get('L_mm')
+        if _num(Lref):
+            L = float(np.mean(_vals(m['L_mm'])))
+            if abs(L / Lref - 1) > L_TOL:
+                return (f'measured.L_mm {L:g} is {abs(L / Lref - 1) * 100:.1f} % from the drawn {Lref} mm (block face to '
+                        f'strip tip; more than {L_TOL * 100:.0f} %): copied from another coupon\'s example row?')
         if not isinstance(r.get('load'), dict):
             return 'load missing'
         try:
             load_g(r['load'])
         except (ValueError, TypeError) as e:
             return f'load: {e}'
+        ld = r['load']
+        for k, n in (ld.get('coins') or {}).items():
+            if not (_num(n) and n >= 0 and float(n).is_integer()):
+                return f'load.coins.{k} {n!r} is not a whole number of coins'
+        # the cup range is GRIP-0318's: only rows of a real coupon (table entry with a pn) are held to it
+        if geo.get('pn') and ld.get('cup_g') is not None and not (_num(ld['cup_g']) and CUP_G[0] <= ld['cup_g'] <= CUP_G[1]):
+            return f'load.cup_g {ld["cup_g"]!r} is not a weighed cup mass ({CUP_G[0]:g} .. {CUP_G[1]:g} g; drawn 17.8)'
+        if ld.get('hook_g') is not None and not (_num(ld['hook_g']) and 0 <= ld['hook_g'] <= HOOK_G_MAX):
+            return f'load.hook_g {ld["hook_g"]!r}: the hook weighs about 0.2 g (0 .. {HOOK_G_MAX:g} accepted)'
+        if ld.get('extra_g') is not None and not (_num(ld['extra_g']) and ld['extra_g'] >= 0):
+            return f'load.extra_g {ld["extra_g"]!r} is not a mass in g'
         rd = r.get('reading')
         if not isinstance(rd, dict) or not _num(rd.get('value')):
             return f'reading.value {None if not isinstance(rd, dict) else rd.get("value")!r} is not a number'
@@ -160,17 +206,24 @@ def row_problem(r, geo):
             return f'reading.zero {rd.get("zero")!r} is not a number'
         if rd.get('unit', 'mm') != 'mm':
             return f'reading unit {rd.get("unit")!r}: strip readings must be mm'
+        if _num(Lref) and max(abs(float(rd['value'])), abs(float(rd.get('zero') or 0))) > 0.5 * Lref:
+            return f'reading {rd["value"]!r} (zero {rd.get("zero")!r}) is more than half the strip ({Lref} mm): not mm?'
         if r.get('method', 'increment') not in ('increment', 'null'):
             return f'method {r.get("method")!r}: use increment or null'
         if r.get('repeat') is not None and not _num(r.get('repeat')):
             return f'repeat {r.get("repeat")!r} is not a number'
     elif kind == 'ladder':
-        ids = [p['id'] for p in geo.get('prongs', [])]
-        if m.get('prong') not in ids:
-            return f'prong {m.get("prong")!r} not in the table ({ids})'
+        prongs = {p['id']: p for p in geo.get('prongs', [])}
+        if m.get('prong') not in prongs:
+            return f'prong {m.get("prong")!r} not in the table ({list(prongs)})'
+        p = prongs[m['prong']]
         for k in ('t_mm', 'L_mm'):
             if k in m and not (_num(m[k]) and m[k] > 0):
                 return f'measured.{k} {m[k]!r} is not a positive number'
+            if k in m and _num(p.get(k)) and not SIZE_RANGE[0] <= m[k] / p[k] <= SIZE_RANGE[1]:
+                return f'measured.{k} {m[k]!r} is implausible for prong {p["id"]} (drawn {p[k]} mm): wrong unit or prong?'
+        if 'y_mm' in m and not (_num(m['y_mm']) and GAUGE_Y[0] <= m['y_mm'] <= GAUGE_Y[1]):
+            return f'measured.y_mm {m["y_mm"]!r}: the gauge gap is drawn 2.0 ({GAUGE_Y[0]:g} .. {GAUGE_Y[1]:g} accepted)'
         if not isinstance(r.get('cracked'), bool):
             return f'cracked {r.get("cracked")!r}: record true / false'
     return None
@@ -277,13 +330,15 @@ def fit_strip(rows, geo):
 
 def fit_ladder(rows, geo):
     """eps_crack_oneoff = highest prong strain without a crack after one 60 s hold (NOT the repeated-flexing design
-    limit eps_allow). rows: one per prong with measured {prong, t_mm, L_mm}."""
+    limit eps_allow). rows: one per prong with measured {prong, t_mm, L_mm, y_mm?} (y_mm: the measured gauge gap on the
+    side the tip was pushed to; default the drawn 2.0)."""
     prongs = {p['id']: p for p in geo.get('prongs', [])}
     pts = []
     for r in rows:
         m = r['measured']
         p = prongs[m['prong']]
-        eps = checks.snap_strain(float(p['y_mm']), float(m.get('t_mm', p['t_mm'])), float(m.get('L_mm', p['L_mm'])),
+        # the gauge gap measured beside this prong (measured.y_mm, the slot wall the tip was pushed to) when given
+        eps = checks.snap_strain(float(m.get('y_mm', p['y_mm'])), float(m.get('t_mm', p['t_mm'])), float(m.get('L_mm', p['L_mm'])),
                                  p.get('shape', 'rect'))
         pts.append((eps, bool(r.get('cracked'))))
     if len(pts) < N_MIN:
@@ -503,7 +558,59 @@ def demo(mat_path, kind='demo'):
     return code or (0 if abs(err) <= 0.02 else 1)
 
 
+def selftest():
+    """Input guards on the real table + the measurements.json template, and the four synthetic demos (expected exit
+    codes). Writes nothing in the repo (demos use a temp materials copy). Last line 'selftest: N/N PASS'."""
+    res = []
+
+    def ok(cond, msg):
+        res.append(bool(cond))
+        print(('PASS ' if cond else 'FAIL ') + msg)
+    tab = json.load(open(TABLE, encoding='utf-8'))['coupons']
+    tmpl = json.load(open(os.path.join(ROOT, 'fit_coupons', 'v4_strength-coupons', 'measurements.json'), encoding='utf-8'))
+    ex = {k: v for k, v in tmpl.items() if k.startswith('example_row')}
+    for k, r in ex.items():
+        geo = tab[r['coupon']]
+        why = None if geo.get('kind') == 'v3d' else row_problem(r, geo)
+        ok(why is None, f'template {k} ({r["coupon"]}) accepted' + (f': {why}' if why else ''))
+    sf = copy.deepcopy(tmpl['example_row_strip'])
+    se = {**copy.deepcopy(sf), 'coupon': 'S-E', 'layout': 'XY-perimeter'}
+    cases = [
+        ('S-F row copied to S-E (L 73.5 vs drawn 77.0)', se, 'S-E', 'L_mm'),
+        ('S-E row with its own L 77.0', {**se, 'measured': {**se['measured'], 'L_mm': 77.0}}, 'S-E', None),
+        ('t in cm (0.16)', {**sf, 'measured': {**sf['measured'], 't_mm': [0.16] * 5}}, 'S-F', 't_mm'),
+        ('b in inches (0.47)', {**sf, 'measured': {**sf['measured'], 'b_mm': 0.47}}, 'S-F', 'b_mm'),
+        ('wrong layout (Z on S-F)', {**sf, 'layout': 'Z'}, 'S-F', 'layout'),
+        ('negative coins', {**sf, 'load': {**sf['load'], 'coins': {'EUR2': -1}}}, 'S-F', 'coins'),
+        ('half a coin', {**sf, 'load': {**sf['load'], 'coins': {'EUR2': 2.5}}}, 'S-F', 'coins'),
+        ('hook_g 8 g (a bag written as hook)', {**sf, 'load': {**sf['load'], 'hook_g': 8}}, 'S-F', 'hook_g'),
+        ('cup_g 0.0178 (kg)', {**sf, 'load': {**sf['load'], 'cup_g': 0.0178}}, 'S-F', 'cup_g'),
+        ('reading in 0.1 mm (55)', {**sf, 'reading': {**sf['reading'], 'value': 55}}, 'S-F', 'half the strip'),
+        ('reading in cm', {**sf, 'reading': {**sf['reading'], 'unit': 'cm'}}, 'S-F', 'unit'),
+    ]
+    for name, r, cid, want in cases:
+        why = row_problem(r, tab[cid])
+        ok((why is None) if want is None else (why is not None and want in why), f'{name}: {why or "accepted"}')
+    lad = copy.deepcopy(tmpl['example_row_ladder'])
+    pr = {p['id']: p for p in tab['P-L']['prongs']}[lad['measured']['prong']]
+    good = {**lad, 'measured': {**lad['measured'], 'y_mm': 2.1}}
+    ok(row_problem(good, tab['P-L']) is None, 'ladder row with a measured gauge gap y_mm 2.1 accepted')
+    e_drawn = fit_ladder([{**lad, 'cracked': False}] * 3, tab['P-L'])['value']
+    e_meas = fit_ladder([{**good, 'cracked': False}] * 3, tab['P-L'])['value']
+    ok(abs(e_meas / e_drawn - 2.1 / pr['y_mm']) < 1e-3, f'fit_ladder uses measured y_mm: strain {e_drawn:.4f} -> {e_meas:.4f} (x 2.1 / {pr["y_mm"]})')
+    ok('y_mm' in (row_problem({**lad, 'measured': {**lad['measured'], 'y_mm': 20}}, tab['P-L']) or ''), 'ladder y_mm 20 refused')
+    with tempfile.TemporaryDirectory(prefix='fit_materials_selftest_') as td:
+        mp = os.path.join(td, 'materials.json')
+        for kind, want in (('demo', 0), ('noisy', 0), ('wide', 1), ('bound', 1)):
+            code = demo(mp, kind)
+            ok(code == want, f'demo {kind}: exit {code} (expected {want})')
+    print(f'selftest: {sum(res)}/{len(res)} PASS')
+    return all(res)
+
+
 def main(argv):
+    if '--selftest' in argv:
+        return 0 if selftest() else 1
     mat_path = M.PATH
     if '--materials' in argv:
         mat_path = os.path.abspath(argv[argv.index('--materials') + 1])
