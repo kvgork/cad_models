@@ -1,14 +1,27 @@
 {
  "before": "1. **Base and pinion**",
- "intro": "Older build plan without metal hardware: only supports, deburring and the pin fits. Do this to the loose parts before step 1, so a tight pin shows up now and not halfway through the build.",
+ "intro": "This kit has metal hardware: four M3 heat-set inserts and the M6 jaw nut go into the loose parts here, and the pinion screw's thread is formed, besides supports, deburring and the pin fits. Do this to the loose parts before step 1, so the build never stops for the soldering iron and a tight pin or a crooked insert shows up now.",
  "tools": [
   {
    "tool": "Flush cutter and a deburring knife",
    "for": "brims, supports, strings, bed-edge lips"
   },
   {
+   "tool": "Soldering iron with an M3 heat-set insert tip",
+   "ref": "base/README.md In stock: not listed (not stated)",
+   "for": "melting the M3 heat-set inserts in"
+  },
+  {
    "tool": "Drill bits of the drawn hole size, turned by hand in a pin vise (never a power drill)",
    "for": "cleaning a tight printed hole"
+  },
+  {
+   "tool": "2.5 mm hex key",
+   "for": "the M3 socket head screws (pinion screw, holder screws)"
+  },
+  {
+   "tool": "10 mm spanner",
+   "for": "the M6 nyloc nut on the knob screw (step 2; ISO 10511 M6 is 10 across flats)"
   },
   {
    "tool": "The sorting sheet printed at 100 %",
@@ -27,9 +40,9 @@
     },
     {
      "action": "test-fit",
-     "feature": "pin fit, flats clean (no stringing, no blob on the flat)",
-     "tool": "fingers; a drill of the hole size turned by hand for a tight hole",
-     "check": "the pin turns freely in its turning hole and starts by hand into its press hole"
+     "feature": "the pinion bore on the base post (no pin: the pinion runs on the printed Ø6 post with 0.15 play per side, gen_finray POST_D / pin_fit)",
+     "tool": "fingers; a 6.3 mm drill turned by hand for a tight bore",
+     "check": "the pinion drops onto the post by hand and spins freely; no first-layer lip in the bore"
     }
    ]
   },
@@ -52,6 +65,12 @@
      "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
      "tool": "flush cutter, deburring knife",
      "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    },
+    {
+     "action": "tap",
+     "feature": "form the M3 thread in the pinion post's Ø2.5 pilot (9 deep, gen_finray `tap_m3` / `post_tap`): turn the M3×8 pinion screw (or an M3 tap) in by hand to its full length once and back out",
+     "tool": "2.5 mm hex key (or an M3 tap in a tap wrench)",
+     "check": "the screw turns in by hand to its full length and comes out cleanly; nothing cracked in the post"
     }
    ]
   },
@@ -63,6 +82,20 @@
      "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
      "tool": "flush cutter, deburring knife",
      "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    },
+    {
+     "action": "insert",
+     "feature": "two M3 heat-set inserts (4 mm long) into the Ø4.0 × 6 holes on top of the carriage (module mount)",
+     "tool": "soldering iron with an M3 insert tip, about 220-230 °C for PETG (my assumption; follow the insert maker's value)",
+     "check": "the insert is flush with the face (not proud, not sunk more than 0.2) and square: an M3 screw turned in by hand stands upright",
+     "cure_min": 2,
+     "cure_why": "the plastic around the insert cools and sets; do not load it before"
+    },
+    {
+     "action": "press",
+     "feature": "M6 hex nut into jaw A's nut slot, dropped in from the top",
+     "tool": "fingers",
+     "check": "the nut sits square in the slot and an M6 screw started from the knob side would meet its thread (look through the screw hole)"
     }
    ]
   },
@@ -74,6 +107,14 @@
      "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
      "tool": "flush cutter, deburring knife",
      "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    },
+    {
+     "action": "insert",
+     "feature": "two M3 heat-set inserts (4 mm long) into the Ø4.0 × 6 holes on top of the carriage (module mount)",
+     "tool": "soldering iron with an M3 insert tip, about 220-230 °C for PETG (my assumption; follow the insert maker's value)",
+     "check": "the insert is flush with the face (not proud, not sunk more than 0.2) and square: an M3 screw turned in by hand stands upright",
+     "cure_min": 2,
+     "cure_why": "the plastic around the insert cools and sets; do not load it before"
     }
    ]
   },

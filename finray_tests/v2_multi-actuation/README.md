@@ -103,15 +103,16 @@ Sorting sheet with 1:1 outlines: [`docs/GRIP-9017_assy-finray-multi-actuation_so
 ### Step 0: Preparation (mise en place)
 This kit has metal hardware: four M3 heat-set inserts, four M3 nuts and the M6 jaw nut go into the loose parts here, besides supports, deburring and the pin fits. Do this to the loose parts before step 1, so the build never stops for the soldering iron and a tight pin or a crooked insert shows up now.
 **NEEDS PRINT TEST:** this step-0 procedure (tools, checks, times) is new and has not been tried on a real build of this kit yet; note what fails or is missing and fix prep.json.
-**Tools:** Flush cutter and a deburring knife: brims, supports, strings, bed-edge lips; Soldering iron with an M3 heat-set insert tip (base/README.md In stock: not listed (not stated)): melting the M3 heat-set inserts in; Flat-nose pliers or a screw as a pusher: seating hex nuts in their pockets; Drill bits of the drawn hole size, turned by hand in a pin vise (never a power drill): cleaning a tight printed hole; The sorting sheet printed at 100 %: laying the parts out.
+**Tools:** Flush cutter and a deburring knife: brims, supports, strings, bed-edge lips; Soldering iron with an M3 heat-set insert tip (base/README.md In stock: not listed (not stated)): melting the M3 heat-set inserts in; Flat-nose pliers or a screw as a pusher: seating hex nuts in their pockets; Drill bits of the drawn hole size, turned by hand in a pin vise (never a power drill): cleaning a tight printed hole; 2.5 mm hex key: the M3 socket head screws (pinion screw, holder screws); 10 mm spanner: the M6 nyloc nut on the knob screw (step 2; ISO 10511 M6 is 10 across flats); The sorting sheet printed at 100 %: laying the parts out.
 #### GRIP-0055 pinion-z18 ×1
 - [ ] **Clean up:** brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2). Tool: flush cutter, deburring knife. Check: the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole.
-- [ ] **Test-fit:** pin fit, flats clean (no stringing, no blob on the flat). Tool: fingers; a drill of the hole size turned by hand for a tight hole. Check: the pin turns freely in its turning hole and starts by hand into its press hole.
+- [ ] **Test-fit:** the pinion bore on the base post (no pin: the pinion runs on the printed Ø6 post with 0.15 play per side, gen_finray POST_D / pin_fit). Tool: fingers; a 6.3 mm drill turned by hand for a tight bore. Check: the pinion drops onto the post by hand and spins freely; no first-layer lip in the bore.
 #### GRIP-0056 knob ×1
 - [ ] **Clean up:** brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2). Tool: flush cutter, deburring knife. Check: the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole.
 #### GRIP-0124 base-plate-modules ×1
 - [ ] **Clean up:** brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2). Tool: flush cutter, deburring knife. Check: the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole.
 - [ ] **Pre-press:** 4 M3 hex nuts into the hex pockets under the base where the pull brackets go (x = ±35 and ±45 for a 40 mm gap; any two pockets 10 mm apart). Tool: flat-nose pliers, or pull each nut in with an M3 screw from the top. Check: each nut sits flat at the pocket bottom and stays in when the base is turned upright (else a strip of tape over the pockets until step 1).
+- [ ] **Tap:** form the M3 thread in the pinion post's Ø2.5 pilot (9 deep, gen_finray `tap_m3` / `post_tap`): turn the M3×8 pinion screw (or an M3 tap) in by hand to its full length once and back out. Tool: 2.5 mm hex key (or an M3 tap in a tap wrench). Check: the screw turns in by hand to its full length and comes out cleanly; nothing cracked in the post.
 #### GRIP-0125 carriage-a-modules ×1
 - [ ] **Clean up:** brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2). Tool: flush cutter, deburring knife. Check: the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole.
 - [ ] **Set heat-set inserts:** two M3 heat-set inserts (4 mm long) into the Ø4.0 × 6 holes on top of the carriage (module mount). Tool: soldering iron with an M3 insert tip, about 220-230 °C for PETG (my assumption; follow the insert maker's value). Check: the insert is flush with the face (not proud, not sunk more than 0.2) and square: an M3 screw turned in by hand stands upright. Wait 2 min (the plastic around the insert cools and sets; do not load it before) before you use the part.
@@ -142,9 +143,9 @@ This kit has metal hardware: four M3 heat-set inserts, four M3 nuts and the M6 j
 ![Step 0: the parts laid out, the ones with preparation work coloured and named](docs/build/step0_prep.png)
 <!-- prep:end -->
 
-1. **Base and pinion.** Pinion on the post, then the M3 washer and the M3×8 screw on the post top. The 4 M3 nuts for the pull brackets are already in the pockets under the base (prepared in step 0).
+1. **Base and pinion.** Pinion on the post, then the M3 washer and the M3×8 screw on the post top (its thread already formed in the post's Ø2.5 pilot, prepared in step 0). Check: the pinion still spins freely under the washer. The 4 M3 nuts for the pull brackets are already in the pockets under the base (prepared in step 0).
    ![step 1](docs/build/step1_base-pinion.png)
-2. **Carriages, screw and knob.** The carriages already carry their two M3 heat-set inserts each and jaw A its M6 nut (prepared in step 0). Slide both carriages onto the rail from the open end (+X), A first, and time them the same distance from the centre before the racks reach the pinion. Press the M6×70 head into the knob, push it through the wall, nyloc nut on (snug), screw into jaw A.
+2. **Carriages, screw and knob.** The carriages already carry their two M3 heat-set inserts each and jaw A its M6 nut (prepared in step 0). Slide carriage A onto the rail from the open end (+X) until its rack meshes and carry it on past the centre; then slide B on, and as B's rack meets the pinion set A and B the same distance from the centre (lift B out and try the next tooth if they are not). Press the M6×70 head into the knob, push it through the wall, nyloc nut on (snug), screw into jaw A. Check: turn the knob; both carriages move by the same amount in opposite directions.
    ![step 2](docs/build/step2_carriages-screw-knob.png)
 
 **Parallel module**
@@ -153,10 +154,10 @@ This kit has metal hardware: four M3 heat-set inserts, four M3 nuts and the M6 j
    ![step 3](docs/build/step3_parallel-holders.png)
 4. **Fingers and pins.** Slide the finger's two root bosses between the holder's floor and cap from the front, then push a snap pin down through cap, boss and floor at each corner until the barb clicks under the floor. The left finger is the right one turned over.
    ![step 4](docs/build/step4_parallel-fingers-pins.png)
-5. **Done.**
+5. **Done.** Check: turn the knob through the whole range; the grip gap runs from 2 to 70 mm (1 … 35 mm per side, Checks) and both fingers stay the same distance from the centre.
    ![step 5](docs/build/step5_parallel-done-top.png)
 
-**Pull module** (take the holders off; keep the fingers and pins)
+**Pull module** (take the holders off; keep the fingers and pins). To free the fingers: unscrew each holder (2 × M3×8) and lift it off with the finger still pinned in it; then squeeze each snap pin's two barb prongs together under the floor with flat-nose pliers and push the pin up and out. Printed barbs can break (NEEDS PRINT TEST): print a few spare snap pins (GRIP-0134) with the kit.
 
 1. **Brackets.** Screw each bracket to the base through its two slots into the nuts (M3×8), loosely; left and right brackets are mirror parts (L/R in the name).
    ![pull 1](docs/build/pull1_brackets.png)
@@ -164,9 +165,9 @@ This kit has metal hardware: four M3 heat-set inserts, four M3 nuts and the M6 j
    ![pull 2](docs/build/pull2_sliders.png)
 3. **Fingers and pins.** The outer boss goes in the bracket's fork, the inner boss in the slider's fork; a snap pin through each.
    ![pull 3](docs/build/pull3_fingers-pins.png)
-4. **Cam plates.** Turn the knob until the slider bosses sit under the zero-pull end of the slots, then screw the cam plates onto the carriages (M3×12 in the counterbores). Set the gap and tighten the brackets (see above).
+4. **Cam plates.** Turn the knob until the slider bosses sit under the zero-pull end of the slots, then screw the cam plates onto the carriages (M3×12 in the counterbores). Set the gap: loosen the bracket screws, slide both brackets (with the carriages) to the gap you want, the same distance from the centre on both sides (nuts every 10 mm, x = ±15 … ±55: any gap from 10 to 60 mm), and tighten. Count knob turns from there: 1 turn = 1 mm of pull. **USER CHECK:** whether the loosened brackets follow the carriages when the knob turns (through the 45° cam slot) is not checked; if they don't, slide them by hand.
    ![pull 4](docs/build/pull4_cam-plates.png)
-5. **Done.**
+5. **Done.** Check: turn the knob from the zero-pull end; both sliders move back together, 1 mm per turn, up to 6 mm. Don't force the knob past the slot ends (1 mm past zero and past 6 mm): they are the stops, and the M6 screw turns a little knob torque into several hundred N.
    ![pull 5](docs/build/pull5_done-top.png)
 
 **Part sizes** (overall size from the model; hole spacing from the generator):
