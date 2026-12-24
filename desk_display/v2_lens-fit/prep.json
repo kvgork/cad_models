@@ -1,7 +1,7 @@
 {
  "assembly": "DESK-9002",
  "before": "**0b. Fit test of the coupon",
- "intro": "**Step −1, before you print the kit:** print only the fit coupon DESK-0007 (PLA, ~12 min), clean it up as below and do the fit test (step 0b below, and \"3 numbers to measure\" above). Print the rest only when the board sits right in the 39.0 ring; otherwise set `LENS_D`, rebuild and print the kit after that. Then do this list to the loose parts before step 1, so the build never stops for a knife or a missing part, and a part that fails its check shows up now. Every fit, the latch and the button hole are drawn, not printed: **NEEDS PRINT TEST**.",
+ "intro": "**Step −1, before you print the kit:** print only the fit coupon DESK-0007 (PLA, ~12 min), clean it up as below and do the fit test (step 0b below, and \"3 numbers to measure\" above). Print the rest only when the board sits right in the 39.0 ring; otherwise set `LENS_D`, rebuild and print the kit after that. **Done 2026-12-20** (Coupon result above: 39.0 fits, the kit prints as drawn): skip step −1 and 0b unless the board or the printer changed. Then do this list to the loose parts before step 1, so the build never stops for a knife or a missing part, and a part that fails its check shows up now. Every fit, the latch and the button hole are drawn, not printed: **NEEDS PRINT TEST**.",
  "tools": [
   {
    "tool": "Flush cutter and a sharp deburring knife",
@@ -16,7 +16,7 @@
    "for": "the BOOT / RESET holes"
   },
   {
-   "tool": "The real parts: board, STOP button with its nut and cable (TinyTronics ABS16CP11EB3V), one €2 coin, one bump-on foot, the USB-C cable",
+   "tool": "The real parts: board, STOP button with its nut and cable (TinyTronics ABS16CP11EB3V), one €2 coin, one bump-on foot, the USB-C data cable",
    "ref": "not in the base/README.md stock list (bought for this build)",
    "for": "test fits before the build"
   },
@@ -65,7 +65,7 @@
      "action": "check",
      "feature": "the bore is the size the coupon chose (39.0 as drawn, or the rebuilt one)",
      "tool": "calipers",
-     "check": "bore across the rib tips about 0.1 under the coupon ring that fitted"
+     "check": "across two opposite rib tips (0°/180°, 40°/220°, 140°/320°) about 38.4 (gen_v2 R_RIB_TIP 19.205: 0.05 crush on the drawn Ø38.51 lens); the bore wall between the ribs is the coupon size that fitted (39.0 as drawn, R_BORE 19.505). Do not file the ribs to the bore size"
     }
    ]
   },
@@ -149,7 +149,7 @@
    "items": [
     {
      "action": "check",
-     "feature": "14 × €2 coins (at least 11), 10 bump-on feet (4 base + 6 module), tape, the USB-C cable with a straight plug, the STOP button with nut and cable, the board",
+     "feature": "14 × €2 coins (at least 11), 10 bump-on feet (4 base + 6 module), tape, the USB-C data cable with a straight plug, the STOP button with nut and cable, the board's 12-pin SH1.0 cable (goes in at step 1, before the cover) and a 1 kΩ resistor, the board",
      "tool": "the sorting sheet",
      "check": "all on the bench"
     }
