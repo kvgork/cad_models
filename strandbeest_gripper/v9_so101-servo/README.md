@@ -3,6 +3,7 @@
 > [!WARNING]
 > **Do not build v9; use [v9b](../v9b_so101-housing/README.md) instead** (found 2026-12-20, confirmed by two methods).
 > - **Servo placement wrong:** the gripper STS3215 is drawn through the SO-101 gripper body (≈2100 mm³ overlap). The "0 overlap" claim below is wrong, so v9 can't be driven on a real SO-101 as drawn.
+> - **Bracket flange can't be screwed (found 2026-12-23 by the 3D-manual fastener check):** the 2 tab-screw holes of GRIP-0199 (x ±5) lie over its own arm (x ±7, running down from z −0.35) and are cut only 4.5 mm deep, so the M3×12 of step 2 can't go in from below and there is no room for the nut. v9b doesn't use this bracket.
 > - **Snap pins upright on the plate:** the GRIP-0139 idler caps print standing on their head (8.7 mm tall), the same mistake that broke GRIP-0226.
 >
 > v9b has its own servo housing (GRIP-0313) that sets the servo position, and it prints those pins on their flat. v9 is otherwise left unchanged.
@@ -204,7 +205,7 @@ Do this to the loose parts and the bought screws before step 1, so the build nev
 | 5. The 4 Q column pins (GRIP-0120) in from below (+Z). | ![5](docs/build/step5_column-pins.png) |
 | 6. Couplers: ring over each boss (finger 2's are the same part, flipped). | ![6](docs/build/step6_couplers.png) |
 | 7. Rockers on the Q journals; press the B pins through rocker into coupler. | ![7](docs/build/step7_rockers.png) |
-| 8. Jaws; press the P pins through jaw into coupler (hole at leg A, slot at leg B). | ![8](docs/build/step8_jaws.png) |
+| 8. Jaws; press the P pins through jaw into coupler (hole at leg A, slot at leg B). **Check** before the top plate (its 7 barbs are hard to undo): turn crank B1 one full turn by hand: both jaws stay parallel, nothing binds, and at the start the four eccentric bosses point to +X together. If not, correct that crank's mesh now. | ![8](docs/build/step8_jaws.png) |
 | 9. Top plate down (−Z) over the 7 barbs (3 shafts, 4 Q pins) until they click. | ![9](docs/build/step9_top-plate.png) |
 | 10. Offer the module onto the hub (module down, −Z): the hub's D4 shaft through the frame bearing and crank A1. Turn the horn by hand (servo off) until the two pegs drop into A1. Press until the barb clicks above the top plate. Screw the bracket to the follower's −Y wall with 2 × M3×14, nuts inside the servo pocket. | ![10](docs/build/step10_on-the-so101.png) |
 

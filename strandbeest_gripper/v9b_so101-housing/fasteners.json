@@ -10,6 +10,7 @@
   },
   {
    "qty": 2,
+   "step": "2",
    "where": "gripper STS3215 into the housing bulkhead (servo's far-end top-face holes), heads in the D4.4 counterbores on the front face - 2 of the stock body's 4 servo screws, reused",
    "items": [
     "M2 self-tapping servo screw, STS3215 / SO-101 stock (length NEEDS CHECK: same 2.2 wall as the stock body)"

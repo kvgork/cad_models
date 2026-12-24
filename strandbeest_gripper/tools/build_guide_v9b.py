@@ -116,6 +116,52 @@ for x in L:
         LABELS[n('shaft', x)] = lab('shaft', x, f'crank shaft {x}, up from below')
 
 
+# ---------------------------------------------------------------------------- fasteners (record-only, 3D viewer)
+# Tool hints: the README step 0 tools line ("2.5 mm hex key: M3 socket screws; 5.5 mm nut driver or pliers: M3 nuts")
+# and gen_v9 NUT_AF (the v9b tab nut is v9's). Used by manuals.py only where base/ has no size for the item.
+TOOL_CAP3 = 'hex key 2.5 mm (M3 ISO 4762 socket head; size from the README step 0 tools line)'
+TOOL_NUT3 = f'nut driver {g.NUT_AF:g} mm or pliers (M3 nut; gen_v9 NUT_AF)'
+MX_ = [-1, 0, 0]
+
+
+def _roll_screws(length, bom, what):
+    """4 x M3 down (mount -Z = leg -X) through the housing roll hub into the roll horn (or the GRIP-0002 inserts): heads
+    on the counterbore floor v.ROLL_CB_Z at v.ROLL_SCREWS (mount x, y). Mount y > 0: the 2 at the rear, straight in
+    from the open pocket; y < 0: the 2 under the bulkhead, down its access bores (README step 1)."""
+    out = []
+    for x, y in v.ROLL_SCREWS:
+        rear = y > 0
+        out.append(dict(kind='cap', d=3, l=length, at=list(v.L(x, y, v.ROLL_CB_Z)), axis=MX_, bom=bom,
+                        label=f'M3×{length:g} ISO 4762 {what}, ' + ('rear, from the pocket' if rear else 'down an access bore'),
+                        host=HOUSING, substep='roll screws, rear' if rear else 'roll screws, access bores'))
+    return out
+
+
+def hardware(name):
+    """Fasteners drawn by the 3D viewer (record-only), positions from gen_v9b / gen_v9 constants. Not placed: the 2
+    stock M2 servo screws of step 2 (their length is NEEDS CHECK in fasteners.json, so the viewer would guess it)."""
+    if name == 'step1_housing-on-wrist':
+        out = _roll_screws(6, 'M3×6 socket head', 'stock roll-horn screw (NEEDS CHECK)')
+    elif name == 'step1b_housing-on-tester':
+        out = _roll_screws(8, 'M3×8 socket head', 'into the GRIP-0002 inserts')
+    elif name == 'step3_hub':
+        # as v9 step 1: 4 x M3x10 down through the hub counterbores into the horn, heads on gen_v9 CB_FLOOR
+        out = [dict(kind='cap', d=3, l=g.HORN_SCREW_LEN, at=[x, y, g.CB_FLOOR], axis=MZ, bom='M3×10 socket head',
+                    label='M3×10 ISO 4762, hub to horn', host=HUB) for x, y in g.HUB_SCREWS]
+    elif name == 'step11_module-on':
+        # frame tab (leg z 0 .. gen_v9 BASE_T) on the housing wing (mount y WING_Y = leg z -0.05 .. -6.05): heads on the
+        # tab top, down (-Z) through tab + wing, nuts on the wing's back face (README step 11); at gen_v9 TAB_SCREWS
+        back = v.L(0, v.WING_Y[1], 0)[2]
+        out = [dict(kind='cap', d=3, l=14, at=[x, y, g.BASE_T], axis=MZ, bom='M3×14 socket head',
+                    label='M3×14 ISO 4762, frame tab to housing wing', host=[n('frame', 'F'), HOUSING[0]],
+                    substep='tab screws') for x, y in g.TAB_SCREWS]
+        out += [dict(kind='nut', d=3, at=[x, y, back], axis=PZ, bom='M3 hex nut', label="M3 nut ISO 4032, on the wing's back face",
+                     host=[n('frame', 'F'), HOUSING[0]], substep='tab nuts') for x, y in g.TAB_SCREWS]
+    else:
+        out = []
+    return [dict(h, tool=TOOL_NUT3 if h['kind'] == 'nut' else TOOL_CAP3) for h in out]
+
+
 def view(bbs, yaw, pitch, k=1.25, dmin=110.0):
     lo = [min(b['min'][i] for b in bbs) for i in range(3)]
     hi = [max(b['max'][i] for b in bbs) for i in range(3)]
@@ -199,7 +245,10 @@ def main(only):
         missing = [b for b in placed + new if b not in step_b]
         assert not missing, f'{name}: not in the model: {missing}'
         labels = dict(LABELS, **over)
-        bn.render_step(SC, f'{OUT}/{name}.png', step_b, title, placed, new, labels, pushes, camera, drive=drive, helpers=helpers)
+        # record-only (animated manual): the bench module goes onto the hub as one, led by the pushed top plate
+        groups = {PLATE[0]: [b for b in MODULE if b != PLATE[0]]} if name == 'step11_module-on' else None
+        bn.render_step(SC, f'{OUT}/{name}.png', step_b, title, placed, new, labels, pushes, camera, drive=drive, helpers=helpers,
+                       groups=groups, hardware=hardware(name))
         if not new and not RECORDING:
             from PIL import Image
             png = os.path.join(ROOT, OUT, f'{name}.png')

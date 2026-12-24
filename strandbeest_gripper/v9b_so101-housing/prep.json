@@ -19,6 +19,15 @@
    "for": "M3 socket screws"
   },
   {
+   "tool": "Screwdriver for the stock SO-101 servo and jaw screws, shaft under Ø4.4 and at least 12 mm long",
+   "ref": "drive type NOT CHECKED",
+   "for": "taking the stock gripper apart; the 2 servo screws at the bottom of the Ø4.4 counterbores (step 2); a magnetised tip keeps them from dropping into the access bore"
+  },
+  {
+   "tool": "Fine marker",
+   "for": "marking the roll horn before the stock gripper comes off"
+  },
+  {
    "tool": "5.5 mm nut driver or pliers",
    "for": "M3 nuts"
   },
@@ -32,6 +41,35 @@
   }
  ],
  "parts": [
+  {
+   "label": "SO-101: take the stock gripper apart (before the test fits below)",
+   "items": [
+    {
+     "action": "check",
+     "feature": "power the arm off. Before you unscrew anything, mark the wrist-roll horn with a marker line where the stock gripper servo's horn faces: step 1 turns the housing so its bulkhead faces that mark (keeps the roll calibration; NEEDS CHECK on the arm)",
+     "tool": "fine marker or a phone photo",
+     "check": "the mark is on the roll horn, not on the stock body"
+    },
+    {
+     "action": "check",
+     "feature": "take the stock gripper off the roll horn: its 4 roll-horn screws (stock M3×6, keep them)",
+     "tool": "2.5 mm hex key",
+     "check": "4 screws kept for step 1"
+    },
+    {
+     "action": "check",
+     "feature": "take the stock moving jaw (LIB-0003) off the gripper servo's horn: its 4 horn screws are not reused; the horn and its centre screw stay on the servo",
+     "tool": "a screwdriver for the stock screws",
+     "check": "horn and centre screw still on the servo"
+    },
+    {
+     "action": "check",
+     "feature": "take the gripper STS3215 out of the stock body (follower LIB-0005), its cable may stay plugged in: keep 2 of its 4 servo screws",
+     "tool": "a screwdriver for the stock servo screws",
+     "check": "2 servo screws kept for step 2; the servo is free for the pocket test-fit below"
+    }
+   ]
+  },
   {
    "pn": "GRIP-0189",
    "items": [

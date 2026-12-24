@@ -11,6 +11,18 @@
    "for": "cleaning a tight printed hole"
   },
   {
+   "tool": "Ø3.1 drill bit in a pin vise (by hand)",
+   "for": "a B or P coupler hole that is too tight (never Ø3.2: the drawn size makes those pins loose; Fit section)"
+  },
+  {
+   "tool": "Thin CA glue",
+   "for": "a loose B or P pin: a drop in the coupler, not in the rocker (steps 5 and 6)"
+  },
+  {
+   "tool": "A little grease",
+   "for": "the four eccentric bosses (step 4; Fit section \"Grease it\")"
+  },
+  {
    "tool": "The sorting sheet printed at 100 %",
    "for": "laying the parts out"
   }
@@ -46,6 +58,12 @@
      "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
      "tool": "flush cutter, deburring knife",
      "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    },
+    {
+     "action": "test-fit",
+     "feature": "mesh the crank with an idler on its post and turn it one full turn; then a crank shaft (GRIP-0118 / 0119) into its double-D hole",
+     "tool": "fingers",
+     "check": "no tight spot over the turn; the shaft's flats slide into the 5.3 × 3.7 double-D hole by hand"
     }
    ]
   },
@@ -57,6 +75,12 @@
      "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
      "tool": "flush cutter, deburring knife",
      "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    },
+    {
+     "action": "test-fit",
+     "feature": "mesh the crank with an idler on its post and turn it one full turn; then a crank shaft (GRIP-0118 / 0119) into its double-D hole",
+     "tool": "fingers",
+     "check": "no tight spot over the turn; the shaft's flats slide into the 5.3 × 3.7 double-D hole by hand"
     }
    ]
   },
@@ -68,6 +92,12 @@
      "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
      "tool": "flush cutter, deburring knife",
      "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    },
+    {
+     "action": "test-fit",
+     "feature": "mesh the crank with an idler on its post and turn it one full turn; then a crank shaft (GRIP-0118 / 0119) into its double-D hole",
+     "tool": "fingers",
+     "check": "no tight spot over the turn; the shaft's flats slide into the 5.3 × 3.7 double-D hole by hand"
     }
    ]
   },
@@ -79,6 +109,12 @@
      "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
      "tool": "flush cutter, deburring knife",
      "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    },
+    {
+     "action": "test-fit",
+     "feature": "mesh the crank with an idler on its post and turn it one full turn; then a crank shaft (GRIP-0118 / 0119) into its double-D hole",
+     "tool": "fingers",
+     "check": "no tight spot over the turn; the shaft's flats slide into the 5.3 × 3.7 double-D hole by hand"
     }
    ]
   },
@@ -90,6 +126,12 @@
      "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
      "tool": "flush cutter, deburring knife",
      "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    },
+    {
+     "action": "test-fit",
+     "feature": "each coupler ring over a crank's eccentric boss, then a B pin (GRIP-0121) and a P pin (GRIP-0122) about 1 mm into the coupler's B and P holes (drawn Ø3.2 for the Ø3.1 pins, they print about Ø3.0 … 3.1)",
+     "tool": "fingers; Ø3.1 drill by hand",
+     "check": "the ring turns all round the boss without catching (0.15 per side); each pin needs a firm push: snug. Too tight: open that hole by hand with a Ø3.1 drill, never Ø3.2. Loose: a drop of CA in the coupler when you press the pin in steps 5 and 6 (Fit section)"
     }
    ]
   },
@@ -178,8 +220,8 @@
     {
      "action": "test-fit",
      "feature": "pin fit, flats clean (no stringing, no blob on the flat)",
-     "tool": "fingers; a drill of the hole size turned by hand for a tight hole",
-     "check": "the pin turns freely in its turning hole and starts by hand into its press hole"
+     "tool": "fingers; a coupler hole that is too tight: Ø3.1 drill by hand (see GRIP-0115), never the drawn Ø3.2",
+     "check": "the pin turns freely in its rocker / jaw hole and starts by hand into the coupler hole, where it must stay snug"
     }
    ]
   },
@@ -195,8 +237,8 @@
     {
      "action": "test-fit",
      "feature": "pin fit, flats clean (no stringing, no blob on the flat)",
-     "tool": "fingers; a drill of the hole size turned by hand for a tight hole",
-     "check": "the pin turns freely in its turning hole and starts by hand into its press hole"
+     "tool": "fingers; a coupler hole that is too tight: Ø3.1 drill by hand (see GRIP-0115), never the drawn Ø3.2",
+     "check": "the pin turns freely in its rocker / jaw hole and starts by hand into the coupler hole, where it must stay snug"
     }
    ]
   },
@@ -219,6 +261,12 @@
      "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
      "tool": "flush cutter, deburring knife",
      "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    },
+    {
+     "action": "test-fit",
+     "feature": "each idler over a frame X post (GRIP-0137), recess up; hold a cap pin (GRIP-0139) head-down in the recess on the post top without clicking it in",
+     "tool": "fingers",
+     "check": "the idler spins on the Ø8 post without wobble (Ø8.3 bore, 0.15 per side) and lifts no more than about 0.2 under the cap head (Fit section); take it off again"
     }
    ]
   },
