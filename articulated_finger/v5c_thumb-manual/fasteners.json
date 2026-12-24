@@ -3,6 +3,7 @@
  "lines": [
   {
    "qty": 3,
+   "step": "0",
    "where": "base GRIP-0242, brick face (D4.0 x 8 holes): the brick screws go in here",
    "items": [
     "M3 heat-set insert, 4 mm long, OD ~4.5 (NEEDS CHECK)"
@@ -10,6 +11,7 @@
   },
   {
    "qty": 3,
+   "step": "5",
    "where": "frame GRIP-0239: from the -Y face (counterbored) through the frame into the base inserts",
    "items": [
     "M3x30 socket head screw (ISO 4762)"
@@ -17,6 +19,7 @@
   },
   {
    "qty": 2,
+   "step": "0",
    "where": "base GRIP-0242, palm face (D4.0 x 6 holes): hand interface / desk mount",
    "items": [
     "M3 heat-set insert, 4 mm long, OD ~4.5 (NEEDS CHECK)"

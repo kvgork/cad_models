@@ -93,6 +93,25 @@ def steps(key):
     return s
 
 
+def manual_extras(fn, nb, pu, done, subs=()):
+    """Record-only render_step arguments for the animated manual (tools/manuals.py); the pictures do not use them.
+    4b: the distal goes in with its DIP link and D1 pin from the 4a bench (move-with group). '<n>_finger': the whole
+    finger from the bench is lowered (-Z) between the fork cheeks, so the proximal leads it (3D-only move, the picture
+    has no arrow on it). subs: authored sub-steps [[body, ...], ...] (build order inside the step)."""
+    import build_guide_named as bn
+    ex = {}
+    if fn.startswith('step4b'):
+        ex['groups'] = bn.carried([b for b in nb if b in done['D']], pu)
+    if re.fullmatch(r'step\d+_finger', fn):
+        prox = nb[0]
+        assert 'proximal' in prox, prox
+        ex['moves'] = [(prox, MZ)]
+        ex['groups'] = {prox: [b for b in done['F'] if b != prox]}
+    if subs:
+        ex['substeps'] = [list(g) for g in subs]
+    return ex
+
+
 def servo_groups(allb):
     """The vendor STEP's bodies per servo (insert 1 has no suffix, 2 and 3 end in ' (2)' / ' (3)' or a counter)."""
     sv = sorted(n for n in allb if n.startswith('SJ-'))
@@ -147,8 +166,12 @@ def main(key, only=()):
         target = [(bb['min'][i] + bb['max'][i]) / 2 for i in range(3)]
         camera = bn.cam(target, yaw, pitch, max(90.0 if grp in 'FD' else 130.0, (2.4 if fn.startswith('step9') else 1.6) * span))
         placed = [b for b in prev if b not in nb] + extra
+        ex = manual_extras(fn, nb, pu, done)
+        for k, i, _ in new:
+            if k == 'SERVO':                          # the servo's other bodies go in with its case
+                ex.setdefault('groups', {})[name(k, i)] = [b for b in sg[i] if b != name(k, i)]
         if not only or re.sub(r'^step', '', fn.split('_')[0]) in only:
-            bn.render_step(sc, f"{out}/{fn}.png", allb, title, placed, nb, labels, pu, camera, ())
+            bn.render_step(sc, f"{out}/{fn}.png", allb, title, placed, nb, labels, pu, camera, (), **ex)
         tgt = 'G' if grp == 'A' else grp
         if grp == 'F' and fn.startswith('step4b'):
             done['F'] += done['D']

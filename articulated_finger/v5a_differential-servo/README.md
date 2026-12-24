@@ -27,7 +27,7 @@ X1, CAD-checked, **NEEDS PRINT TEST**. Generator `tools/gen_v5.py`, check `tools
 | Rotate (MCP flexion) | **−2 … 90°**. Stops: the proximal's two heels land flat on the fork cheeks at −2.0°; the two lug pins' shanks land on the lips of the fork lobes at 90.0° (CAD first contact −1.9 … 90.0). |
 | Sway (side to side) | **±20°** about X through the MCP centre. Stops: the fork's underside on two 20° pads of the frame. Free of other contacts: ±20° up to MCP 20°, then less (model envelope ±15.7° at 45°, ±8° at 90°; CAD first contact −20.2 … +19.6 at MCP 45 / PIP 38, ±13.9 at MCP 89.5, −8.9 … +13.9 at MCP 89.5 / PIP 90). At MCP 90 a sway is a twist about the finger's axis. |
 | Close (PIP, DIP follows) | **PIP −2 … 92.8°**, DIP −0.6 … 83.4° (v3's spur and crease between middle and proximal; DIP by v3's inner link, 80.8° at PIP 90). Bell crank −1.72 … 59.47° (58.3° for PIP 90). |
-| Differential knuckle | Two rods with ball ends (hourglass bores on straight pins) from horns 0 and 1 to the proximal's lugs (R 7.5 from the flexion axis at 135°, ±8.5 from the centre plane): same way = flexion, opposite = sway. Rod lengths 55.16 / 38.73. |
+| Differential knuckle | Two rods with ball ends (hourglass bores on straight pins) from horns 0 and 1 to the proximal's lugs (R 7.5 from the flexion axis at 135°, ±8.5 from the centre plane): the two rods moving the same way = flexion, opposite = sway (so the two horns turn opposite ways for flexion and the same way for sway: Input angles row). Rod lengths 55.16 / 38.73. |
 | Curl path | Rod (26.50) from horn 2 to pin E of a bell crank on the proximal (pivot Q, E arm **9.0**, C3: 6); E sits on the knuckle centre when the finger is straight, so flexion and sway leave a straight finger straight. Dorsal link 44.44 from the crank's B pin to the middle's ears. |
 | Input angles | Flexion 0 → 90°: inputs 0 / 1 turn -60.8 / +60.9°. Sway +20° (tip toward +Y): +18.6 / +19.1°. PIP 0 → 90°: input 2 turns +70.6°. Joint limits -80.6 … 21.8 / -22.1 … 80.7 / -4.4 … 87.6°. |
 | Coupling | Curl is only decoupled while the finger is straight. With the curl input held, flexing 0 → 90° takes PIP 45 → 36.8°, and from PIP 90 it would push PIP past its stop: at MCP 90 / PIP 90 the curl input is at 59.6° instead of 70.6°. The inverse model corrects this. |
@@ -180,7 +180,7 @@ Each picture colours the parts that step adds and names them on the right (part 
 ### Step 0: Preparation (mise en place)
 Do this to the loose parts before step 1, so the steps never stop for a drill, a knife or a screw that will not start. Press fits: push straight with a flat tool or a small vice. **NEEDS PRINT TEST** (every fit).
 **NEEDS PRINT TEST:** this step-0 procedure (tools, checks, times) is new and has not been tried on a real build of this kit yet; note what fails or is missing and fix prep.json.
-**Tools:** Flush cutter and a deburring knife: brims, supports, strings, bed-edge lips; Needle files: bed-edge lips on fit faces; Small vice or a flat tool: press fits (push straight); Drill bits of the drawn hole size, turned by hand in a pin vise (never a power drill): cleaning a tight printed hole; Small Phillips screwdriver (PH0/PH1): SCS0009 tab and horn screws; CA glue (thin or gel) (not in the base/README.md stock list): only a loose Q axle; Digital calipers: checks; The sorting sheet printed at 100 %: laying the parts out.
+**Tools:** Flush cutter and a deburring knife: brims, supports, strings, bed-edge lips; Needle files: bed-edge lips on fit faces; Small vice or a flat tool: press fits (push straight); Drill bits of the drawn hole size, turned by hand in a pin vise (never a power drill): cleaning a tight printed hole; Small Phillips screwdriver (PH0/PH1): SCS0009 tab and horn screws; CA glue (thin or gel) (not in the base/README.md stock list): only a loose Q axle; Feetech bus adapter (URT-1 or FE-URT) + 5 V supply + a PC with FD.exe / a scservo script (not in the base/README.md stock list (the gripper tester's board GRIP-0069 carries an FE-URT-2/1)): setting the three servo IDs and centring them (step 0), and holding them at 512 while the horns go on (step 7); Digital calipers: checks; The sorting sheet printed at 100 %: laying the parts out.
 #### GRIP-0200 phalanx-proximal-diff ×1
 - [ ] **Clean up:** brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2). Tool: flush cutter, deburring knife. Check: the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole.
 - [ ] **Test-fit:** Q axle GRIP-0225 into the proximal's +Y arm Q hole, by hand, about 1 mm, then pull it out. Tool: fingers. Check: it starts with firm thumb pressure. If it slides through by itself the arm hole is loose: step 2 then puts a drop of CA glue at the +Y arm.
@@ -236,6 +236,8 @@ Do this to the loose parts before step 1, so the steps never stop for a drill, a
 - [ ] **Check:** pin printed lying on a flat: flats clean, no stringing. Tool: deburring knife. Check: flats clean; the pin turns freely in a Ø3.4 turning hole and starts by hand into a Ø3.2 press hole.
 #### GRIP-0225 pin-2f-crank-axle ×1
 - [ ] **Check:** pin printed lying on a flat: flats clean, no stringing. Tool: deburring knife. Check: flats clean; the pin turns freely in a Ø3.4 turning hole and starts by hand into a Ø3.2 press hole.
+#### Servos: three Feetech SCS0009 (LIB-0010)
+- [ ] **Check:** give the three servos IDs 1 (lowest pocket, horn GRIP-0217), 2 (middle, GRIP-0218), 3 (top, curl, GRIP-0219) one at a time on the bus, drive each to its centre (position 512) and mark the ID on each case. Do this row last in step 0; an unpowered output turns by hand, so step 7 commands 512 again with torque on before the horns go on. Tool: Feetech bus adapter + 5 V supply + PC (see tools). Check: each servo answers on its own ID and moves to 512.
 #### Lay out
 - [ ] **Lay out:** Lay every part on its outline on the sorting sheet ([PDF](docs/GRIP-9027_assy-finger-differential-servo_sort-sheet_A4.pdf), print at 100 %), the prepared ones with their checks done. Check: no outline is left empty.
 ![Step 0: the parts laid out, the ones with preparation work coloured and named](docs/build/step0_prep.png)
@@ -269,7 +271,7 @@ Do this to the loose parts before step 1, so the steps never stop for a drill, a
 
 ![step6_servos](docs/build/step6_servos.png)
 
-**7. Horns.** Centre each servo (mid position), then push the horns onto the splines so the arms point as shown (finger straight): the low knuckle horn (GRIP-0217) and the high knuckle horn (GRIP-0218) have a long hub that reaches back over the spline, the curl horn (GRIP-0219) is flat. One M2 × 4 screw into each spline from the front.
+**7. Horns.** Connect the bus and the 5 V supply and command each servo to its centre (position 512) with torque on (an unpowered output turns by hand, so a centring done earlier may be lost). Push the horns onto the splines with the arms in the finger's straight pose: GRIP-0217 (low knuckle horn, long hub) on the lowest servo, arm toward −Y and about 31° up; GRIP-0218 (high knuckle horn, long hub) on the **middle** servo, arm toward +Y and about 32° up; GRIP-0219 (curl horn, flat) on the top servo, arm toward −Y and about 43° down (gen_v5 `M_A`: horn mid-stroke direction minus the straight-pose offset). The bore is plain, with no teeth: set each arm by eye, hold it there and drive one M2 × 4 screw into each spline from the front; the screw's clamp alone holds the horn (**NEEDS PRINT TEST**: slip under load). Then torque off.
 
 ![step7_horns](docs/build/step7_horns.png)
 
@@ -289,7 +291,9 @@ Do this to the loose parts before step 1, so the steps never stop for a drill, a
 
 ![step11_horn-pins](docs/build/step11_horn-pins.png)
 
-**12. Done.** Sweep each servo slowly through its range before powering the three together; use the inverse model (`gen_v5.M.inverse` / `M.horns`) for the horn angles.
+**12. Done.** Horns 0 and 1 (low and middle servo) turned the same way = sway, opposite ways = flexion; horn 2 (top) = curl (Input angles row of the spec). Sweep each servo slowly through its range before powering the three together; use the inverse model (`gen_v5.M.inverse` / `M.horns`) for the horn angles.
+
+Warning: stay inside the joint limits of the spec (inputs −80.6 … 21.8 / −22.1 … 80.7 / −4.4 … 87.6°); move each servo by ±20 steps first to see which way it turns.
 
 ![step12_done](docs/build/step12_done.png)
 

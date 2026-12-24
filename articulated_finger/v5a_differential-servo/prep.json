@@ -28,6 +28,11 @@
    "for": "only a loose Q axle"
   },
   {
+   "tool": "Feetech bus adapter (URT-1 or FE-URT) + 5 V supply + a PC with FD.exe / a scservo script",
+   "ref": "not in the base/README.md stock list (the gripper tester's board GRIP-0069 carries an FE-URT-2/1)",
+   "for": "setting the three servo IDs and centring them (step 0), and holding them at 512 while the horns go on (step 7)"
+  },
+  {
    "tool": "Digital calipers",
    "for": "checks"
   },
@@ -339,6 +344,17 @@
      "feature": "pin printed lying on a flat: flats clean, no stringing",
      "tool": "deburring knife",
      "check": "flats clean; the pin turns freely in a Ø3.4 turning hole and starts by hand into a Ø3.2 press hole"
+    }
+   ]
+  },
+  {
+   "label": "Servos: three Feetech SCS0009 (LIB-0010)",
+   "items": [
+    {
+     "action": "check",
+     "feature": "give the three servos IDs 1 (lowest pocket, horn GRIP-0217), 2 (middle, GRIP-0218), 3 (top, curl, GRIP-0219) one at a time on the bus, drive each to its centre (position 512) and mark the ID on each case. Do this row last in step 0; an unpowered output turns by hand, so step 7 commands 512 again with torque on before the horns go on",
+     "tool": "Feetech bus adapter + 5 V supply + PC (see tools)",
+     "check": "each servo answers on its own ID and moves to 512"
     }
    ]
   }

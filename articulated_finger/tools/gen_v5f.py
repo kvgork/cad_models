@@ -166,8 +166,9 @@ def write_fasteners():
             "the SCS0009 screws. If you already built v5d, the finger's hardware is the same set: only the servo screws are "
             "new (the 3 horn ball-stud screws move with the balls from the hand shafts to the horns). The 3 servos "
             "(LIB-0010) are listed in the README, not here. Dowel holes: press 3.1 (CA glue if loose), turning 3.02 "
-            "(ream 3.0 H7). M2 ball studs: drill 1.6, tap M2. MCP dowels: CA in the fork cheek. Curl rod: Loctite 222 on "
-            "its E-end socket. Fits not printed yet: NEEDS PRINT TEST (fit coupons GRIP-0227..0235 first).")
+            "(ream 3.0 H7). M2 ball studs: drill 1.6, tap M2. MCP dowels: CA in the fork cheek. "
+            "Curl rod: its E-end socket has no room for a nut and holds on its own self-tapped plastic thread (gel CA only if it turns easily; no Loctite on the plastic sockets). Fits not printed yet: NEEDS PRINT TEST (fit coupons GRIP-0227..0235 first). "
+            "Test both, manual base first: the v5d manual base also needs v5d's 3 PT screws 2.5 x 6 (LIB-0029) and 3 large M2.5 washers (LIB-0030) for its levers; they are not counted here.")
     p = os.path.join(f.ROOT, VDIR, 'fasteners.json')
     os.makedirs(os.path.dirname(p), exist_ok=True)
     json.dump(dict(note=note, lines=lines), open(p, 'w'), indent=1, ensure_ascii=False)

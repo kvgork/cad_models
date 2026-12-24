@@ -41,8 +41,43 @@ def steps():
         ren(old['step9_finger'], 'step8_finger', '8. Finger between the fork cheeks, 2 MCP dowels D3 x 4 pressed into the cheeks (glue on the outer end)'),
         ren(old['step10_lug-rods'], 'step9_lug-rods', '9. Knuckle rods on the lugs: top socket on its ball, M2 x 8 + washer through the ball into the tapped lug'),
         ren(old['step11_horn-balls'], 'step10_horn-balls', '10. Lower sockets on their balls, M2 x 8 through each ball into the horn arm from the front: curl rod first'),
-        ('step11_done', '11. Done: servos K0 + K1 same way = flex, opposite = sway, curl servo = curl (inside the horn limits, README)', 'A', [], [], -55, 25),
+        ('step11_done', '11. Done: servos K0 + K1 same way = sway, opposite = flex, curl servo = curl (inside the horn limits, README)', 'A', [], [], -55, 25),
     ]
+
+
+# Servo screws for the 3D manual (record-only, drawn by the viewer; the pictures are unchanged), from gen_v5 / base:
+#   tab screws: gen_v5.frame_a's ServoTabPilot holes at z = ZM + S[i].z + (-19.95, 8.55) (= the SCS0009 tab holes,
+#     base/feetech_scs0009/SOURCE.md: y -19.95 / 8.55 in its Z-up frame), axis +X; heads on the tab's front face:
+#     tab underside = XS + 11.65 (spline top 11.65 above it, SOURCE.md), tab 1.6 thick (SOURCE.md).
+#   horn screws: gen_v5.horn_a's screw web front x_front = XS - 1.2, on each servo axis (S[i].y, ZM + S[i].z), axis +X.
+TAB_DZ = (-19.95, 8.55)
+TAB_T, SPLINE_OVER_TAB = 1.6, 11.65
+HORN_WEB = 1.2
+
+
+# Tool hint for the SCS0009 kit screws (manuals.py uses it only where base/ has no size): the README step 0 tools line,
+# which itself says the driver fit is NOT CHECKED.
+TOOL_PH = 'Phillips screwdriver PH0 / PH00 (README step 0 tools line; which driver fits is NOT CHECKED)'
+
+
+def hardware(fn, body, A):
+    return [dict(h, tool=TOOL_PH) for h in _hardware(fn, body, A)]
+
+
+def _hardware(fn, body, A):
+    v5 = gf.v5
+    if fn == 'step5_frame-servos':
+        x = v5.XS + SPLINE_OVER_TAB - TAB_T
+        return [dict(kind='pt', d=2, l=6, at=[x, s['y'], v5.ZM + s['z'] + dz], axis=PX, head='pan',
+                     bom='M2 x 6 self-tapping', label='M2×6 self-tapping servo tab screw (SCS0009 kit)',
+                     host=[A.cname('frame', 'G'), body('servo', str(i))], substep='tab screws')
+                for i, s in enumerate(v5.M.S) for dz in TAB_DZ]
+    if fn == 'step6_horns':
+        return [dict(kind='pan', d=2, l=4, at=[v5.XS - HORN_WEB, s['y'], v5.ZM + s['z']], axis=PX,
+                     bom='M2 x 4 pan head', label='M2×4 horn screw (SCS0009 kit)',
+                     host=[A.cname(d, 'S')], substep='horn screws')
+                for s, d in zip(v5.M.S, v5.DRIVE)]
+    return []
 
 
 def main(only=()):
@@ -99,7 +134,12 @@ def main(only=()):
         placed = [b for b in prev if b not in nb] + extra      # a servo's gear and case halves drawn grey with its labelled top case
         if not only or re.sub(r'^step', '', fn.split('_')[0]) in only:
             fs = min(26, int(((bn.H - 90) / max(1, len(nb)) - 12) / 2.5))
-            bn.render_step(sc, f"{out}/{fn}.png", allb, title, placed, nb, labels, pu, camera, (), legend_font=fs)
+            ex = bg.manual_extras(fn, nb, pu, done, bd.substeps(fn, body))
+            for k, i, _ in new:
+                if k == 'servo':                      # the servo's gear and case halves go in with its top case
+                    ex.setdefault('groups', {})[body(k, i)] = [b for b in servo_all(int(i)) if b != body(k, i)]
+            bn.render_step(sc, f"{out}/{fn}.png", allb, title, placed, nb, labels, pu, camera, (), legend_font=fs,
+                           hardware=hardware(fn, body, A), **ex)
         if grp == 'R':
             continue
         tgt = 'G' if grp == 'A' else grp

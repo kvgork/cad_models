@@ -13,7 +13,7 @@
   },
   {
    "tool": "Hand reamer Ø3.0 H7 + tap wrench",
-   "ref": "NOT confirmed in stock: base/README.md says not stated; ask or buy before the build. Without it the Ø3.02 turning holes stay as printed, about 2.9, and bind; NEEDS PRINT TEST with fit coupon GRIP-0228",
+   "ref": "NOT confirmed in stock: base/README.md says not stated; ask or buy before the build. Without it the Ø3.02 turning holes stay as printed, about 2.9, and bind; NEEDS PRINT TEST with fit coupon GRIP-0228. If a dowel binds in a reamed hole: open it by hand with a Ø3.05 drill (coupon GRIP-0228 decides; USER CHECK)",
    "for": "the dowel turning holes"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
    "tool": "Small vice or a flat tool",
-   "for": "press fits (push straight)"
+   "for": "press fits (push straight); a spare Ø3 × 4 dowel or a Ø2.5 … 3 pin punch as punch for the Q, M1 and P1 depths"
   },
   {
    "tool": "1 × PT 2.5 × 8 (LIB-0028) and 1 × PT 2.5 × 6 (LIB-0029)",
@@ -49,9 +49,9 @@
    "for": "pre-forming the screw threads"
   },
   {
-   "tool": "Thin + gel (medium) CA glue, toothpick; Loctite 222 (low strength)",
+   "tool": "Thin + gel (medium) CA glue, toothpick",
    "ref": "not in the base/README.md stock list",
-   "for": "loose press fits, the MCP dowels (step 9), the curl rod's E-end socket"
+   "for": "loose press fits, the MCP dowels (step 9), the curl rod's E-end socket only if it turns too easily (no Loctite: the sockets are plastic)"
   },
   {
    "tool": "Digital calipers",
@@ -76,7 +76,7 @@
      "action": "ream",
      "feature": "the PIP cheek holes (2) and the MCP arm holes (2), all drawn Ø3.02 (the turning holes; do NOT ream the P1 cheek holes or the Q arm holes: those hold their dowels)",
      "tool": "hand reamer Ø3.0 H7 in a tap wrench, by hand, straight, from the side the dowel enters (reamer NOT confirmed in stock: without one see the tools list)",
-     "check": "a Ø3 dowel turns in each reamed hole by hand without play you can feel"
+     "check": "a Ø3 dowel turns in each reamed hole by hand without play you can feel. If the dowel binds after reaming (base/README.md: an m6 dowel in an H7 hole is a tight fit; a running fit is F7 / G7): open that hole by hand with a Ø3.05 drill and try again, never a press hole; the right size comes from fit coupon GRIP-0228 (3.00 / 3.02 / 3.05 holes): USER CHECK"
     },
     {
      "action": "test-fit",
@@ -105,7 +105,7 @@
      "action": "ream",
      "feature": "the two DIP holes (Ø3.02, turning; the DIP dowels are pressed in the distal)",
      "tool": "hand reamer Ø3.0 H7 in a tap wrench, by hand, straight, from the side the dowel enters (reamer NOT confirmed in stock: without one see the tools list)",
-     "check": "a Ø3 dowel turns in each by hand without play you can feel"
+     "check": "a Ø3 dowel turns in each by hand without play you can feel. If the dowel binds after reaming (base/README.md: an m6 dowel in an H7 hole is a tight fit; a running fit is F7 / G7): open that hole by hand with a Ø3.05 drill and try again, never a press hole; the right size comes from fit coupon GRIP-0228 (3.00 / 3.02 / 3.05 holes): USER CHECK"
     },
     {
      "action": "test-fit",
@@ -145,7 +145,7 @@
      "action": "ream",
      "feature": "the P1 and D1 eyes (Ø3.02, turning)",
      "tool": "hand reamer Ø3.0 H7 in a tap wrench, by hand, straight, from the side the dowel enters (reamer NOT confirmed in stock: without one see the tools list)",
-     "check": "the link turns on a Ø3 dowel in each eye by hand without play you can feel"
+     "check": "the link turns on a Ø3 dowel in each eye by hand without play you can feel. If the dowel binds after reaming (base/README.md: an m6 dowel in an H7 hole is a tight fit; a running fit is F7 / G7): open that hole by hand with a Ø3.05 drill and try again, never a press hole; the right size comes from fit coupon GRIP-0228 (3.00 / 3.02 / 3.05 holes): USER CHECK"
     }
    ]
   },
@@ -162,7 +162,7 @@
      "action": "ream",
      "feature": "the B and M1 eyes (Ø3.02, turning)",
      "tool": "hand reamer Ø3.0 H7 in a tap wrench, by hand, straight, from the side the dowel enters (reamer NOT confirmed in stock: without one see the tools list)",
-     "check": "the link turns on a Ø3 dowel in each eye by hand without play you can feel"
+     "check": "the link turns on a Ø3 dowel in each eye by hand without play you can feel. If the dowel binds after reaming (base/README.md: an m6 dowel in an H7 hole is a tight fit; a running fit is F7 / G7): open that hole by hand with a Ø3.05 drill and try again, never a press hole; the right size comes from fit coupon GRIP-0228 (3.00 / 3.02 / 3.05 holes): USER CHECK"
     }
    ]
   },
@@ -179,7 +179,7 @@
      "action": "ream",
      "feature": "the Q hole (Ø3.02, turning on the Q stub dowel)",
      "tool": "hand reamer Ø3.0 H7 in a tap wrench, by hand, straight, from the side the dowel enters (reamer NOT confirmed in stock: without one see the tools list)",
-     "check": "the plate turns on a Ø3 dowel by hand without play you can feel"
+     "check": "the plate turns on a Ø3 dowel by hand without play you can feel. If the dowel binds after reaming (base/README.md: an m6 dowel in an H7 hole is a tight fit; a running fit is F7 / G7): open that hole by hand with a Ø3.05 drill and try again, never a press hole; the right size comes from fit coupon GRIP-0228 (3.00 / 3.02 / 3.05 holes): USER CHECK"
     },
     {
      "action": "test-fit",
@@ -202,7 +202,7 @@
      "action": "ream",
      "feature": "the Q hole (Ø3.02, turning on the Q stub dowel)",
      "tool": "hand reamer Ø3.0 H7 in a tap wrench, by hand, straight, from the side the dowel enters (reamer NOT confirmed in stock: without one see the tools list)",
-     "check": "the plate turns on a Ø3 dowel by hand without play you can feel"
+     "check": "the plate turns on a Ø3 dowel by hand without play you can feel. If the dowel binds after reaming (base/README.md: an m6 dowel in an H7 hole is a tight fit; a running fit is F7 / G7): open that hole by hand with a Ø3.05 drill and try again, never a press hole; the right size comes from fit coupon GRIP-0228 (3.00 / 3.02 / 3.05 holes): USER CHECK"
     },
     {
      "action": "test-fit",
@@ -407,11 +407,11 @@
     },
     {
      "action": "glue",
-     "feature": "make up the rods as in [Rod zeroing](../v5d_metal-hardware/README.md#rod-zeroing-length-set-by-the-threads) steps 2 … 3: knuckle rods with a lock nut at each end, curl rod with one nut at the horn end; set ball centres to 55.21 / 38.90 / 26.57 (calipers across the ball collars: + 5.0), lock the nuts. The curl rod's E-end socket has no room for a nut: Loctite 222 on that thread",
-     "tool": "calipers, 2 small spanners or pliers, Loctite 222 (not in the base/README.md stock list)",
-     "check": "ball-centre distances within ±0.1; the balls snap in and swivel; the rods are not touched again until step 10",
-     "cure_min": 20,
-     "cure_why": "Loctite 222 handling strength; full cure about 24 h, so make the rods first"
+     "feature": "make up the rods as in [Rod zeroing](../v5d_metal-hardware/README.md#rod-zeroing-length-set-by-the-threads) steps 2 … 3: knuckle rods with a lock nut at each end, curl rod with one nut at the horn end. Set each length by holding the rod and turning one socket on it, by half turns (0.2 mm each, M2 pitch 0.4): turning the rod itself screws it into one socket as far as out of the other (both ends right-hand), so the length does not change. Ball centres 55.21 / 38.90 / 26.57 = **over the two socket heads 62.71 / 46.40 / 34.07** (centres + 7.5, head Ø7.5; or across the ball collars, centres + 2.8: 58.01 / 41.70 / 29.37). The two eyes of each rod sit at 90° to each other: the horn-end eye faces the front (−X, its stud runs along X), the lug / E-end eye faces the side (stud along Y); half turns keep that. Lock the nuts. The curl rod's E-end socket has no room for a nut: its own self-tapped thread holds it (the socket is plastic: vault Workshop-Hardware-Stock); if it turns too easily on the rod, a small drop of gel CA on the rod thread before you screw the socket on. No Loctite: an anaerobic thread locker may not cure in a plastic thread and can craze it",
+     "tool": "calipers, 2 small spanners or pliers, gel CA if needed",
+     "check": "over the socket heads 62.71 / 46.40 / 34.07 within ±0.1 (0.2 mm, one half turn, is the finest step); eyes at 90°; **USER CHECK:** confirm on a real ball joint that the head is Ø7.5 and the collars Ø2.8 (the figures come from Pollen's simulation mesh, base/m2_ball-joint/SOURCE.md, not a vendor drawing); the balls snap in and swivel; the rods are not touched again until they go on the finger (curl rod in step 1, knuckle rods in step 10); USER CHECK the socket material and that its thread grips",
+     "cure_min": 10,
+     "cure_why": "gel CA handling time, if you used it: my assumption, the time on your bottle wins"
     }
    ]
   },
@@ -437,7 +437,7 @@
    "items": [
     {
      "action": "check",
-     "feature": "count the bought parts against the Fastener BOM shopping list: dowels Ø3 × 4 (4), × 6 (4), × 8 (1), × 10 (2), × 16 (1), the cut E dowel, 6 ball joints, 5 M2 × 8 button screws, 2 M2 washers, 3 PT 2.5 × 6, 3 large M2.5 washers, 2 PT 2.5 × 8",
+     "feature": "count the bought parts against the Fastener BOM shopping list: dowels Ø3 × 4 (4), × 6 (4), × 8 (1), × 10 (2), × 16 (1), the cut E dowel, 6 ball joints, 5 M2 nuts (rod lock nuts), the M2 × 300 rod stock, 5 M2 × 8 button screws, 2 M2 washers, 3 PT 2.5 × 6, 3 large M2.5 washers, 2 PT 2.5 × 8",
      "tool": "the sorting sheet",
      "check": "every line of the shopping list is on the bench"
     }
