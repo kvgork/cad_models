@@ -27,7 +27,7 @@ The **load cell** is a TAL220B-format bar: 55 × 12.7 × 12.7 mm, 2 × M5 at 40 
 
 - **Load path.** Jaw A screws to the cell's fixed end (the cable end, −X) from below, and jaw B to its load end from above. Each jaw touches the cell only on its own 14 mm end block. A 1.5 mm pocket keeps it clear of the beam and of the other end, so the whole squeeze passes through the cell's bending beam. The pocket stops 3.5 mm past the cell end, so it is closed on all sides and prints as a 15 mm bridge. The verifier checks this with a 0.05 mm probe.
 - **Dowels.** Two Ø4 × 28 steel dowels are pressed through jaw A and slide in blind holes in jaw B. They carry shear and moment; the cell sees the squeeze (the NIST split-artifact principle, [Falco et al. RA-L 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7670580)).
-- **Cable.** The wires leave the −X end through the open 12.7 mm gap between the jaws; the dowels sit 6 mm beyond the cell end to leave room.
+- **Cable.** The wires leave the −X end through the open 12.7 mm gap between the jaws; the dowels sit 8.5 mm beyond the cell end (centres 10.5) to leave room.
 - **Swapping shapes.** The cell moves between the W30 and D30 pairs with its two M5 screws. Recalibrate after every swap.
 - **Not possible in this format.** A 20 mm size would need the jaw faces closer together than the 12.7 mm cell allows. Use the FSR sandwich (PROTOCOL §4.6) for 10–20 mm.
 
@@ -42,15 +42,19 @@ Sorting sheet (print at 100 %): `docs/GRIP-9015_assy-grasp-bench-stage1-2_sort-s
 ### Step 0: Preparation (mise en place)
 This kit has metal hardware: five M3 heat-set inserts (4 in the hub box, 1 lock insert in the DR-1a receptacle) go into the loose parts here, and the HX711 boards are set up, besides supports and deburring. Do this before step 1, so the build never stops for the soldering iron and a crooked insert shows up now.
 **NEEDS PRINT TEST:** this step-0 procedure (tools, checks, times) is new and has not been tried on a real build of this kit yet; note what fails or is missing and fix prep.json.
-**Tools:** Flush cutter and a deburring knife: brims, supports, strings, bed-edge lips; Soldering iron with an M3 heat-set insert tip (base/README.md In stock: not listed (not stated)): melting the M3 heat-set inserts in; Drill bits of the drawn hole size, turned by hand in a pin vise (never a power drill): cleaning a tight printed hole; The sorting sheet printed at 100 %: laying the parts out.
+**Tools:** Flush cutter and a deburring knife: brims, supports, strings, bed-edge lips; Soldering iron with an M3 heat-set insert tip (base/README.md In stock: not listed (not stated)): melting the M3 heat-set inserts in; Bench vice with soft jaws (or a drill press used as a press, unpowered): pressing the 4 Ø4 × 28 dowels flush (vice, not hammer); Drill bits of the drawn hole size, turned by hand in a pin vise (never a power drill): cleaning a tight printed hole; The sorting sheet printed at 100 %: laying the parts out.
 #### GRIP-0098 split-jaw-a-w30 ×1
 - [ ] **Clean up:** brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2). Tool: flush cutter, deburring knife. Check: the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole.
+- [ ] **Pre-press:** 2 × Ø4 × 28 steel dowels through W30 jaw A from the outside (Ø3.8 press holes), before the load cell goes on. Tool: bench vice with soft jaws, not a hammer. Check: both dowels flush with the outer face and square to the inner face; USER CHECK that the cell still drops in between them in step 3.
 #### GRIP-0099 split-jaw-b-w30 ×1
 - [ ] **Clean up:** brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2). Tool: flush cutter, deburring knife. Check: the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole.
+- [ ] **Test-fit:** a loose Ø4 dowel into each of jaw B's 2 blind slip holes (Ø4.3). Tool: fingers; a Ø4.3 drill turned by hand if one binds. Check: the dowel slides in and out freely: the measurement needs jaw B to slide on the dowels without friction.
 #### GRIP-0100 split-jaw-a-d30 ×1
 - [ ] **Clean up:** brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2). Tool: flush cutter, deburring knife. Check: the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole.
+- [ ] **Pre-press:** 2 × Ø4 × 28 steel dowels through D30 jaw A from the outside (Ø3.8 press holes), before the load cell goes on. Tool: bench vice with soft jaws, not a hammer. Check: both dowels flush with the outer face and square to the inner face; USER CHECK that the cell still drops in between them in step 3.
 #### GRIP-0101 split-jaw-b-d30 ×1
 - [ ] **Clean up:** brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2). Tool: flush cutter, deburring knife. Check: the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole.
+- [ ] **Test-fit:** a loose Ø4 dowel into each of jaw B's 2 blind slip holes (Ø4.3). Tool: fingers; a Ø4.3 drill turned by hand if one binds. Check: the dowel slides in and out freely: the measurement needs jaw B to slide on the dowels without friction.
 #### GRIP-0102 cal-cradle-v ×1
 - [ ] **Clean up:** brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2). Tool: flush cutter, deburring knife. Check: the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole.
 #### GRIP-0103 cal-platform ×1
@@ -77,25 +81,25 @@ This kit has metal hardware: five M3 heat-set inserts (4 in the hub box, 1 lock 
    - Measure each HX711's real rate on arrival (RATE pin set high in step 0).
 
    ![](docs/build/step1_hub-box.png)
-2. **Lid.** 4 × M3×8 into the inserts.
+2. **Wiring, then lid.** Before the lid goes on: the load-cell leads come in through the −Y cable holes to their HX711s; then HX711 → ESP32, INA219 → ESP32 and in the servo supply line, ESP32 USB to the PC. The repo and the vault research note have no pin table (the wiring belongs to the firmware): wire to the pins your firmware uses and note them here (**USER CHECK**). Leave the lid off until step 6 gives a first live reading from every channel, then 4 × M3×8 into the inserts.
 
    ![](docs/build/step2_hub-lid.png)
 
 **Stage 2: split artifact W30**
 
-3. **Cell on jaw A.** Lay the cell on jaw A's raised end face, cable end (−X) over the end without the "A30" label, so the cable runs out at −X. Fit one M5×12 button head from below through the counterbore into the cell's fixed-end hole.
+3. **Cell on jaw A.** The 2 dowels are already pressed through jaw A (prepared in step 0). Lay the cell on jaw A's raised end face, between the dowels (they stand 8.5 mm beyond the cell end, centres 10.5; **USER CHECK** that the cell drops in between them), cable end (−X) over the end without the "A30" label, so the cable runs out at −X. Fit one M5×12 button head from below through the counterbore into the cell's fixed-end hole.
 
    ![](docs/build/step3_cell-on-jaw-a.png)
-4. **Dowels.** Press 2 × Ø4 × 28 through jaw A from the outside until flush with the outer face (vice, not hammer).
+4. **Dowels.** Already in (prepared in step 0: 2 × Ø4 × 28 pressed through jaw A, flush with the outer face). Check that both stand square to jaw A's inner face.
 
    ![](docs/build/step4_dowels.png)
 5. **Jaw B.** Slide jaw B down the dowels onto the cell's load end, then fit the second M5×12 from above. Check by hand that B moves only along the dowels and doesn't bind.
 
    ![](docs/build/step5_jaw-b.png)
-6. **Calibrate.** Stand the artifact on jaw A, put the platform on jaw B (its rails straddle the jaw) and tare. Load dead weights at 5 or more points from 0 to 100 % of the cell range, loading and then unloading. Fit a line and report the residuals and the hysteresis in %FS. Repeat with the masses centred on each of the 3 marks; accept a position effect below 2 %. Weigh the platform itself and count it in the load. Before every session, check one known weight. Do one 30 min hold at 80 %FS when commissioning.
+6. **Calibrate.** Stand the artifact on jaw A, put the platform on jaw B (its rails straddle the jaw) and tare. Load dead weights at 5 or more points from 0 to 100 % of the cell range, loading and then unloading. Fit a line and report the residuals and the hysteresis in %FS. Repeat with the masses centred on each of the 3 marks; accept a position effect below 2 %. Weigh the platform itself and count it in the load. Before every session, check one known weight. When commissioning, hold 80 %FS once and wait 30 min (creep check), reading as you go.
 
    ![](docs/build/step6_calibrate-w30.png)
-7. **D30.** Same steps with the cylinder jaws; calibrate with jaw A in the V cradle.
+7. **D30.** Take the cell out of the W30 pair (its 2 × M5×12) and repeat steps 3 to 6 with the cylinder jaws, whose own 2 dowels were pressed through D30 jaw A in step 0; calibrate with jaw A in the V cradle. Recalibrate after every swap between the pairs.
 
    ![](docs/build/step7_d30-in-cradle.png)
 8. **DR-1a.** Bolt it to a 2020 extrusion (2 × M5×10 + T-nuts in one slot) or to a table (prepared in step 0: its M3 lock insert in the +Y rail), slide a GRIP-0002 adapter in from −X up to the stop and tighten the thumb screw.

@@ -12,6 +12,10 @@
    "for": "melting the M3 heat-set inserts in"
   },
   {
+   "tool": "Bench vice with soft jaws (or a drill press used as a press, unpowered)",
+   "for": "pressing the 4 Ø4 × 28 dowels flush (vice, not hammer)"
+  },
+  {
    "tool": "Drill bits of the drawn hole size, turned by hand in a pin vise (never a power drill)",
    "for": "cleaning a tight printed hole"
   },
@@ -29,6 +33,12 @@
      "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
      "tool": "flush cutter, deburring knife",
      "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    },
+    {
+     "action": "press",
+     "feature": "2 × Ø4 × 28 steel dowels through W30 jaw A from the outside (Ø3.8 press holes), before the load cell goes on",
+     "tool": "bench vice with soft jaws, not a hammer",
+     "check": "both dowels flush with the outer face and square to the inner face; USER CHECK that the cell still drops in between them in step 3"
     }
    ]
   },
@@ -40,6 +50,12 @@
      "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
      "tool": "flush cutter, deburring knife",
      "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    },
+    {
+     "action": "test-fit",
+     "feature": "a loose Ø4 dowel into each of jaw B's 2 blind slip holes (Ø4.3)",
+     "tool": "fingers; a Ø4.3 drill turned by hand if one binds",
+     "check": "the dowel slides in and out freely: the measurement needs jaw B to slide on the dowels without friction"
     }
    ]
   },
@@ -51,6 +67,12 @@
      "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
      "tool": "flush cutter, deburring knife",
      "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    },
+    {
+     "action": "press",
+     "feature": "2 × Ø4 × 28 steel dowels through D30 jaw A from the outside (Ø3.8 press holes), before the load cell goes on",
+     "tool": "bench vice with soft jaws, not a hammer",
+     "check": "both dowels flush with the outer face and square to the inner face; USER CHECK that the cell still drops in between them in step 3"
     }
    ]
   },
@@ -62,6 +84,12 @@
      "feature": "brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2)",
      "tool": "flush cutter, deburring knife",
      "check": "the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole"
+    },
+    {
+     "action": "test-fit",
+     "feature": "a loose Ø4 dowel into each of jaw B's 2 blind slip holes (Ø4.3)",
+     "tool": "fingers; a Ø4.3 drill turned by hand if one binds",
+     "check": "the dowel slides in and out freely: the measurement needs jaw B to slide on the dowels without friction"
     }
    ]
   },
