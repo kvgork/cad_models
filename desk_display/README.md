@@ -6,7 +6,7 @@ User request (2026-12-17): "Start a new project to create a housing for: <the Ti
 
 | Version | Assembly | What | Status |
 |---|---|---|---|
-| [v1_tilted-puck](v1_tilted-puck/README.md) | DESK-9001 | Round puck (bezel + snap-on back cover with BOOT/RESET pin holes) in a base tilted back 25°; USB-C cable from below; ballast bore; the bottom channel is the module rail | built, verify 31/31, **NEEDS PRINT TEST** |
+| [v1_tilted-puck](v1_tilted-puck/README.md) | DESK-9001 | Round puck (bezel + snap-on back cover with BOOT/RESET pin holes) in a base tilted back 25°; USB-C cable from below; ballast bore; the bottom channel is the module rail | **do not build** (ring does not fit the real board, user 2026-12-19; replaced by v2); verify 31/31 was on 0.61, the script no longer rebuilds on 0.68 / 0.70 |
 | [v2_lens-fit](v2_lens-fit/README.md) | DESK-9002 | v1 refit to the real panel: bore for the Ø38.51 touch lens (missing from the board STEP) with crush ribs, wide FPC notch, spring-tongue cover for the 3.425–3.825 panel range, BOOT/RESET holes on Key3/Key4; lens fit coupon; **stop-button module** (16 mm button in a pod beside the display, face tilted with the display, clicks onto the base from behind) | built, verify 70/70, **NEEDS PRINT TEST** (measure 3 numbers first, see its README) |
 | [concepts/modules](concepts/modules/README.md) | — | Module system concepts: stack (dovetail / twist-lock / magnets), side dock, back clip; electrical variants (SH1.0 cable, pogo, header); e-stop safety box module | concept, 22/22 checks |
 

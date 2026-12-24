@@ -1,5 +1,9 @@
 # desk_display v1: tilted puck (DESK-9001)
 
+> [!WARNING]
+> **Do not build v1; use [v2](../v2_lens-fit/README.md) (DESK-9002, lens fit).**
+> The ring the display sits in does not fit the real board (user 2026-12-19: "the ring where the lcd needs to fit in does not fit"): v1's bore (Ø37.92) came from the board's STEP, which has no touch lens; the real lens is Ø38.51 (see v2's README). v1's script also no longer rebuilds on the current SolidCraft 0.70 (it fails at step 121, cut `CoverArmEndA2`, SMLib boolean, as on 0.68; see TOOLS.md), so its `.sc` and manual cannot be regenerated. This kit is kept as a record only.
+
 A small round desk display for the **Waveshare RP2350-Touch-LCD-1.28** (LIB-0031, [SOURCE.md](../../base/waveshare_rp2350-touch-lcd-1-28/SOURCE.md)). The display shows info on the desk, tilted back 25° like a small round monitor. Three printed parts, no screws:
 
 | Part | What it does |

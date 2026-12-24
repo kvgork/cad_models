@@ -61,9 +61,26 @@ def bb_of(m, lo, hi):
 BRD_LO, BRD_HI = (-19.3, -21.7, G.Z_PCB_BACK - 3.3), (19.3, 20.8, G.Z_LENS_FRONT)
 
 
+def board_bodies(allb):
+    """The board (LIB-0031), its lens and the board parts the pictures keep."""
+    return ['Board', LENS] + [n for n in allb if n.startswith(('ts-1185', '698b116-264-211 (22)'))]
+
+
+def manual_groups(allb):
+    """Record-only move-with groups for the animated manual (tools/manuals.py), by step picture; the pictures do not
+    use them. The lens and board parts travel with the board, the puck (cover + board) with the bezel, the 3 other
+    feet with FOOT1, the button with its module."""
+    keep = board_bodies(allb)
+    return {f"{OUT}/step0_fit-coupon.png": {'Board': [LENS]},
+            f"{OUT}/step1_board-into-bezel.png": {'Board': [n for n in keep if n != 'Board']},
+            f"{OUT}/step3_puck-into-base.png": {BEZ: [COV] + keep},
+            f"{OUT}/step4_ballast-feet.png": {'FOOT1': ['FOOT2', 'FOOT3', 'FOOT4']},
+            f"{OUT}/step7_module-onto-display.png": {MOD: ['BUTTON']}}
+
+
 def build_steps(allb):
     """[(out, allb, title, placed, new, labels, pushes, camera, drive)] for every step (no rendering)."""
-    keep = ['Board', LENS] + [n for n in allb if n.startswith(('ts-1185', '698b116-264-211 (22)'))]
+    keep = board_bodies(allb)
     hide_small = [n for n in allb if n not in keep + [BEZ, COV, BAS, CPN]]
     hide = {"command": "browser.visibility", "params": {"visible": False, "items": hide_small}}
     rP = G.V['puck_r']
@@ -229,8 +246,9 @@ def main():
     bn.push_arrow = push_any
     os.makedirs(os.path.join(ROOT, OUT), exist_ok=True)
     try:
+        groups = manual_groups(allb)
         for out, ab, title, placed, new, lab, pushes, camera, drive in build_steps(allb):
-            bn.render_step(SC, out, ab, title, placed, new, lab, pushes, camera, drive)
+            bn.render_step(SC, out, ab, title, placed, new, lab, pushes, camera, drive, groups=groups.get(out))
     finally:
         bn.push_arrow = _pa
         bn.axis_inset = _inset
