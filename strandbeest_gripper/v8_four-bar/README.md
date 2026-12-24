@@ -1,6 +1,9 @@
 # Strandbeest gripper v8: four-bar legs (GRIP-9016)
 
-X3 (second coupler fix), first build in progress. **NEEDS PRINT TEST.** This is [v7](../v7_sandwich/README.md) made simpler and smaller. The jaw motion is kept: same parallel jaws, same clamp gap, same opening and the same flat clamp-and-pull stroke. Each 7-link Jansen leg is replaced by a **four-bar linkage**: an eccentric on the crank gear, a coupler that carries the jaw, and a rocker. Overview of all versions: [../README.md](../README.md).
+> [!WARNING]
+> **Built, works except the finger sync: superseded by [v8b](../v8b_idler-post/README.md).** In the first build one Z24 idler (GRIP-0114) lifted off its D3 snap pin (GRIP-0123) and jumped teeth, so only one finger moved (user, 2026-11-22); everything else worked. v8b carries the idlers on solid Ø8 frame posts with a cap pin and changes only frame, idler and idler pin: build v8b, or convert a built v8 by reprinting v8b's frame, 2 idlers and 2 cap pins.
+
+X3 (second coupler fix), built 2026-11-22 (idler sync failed, see the warning above). This is [v7](../v7_sandwich/README.md) made simpler and smaller. The jaw motion is kept: same parallel jaws, same clamp gap, same opening and the same flat clamp-and-pull stroke. Each 7-link Jansen leg is replaced by a **four-bar linkage**: an eccentric on the crank gear, a coupler that carries the jaw, and a rocker. Overview of all versions: [../README.md](../README.md).
 
 Strictly speaking it is no longer a Strandbeest: the jaw follows the same clamp stroke, but the return path above it has a different shape.
 
@@ -125,7 +128,7 @@ Orange = the parts added in that step.
 ### Step 0: Preparation (mise en place)
 Older build plan without metal hardware: only supports, deburring and the pin fits. Do this to the loose parts before step 1, so a tight pin shows up now and not halfway through the build.
 **NEEDS PRINT TEST:** this step-0 procedure (tools, checks, times) is new and has not been tried on a real build of this kit yet; note what fails or is missing and fix prep.json.
-**Tools:** Flush cutter and a deburring knife: brims, supports, strings, bed-edge lips; Drill bits of the drawn hole size, turned by hand in a pin vise (never a power drill): cleaning a tight printed hole; The sorting sheet printed at 100 %: laying the parts out.
+**Tools:** Flush cutter and a deburring knife: brims, supports, strings, bed-edge lips; Drill bits of the drawn hole size, turned by hand in a pin vise (never a power drill): cleaning a tight printed hole; Ø3.1 drill bit in a pin vise (by hand): a B or P coupler hole that is too tight (never Ø3.2: the drawn size makes those pins loose; Fit section); Thin CA glue: a loose B or P pin: a drop in the coupler, not in the rocker (steps 5 and 6); A little grease: the four eccentric bosses (step 4; Fit section "Grease it"); The sorting sheet printed at 100 %: laying the parts out.
 #### GRIP-0107 frame-four-bar ×1
 - [ ] **Clean up:** brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2). Tool: flush cutter, deburring knife. Check: the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole.
 #### GRIP-0108 top-plate-four-bar ×1
@@ -144,6 +147,7 @@ Older build plan without metal hardware: only supports, deburring and the pin fi
 - [ ] **Clean up:** brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2). Tool: flush cutter, deburring knife. Check: the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole.
 #### GRIP-0115 coupler-eccentric ×4
 - [ ] **Clean up:** brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2). Tool: flush cutter, deburring knife. Check: the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole.
+- [ ] **Test-fit:** each coupler ring over a crank's eccentric boss, then a B pin (GRIP-0121) and a P pin (GRIP-0122) about 1 mm into the coupler's B and P holes (drawn Ø3.2 for the Ø3.1 pins, they print about Ø3.0 … 3.1). Tool: fingers; Ø3.1 drill by hand. Check: the ring turns all round the boss without catching (0.15 per side); each pin needs a firm push: snug. Too tight: open that hole by hand with a Ø3.1 drill, never Ø3.2. Loose: a drop of CA in the coupler when you press the pin in steps 5 and 6 (Fit section).
 #### GRIP-0116 rocker-q-b ×4
 - [ ] **Clean up:** brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2). Tool: flush cutter, deburring knife. Check: the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole.
 #### GRIP-0117 jaw-four-bar ×2
@@ -159,10 +163,10 @@ Older build plan without metal hardware: only supports, deburring and the pin fi
 - [ ] **Test-fit:** pin fit: barb prongs and slot, flats clean (no stringing, no blob on the flat). Tool: fingers; a drill of the hole size turned by hand for a tight hole. Check: the slot is open and both barb prongs are whole; the pin turns freely in its turning hole and starts by hand into its press hole.
 #### GRIP-0121 pin-press-head-b ×4
 - [ ] **Clean up:** brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2). Tool: flush cutter, deburring knife. Check: the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole.
-- [ ] **Test-fit:** pin fit, flats clean (no stringing, no blob on the flat). Tool: fingers; a drill of the hole size turned by hand for a tight hole. Check: the pin turns freely in its turning hole and starts by hand into its press hole.
+- [ ] **Test-fit:** pin fit, flats clean (no stringing, no blob on the flat). Tool: fingers; a coupler hole that is too tight: Ø3.1 drill by hand (see GRIP-0115), never the drawn Ø3.2. Check: the pin turns freely in its rocker / jaw hole and starts by hand into the coupler hole, where it must stay snug.
 #### GRIP-0122 pin-press-head-p ×4
 - [ ] **Clean up:** brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2). Tool: flush cutter, deburring knife. Check: the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole.
-- [ ] **Test-fit:** pin fit, flats clean (no stringing, no blob on the flat). Tool: fingers; a drill of the hole size turned by hand for a tight hole. Check: the pin turns freely in its turning hole and starts by hand into its press hole.
+- [ ] **Test-fit:** pin fit, flats clean (no stringing, no blob on the flat). Tool: fingers; a coupler hole that is too tight: Ø3.1 drill by hand (see GRIP-0115), never the drawn Ø3.2. Check: the pin turns freely in its rocker / jaw hole and starts by hand into the coupler hole, where it must stay snug.
 #### GRIP-0123 snap-pin-2f-idler-down ×2
 - [ ] **Clean up:** brim off, then deburr the bed-face edges and the bed-side ends of the holes (elephant foot, about 0.2). Tool: flush cutter, deburring knife. Check: the part lies flat on its sort-sheet outline and no first-layer lip sits inside a hole.
 - [ ] **Test-fit:** pin fit: barb prongs and slot, flats clean (no stringing, no blob on the flat). Tool: fingers; a drill of the hole size turned by hand for a tight hole. Check: the slot is open and both barb prongs are whole; the pin turns freely in its turning hole and starts by hand into its press hole.
@@ -198,25 +202,27 @@ Push a Q column snap pin (GRIP-0120) up from below through each of the 4 Q colum
 
 ![step 4](docs/build/step4_couplers.png)
 
-Drop a coupler ring over each eccentric boss (the shaft is inside the boss). It rests on the 0.5 mm flange. Finger 2's couplers are the same part **turned over** (mirror image). The long arm with the P hole points toward the clamp line.
+Drop a coupler ring over each eccentric boss (the shaft is inside the boss). It rests on the 0.5 mm flange. Finger 2's couplers are the same part **turned over** (mirror image). The long arm with the P hole points toward the clamp line. Put a little grease on each boss before the ring goes on (Fit section: the ring's friction radius is about 13 mm).
 
 ### Step 5: rockers
 
 ![step 5](docs/build/step5_rockers.png)
 
-Put each rocker's big eye over its Q journal (the column pin is inside it) and its small hole over the coupler's B hole. Press a B pin (GRIP-0121) down through the rocker into the coupler until it is **flush with the coupler's underside**. The head stays 0.2 mm above the rocker so the rocker can turn.
+Put each rocker's big eye over its Q journal (the column pin is inside it) and its small hole over the coupler's B hole. Support the coupler arm from below with a finger and press a B pin (GRIP-0121) down through the rocker into the coupler until it is **flush with the coupler's underside**. The head stays 0.2 mm above the rocker so the rocker can turn.
 
 ### Step 6: jaws
 
 ![step 6](docs/build/step6_jaws.png)
 
-Lay each jaw on its finger's two P holes: the round hole on leg A, the short slot on leg B, counterbores up. Press a P pin (GRIP-0122) through each into the coupler, flush underneath. The head sits in the counterbore.
+Lay each jaw on its finger's two P holes: the round hole on leg A, the short slot on leg B, counterbores up. Press a P pin (GRIP-0122) through each into the coupler, flush underneath, the coupler supported from below. The head sits in the counterbore.
+
+Check: before the top plate (its 8 barbs are hard to undo), turn the long A1 shaft one full turn by hand: both jaws stay parallel and nothing binds. If a jaw tilts, legs A and B of that finger are out of time: move that finger's crank B by one tooth now (boss +x at the same moment as A).
 
 ### Step 7: top plate
 
 ![step 7](docs/build/step7_top-plate.png)
 
-Lower the top plate (stubs down) over the 8 pin tips: 4 shafts and 4 column pins. The O stubs go over the eccentric bosses. Press the plate down over each pin in turn with your thumb until all 8 barbs click above the plate (the A1 shaft goes on up through the plate for the knob). The pins now hold base and plate together.
+Lower the top plate (stubs down) over the 8 pin tips: 4 shafts and 4 column pins. The O stubs go over the eccentric bosses. Press the plate down over each pin in turn with your thumb until all 8 barbs click above the plate (the A1 shaft goes on up through the plate for the knob). The pins now hold base and plate together. To take the plate off again later (step 9): squeeze each barb's two prongs together with flat-nose pliers and lift the plate over it, one barb at a time (printed barbs can break: **NEEDS PRINT TEST**, print spare pins).
 
 ### Step 8: knob
 

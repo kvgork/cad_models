@@ -1,6 +1,9 @@
 # Strandbeest gripper v6: mirrored twin legs, long parallel jaws (GRIP-9012)
 
-X1, not printed yet. **NEEDS PRINT TEST.** This is [v5](../v5_parallel-jaws/README.md) made compact: same parallel jaws, same fully printed snap-pin build, same labels, but **leg B is leg A mirrored**. The two legs of each finger now stand back to back instead of 50 mm apart, the big Z60 idlers are gone, and the jaws are longer, reaching 40 mm past the mechanism. Overview of all versions: [../README.md](../README.md).
+> [!WARNING]
+> **Built, and the axes bent: superseded by [v7](../v7_sandwich/README.md).** v6's fixed axes stand up from the base plate only and bent too much to use (v7's README). v7 holds every fixed axis at both ends with the same kinematics. For the current hand-driven gripper see [v8b](../v8b_idler-post/README.md). This plan is kept as a record of v6.
+
+X1, built (the axes bent, see the warning above). This is [v5](../v5_parallel-jaws/README.md) made compact: same parallel jaws, same fully printed snap-pin build, same labels, but **leg B is leg A mirrored**. The two legs of each finger now stand back to back instead of 50 mm apart, the big Z60 idlers are gone, and the jaws are longer, reaching 40 mm past the mechanism. Overview of all versions: [../README.md](../README.md).
 
 ![done](docs/build/step8_done_top.png)
 

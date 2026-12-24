@@ -81,6 +81,50 @@ for x in L:
         LABELS[n('shaft', x)] = lab('shaft', x, f'crank shaft {x}, up from below')
 
 
+# Fasteners for the 3D manual (record-only, drawn by the viewer; the pictures are unchanged). Positions from gen_v9's
+# constants (leg frame = the assembly frame of the .sc); `at` = head seat / nut face, `axis` = direction going in.
+
+
+# Tool hints (manuals.py uses them only where base/ has no size for the item): the M3 hex key size is the README step 0
+# tools line ("2.5 mm hex key: M3 socket screws"), the nut size the generator's NUT_AF.
+TOOL_CAP3 = 'hex key 2.5 mm (M3 ISO 4762 socket head; size from the README step 0 tools line)'
+TOOL_NUT3 = f'nut driver {g.NUT_AF:g} mm or pliers (M3 nut; gen_v9 NUT_AF)'
+
+
+def hardware(name):
+    """Fasteners drawn by the 3D viewer (record-only); positions from gen_v9 constants. Each item carries a tool hint."""
+    return [dict(h, tool=TOOL_NUT3 if h['kind'] == 'nut' else TOOL_CAP3) for h in _hardware(name)]
+
+
+def _hardware(name):
+    if name == 'step1_hub':
+        # 4 x M3x10 down through the hub counterbores into the horn: heads on CB_FLOOR, on the D14 circle HUB_SCREWS
+        return [dict(kind='cap', d=3, l=g.HORN_SCREW_LEN, at=[x, y, g.CB_FLOOR], axis=MZ, bom='M3×10 socket head',
+                     label='M3×10 ISO 4762, hub to horn', host=HUB) for x, y in g.HUB_SCREWS]
+    if name == 'step2_frame':
+        # 2 x M3x12 up through the bracket flange (z -BR_T .. 0) and the frame tab (0 .. BASE_T), nuts on the tab top.
+        # Head below / nut on top is this guide's choice (README: "screw the L bracket under the frame tab").
+        out = [dict(kind='cap', d=3, l=12, at=[x, y, -g.BR_T], axis=PZ, bom='M3×12 socket head',
+                    label='M3×12 ISO 4762, up through bracket + tab', host=FRAME, substep='tab screws')
+               for x, y in g.TAB_SCREWS]
+        out += [dict(kind='nut', d=3, at=[x, y, g.BASE_T], axis=MZ, bom='M3 hex nut', label='M3 nut ISO 4032, on the tab',
+                     host=FRAME, substep='tab nuts') for x, y in g.TAB_SCREWS]
+        return out
+    if name == 'step10_on-the-so101':
+        # 2 x M3x14 through the bracket arm (outer face y BR_Y0 + BR_T) and the follower wall holes (leg x 0,
+        # z = WALL_HOLES_X - XB), nuts on the wall's inner face (y = YH - WALL_Y - WALL_T) in the servo pocket
+        y_out, y_in = g.BR_Y0 + g.BR_T, g.YH - g.WALL_Y - g.WALL_T
+        zs = [xw - g.XB for xw in g.WALL_HOLES_X]
+        out = [dict(kind='cap', d=3, l=14, at=[0.0, y_out, z], axis=MY, bom='M3×14 socket head',
+                    label='M3×14 ISO 4762, bracket to the follower wall', host=[n('bracket', 'F'), FOLLOWER],
+                    substep='wall screws') for z in zs]
+        out += [dict(kind='nut', d=3, at=[0.0, y_in, z], axis=PY, bom='M3 hex nut',
+                     label='M3 nut ISO 4032, inside the servo pocket', host=[n('bracket', 'F'), FOLLOWER],
+                     substep='wall nuts') for z in zs]
+        return out
+    return []
+
+
 def view(bbs, yaw, pitch, k=1.25, dmin=110.0):
     """Camera aimed at the centre of the boxes, distance from their size."""
     lo = [min(b['min'][i] for b in bbs) for i in range(3)]
@@ -151,7 +195,10 @@ def main(only):
         missing = [b for b in placed + new if b not in allb]
         assert not missing, f'{name}: not in the model: {missing}'
         labels = dict(LABELS, **over)
-        bn.render_step(SC, f'{OUT}/{name}.png', allb, title, placed, new, labels, pushes, camera)
+        # record-only (animated manual): the bench module goes onto the hub as one, led by the pushed top plate
+        groups = {PLATE[0]: [b for b in MODULE if b != PLATE[0]]} if name == 'step10_on-the-so101' else None
+        bn.render_step(SC, f'{OUT}/{name}.png', allb, title, placed, new, labels, pushes, camera, groups=groups,
+                       hardware=hardware(name))
         if not new and not RECORDING:
             # overview pictures (README top, done_*): no legend, so drop the empty side panel
             from PIL import Image

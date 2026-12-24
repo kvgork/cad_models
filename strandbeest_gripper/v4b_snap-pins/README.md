@@ -1,6 +1,6 @@
 # Strandbeest gripper v4b: v4 with snap pins (GRIP-9009)
 
-X1, not printed yet. **NEEDS PRINT TEST.** This is [v4](../v4_thumb-wheel/README.md) (hand-operated, thumb wheel), fully printed with as few parts as possible. **39 prints, nothing to buy**, against 56 for [v4a](../v4a_printed-pins/README.md). Every pin is one piece that snaps in, so there are no caps. Overview of all versions: [../README.md](../README.md).
+X1, built and working (2026-11-10, see the [overview](../README.md)); the jaws were loose on one pin, which [v5](../v5_parallel-jaws/README.md) fixed with twin legs. The build instructions were found unclear (pre-standard pictures; build plan standard in the repo since 2026-11-30). This is [v4](../v4_thumb-wheel/README.md) (hand-operated, thumb wheel), fully printed with as few parts as possible. **39 prints, nothing to buy**, against 56 for [v4a](../v4a_printed-pins/README.md). Every pin is one piece that snaps in, so there are no caps. Overview of all versions: [../README.md](../README.md).
 
 ![pins](docs/GRIP-9009_assy-snap-pins_pins.png)
 
