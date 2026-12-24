@@ -221,6 +221,32 @@ def check_prep():
     report('PASS', 'prep', f'{n} READMEs carry a step-0 preparation block')
 
 
+# ---------------------------------------------------------------- assembly manuals (drift)
+def check_manuals():
+    """Drift of the animated manuals (tools/manuals.py --check: README step pictures vs manifest both ways, manifest
+    older than its guide / .sc / prep.json, parts-box sums vs print list + fasteners.json, title numbers vs README).
+    Always WARN, never FAIL: build/manuals is gitignored and remade by tools/manuals.py, so it cannot block a commit."""
+    try:
+        import manuals          # inside the try: an error in manuals.py is a WARN here, not an audit crash
+        if not os.path.isdir(manuals.OUT):
+            report('PASS', 'manuals', 'no build/manuals yet (tools/manuals.py makes it); nothing to check')
+            return
+        res = manuals.check_all()
+    except Exception as e:  # noqa: BLE001
+        report('WARN', 'manuals', f'tools/manuals.py --check could not run: {e}')
+        return
+    per = {}
+    for lv, assy, msg in res:
+        if lv in ('FAIL', 'WARN'):
+            per.setdefault(assy, []).append(f'{lv.lower()}: {msg}')
+    for assy, ms in sorted(per.items()):
+        report('WARN', 'manuals', f'{assy}: {len(ms)} issue(s) (tools/manuals.py --check {assy}): '
+               + '; '.join(x[:150] for x in ms[:3]) + (' ...' if len(ms) > 3 else ''))
+    n = len({a for _, a, _ in res}) or len([d for d in os.listdir(manuals.OUT) if not d.startswith('_')])
+    if not per:
+        report('PASS', 'manuals', f'{n} manual manifests agree with their READMEs, sources and BOMs')
+
+
 # ---------------------------------------------------------------- lfs
 BIN = ('.sc', '.step', '.stp', '.stl', '.3mf', '.pdf', '.png', '.gif', '.jpg', '.jpeg', '.zip', '.mp4', '.webp')
 
@@ -721,6 +747,7 @@ def main(argv):
     check_verify(folders)
     check_links()
     check_prep()
+    check_manuals()
     flush_groups()
     check_index(allf)
     check_lfs()

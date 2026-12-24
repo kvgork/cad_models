@@ -101,7 +101,7 @@ PARTS.md                               part register (PN, name, folder); TOOLS.m
 - `cad/*.json` use `diff merge=binary`: never let git auto-merge a command script.
 - Commit **before** every export that will be printed; the export and the print log refer to that commit.
 - Commit the script and its regenerated `.sc`/exports together.
-- Before every commit: `python3 tools/audit.py -q` (no FAIL), `tools/printlist.py --check` and `tools/prep.py --check` (every build plan starts with a generated Step 0: Preparation, user rule 2026-12-19). How to commit (branch per product): skill `cad-ship`.
+- Before every commit: `python3 tools/audit.py -q` (no FAIL), `tools/printlist.py --check` and `tools/prep.py --check` (every build plan starts with a generated Step 0: Preparation, user rule 2026-12-19). Audit also runs `tools/manuals.py --check` (3D-manual drift, WARN only): run `python3 tools/manuals.py` after README, prep or guide edits. How to commit (branch per product): skill `cad-ship`.
 - A SolidCraft version bump is its own commit. Ignored: `.agent-state/`, `*.bak`, `.~*.lock`.
 
 ## Modelling with SolidCraft
