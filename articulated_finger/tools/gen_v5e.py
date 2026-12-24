@@ -277,7 +277,7 @@ def write_fasteners():
     note = ("All bought hardware of v5e (counted from the assembly script, gen_v5e.write_fasteners): v5d's list plus the 2 "
             "flange screws of the flexure part; the cap GRIP-0204 is gone (it was printed). Buy stock, not cut lengths: one M2 x "
             "300 threaded rod covers all three rods. Dowel holes: press 3.1 (CA glue if loose), turning 3.02 (ream 3.0 H7). "
-            "M2 ball studs: drill 1.6, tap M2. MCP dowels: CA in the fork cheek. Curl rod: Loctite 222 on its E-end socket. "
+            "M2 ball studs: drill 1.6, tap M2. MCP dowels: CA in the fork cheek. Curl rod: its E-end socket has no room for a nut and holds on its own self-tapped plastic thread (gel CA only if it turns easily; no Loctite on the plastic sockets). "
             "Fits not printed yet: NEEDS PRINT TEST (fit coupons GRIP-0227..0235 first).")
     p = os.path.join(f.ROOT, VDIR, 'fasteners.json')
     json.dump(dict(note=note, lines=lines), open(p, 'w'), indent=1, ensure_ascii=False)

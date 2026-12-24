@@ -3,6 +3,7 @@
  "lines": [
   {
    "qty": 1,
+   "step": "3",
    "where": "optional: horn onto the dummy stub (hand) or the SCS0009 spline (servo), down the horn shaft from +Y (head on the hex end)",
    "items": [
     "M2\u00d720 pan head screw (NEEDS CHECK)",

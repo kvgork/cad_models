@@ -18,6 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import finger_common as f  # noqa: E402
 import build_guide_v5 as bg  # noqa: E402
+import build_guide_v5d as bd  # noqa: E402
 import gen_v5d as gd  # noqa: E402
 import gen_v5e as ge  # noqa: E402
 
@@ -129,7 +130,8 @@ def main(only=()):
         placed = [b for b in prev if b not in nb]
         if not only or re.sub(r'^step', '', fn.split('_')[0]) in only:
             fs = min(26, int(((bn.H - 90) / max(1, len(nb)) - 12) / 2.5))      # many bought parts: smaller legend so it fits
-            bn.render_step(sc, f"{out}/{fn}.png", allb, title, placed, nb, labels, pu, camera, (), legend_font=fs)
+            bn.render_step(sc, f"{out}/{fn}.png", allb, title, placed, nb, labels, pu, camera, (), legend_font=fs,
+                           **bg.manual_extras(fn, nb, pu, done, bd.substeps(fn, body)))
         if grp == 'R':
             continue                                  # the rods join the finger in steps 1 / 10 / 11
         tgt = 'G' if grp == 'A' else grp

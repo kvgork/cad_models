@@ -129,7 +129,7 @@ def main_named():
     # bounding boxes with the dummy in its pocket (it is built parked 60 mm +X)
     dk = n('dummy', 'X')
     allb[dk] = {k: [v[0] - 60.0, v[1], v[2]] for k, v in allb[dk].items()}
-    done = []
+    done, bench_nb = [], []
     for name, title, new, pushes, yaw, pitch, bench in steps_named():
         nb = [A.cname(k, i) for k, i, _ in new]
         miss = [b for b in nb if b not in allb]
@@ -145,7 +145,9 @@ def main_named():
         target = [(bb['min'][i] + bb['max'][i]) / 2 for i in range(3)]
         camera = bn.cam(target, yaw, pitch, max(140.0 if not bench else 90.0, 1.6 * span))
         placed = [] if bench else [b for b in done if b not in nb]
-        bn.render_step(SC, f"{OUT}/{name}.png", allb, title, placed, nb, labels, pu, camera, dummy_in)
+        groups = {} if bench else bn.carried([b for b in nb if b in bench_nb], pu)   # bench sub-assembly goes in as one
+        bn.render_step(SC, f"{OUT}/{name}.png", allb, title, placed, nb, labels, pu, camera, dummy_in, groups=groups)
+        bench_nb = nb if bench else []
         if not bench:
             done += [b for b in nb if b not in done]
 

@@ -3,6 +3,7 @@
  "lines": [
   {
    "qty": 3,
+   "step": "7",
    "where": "each horn (GRIP-0217 / 0218 / 0219) onto its SCS0009 spline, from the front (-X); 1.2 mm web under the head",
    "items": [
     "M2×4 pan head machine screw (supplied with the SCS0009; NEEDS CHECK: head must be <= D3.9 to enter the knuckle horns' D4.1 bore)"
@@ -10,6 +11,7 @@
   },
   {
    "qty": 6,
+   "step": "6",
    "where": "SCS0009 tabs onto the frame front (GRIP-0216), 2 per servo, D1.6 pilot holes 7 deep",
    "items": [
     "M2×6 self-tapping screw (supplied with the SCS0009; NEEDS CHECK)"

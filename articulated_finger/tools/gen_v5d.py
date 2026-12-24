@@ -490,7 +490,7 @@ def write_fasteners():
             "lengths: one M2 x 300 threaded rod covers all three rods (cut, deburr, run a nut over each cut end). Dowel "
             "holes: press 3.1 (prints ~3.0; CA glue if loose), turning 3.02 (ream 3.0 H7 after printing, run the pin in). "
             "M2 ball studs: drill 1.6, tap M2. MCP dowels: CA glue in the fork cheek (they turn in the proximal arm). "
-            "Curl rod: low-strength thread locker (Loctite 222) on its E-end socket (no room for a nut). Fits from the "
+            "Curl rod: its E-end socket has no room for a nut and holds on its own self-tapped plastic thread (gel CA only if it turns easily; no Loctite on the plastic sockets). Fits from the "
             "concept, not printed yet: NEEDS PRINT TEST (fit coupons GRIP-0227..0235 first).")
     p = os.path.join(f.ROOT, VDIR, 'fasteners.json')
     json.dump(dict(note=note, lines=lines), open(p, 'w'), indent=1, ensure_ascii=False)

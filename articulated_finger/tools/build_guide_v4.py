@@ -237,7 +237,7 @@ def main_named(key, only=()):
     sc = f"{A.vdir}/cad/{f.parts.fname(A.assy)}.sc"
     out = f"{A.vdir}/docs/build"
     allb = bn.bodies(sc)
-    done = []
+    done, bench_nb = [], []
     for name, title, new, pushes, yaw, pitch, bench in steps_named(key, A):
         nb = [A.cname(k, i) for k, i, _ in new]
         miss = [b for b in nb if b not in allb]
@@ -254,7 +254,10 @@ def main_named(key, only=()):
         camera = bn.cam(target, yaw, pitch, max(140.0 if not bench else 90.0, 1.6 * span))
         placed = [] if bench else [b for b in done if b not in nb]
         if not only or name.split('_')[0][4:] in only:
-            bn.render_step(sc, f"{out}/{name}.png", allb, title, placed, nb, labels, pu, camera, drive_cmds(key))
+            groups = {} if bench else bn.carried([b for b in nb if b in bench_nb], pu)   # bench sub-assembly goes in as one
+            bn.render_step(sc, f"{out}/{name}.png", allb, title, placed, nb, labels, pu, camera, drive_cmds(key),
+                           groups=groups)
+        bench_nb = nb if bench else []
         if not bench:
             done += [b for b in nb if b not in done]
 

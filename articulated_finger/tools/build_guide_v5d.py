@@ -82,6 +82,29 @@ def steps():
     ]
 
 
+# Authored sub-steps for the animated manual (record-only, tools/manuals.py): the build order inside a step, by the
+# step name after 'step<n>_' (v5e / v5f reuse these steps under other numbers). From the README step texts.
+def _rod(i, so, nuts):
+    return [(f'rod{i}', 'R'), (so, f'socket_{i}a'), (so, f'socket_{i}b')] + [('nut', f'{i}{c}') for c in nuts]
+
+
+SUBSTEPS = {
+    'rods': [_rod(0, 'ball', 'ab'), _rod(1, 'ball', 'ab'), _rod(2, 'ball_cut', 'a')],
+    'crank-bench': [[('crank_n', 'C')], _rod(2, 'ball_cut', 'a') + [('ball', 'ball_E')], [('link_dorsal', 'L1')],
+                    [('crank_p', 'C')], [('dowel_2x8', 'E')], [('dowel_3x8', 'B')]],
+    'levers': [[('lever', 'V0'), ('lever', 'V1')], [('lever_curl', 'V2')]] +
+              [[('washer_l', v), ('pt', v)] for v in ('V0', 'V1', 'V2')],
+    'lug-rods': [x for L, i in (('L0', 0), ('L1', 1)) for x in (_rod(i, 'ball', 'ab') + [('ball', f'ball_{L}')],
+                                                               [('washer', L), ('screw', L)])],
+    'horn-balls': [[('ball', f'ball_{k}'), ('screw', k)] for k in ('K2', 'K0', 'K1')],
+}
+
+
+def substeps(fn, body):
+    """Authored sub-steps of step fn as body names ([] if none)."""
+    return [[body(k, i) for k, i in g] for g in SUBSTEPS.get(fn.split('_', 1)[1], [])]
+
+
 def main(only=()):
     import build_guide_named as bn
     A, _ = gd.build()
@@ -125,7 +148,8 @@ def main(only=()):
         placed = [b for b in prev if b not in nb]
         if not only or re.sub(r'^step', '', fn.split('_')[0]) in only:
             fs = min(26, int(((bn.H - 90) / max(1, len(nb)) - 12) / 2.5))      # many bought parts: smaller legend so it fits
-            bn.render_step(sc, f"{out}/{fn}.png", allb, title, placed, nb, labels, pu, camera, (), legend_font=fs)
+            bn.render_step(sc, f"{out}/{fn}.png", allb, title, placed, nb, labels, pu, camera, (), legend_font=fs,
+                           **bg.manual_extras(fn, nb, pu, done, substeps(fn, body)))
         if grp == 'R':
             continue                                  # the rods join the finger in steps 1 / 10 / 11
         tgt = 'G' if grp == 'A' else grp

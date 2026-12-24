@@ -65,7 +65,8 @@ def main(only=()):
         camera = bn.cam(target, yaw, pitch, max(90.0 if grp in 'FD' else 130.0, (2.4 if fn.startswith('step9') else 1.6) * span))
         placed = [b for b in prev if b not in nb]
         if not only or re.sub(r'^step', '', fn.split('_')[0]) in only:
-            bn.render_step(sc, f"{out}/{fn}.png", allb, title, placed, nb, labels, pu, camera, ())
+            bn.render_step(sc, f"{out}/{fn}.png", allb, title, placed, nb, labels, pu, camera, (),
+                           **bg.manual_extras(fn, nb, pu, done))
         tgt = 'G' if grp == 'A' else grp
         if grp == 'F' and fn.startswith('step4b'):
             done['F'] += done['D']
