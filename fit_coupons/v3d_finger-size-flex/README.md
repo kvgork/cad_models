@@ -222,6 +222,10 @@ higher by the friction (6 N·mm ≈ 27 g at r 24 under 14 N).
 (the pointer on the 20° tick, never onto the stops) and count the swings to the first crack or whitening. Write the
 count in the Results table.
 
+## Test result
+
+- 2026-12-25, user: "I have printed and tested the flex joints. Can you make a small version of R1A and R2 for use in the fingers?" Asked whether PLA cracked as predicted (1.77 / 1.90 % strain at 20°): "PLA also fine". No numbers were measured; the table below is still empty. Next step chosen by the user: R1a / R2 for the v5e sway joint, as coupons first.
+
 ## Results (fill in)
 
 | Coupon | Material | t measured (mm) | θ0 (°) | m for 10° (g) | m for 20° (g) | Torque 10° / 20° (N·mm) | Set after 60 s at 20° (°) | Swings to 20° before a crack | Shift unloaded 20° (mm) | Shift under 14 N (mm) | Shift under 5 N side (mm) | Notes |
