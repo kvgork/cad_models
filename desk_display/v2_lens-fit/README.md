@@ -1,5 +1,8 @@
 # desk_display v2: lens fit + stop-button module (DESK-9002)
 
+> [!WARNING]
+> **Do not print the bezel DESK-0004 X1: the board does not go in** (user 2026-12-25: the screen "can only go in for a bit but not fully", "stops near the front"). Likely cause: the board's USB tab per the Waveshare dimension drawing is wider than in the vendor STEP; its corners lie in bezel material over the full bezel depth (4.98 mm³ overlap in the seated pose). Not yet confirmed on the real board. Fit test with a tab pocket: [v2b_bezel-fit](../v2b_bezel-fit/README.md) (DESK-9003). The bezel fix follows from that test.
+
 v2 of the tilted desk display for the **Waveshare RP2350-Touch-LCD-1.28**, plus a **stop-button module** that clicks onto the display's base from behind. v1 (DESK-9001, [v1_tilted-puck](../v1_tilted-puck/README.md)) is left as it was.
 
 **Why v2:** the user reported (2026-12-19) "the ring where the lcd needs to fit in does not fit", and answered "Board too big for ring". Cause: v1's bore (Ø37.92) came from the board's STEP (LIB-0031). That STEP models only the bare LCD cell and has **no touch lens**. The real panel has the touch lens of Waveshare's 1.28inch Touch LCD module: **Ø38.51 ± 0.05** (DXF drawing). The panel is also **3.575 ± 0.15** thick, not 1.55. Sources, hashes and the drawing-vs-STEP-vs-listing table: [base/waveshare_1-28inch-touch-lcd/SOURCE.md](../../base/waveshare_1-28inch-touch-lcd/SOURCE.md) (LIB-0037, the module STEP whose touch body is used here).
