@@ -61,6 +61,7 @@ GUIDES = [
     ('articulated_finger/tools/build_guide_v5f.py', [], 'GRIP-9036'),
     ('desk_display/tools/build_guide_v1.py', [], 'DESK-9001'),
     ('desk_display/tools/build_guide_v2.py', [], 'DESK-9002'),
+    ('desk_display/tools/build_guide_v2b.py', [], 'DESK-9003'),
     ('strandbeest_gripper/tools/build_guide_v9.py', [], 'GRIP-9026'),
     ('strandbeest_gripper/tools/build_guide_v9b.py', [], 'GRIP-9038'),
     ('fit_coupons/tools/docs_finger_flex.py', ['--steps'], 'GRIP-9037'),   # --steps: R3 render_step pictures only
