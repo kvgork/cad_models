@@ -1,0 +1,4 @@
+{
+ "_note": "model direction that faces the bed. Dovetail bottom down (as GRIP-0002): the 4 pilot holes are vertical, so they print round at the drawn Ø2.7, and the boss is on top.",
+ "GRIP-0320": [0, 0, -1]
+}

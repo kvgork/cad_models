@@ -6,8 +6,9 @@ A bench baseplate for testing SO-101 style grippers. Grippers swap tool-free on 
 |---|---|---|---|
 | v1 | this folder | Waveshare Bus Servo Adapter (A) | GRIP-0001 |
 | v2 | [`v2_fe-urt2/`](v2_fe-urt2/README.md) | Feetech FE-URT-2 (M3 inserts) | GRIP-0069 |
+| v2b | [`v2b_self-tap-adapter/`](v2b_self-tap-adapter/README.md) | (adapter only) GRIP-0320: GRIP-0002 with Ø2.7 M3 self-tap holes, no inserts | uses GRIP-0069 / GRIP-0001 |
 
-Both use the same gripper adapter GRIP-0002 (STS3215 horn interface, also fits the SO-101 wrist). The rest of this README is v1.
+Both use the same gripper adapter GRIP-0002 (or GRIP-0320 without inserts, v2b) (STS3215 horn interface, also fits the SO-101 wrist). The rest of this README is v1.
 
 ## Parts
 
