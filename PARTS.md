@@ -391,6 +391,11 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | DESK-0007 | fit-ring-coupon-lens | X1 | COUPON, FIT, 4 LENS BORE RINGS D38.5-40.0, CRUSH RIBS, LABELLED | desk_display/v2_lens-fit | PLA or PETG, FDM |
 | DESK-0008 | button-module-stop | X1 | MODULE, STOP BUTTON, 16 MM BUTTON POD TILTED WITH THE DISPLAY, DOVETAIL RAIL + SNAP LATCH INTO THE BASE, CABLE GROOVES | desk_display/v2_lens-fit | PETG (PLA test), FDM |
 | DESK-9002 | assy-desk-display-puck-v2 | X1 | ASSY, DESK DISPLAY, TILTED PUCK V2, LENS FIT, RP2350-TOUCH-LCD-1.28 | desk_display/v2_lens-fit | — |
+| DESK-0009 | fit-bezel-tab-rib-p05 | X1 | BEZEL, FIT TEST, DESK-0004 COPY + PCB USB TAB POCKET (WAVESHARE DRAWING), CRUSH RIB +0.05 (CONTROL), LABEL +05 | desk_display/v2b_bezel-fit | PLA or PETG, FDM |
+| DESK-0010 | fit-bezel-tab-rib-0 | X1 | BEZEL, FIT TEST, DESK-0004 COPY + PCB USB TAB POCKET (WAVESHARE DRAWING), CRUSH RIB 0.00, LABEL 0 | desk_display/v2b_bezel-fit | PLA or PETG, FDM |
+| DESK-0011 | fit-bezel-tab-rib-m05 | X1 | BEZEL, FIT TEST, DESK-0004 COPY + PCB USB TAB POCKET (WAVESHARE DRAWING), CRUSH RIB -0.05 (TIPS CLEAR), LABEL -05 | desk_display/v2b_bezel-fit | PLA or PETG, FDM |
+| DESK-0012 | fit-bezel-tab-rib-m10 | X1 | BEZEL, FIT TEST, DESK-0004 COPY + PCB USB TAB POCKET (WAVESHARE DRAWING), CRUSH RIB -0.10 (TIPS CLEAR), LABEL -10 | desk_display/v2b_bezel-fit | PLA or PETG, FDM |
+| DESK-9003 | assy-bezel-fit-kit | X1 | ASSY, BEZEL FIT KIT, 4 DESK-0004 BEZELS WITH USB TAB POCKET AT CRUSH RIB +0.05 / 0 / -0.05 / -0.10 | desk_display/v2b_bezel-fit | — |
 | LIB-0001 | so101-base | — | BASE, SO-101 (vendor STEP) | lib/so101 | purchased/vendor |
 | LIB-0002 | so101-handle | — | HANDLE, SO-101 LEADER (vendor STEP) | lib/so101 | purchased/vendor |
 | LIB-0003 | so101-moving-jaw | — | JAW, MOVING, SO-101 (vendor STEP) | lib/so101 | purchased/vendor |

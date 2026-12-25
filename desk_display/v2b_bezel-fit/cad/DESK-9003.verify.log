@@ -1,0 +1,52 @@
+# DESK-9003 verify, solidcraft-cli 0.70.0
+# script sha fab59f9c7915dc06, sc sha cd9e04954adc2893
+PASS  timeline: 128 features, no errors, no feature warnings []
+PASS  bodies: 4 bodies ['DESK-0009_fit-bezel-tab-rib-p05', 'DESK-0010_fit-bezel-tab-rib-0', 'DESK-0011_fit-bezel-tab-rib-m05', 'DESK-0012_fit-bezel-tab-rib-m10']
+PASS  envelope DESK-0009: closed, bbox 46.000 x 46.000 x 11.780 = DESK-0004 X1 export 46.000 x 46.000 x 11.780 (spec 46.0 x 46.0 x 11.78); laid at x -78.00
+PASS  envelope DESK-0010: closed, bbox 46.000 x 46.000 x 11.780 = DESK-0004 X1 export 46.000 x 46.000 x 11.780 (spec 46.0 x 46.0 x 11.78); laid at x -26.00
+PASS  envelope DESK-0011: closed, bbox 46.000 x 46.000 x 11.780 = DESK-0004 X1 export 46.000 x 46.000 x 11.780 (spec 46.0 x 46.0 x 11.78); laid at x 26.00
+PASS  envelope DESK-0012: closed, bbox 46.000 x 46.000 x 11.780 = DESK-0004 X1 export 46.000 x 46.000 x 11.780 (spec 46.0 x 46.0 x 11.78); laid at x 78.00
+PASS  control DESK-0009 = DESK-0004 (without its tab pocket and label): V 4159.5235 vs DESK-0004 in DESK-9002 4159.5235 mm3 (both crush +0.05: same gen_v2.bezel())
+PASS  tab pocket cuts material, same in all 4: pocket removes [87.272, 87.272, 87.272, 87.272] mm3 (Waveshare drawing tab U STEP tab + 0.3, z -2.25 .. back face)
+PASS  shell without ribs identical for all 4: V no ribs, no label [4157.5323] mm3 (only ribs + label differ)
+PASS  ribs present DESK-0009 (crush +0.05): volume per rib 0.3319 mm3 vs analytic 0.3318 (rib circle inside the Ø39.01 bore x 1.55 behind the lip + lead), 6 ribs
+PASS  label "+05" cuts material DESK-0009: label removes 76.081 mm3 (V 3996.171 vs 4072.252 without it)
+PASS  ribs present DESK-0010 (crush +0.00): volume per rib 0.2537 mm3 vs analytic 0.2537 (rib circle inside the Ø39.01 bore x 1.55 behind the lip + lead), 6 ribs
+PASS  label "0" cuts material DESK-0010: label removes 70.141 mm3 (V 4001.642 vs 4071.783 without it)
+PASS  ribs present DESK-0011 (crush -0.05): volume per rib 0.1822 mm3 vs analytic 0.1822 (rib circle inside the Ø39.01 bore x 1.55 behind the lip + lead), 6 ribs
+PASS  label "-05" cuts material DESK-0011: label removes 74.690 mm3 (V 3996.664 vs 4071.354 without it)
+PASS  ribs present DESK-0012 (crush -0.10): volume per rib 0.1186 mm3 vs analytic 0.1186 (rib circle inside the Ø39.01 bore x 1.55 behind the lip + lead), 6 ribs
+PASS  label "-10" cuts material DESK-0012: label removes 73.716 mm3 (V 3997.257 vs 4070.973 without it)
+PASS  STEP tab inside the tab envelope: LIB-0031 tab points [(6.38, -20.01), (6.24, -20.15), (5.14, -20.605), (13.26, -13.13)] .. inside the drawing/STEP hull (54 points)
+PASS  ribs clear of the tab pocket DESK-0009: nearest rib (320 deg) 1.093 mm from the pocket outline (>= 0.5)
+PASS  ribs clear of the tab pocket DESK-0010: nearest rib (320 deg) 1.123 mm from the pocket outline (>= 0.5)
+PASS  ribs clear of the tab pocket DESK-0011: nearest rib (320 deg) 1.153 mm from the pocket outline (>= 0.5)
+PASS  ribs clear of the tab pocket DESK-0012: nearest rib (320 deg) 1.185 mm from the pocket outline (>= 0.5)
+PASS  wall outside the tab pocket: min shell wall 0.865 at (-7.30, -20.90) (>= 0.84 = 2 x 0.42 Bambu X2D wall lines; at |x| < 9 this is only the 1.2 high strip z -3.445 .. -2.25 in front of the USB notch)
+PASS  label keeps the wall: label floor r 21.6 -> 2.095 wall to the bore (>= 1.35, 3 perimeters); text z -7.50 .. -3.50 clear of the groove top -9.93 and the 1.0 front chamfer
+PASS  bore DESK-0009: cylinder r 19.505 (Ø39.01) on the bezel axis: 5 face(s)
+PASS  rib tips DESK-0009 (crush +0.05): 6 rib cylinders r 0.5 at [40.0, 140.0, 180.0, 220.0, 320.0, 360.0] deg, tip radius [19.20498, 19.20498, 19.20498, 19.20498, 19.205, 19.205] vs spec 19.255 - (+0.05) = 19.205 (Ø38.41 across tips); bore wall 0.300 behind the tip
+PASS  bore DESK-0010: cylinder r 19.505 (Ø39.01) on the bezel axis: 5 face(s)
+PASS  rib tips DESK-0010 (crush +0.00): 6 rib cylinders r 0.5 at [40.0, 140.0, 180.0, 220.0, 320.0, 360.0] deg, tip radius [19.255, 19.255, 19.25501, 19.25501, 19.25501, 19.25501] vs spec 19.255 - (+0.00) = 19.255 (Ø38.51 across tips); bore wall 0.250 behind the tip
+PASS  bore DESK-0011: cylinder r 19.505 (Ø39.01) on the bezel axis: 5 face(s)
+PASS  rib tips DESK-0011 (crush -0.05): 6 rib cylinders r 0.5 at [40.0, 140.0, 180.0, 220.0, 320.0, 360.0] deg, tip radius [19.30499, 19.30499, 19.30499, 19.30499, 19.305, 19.305] vs spec 19.255 - (-0.05) = 19.305 (Ø38.61 across tips); bore wall 0.200 behind the tip
+PASS  bore DESK-0012: cylinder r 19.505 (Ø39.01) on the bezel axis: 5 face(s)
+PASS  rib tips DESK-0012 (crush -0.10): 6 rib cylinders r 0.5 at [40.0, 140.0, 180.0, 220.0, 320.0, 360.0] deg, tip radius [19.35496, 19.35496, 19.35496, 19.35496, 19.355, 19.355] vs spec 19.255 - (-0.10) = 19.355 (Ø38.71 across tips); bore wall 0.150 behind the tip
+INFO  cause: drawing board in the v2 bezel geometry (no tab pocket): PCB per Waveshare drawing overlaps the DESK-0004-geometry bezel by 4.982 mm3 (z -5.825 .. -3.825): the tab corners hit the bore wall beside the 18 wide USB notch
+PASS  board per Waveshare drawing clears DESK-0009: PCB prism (R18.76 + drawing/STEP USB tab, z -5.825 .. -3.825 = thick back .. thin front) nearest 0.3 (>= 0.25; pocket drawn 0.3), unchecked 0
+PASS  board per Waveshare drawing clears DESK-0010: PCB prism (R18.76 + drawing/STEP USB tab, z -5.825 .. -3.825 = thick back .. thin front) nearest 0.3 (>= 0.25; pocket drawn 0.3), unchecked 0
+PASS  board per Waveshare drawing clears DESK-0011: PCB prism (R18.76 + drawing/STEP USB tab, z -5.825 .. -3.825 = thick back .. thin front) nearest 0.3 (>= 0.25; pocket drawn 0.3), unchecked 0
+PASS  board per Waveshare drawing clears DESK-0012: PCB prism (R18.76 + drawing/STEP USB tab, z -5.825 .. -3.825 = thick back .. thin front) nearest 0.3 (>= 0.25; pocket drawn 0.3), unchecked 0
+PASS  lens probe DESK-0009 (crush +0.05): Ø38.51 lens overlap 0.0914 mm3 (expected 0.0914); Ø38.49 probe gap 0.0 (expected overlap), unchecked 0
+PASS  lens probe DESK-0010 (crush +0.00): Ø38.51 lens overlap 0.0000 mm3 (expected 0.0000); Ø38.49 probe gap 0.01 (expected 0.01), unchecked 0
+PASS  lens probe DESK-0011 (crush -0.05): Ø38.51 lens overlap 0.0000 mm3 (expected 0.0000); Ø38.49 probe gap 0.06 (expected 0.06), unchecked 0
+PASS  lens probe DESK-0012 (crush -0.10): Ø38.51 lens overlap 0.0000 mm3 (expected 0.0000); Ø38.49 probe gap 0.11 (expected 0.11), unchecked 0
+PASS  exports DESK-0009: STEP/STL/3MF present; STL V 3995.66 vs body 3996.17, size [46.0, 46.0, 11.78], puck frame (front face z 0.000) as DESK-0004
+PASS  exports DESK-0010: STEP/STL/3MF present; STL V 4001.12 vs body 4001.64, size [46.0, 46.0, 11.78], puck frame (front face z 0.000) as DESK-0004
+PASS  exports DESK-0011: STEP/STL/3MF present; STL V 3996.15 vs body 3996.66, size [46.0, 46.0, 11.78], puck frame (front face z 0.000) as DESK-0004
+PASS  exports DESK-0012: STEP/STL/3MF present; STL V 3996.76 vs body 3997.26, size [46.0, 46.0, 11.78], puck frame (front face z 0.000) as DESK-0004
+PASS  islands DESK-0009 (bed-facing [0, 0, 1]): 0 islands [] (run now, stl sha 6a61807ef8b1b6e3)
+PASS  islands DESK-0010 (bed-facing [0, 0, 1]): 0 islands [] (run now, stl sha 2a495e5e1b75e2ec)
+PASS  islands DESK-0011 (bed-facing [0, 0, 1]): 0 islands [] (run now, stl sha 9dae97da2d9d9b5c)
+PASS  islands DESK-0012 (bed-facing [0, 0, 1]): 0 islands [] (run now, stl sha 6a52c7a14ca208cd)
+48/48 PASS

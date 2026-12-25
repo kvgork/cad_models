@@ -1,0 +1,23 @@
+{
+ "_note": "model direction that faces the bed (tools/plates.py, tools/sortsheet.py). DESK-0009..0012 fit bezels: front face down (+Z in the puck-frame export), exactly as DESK-0004 prints (v2_lens-fit/print_orient.json), so the lip, bore, crush ribs and FPC notch print the same way as the failed bezel; the side-wall labels stand vertical.",
+ "DESK-0009": [
+  0,
+  0,
+  1
+ ],
+ "DESK-0010": [
+  0,
+  0,
+  1
+ ],
+ "DESK-0011": [
+  0,
+  0,
+  1
+ ],
+ "DESK-0012": [
+  0,
+  0,
+  1
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "assembly": "DESK-9003",
+ "intro": "These 4 bezels are the test: pushing the board in (Test 1 to Test 4 below) is the fit test, not preparation. Step 0 only cleans them up the same way and records the printed rib sizes. Print all 4 in the SAME material as the DESK-0004 X1 bezel that failed, on the matching plate (PLA plate or PETG plate).",
+ "tools": [
+  {
+   "tool": "Flush cutter and a sharp deburring knife",
+   "for": "brims, first-layer lips"
+  },
+  {
+   "tool": "Digital calipers",
+   "for": "rib-tip diameters"
+  },
+  {
+   "tool": "The real board (RP2350-Touch-LCD-1.28 with its glass)",
+   "ref": "not in the base/README.md stock list (bought for this build)",
+   "for": "the tests"
+  },
+  {
+   "tool": "The sorting sheet printed at 100 % (1 page) and a pen",
+   "for": "laying out the bezels and writing the results"
+  }
+ ],
+ "parts": [
+  {
+   "pn": "DESK-0012",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off; deburr ONLY the outer bed edge and the inner edge of the lip's window on the front (bed) face (elephant foot, ~0.2, would hold the glass high). Do not file, scrape or trim the bore, the 6 crush ribs or the tab pocket: they are what this kit measures. Clean up all 4 the same way (and the same way the failed DESK-0004 was)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the label -10 on the side facet is readable; the bezel lies flat on its front face"
+    },
+    {
+     "action": "check",
+     "feature": "across two opposite rib tips (0°/180°, 40°/220°, 140°/320°; write the 3 readings on the sort sheet)",
+     "tool": "calipers",
+     "check": "about Ø38.71 as drawn (printed ribs often come out a little proud); the tab pocket at the USB side is open from the back face down to about 2.3 mm above the front face"
+    }
+   ]
+  },
+  {
+   "pn": "DESK-0011",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off; deburr ONLY the outer bed edge and the inner edge of the lip's window on the front (bed) face (elephant foot, ~0.2, would hold the glass high). Do not file, scrape or trim the bore, the 6 crush ribs or the tab pocket: they are what this kit measures. Clean up all 4 the same way (and the same way the failed DESK-0004 was)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the label -05 on the side facet is readable; the bezel lies flat on its front face"
+    },
+    {
+     "action": "check",
+     "feature": "across two opposite rib tips (0°/180°, 40°/220°, 140°/320°; write the 3 readings on the sort sheet)",
+     "tool": "calipers",
+     "check": "about Ø38.61 as drawn (printed ribs often come out a little proud); the tab pocket at the USB side is open from the back face down to about 2.3 mm above the front face"
+    }
+   ]
+  },
+  {
+   "pn": "DESK-0010",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off; deburr ONLY the outer bed edge and the inner edge of the lip's window on the front (bed) face (elephant foot, ~0.2, would hold the glass high). Do not file, scrape or trim the bore, the 6 crush ribs or the tab pocket: they are what this kit measures. Clean up all 4 the same way (and the same way the failed DESK-0004 was)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the label 0 on the side facet is readable; the bezel lies flat on its front face"
+    },
+    {
+     "action": "check",
+     "feature": "across two opposite rib tips (0°/180°, 40°/220°, 140°/320°; write the 3 readings on the sort sheet)",
+     "tool": "calipers",
+     "check": "about Ø38.51 as drawn (printed ribs often come out a little proud); the tab pocket at the USB side is open from the back face down to about 2.3 mm above the front face"
+    }
+   ]
+  },
+  {
+   "pn": "DESK-0009",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off; deburr ONLY the outer bed edge and the inner edge of the lip's window on the front (bed) face (elephant foot, ~0.2, would hold the glass high). Do not file, scrape or trim the bore, the 6 crush ribs or the tab pocket: they are what this kit measures. Clean up all 4 the same way (and the same way the failed DESK-0004 was)",
+     "tool": "flush cutter, deburring knife",
+     "check": "the label +05 on the side facet is readable; the bezel lies flat on its front face"
+    },
+    {
+     "action": "check",
+     "feature": "across two opposite rib tips (0°/180°, 40°/220°, 140°/320°; write the 3 readings on the sort sheet)",
+     "tool": "calipers",
+     "check": "about Ø38.41 as drawn (printed ribs often come out a little proud); the tab pocket at the USB side is open from the back face down to about 2.3 mm above the front face"
+    }
+   ]
+  }
+ ],
+ "layout": "Lay the 4 bezels on their outlines on the sorting sheet ([PDF](docs/DESK-9003_assy-bezel-fit-kit_sort-sheet_A4.pdf), print at 100 %), the board beside them. Check: each bezel lies on the outline with its own label (+05, 0, -05, -10); test them loosest first (-10, -05, 0, +05).",
+ "later_ok": [],
+ "before": "## Test procedure",
+ "heading": 3,
+ "picture": {
+  "mode": "render",
+  "highlight": [
+   "DESK-0012",
+   "DESK-0011",
+   "DESK-0010",
+   "DESK-0009"
+  ]
+ }
+}
