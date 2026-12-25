@@ -1,0 +1,10 @@
+{
+ "note": "No heat-set inserts: each M3×8 cuts its own thread in the Ø2.7 × 7 pilot (reaches ~4.9 mm). Turn slowly and stop when the head seats; don't overtighten. Re-screwing a few times is fine in PETG, but after many swaps use GRIP-0002 with inserts.",
+ "lines": [
+  {
+   "qty": 4,
+   "where": "gripper on the adapter: SO-101 gripper body or strandbeest v9b housing GRIP-0313 roll-hub screws into the 4 Ø2.7 pilot holes (Ø14 circle at 45 deg)",
+   "items": ["M3×8 socket head screw (ISO 4762)"]
+  }
+ ]
+}

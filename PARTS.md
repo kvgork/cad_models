@@ -329,6 +329,9 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | GRIP-0317 | strength-snap-ladder | X1 | COUPON, SNAP STRAIN LADDER (P-L): 6 PRONGS 1.15 X 2.6 (SNAP BARB HALF) IN 2 MM GAUGE SLOTS, 2 TO 7 PERCENT ROOT STRAIN | fit_coupons/v4_strength-coupons | PLA/PETG, FDM |
 | GRIP-0318 | coin-cup | X1 | CUP, COIN, TWIN BORE: 2 X 25 EUR 2 COINS (D25.75), BAIL HOLE ACROSS BOTH BORES FOR A THREAD | fit_coupons/v4_strength-coupons | PETG, FDM |
 | GRIP-0319 | hook-v3d-slot | X1 | HOOK, LOAD, FLAT 1.4 THICK: STRADDLES THE V3D LEVER IN ITS 2.0 LOAD SLOT AT R 24, EYE FOR THE CUP BAIL | fit_coupons/v4_strength-coupons | PETG, FDM |
+| GRIP-0320 | gripper-adapter-self-tap | X1 | ADAPTER, GRIPPER, DOVETAIL, M3 SELF-TAP PILOT HOLES (NO INSERTS) | gripper_tester/v2b_self-tap-adapter | PETG, FDM |
+| GRIP-0321 | fork-flexure-r2-dropin | X1 | FORK, SWAY FLEXURE, DROP-IN FOR GRIP-0280: SAME FORK / FOOT / FLANGE, LEAVES = R2D CARTWHEEL (2 LEAVES T 0.5 AT +-30 DEG JOINED ON THE AXIS, 10.0 + 11.4 LONG), 2 TOP-BLOCK SLOTS, ARM UNDERSIDES -0.28, ARTICULATED FINGER V5E | fit_coupons/v3e_finger-sway-dropin | PLA/PETG, FDM |
+| GRIP-0322 | flex-test-base-v5e-slot | X1 | BASE, FLEXURE TEST, GRIP-0279 MOUNT PORTION (FOOT SLOT 0.1 PER SIDE, STOP PADS, 2 PT 2.5 PILOTS) ON A FOOT PLATE, 2 ANGLE SCALES FOR AN M3 ROD POINTER AT R 30 | fit_coupons/v3e_finger-sway-dropin | PLA/PETG, FDM |
 | GRIP-9001 | assy-tester-fit-check | X1 | ASSY, GRIPPER TESTER, FIT CHECK | gripper_tester | — |
 | GRIP-9002 | assy-single-finger | X1 | ASSY, FINGER, STRANDBEEST (v1: single finger + anvil) | strandbeest_gripper/v1_single-finger | — |
 | GRIP-9003 | assy-dual-finger | X1 | ASSY, GRIPPER, DUAL FINGER, STRANDBEEST V2 (feeder) | strandbeest_gripper/v2_dual-finger | — |
@@ -368,6 +371,7 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | GRIP-9037 | assy-finger-size-flex-coupons | X1 | ASSY, FIT COUPONS V3D, FINGER-SIZE FLEXURE TEST COUPONS (V5E ENVELOPE R 12 X 20.8) ON A COMPACT BODY: R1A / R1B BUTTERFLY, R2 CARTWHEEL, R3 DRUM + D3 PIN + YOKE, XSC REFERENCE | fit_coupons/v3d_finger-size-flex | — |
 | GRIP-9038 | assy-strandbeest-so101-housing | X1 | ASSY, STRANDBEEST V9B, V9 FOUR-BAR ON A PRINTED HOUSING THAT REPLACES THE SO-101 GRIPPER BODY, DRIVEN BY ITS STS3215, ON THE WRIST ROLL HORN OR THE TESTER ADAPTER GRIP-0002 | strandbeest_gripper/v9b_so101-housing | — |
 | GRIP-9039 | assy-strength-coupons | X1 | ASSY, FIT COUPONS V4, STRENGTH COUPONS: STRIPS FLAT / ON EDGE, UPRIGHT STUB, SNAP STRAIN LADDER, COIN CUP AND V3D SLOT HOOK, PLA AND PETG SETS | fit_coupons/v4_strength-coupons | — |
+| GRIP-9040 | assy-finger-sway-dropin-coupons | X1 | ASSY, FIT COUPONS V3E, DROP-IN SWAY FLEXURE R2D FOR THE V5E FINGER (GRIP-0321) ON A TEST BASE WITH THE GRIP-0279 MOUNT (GRIP-0322), PLA AND PETG SETS | fit_coupons/v3e_finger-sway-dropin | — |
 | SO101-0001 | tip-moving-jaw | X1 | TIP, JAW, MOVING, CALIBRATION | gripper_tips/v1_full-cap | red PLA/PETG, FDM |
 | SO101-0002 | tip-fixed-jaw | X1 | TIP, JAW, FIXED, CALIBRATION | gripper_tips/v1_full-cap | red PLA/PETG, FDM |
 | SO101-0003 | tip-moving-jaw-open | X1 | TIP, JAW, MOVING, CALIBRATION, OPEN GRIP FACE | gripper_tips/v2_open-inside | red PLA/PETG, FDM |
@@ -434,4 +438,4 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | LIB-0036 | threaded-rod-m3x300 | — | ROD, THREADED, M3 X 300, STOCK LENGTH | base/m3_threaded-rod | steel, purchased 300 mm stock, cut per design (in stock 2026-12-18) |
 | LIB-0037 | touch-lcd-1-28-module | — | DISPLAY MODULE, WAVESHARE 1.28IN TOUCH LCD SKU 24155, LENS D38.51 (VENDOR STEP; PANEL OF THE RP2350-TOUCH-LCD-1.28) | base/waveshare_1-28inch-touch-lcd | purchased/vendor (reference model only) |
 
-Next free: GRIP-0320, GRIP-9040, SO101-0005, JTNK-0002, JTNK-9002, LIB-0038, STOR-0006, DESK-0009, DESK-9003, STOR-9003.
+Next free: GRIP-0323, GRIP-9041, SO101-0005, JTNK-0002, JTNK-9002, LIB-0038, STOR-0006, DESK-0013, DESK-9004, STOR-9003.
