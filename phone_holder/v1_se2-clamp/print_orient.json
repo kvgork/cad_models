@@ -1,0 +1,4 @@
+{
+ "_note": "model direction that faces the bed (tools/plates.py, tools/sortsheet.py). PHON-0001 stands on its bottom end (-Y, the portrait mount face): every wall, lip and the snap rail are prisms along Y, so they print as vertical walls with no overhang; the snap rail bends about Y, so its strain lies in the layer plane (load rule); the portrait 1/4-20 thread prints vertical, the landscape thread horizontal (90 deg apart, no pose makes both vertical); the landscape block and the top-left cup have 45 deg undersides.",
+ "PHON-0001": [0, -1, 0]
+}

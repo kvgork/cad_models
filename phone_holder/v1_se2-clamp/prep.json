@@ -1,0 +1,58 @@
+{
+ "assembly": "PHON-9001",
+ "intro": "One printed part and your own phone and tripod. Print PHON-0001 in PETG (PLA is not recommended: the snap-rail check fails in PLA, see Checks). It prints standing on its bottom end; the portrait thread faces the bed.",
+ "tools": [
+  {
+   "tool": "Flush cutter and a sharp deburring knife",
+   "for": "brim, elephant foot on the bed face"
+  },
+  {
+   "tool": "Digital calipers",
+   "for": "the phone pocket width and the face flatness"
+  },
+  {
+   "tool": "Your tripod or the RealSense D435 mini tripod (1/4\"-20 UNC stud, not supplied)",
+   "ref": "not in the base/README.md stock list (user's own)",
+   "for": "the mount test"
+  },
+  {
+   "tool": "The sorting sheet printed at 100 % (1 page)",
+   "for": "checking the outline"
+  }
+ ],
+ "parts": [
+  {
+   "pn": "PHON-0001",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off; deburr the elephant foot (~0.2) around the portrait mount face (the bed face) so the face stays flat and the tripod head seats on all of it. Do not trim the lips, the snap rail or the thread mouths",
+     "tool": "flush cutter, deburring knife",
+     "check": "the portrait face lies flat on the table without rocking"
+    },
+    {
+     "action": "check",
+     "feature": "pocket width between the two walls just below the lips",
+     "tool": "calipers",
+     "check": "about 67.8 (phone 67.27 + 0.25 per side) at mid-height; much less means the phone will not go in: report it"
+    },
+    {
+     "action": "check",
+     "feature": "both 1/4\"-20 threads: screw the tripod stud in by hand, all the way, then out again (first run-in; it will be stiff the first time)",
+     "tool": "tripod / D435 mini tripod",
+     "check": "the stud goes in by hand without cross-threading and the head seats flat on the face; if it cannot be turned by hand, stop (NEEDS PRINT TEST)"
+    }
+   ]
+  }
+ ],
+ "layout": "Lay the holder on its outline on the sorting sheet ([PDF](docs/PHON-9001_assy-phone-holder-se2_sort-sheet_A4.pdf), print at 100 %), the phone and the tripod beside it.",
+ "later_ok": [],
+ "before": "### Step 1",
+ "heading": 3,
+ "picture": {
+  "mode": "render",
+  "highlight": [
+   "PHON-0001"
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "note": "No fasteners to buy: the holder screws straight onto a tripod or the RealSense D435 mini tripod with its own 1/4\"-20 UNC stud (not supplied) in one of the two printed threads. The stud length was not measured (NEEDS CHECK): the threads are 11 mm deep from the face, so studs up to ~11 mm do not bottom out.",
+ "lines": [
+  {
+   "qty": 1,
+   "where": "tripod / RealSense D435 mini-tripod stud into the portrait thread (bottom face) OR the landscape thread (left face); NOT SUPPLIED: the user's tripod screw",
+   "items": ["1/4\"-20 UNC camera stud of the tripod head (not supplied, user's own)"]
+  }
+ ]
+}
