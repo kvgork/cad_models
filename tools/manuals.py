@@ -59,13 +59,23 @@ GUIDES = [
     ('articulated_finger/tools/build_guide_v5d.py', [], 'GRIP-9031'),
     ('articulated_finger/tools/build_guide_v5e.py', [], 'GRIP-9032'),
     ('articulated_finger/tools/build_guide_v5f.py', [], 'GRIP-9036'),
+    ('articulated_finger/tools/build_guide_v5g.py', [], 'GRIP-9041'),
     ('desk_display/tools/build_guide_v1.py', [], 'DESK-9001'),
     ('desk_display/tools/build_guide_v2.py', [], 'DESK-9002'),
     ('desk_display/tools/build_guide_v2b.py', [], 'DESK-9003'),
+    ('desk_display/tools/build_guide_v2c.py', [], 'DESK-9004'),
+    ('desk_display/tools/build_guide_v2d.py', [], 'DESK-9005'),
+    ('desk_display/tools/build_guide_v2e.py', [], 'DESK-9006'),
+    ('desk_display/tools/build_guide_v2f.py', [], 'DESK-9007'),
+    ('desk_display/tools/build_guide_v2g.py', [], 'DESK-9008'),
+    ('desk_display/tools/build_guide_v2h.py', [], 'DESK-9009'),
     ('strandbeest_gripper/tools/build_guide_v9.py', [], 'GRIP-9026'),
     ('strandbeest_gripper/tools/build_guide_v9b.py', [], 'GRIP-9038'),
+    ('strandbeest_gripper/tools/build_guide_v10_pads.py', [], 'GRIP-9042'),
     ('fit_coupons/tools/docs_finger_flex.py', ['--steps'], 'GRIP-9037'),   # --steps: R3 render_step pictures only
     ('fit_coupons/tools/docs_strength_coupons.py', ['--steps'], 'GRIP-9039'),   # --steps: test-pose render_step pictures only
+    ('fit_coupons/tools/docs_dropin_flex.py', ['--steps'], 'GRIP-9040'),   # --steps: build / test render_step pictures only
+    ('phone_holder/tools/build_guide_v1.py', [], 'PHON-9001'),
 ]
 # render_step guides left out on purpose (their scripts also rewrite README text and other pictures when run, and the
 # fit_coupons folder may be in use by another session): they get the README slideshow instead.

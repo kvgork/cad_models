@@ -441,7 +441,8 @@ def render_picture(folder, data, record=None, sc=None):
     ub = bg._union(list(lay.values()))
     c = [(ub['min'][i] + ub['max'][i]) / 2 for i in range(3)]
     diag = sum((ub['max'][i] - ub['min'][i]) ** 2 for i in range(2)) ** 0.5     # footprint (seen from above)
-    camera = bg.cam([c[0] - 0.08 * diag, c[1], c[2]], 0, 88, max(90.0, 0.95 * diag + 30))
+    k = float((data.get('picture') or {}).get('distance_scale', 1.0))   # >1 zooms out (a tall layout cut by the title)
+    camera = bg.cam([c[0] - 0.08 * diag, c[1], c[2]], 0, 88, max(90.0, 0.95 * diag + 30) * k)
     allb2 = dict(allb, **lay)
     out_png = os.path.join(folder, PIC)
     os.makedirs(os.path.join(ROOT, folder, 'docs', 'build'), exist_ok=True)

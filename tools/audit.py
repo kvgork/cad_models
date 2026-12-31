@@ -293,8 +293,10 @@ def voxels(T, h=0.3, lh=0.2):
     import numpy as np
     T = T - T.reshape(-1, 3).min(0)
     mx = T.reshape(-1, 3).max(0)
-    xs = np.arange(h / 2, mx[0], h)
-    ys = np.arange(h / 2, mx[1], h)
+    # sample columns a little off the half-grid: a column exactly on a vertical edge (a part whose features sit on
+    # 0.15 multiples from its min corner) reads the edge twice and breaks the ray parity (false island, v5g 2026-12-27)
+    xs = np.arange(h / 2 + 0.0137, mx[0], h)
+    ys = np.arange(h / 2 + 0.0171, mx[1], h)
     nz = int(mx[2] / lh) + 1
     occ = np.zeros((len(xs), len(ys), nz), bool)
     A, B, C = T[:, 0], T[:, 1], T[:, 2]
@@ -321,15 +323,17 @@ def voxels(T, h=0.3, lh=0.2):
     return occ, h, lh
 
 
-def geometry(stl, down):
+def geometry(stl, down, h=0.3):
     """Islands (no support under a layer region) and slender features: a run of layers whose region keeps a small
     area and hangs from one region below; flag height / sqrt(min area) > 5 and height > 8 mm (GRIP-0181 X1 handle:
-    3.5 x 6 x 30 -> 6.5, failed twice)."""
+    3.5 x 6 x 30 -> 6.5, failed twice). Islands found on the 0.3 grid are checked again on a 0.1 grid (only those
+    parts): a contact band narrower than the grid (a rounded crest 0.07 under the bed plane, v5g GRIP-0326 2026-12-27)
+    can fall between the sample columns and read as a region starting one layer up."""
     import numpy as np
     from scipy import ndimage
     import plates
     T = plates.lay_flat(plates.read_stl(stl).astype(float), down)
-    occ, h, lh = voxels(T)
+    occ, h, lh = voxels(T, h)
     islands, slender = [], []
     run = {}  # label at previous layer -> (start layer, min area)
     prev_lab = None
@@ -363,6 +367,8 @@ def geometry(stl, down):
             if H > 8 and H / max(a_min, 0.1) ** 0.5 > 5:
                 slender.append((H / a_min ** 0.5, H, a_min, s * lh))
         run, prev_lab = cur, lab
+    if islands and h > 0.1:
+        return geometry(stl, down, 0.1)[0], slender
     return islands, slender
 
 
