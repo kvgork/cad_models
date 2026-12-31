@@ -1,0 +1,7 @@
+{
+ "_note": "Bambu Studio CLI 2026-12-30, each part alone on an X2D Textured PEI plate, Bambu PLA Basic, default 0.20 profile, print_orient.json bed face. DESK-0021: sliced alone (scratch copy of its STL, tools/plates.py --material PLA; the single-part plate was not kept): ~67 g, ~89 min. DESK-0017 / 0018 / 0020: the STLs are byte-identical to v2f's, so v2f's numbers (desk_display/v2f_compact-stand/docs/part_grams.json) are copied. Used by verify_v2g.py for the tipping / button-foot masses.",
+ "DESK-0017": 5,
+ "DESK-0018": 3,
+ "DESK-0021": 67,
+ "DESK-0020": 24
+}

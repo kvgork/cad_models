@@ -1,0 +1,6161 @@
+[
+ {
+  "command": "document.metadata.set",
+  "params": {
+   "values": {
+    "part_number": "DESK-9008",
+    "description": "ASSY, DESK DISPLAY, TILTED PUCK V2G, V2F WITH A PLAIN BLOCK STAND (DESK-0021) AND AN OPEN CABLE SLOT, PUCK DESK-0017/0018, BUTTON MODULE ON ITS FOOT (DESK-0008/0020), RP2350-TOUCH-LCD-1.28",
+    "revision": "X1",
+    "project": "desk_display"
+   }
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "lip_t",
+   "expression": "0.9 mm",
+   "comment": "bezel lip in front of the lens shoulder (2 perimeters); the 0.5 lens step sits in it: glass 0.4 recessed"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "lens_tol",
+   "expression": "0.025 mm",
+   "comment": "lens radius tolerance (drawing OD 38.51 +-0.05): the bore is sized for the largest lens"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "fit_clr",
+   "expression": "0.225 mm",
+   "comment": "radial play largest lens / bezel bore: bore 39.01 covers the listing 39 (ribs centre the lens; NEEDS PRINT TEST)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "rib_crush",
+   "expression": "0.0 mm",
+   "comment": "crush rib tips inside the NOMINAL lens radius: 0 = tips on the nominal lens (v2b fit kit DESK-0010, user 2026-12-26 \"0 was best\"; NEEDS PRINT TEST in the full assembly)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "rib_d",
+   "expression": "1.0 mm",
+   "comment": "crush rib diameter (half-round in the bore wall)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "rib_lead",
+   "expression": "0.5 mm",
+   "comment": "cone lead-in at the back end of each crush rib"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "win_clr",
+   "expression": "0.3 mm",
+   "comment": "radial gap lens step (\u00d835.67) / lip window"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "win_ch",
+   "expression": "0.5 mm",
+   "comment": "45 deg chamfer on the front of the window (0.4 clipped the active edge at 39.8 deg, spec 40)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "puck_r",
+   "expression": "23.0 mm",
+   "comment": "outer radius of the puck: 1.95 wall outside the FPC notch"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "cov_t",
+   "expression": "2.0 mm",
+   "comment": "back cover thickness"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "cov_clr",
+   "expression": "0.2 mm",
+   "comment": "radial gap back cover rim / bezel bore"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "comp_gap",
+   "expression": "0.45 mm",
+   "comment": "cover inner face to the tallest back part (BACK_T) on the THICKEST panel stack"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "grv_up",
+   "expression": "0.35 mm",
+   "comment": "snap groove back (catch) face in front of the bezel back face"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "grv_w",
+   "expression": "1.5 mm",
+   "comment": "snap groove width along the axis (barb 1.2 + 0.3 play toward the front)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "grv_d",
+   "expression": "0.6 mm",
+   "comment": "snap groove depth into the wall (barb catch 0.5 + 0.1)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "arm_t",
+   "expression": "1.2 mm",
+   "comment": "snap arm radial thickness"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "arm_slot",
+   "expression": "0.6 mm",
+   "comment": "slot behind / at the end of each snap arm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "arm_len",
+   "expression": "8.0 mm",
+   "comment": "snap arm length along the rim (shorter than v1 10: stiffer against the spring load along the axis)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "barb_h",
+   "expression": "0.7 mm",
+   "comment": "barb radial height above the cover rim (0.2 gap + 0.5 catch)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "barb_len",
+   "expression": "2.5 mm",
+   "comment": "barb length along the rim at the free end"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "barb_ax",
+   "expression": "1.2 mm",
+   "comment": "barb thickness along the axis"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tng_w",
+   "expression": "3.0 mm",
+   "comment": "spring tongue width"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tng_t",
+   "expression": "0.9 mm",
+   "comment": "spring tongue thickness (on the bed side of the cover)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tng_slot",
+   "expression": "0.5 mm",
+   "comment": "slot round each spring tongue"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tng_len",
+   "expression": "7.0 mm",
+   "comment": "spring tongue free length, root to nub centre"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "nub_d",
+   "expression": "1.5 mm",
+   "comment": "press nub diameter (component-free spots, board.PRESS_SPOTS); rim beside a tongue 0.9"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "nub_pre",
+   "expression": "0.3 mm",
+   "comment": "nub preload on the THINNEST panel stack (thickest: + 0.4; NEEDS PRINT TEST)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "pin_d",
+   "expression": "1.8 mm",
+   "comment": "BOOT / RESET paperclip hole (paperclip 0.9 - 1.2)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tube_d",
+   "expression": "4.0 mm",
+   "comment": "guide tube around the paperclip hole"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tube_gap",
+   "expression": "0.4 mm",
+   "comment": "guide tube end to the switch plunger top on the THICKEST stack"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "fpc_clr",
+   "expression": "0.3 mm",
+   "comment": "gap round the panel FPC fold envelope (board.FPC_W / FPC_R); notch runs from the back face"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tab_clr",
+   "expression": "0.2 mm",
+   "comment": "gap round the PCB USB tab"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "usb_w",
+   "expression": "18.0 mm",
+   "comment": "USB notch / plug pocket width: plug overmould 12 (NEEDS CHECK) + 0.5 + 2 x 2.5 lanes for a lead"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "usb_clr",
+   "expression": "0.3 mm",
+   "comment": "plug pocket / notch gap above and below the 7 mm plug envelope"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tilt",
+   "expression": "25.0 deg",
+   "comment": "display tilted back from vertical (deg)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "sock_clr",
+   "expression": "0.3 mm",
+   "comment": "radial play puck / base socket"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "sock_gap",
+   "expression": "0.05 mm",
+   "comment": "drawn gap puck back / socket floor (designed contact: the puck leans on it)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "sock_rec_d",
+   "expression": "1.0 mm",
+   "comment": "floor recess depth (tongues bend back <= 0.7)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bal_d",
+   "expression": "26.0 mm",
+   "comment": "ballast bore (coins / steel discs <= 25.8)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "foot_d",
+   "expression": "8.4 mm",
+   "comment": "bump-on pocket (8 mm self-adhesive bump-on feet)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "foot_dep",
+   "expression": "0.8 mm",
+   "comment": "bump-on pocket depth"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "btn_hole",
+   "expression": "16.3 mm",
+   "comment": "button panel hole: M16 x 1 thread + 0.3"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "btn_head_d",
+   "expression": "19.0 mm",
+   "comment": "button head envelope (render: >= 18.1, clipped)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "btn_head_h",
+   "expression": "4.0 mm",
+   "comment": "head envelope above the plateau (render ~1.6 flange + LED ring cap; assumption)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "btn_below",
+   "expression": "45.0 mm",
+   "comment": "button length below the clamp face incl. its cable plug (render 34.7 to the tab ends + ~10 plug)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "btn_body_d",
+   "expression": "12.0 mm",
+   "comment": "rear body envelope below the thread (render 10.6)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "btn_thread_l",
+   "expression": "20.9 mm",
+   "comment": "thread length (render): clamp stack + nut must stay under it"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "btn_nut_ac",
+   "expression": "22.8 mm",
+   "comment": "nut across corners (render: 20 AF / 22.8 AC)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "btn_nut_t",
+   "expression": "4.0 mm",
+   "comment": "nut thickness envelope (assumption)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "rail_y0",
+   "expression": "5.0 mm",
+   "comment": "rail front end y: 12.9 behind the channel lead, room for the USB-C cable to drop to the desk"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "usb_gw",
+   "expression": "4.6 mm",
+   "comment": "USB-C cable groove in the rail BOTTOM (cable on the desk, rail straddles it): 3.5 + 0.55 per side"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "usb_gd",
+   "expression": "3.0 mm",
+   "comment": "USB-C groove height above the rail bottom (tunnel 1.7 + 3.0 = 4.7 for the 3.5 cable)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tng_l",
+   "expression": "24.0 mm",
+   "comment": "latch tongue length (rail front end, cut free by one slot; bends down into the 1.7 desk gap)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tng_gap",
+   "expression": "0.6 mm",
+   "comment": "slot beside the latch tongue"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "lat_h",
+   "expression": "1.2 mm",
+   "comment": "latch barb height above the rail top (0.3 roof gap -> 0.9 catch, tongue bends 0.9)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "lat_flat",
+   "expression": "1.0 mm",
+   "comment": "latch barb flat top length"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "lat_play",
+   "expression": "0.3 mm",
+   "comment": "barb / base pocket play front and back; bar / tail end gap"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "pod_x0",
+   "expression": "28.0 mm",
+   "comment": "pod inner (left) face x: 1 mm beside the 54 wide base"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "pod_wall",
+   "expression": "2.4 mm",
+   "comment": "pod walls (4+ perimeters)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "pod_cav",
+   "expression": "34.0 mm",
+   "comment": "pod cavity x: nut 22.8 AC + 5.6 finger room per side"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "pod_panel",
+   "expression": "3.0 mm",
+   "comment": "pod face panel thickness = button clamp stack (the face lies in the base front / bezel front plane)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "btn_py",
+   "expression": "-19.0 mm",
+   "comment": "button centre on the face, puck-frame y (display centre 0, image bottom edge -16.2); as low as the\n                 button rear end allows (8 mm cable room under it)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "top_flat",
+   "expression": "12.0 mm",
+   "comment": "pod top: flat for this length behind the face top (cavity ceiling = 34 wide bridge), then 45 deg down"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "pod_back",
+   "expression": "45.7 mm",
+   "comment": "pod back face y: button rear end + plug (y 35.3) + 8 mm for the cable bend"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "cable_room",
+   "expression": "8.0 mm",
+   "comment": "room under the button plug for the cable bend (open cavity bottom)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "cab_w",
+   "expression": "6.0 mm",
+   "comment": "button cable groove width (arm and bar bottoms)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "cab_d",
+   "expression": "4.0 mm",
+   "comment": "button cable groove height"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "pod_blk",
+   "expression": "11.0 mm",
+   "comment": "solid corner blocks in the pod bottom carrying the pod bump-ons"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "pod_blk_h",
+   "expression": "3.0 mm",
+   "comment": "corner block height"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "arm_w",
+   "expression": "10.0 mm",
+   "comment": "side arm width (pod back -> rear bar, beside the base)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "arm_h",
+   "expression": "9.0 mm",
+   "comment": "side arm and rear bar height"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bar_d",
+   "expression": "11.0 mm",
+   "comment": "rear bar depth along y (behind the base tail; one bump-on)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "bar_x0",
+   "expression": "-13.0 mm",
+   "comment": "rear bar left end x (right end = pod outer side: its foot keeps a press along the button axis\n                 from tipping the unit back)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "cab_x2",
+   "expression": "12.0 mm",
+   "comment": "button cable exit x at the back of the bar (beside the USB-C cable)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "tab_pocket_clr",
+   "expression": "0.3 mm",
+   "comment": "pocket clearance round the PCB USB tab envelope (Waveshare drawing U LIB-0031 STEP), as DESK-0010 (v2b)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "sock_rec_r",
+   "expression": "19.0 mm",
+   "comment": "stand floor recess radius under the spring tongues (as v2)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "deep",
+   "expression": "4.5 mm",
+   "comment": "puck back moved back (bezel deeper, cover further back): room behind the PCB 3.95 -> 8.45 on the thickest panel stack; a \u00d84.4 12-wire bundle passes over the tallest part (3.5) with 0.28 per side"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "plug_l2",
+   "expression": "28.0 mm",
+   "comment": "USB-C straight plug: overmould + strain relief beyond the receptacle mouth (user: \"assume typical\"; assumption, NEEDS CHECK); section 12 x 7 as v2 (NEEDS CHECK)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "usb_cab_d",
+   "expression": "4.0 mm",
+   "comment": "USB-C cable diameter (assumption, NEEDS CHECK)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "usb_cab_r",
+   "expression": "15.0 mm",
+   "comment": "USB-C cable minimum bend radius at its centreline (assumption, NEEDS CHECK)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "hc_margin",
+   "expression": "1.0 mm",
+   "comment": "display centre raised this much above the exact fit of plug + R15 bend + cable on the desk (bump-on squash, cable stiffness); the largest bend that still reaches the desk grows to ~R15.9"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "slot_w",
+   "expression": "14.0 mm",
+   "comment": "plug slot width in the stand: overmould 12 + 1.0 per side (straight in from below)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "slot_clr",
+   "expression": "0.8 mm",
+   "comment": "plug slot gap above / below the 7 mm overmould (P z)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "st_w",
+   "expression": "49.2 mm",
+   "comment": "stand width: 2 x (side coin bore inner end 8.2 + 7 coins 15.4 + 1 tape + 0.4); socket side wall 1.3"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "y_trunc",
+   "expression": "-25.0 mm",
+   "comment": "front of the stand at the desk (W y): below z 17.4 the display-plane front face is cut vertical (the footprint ends 8 mm behind where the 25 deg face meets the desk)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "coin_wall",
+   "expression": "1.2 mm",
+   "comment": "wall round every coin bore (to the front face, the plug slot, the tunnel, the other bores)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "hole_y",
+   "expression": "4.7 mm",
+   "comment": "cover lead hole centre (P y): between the T62 / T118 tongue slots (walls 1.4) with its bottom edge 1.3 above the stand top"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "hole_r",
+   "expression": "3.25 mm",
+   "comment": "cover lead hole half height (stadium radius)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "hole_a",
+   "expression": "2.5 mm",
+   "comment": "cover lead hole half length of its straight part (along P x): 11.5 x 6.5 in all"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "post_l",
+   "expression": "1.5 mm",
+   "comment": "nub post length along the tongue (radial): the \u00d81.5 nub footprint, ends at the tongue tip"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "mod_dx",
+   "expression": "75.0 mm",
+   "comment": "button module + foot parked this far to +X of the v2 docked position (separate unit on the desk)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ft_y0",
+   "expression": "2.0 mm",
+   "comment": "foot plate front edge y (module W frame): 3 in front of the rail front end"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ft_x0",
+   "expression": "-41.5 mm",
+   "comment": "foot plate left edge x: room for the coin tower left of the dovetail channel"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ft_x1",
+   "expression": "27.0 mm",
+   "comment": "foot plate right edge x: 1 mm left of the button pod (x 28)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ft_bore",
+   "expression": "26.4 mm",
+   "comment": "foot coin tower bore (coins \u00d825.75 lie flat; vertical printed hole drawn +0.65, NEEDS PRINT TEST)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ft_coins",
+   "expression": "20",
+   "comment": "EUR 2 coins in the foot tower: sized so a 2.5 N press along the button axis does not slide the unit (mu 0.75) and a 10 N press 30 deg to the side does not tip it"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ft_floor",
+   "expression": "1.2 mm",
+   "comment": "tower bore floor thickness"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ft_wall",
+   "expression": "1.2 mm",
+   "comment": "tower wall; also tower bore to the latch pocket / channel"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ch_w",
+   "expression": "14.0 mm",
+   "comment": "cable slot width = the plug slot width (one opening, no step for the cable to catch on): the \u00d84 cable drops in from below with 5 mm each side"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "ch_roof",
+   "expression": "20.5 mm",
+   "comment": "cable slot roof height: every cable bend from R15 to the largest that reaches the desk stays >= 1.0 below it where it is not inside the plug slot (needs CH_ROOF_NEED = 19.87)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "st_back",
+   "expression": "68.0 mm",
+   "comment": "block back face y (W): sized by the tipping check (factor >= 1.5 with full ballast); the rear bump-ons sit foot_d/2 + 1.5 inside it"
+  }
+ },
+ {
+  "command": "component.create",
+  "params": {
+   "name": "DESK-0021_stand-block-25-open-slot",
+   "activate": true,
+   "grounded": true
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "-24.6 mm",
+   "name": "StandBlock_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -25.0,
+     0.0
+    ],
+    [
+     68.0,
+     0.0
+    ],
+    [
+     68.0,
+     64.099
+    ],
+    [
+     -3.218,
+     64.099
+    ],
+    [
+     -25.0,
+     17.387
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "49.2 mm",
+   "operation": "new",
+   "name": "StandBlock",
+   "body_name": "DESK-0021_stand-block-25-open-slot"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "46.6 mm",
+   "height": "22.28 mm",
+   "base": [
+    0.0,
+    14.8,
+    64.0986
+   ],
+   "axis": [
+    0.0,
+    -0.906307787,
+    0.422618262
+   ],
+   "operation": "cut",
+   "name": "StandSocket",
+   "targets": [
+    "DESK-0021_stand-block-25-open-slot"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "38.0 mm",
+   "height": "1.3 mm",
+   "base": [
+    0.0,
+    15.7063,
+    63.676
+   ],
+   "axis": [
+    0.0,
+    -0.906307787,
+    0.422618262
+   ],
+   "operation": "cut",
+   "name": "StandSocketRecess",
+   "targets": [
+    "DESK-0021_stand-block-25-open-slot"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "-7.0 mm",
+   "name": "StandPlugSlot_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     2.8562,
+     49.8073
+    ],
+    [
+     -4.9381,
+     53.4418
+    ],
+    [
+     -48.0451,
+     -39.0015
+    ],
+    [
+     -40.2509,
+     -42.6361
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "14.0 mm",
+   "operation": "cut",
+   "name": "StandPlugSlot",
+   "targets": [
+    "DESK-0021_stand-block-25-open-slot"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "14.0 mm",
+   "width": "88.919 mm",
+   "height": "21.0 mm",
+   "center": [
+    0.0,
+    24.0405,
+    10.0
+   ],
+   "operation": "cut",
+   "name": "StandCableSlot",
+   "targets": [
+    "DESK-0021_stand-block-25-open-slot"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "8.2 mm",
+   "name": "StandCoinBoreR_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -19.6374,
+     24.1924
+    ],
+    [
+     -20.6541,
+     23.0482
+    ],
+    [
+     -21.5293,
+     21.7925
+    ],
+    [
+     -22.2509,
+     20.4426
+    ],
+    [
+     -22.8087,
+     19.0172
+    ],
+    [
+     -23.1952,
+     17.5362
+    ],
+    [
+     -23.4049,
+     16.02
+    ],
+    [
+     -23.435,
+     14.4896
+    ],
+    [
+     -23.2849,
+     12.9664
+    ],
+    [
+     -22.9569,
+     11.4713
+    ],
+    [
+     -22.4554,
+     10.0251
+    ],
+    [
+     -21.7874,
+     8.6479
+    ],
+    [
+     -20.9622,
+     7.3588
+    ],
+    [
+     -19.9912,
+     6.1756
+    ],
+    [
+     -18.8878,
+     5.1147
+    ],
+    [
+     -17.6674,
+     4.1909
+    ],
+    [
+     -16.3469,
+     3.4169
+    ],
+    [
+     -14.9445,
+     2.8035
+    ],
+    [
+     -13.4798,
+     2.3592
+    ],
+    [
+     -11.973,
+     2.0901
+    ],
+    [
+     -10.445,
+     2.0
+    ],
+    [
+     -8.917,
+     2.0901
+    ],
+    [
+     -7.4102,
+     2.3592
+    ],
+    [
+     -5.9455,
+     2.8035
+    ],
+    [
+     -4.5431,
+     3.4169
+    ],
+    [
+     -3.2226,
+     4.1909
+    ],
+    [
+     -2.0022,
+     5.1147
+    ],
+    [
+     -0.8988,
+     6.1756
+    ],
+    [
+     0.0722,
+     7.3588
+    ],
+    [
+     0.8974,
+     8.6479
+    ],
+    [
+     1.5654,
+     10.0251
+    ],
+    [
+     2.0669,
+     11.4713
+    ],
+    [
+     2.3949,
+     12.9664
+    ],
+    [
+     2.545,
+     14.4896
+    ],
+    [
+     2.5149,
+     16.02
+    ],
+    [
+     2.3052,
+     17.5362
+    ],
+    [
+     1.9187,
+     19.0172
+    ],
+    [
+     1.3609,
+     20.4426
+    ],
+    [
+     0.6393,
+     21.7925
+    ],
+    [
+     -0.2359,
+     23.0482
+    ],
+    [
+     -1.2526,
+     24.1924
+    ],
+    [
+     -10.445,
+     33.3848
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "16.9 mm",
+   "operation": "cut",
+   "name": "StandCoinBoreR",
+   "targets": [
+    "DESK-0021_stand-block-25-open-slot"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "-25.1 mm",
+   "name": "StandCoinBoreL_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -19.6374,
+     24.1924
+    ],
+    [
+     -20.6541,
+     23.0482
+    ],
+    [
+     -21.5293,
+     21.7925
+    ],
+    [
+     -22.2509,
+     20.4426
+    ],
+    [
+     -22.8087,
+     19.0172
+    ],
+    [
+     -23.1952,
+     17.5362
+    ],
+    [
+     -23.4049,
+     16.02
+    ],
+    [
+     -23.435,
+     14.4896
+    ],
+    [
+     -23.2849,
+     12.9664
+    ],
+    [
+     -22.9569,
+     11.4713
+    ],
+    [
+     -22.4554,
+     10.0251
+    ],
+    [
+     -21.7874,
+     8.6479
+    ],
+    [
+     -20.9622,
+     7.3588
+    ],
+    [
+     -19.9912,
+     6.1756
+    ],
+    [
+     -18.8878,
+     5.1147
+    ],
+    [
+     -17.6674,
+     4.1909
+    ],
+    [
+     -16.3469,
+     3.4169
+    ],
+    [
+     -14.9445,
+     2.8035
+    ],
+    [
+     -13.4798,
+     2.3592
+    ],
+    [
+     -11.973,
+     2.0901
+    ],
+    [
+     -10.445,
+     2.0
+    ],
+    [
+     -8.917,
+     2.0901
+    ],
+    [
+     -7.4102,
+     2.3592
+    ],
+    [
+     -5.9455,
+     2.8035
+    ],
+    [
+     -4.5431,
+     3.4169
+    ],
+    [
+     -3.2226,
+     4.1909
+    ],
+    [
+     -2.0022,
+     5.1147
+    ],
+    [
+     -0.8988,
+     6.1756
+    ],
+    [
+     0.0722,
+     7.3588
+    ],
+    [
+     0.8974,
+     8.6479
+    ],
+    [
+     1.5654,
+     10.0251
+    ],
+    [
+     2.0669,
+     11.4713
+    ],
+    [
+     2.3949,
+     12.9664
+    ],
+    [
+     2.545,
+     14.4896
+    ],
+    [
+     2.5149,
+     16.02
+    ],
+    [
+     2.3052,
+     17.5362
+    ],
+    [
+     1.9187,
+     19.0172
+    ],
+    [
+     1.3609,
+     20.4426
+    ],
+    [
+     0.6393,
+     21.7925
+    ],
+    [
+     -0.2359,
+     23.0482
+    ],
+    [
+     -1.2526,
+     24.1924
+    ],
+    [
+     -10.445,
+     33.3848
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "16.9 mm",
+   "operation": "cut",
+   "name": "StandCoinBoreL",
+   "targets": [
+    "DESK-0021_stand-block-25-open-slot"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "offset": "12.1 mm",
+   "name": "StandCoinBoreBack_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -9.1924,
+     -43.8924
+    ],
+    [
+     -10.2091,
+     -42.7482
+    ],
+    [
+     -11.0843,
+     -41.4925
+    ],
+    [
+     -11.8059,
+     -40.1426
+    ],
+    [
+     -12.3637,
+     -38.7172
+    ],
+    [
+     -12.7502,
+     -37.2362
+    ],
+    [
+     -12.9599,
+     -35.72
+    ],
+    [
+     -12.99,
+     -34.1896
+    ],
+    [
+     -12.8399,
+     -32.6664
+    ],
+    [
+     -12.5119,
+     -31.1713
+    ],
+    [
+     -12.0104,
+     -29.7251
+    ],
+    [
+     -11.3424,
+     -28.3479
+    ],
+    [
+     -10.5172,
+     -27.0588
+    ],
+    [
+     -9.5462,
+     -25.8756
+    ],
+    [
+     -8.4428,
+     -24.8147
+    ],
+    [
+     -7.2224,
+     -23.8909
+    ],
+    [
+     -5.9019,
+     -23.1169
+    ],
+    [
+     -4.4995,
+     -22.5035
+    ],
+    [
+     -3.0348,
+     -22.0592
+    ],
+    [
+     -1.528,
+     -21.7901
+    ],
+    [
+     0.0,
+     -21.7
+    ],
+    [
+     1.528,
+     -21.7901
+    ],
+    [
+     3.0348,
+     -22.0592
+    ],
+    [
+     4.4995,
+     -22.5035
+    ],
+    [
+     5.9019,
+     -23.1169
+    ],
+    [
+     7.2224,
+     -23.8909
+    ],
+    [
+     8.4428,
+     -24.8147
+    ],
+    [
+     9.5462,
+     -25.8756
+    ],
+    [
+     10.5172,
+     -27.0588
+    ],
+    [
+     11.3424,
+     -28.3479
+    ],
+    [
+     12.0104,
+     -29.7251
+    ],
+    [
+     12.5119,
+     -31.1713
+    ],
+    [
+     12.8399,
+     -32.6664
+    ],
+    [
+     12.99,
+     -34.1896
+    ],
+    [
+     12.9599,
+     -35.72
+    ],
+    [
+     12.7502,
+     -37.2362
+    ],
+    [
+     12.3637,
+     -38.7172
+    ],
+    [
+     11.8059,
+     -40.1426
+    ],
+    [
+     11.0843,
+     -41.4925
+    ],
+    [
+     10.2091,
+     -42.7482
+    ],
+    [
+     9.1924,
+     -43.8924
+    ],
+    [
+     0.0,
+     -53.0848
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "56.4 mm",
+   "operation": "cut",
+   "name": "StandCoinBoreBack",
+   "targets": [
+    "DESK-0021_stand-block-25-open-slot"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "8.4 mm",
+   "height": "0.9 mm",
+   "base": [
+    -18.9,
+    -19.3,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "StandFoot1",
+   "targets": [
+    "DESK-0021_stand-block-25-open-slot"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "8.4 mm",
+   "height": "0.9 mm",
+   "base": [
+    18.9,
+    -19.3,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "StandFoot2",
+   "targets": [
+    "DESK-0021_stand-block-25-open-slot"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "8.4 mm",
+   "height": "0.9 mm",
+   "base": [
+    -18.9,
+    62.3,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "StandFoot3",
+   "targets": [
+    "DESK-0021_stand-block-25-open-slot"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "8.4 mm",
+   "height": "0.9 mm",
+   "base": [
+    18.9,
+    62.3,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "StandFoot4",
+   "targets": [
+    "DESK-0021_stand-block-25-open-slot"
+   ]
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "component.create",
+  "params": {
+   "name": "DESK-0017_bezel-deep-back",
+   "activate": true
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "46.0 mm",
+   "height": "16.28 mm",
+   "base": [
+    0.0,
+    0.0,
+    -16.28
+   ],
+   "axis": "Z",
+   "operation": "new",
+   "name": "BezelShell",
+   "body_name": "DESK-0017_bezel-deep-back"
+  }
+ },
+ {
+  "command": "solid.chamfer",
+  "params": {
+   "edges": [
+    [
+     23.0,
+     0,
+     0
+    ]
+   ],
+   "distance": "1.0 mm",
+   "body": "DESK-0017_bezel-deep-back",
+   "name": "BezelFrontChamfer"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "39.01 mm",
+   "height": "15.48 mm",
+   "base": [
+    0.0,
+    0.0,
+    -16.38
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "BezelBore",
+   "targets": [
+    "DESK-0017_bezel-deep-back"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "36.27 mm",
+   "height": "1.1 mm",
+   "base": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "BezelWindow",
+   "targets": [
+    "DESK-0017_bezel-deep-back"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "36.27 mm",
+   "top_diameter": "37.47 mm",
+   "height": "0.6 mm",
+   "base": [
+    0.0,
+    0.0,
+    -0.5
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "BezelWindowChamfer",
+   "targets": [
+    "DESK-0017_bezel-deep-back"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-16.38 mm",
+   "name": "BezelTabNotch_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     15.1728,
+     -11.517
+    ],
+    [
+     5.8828,
+     -20.807
+    ],
+    [
+     -5.8628,
+     -20.807
+    ],
+    [
+     -15.1528,
+     -11.517
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "12.955 mm",
+   "operation": "cut",
+   "name": "BezelTabNotch",
+   "targets": [
+    "DESK-0017_bezel-deep-back"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "18.0 mm",
+   "width": "7.0 mm",
+   "height": "12.935 mm",
+   "center": [
+    0.0,
+    -20.5,
+    -9.9125
+   ],
+   "operation": "cut",
+   "name": "BezelUsbNotch",
+   "targets": [
+    "DESK-0017_bezel-deep-back"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-16.38 mm",
+   "name": "BezelFpcNotch_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -12.93,
+     12.0
+    ],
+    [
+     12.93,
+     12.0
+    ],
+    [
+     12.93,
+     17.7251
+    ],
+    [
+     12.0203,
+     18.3542
+    ],
+    [
+     11.08,
+     18.9367
+    ],
+    [
+     10.1116,
+     19.471
+    ],
+    [
+     9.1174,
+     19.9559
+    ],
+    [
+     8.1001,
+     20.39
+    ],
+    [
+     7.0622,
+     20.7723
+    ],
+    [
+     6.0064,
+     21.1018
+    ],
+    [
+     4.9353,
+     21.3777
+    ],
+    [
+     3.8516,
+     21.5993
+    ],
+    [
+     2.7582,
+     21.7659
+    ],
+    [
+     1.6577,
+     21.8773
+    ],
+    [
+     0.553,
+     21.933
+    ],
+    [
+     -0.553,
+     21.933
+    ],
+    [
+     -1.6577,
+     21.8773
+    ],
+    [
+     -2.7582,
+     21.7659
+    ],
+    [
+     -3.8516,
+     21.5993
+    ],
+    [
+     -4.9353,
+     21.3777
+    ],
+    [
+     -6.0064,
+     21.1018
+    ],
+    [
+     -7.0622,
+     20.7723
+    ],
+    [
+     -8.1001,
+     20.39
+    ],
+    [
+     -9.1174,
+     19.9559
+    ],
+    [
+     -10.1116,
+     19.471
+    ],
+    [
+     -11.08,
+     18.9367
+    ],
+    [
+     -12.0203,
+     18.3542
+    ],
+    [
+     -12.93,
+     17.7251
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "15.78 mm",
+   "operation": "cut",
+   "name": "BezelFpcNotch",
+   "targets": [
+    "DESK-0017_bezel-deep-back"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "40.21 mm",
+   "height": "1.5 mm",
+   "base": [
+    0.0,
+    0.0,
+    -15.93
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "BezelSnapGroove",
+   "targets": [
+    "DESK-0017_bezel-deep-back"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.5 mm",
+   "height": "4.495 mm",
+   "base": [
+    -18.3397,
+    4.9845,
+    -15.33
+   ],
+   "axis": [
+    -0.964994095,
+    0.262271608,
+    0.0
+   ],
+   "operation": "cut",
+   "name": "BezelReleaseA1",
+   "targets": [
+    "DESK-0017_bezel-deep-back"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.5 mm",
+   "height": "4.495 mm",
+   "base": [
+    -17.7669,
+    -6.7473,
+    -15.33
+   ],
+   "axis": [
+    -0.934856006,
+    -0.355027109,
+    0.0
+   ],
+   "operation": "cut",
+   "name": "BezelReleaseA2",
+   "targets": [
+    "DESK-0017_bezel-deep-back"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.5 mm",
+   "height": "4.495 mm",
+   "base": [
+    19.0032,
+    0.2637,
+    -15.33
+   ],
+   "axis": [
+    0.999903713,
+    0.01387677,
+    0.0
+   ],
+   "operation": "cut",
+   "name": "BezelReleaseA3",
+   "targets": [
+    "DESK-0017_bezel-deep-back"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    19.755,
+    0.0,
+    -2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "BezelRib0",
+   "targets": [
+    "DESK-0017_bezel-deep-back"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "0.2 mm",
+   "top_diameter": "1.0 mm",
+   "height": "0.5 mm",
+   "base": [
+    19.755,
+    0.0,
+    -2.95
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "BezelRibLead0",
+   "targets": [
+    "DESK-0017_bezel-deep-back"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    15.1332,
+    12.6983,
+    -2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "BezelRib40",
+   "targets": [
+    "DESK-0017_bezel-deep-back"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "0.2 mm",
+   "top_diameter": "1.0 mm",
+   "height": "0.5 mm",
+   "base": [
+    15.1332,
+    12.6983,
+    -2.95
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "BezelRibLead40",
+   "targets": [
+    "DESK-0017_bezel-deep-back"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    -15.1332,
+    12.6983,
+    -2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "BezelRib140",
+   "targets": [
+    "DESK-0017_bezel-deep-back"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "0.2 mm",
+   "top_diameter": "1.0 mm",
+   "height": "0.5 mm",
+   "base": [
+    -15.1332,
+    12.6983,
+    -2.95
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "BezelRibLead140",
+   "targets": [
+    "DESK-0017_bezel-deep-back"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    -19.755,
+    0.0,
+    -2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "BezelRib180",
+   "targets": [
+    "DESK-0017_bezel-deep-back"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "0.2 mm",
+   "top_diameter": "1.0 mm",
+   "height": "0.5 mm",
+   "base": [
+    -19.755,
+    0.0,
+    -2.95
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "BezelRibLead180",
+   "targets": [
+    "DESK-0017_bezel-deep-back"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    -15.1332,
+    -12.6983,
+    -2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "BezelRib220",
+   "targets": [
+    "DESK-0017_bezel-deep-back"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "0.2 mm",
+   "top_diameter": "1.0 mm",
+   "height": "0.5 mm",
+   "base": [
+    -15.1332,
+    -12.6983,
+    -2.95
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "BezelRibLead220",
+   "targets": [
+    "DESK-0017_bezel-deep-back"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.0 mm",
+   "height": "1.85 mm",
+   "base": [
+    15.1332,
+    -12.6983,
+    -2.45
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "BezelRib320",
+   "targets": [
+    "DESK-0017_bezel-deep-back"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "diameter": "0.2 mm",
+   "top_diameter": "1.0 mm",
+   "height": "0.5 mm",
+   "base": [
+    15.1332,
+    -12.6983,
+    -2.95
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "BezelRibLead320",
+   "targets": [
+    "DESK-0017_bezel-deep-back"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-16.38 mm",
+   "name": "BezelTabPocket_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -13.56,
+     -13.13
+    ],
+    [
+     -13.5574,
+     -13.1692
+    ],
+    [
+     -13.5498,
+     -13.2076
+    ],
+    [
+     -13.5372,
+     -13.2448
+    ],
+    [
+     -13.5198,
+     -13.28
+    ],
+    [
+     -13.498,
+     -13.3126
+    ],
+    [
+     -8.3403,
+     -20.1196
+    ],
+    [
+     -8.2928,
+     -20.1807
+    ],
+    [
+     -8.2429,
+     -20.2399
+    ],
+    [
+     -8.217,
+     -20.2694
+    ],
+    [
+     -8.1649,
+     -20.3267
+    ],
+    [
+     -8.1106,
+     -20.3819
+    ],
+    [
+     -8.0542,
+     -20.435
+    ],
+    [
+     -8.0247,
+     -20.4608
+    ],
+    [
+     -7.9663,
+     -20.5117
+    ],
+    [
+     -7.906,
+     -20.5602
+    ],
+    [
+     -7.8438,
+     -20.6064
+    ],
+    [
+     -7.7799,
+     -20.6501
+    ],
+    [
+     -7.7473,
+     -20.6719
+    ],
+    [
+     -7.6818,
+     -20.7131
+    ],
+    [
+     -7.6147,
+     -20.7518
+    ],
+    [
+     -7.5461,
+     -20.7878
+    ],
+    [
+     -7.5109,
+     -20.8052
+    ],
+    [
+     -7.4411,
+     -20.8385
+    ],
+    [
+     -7.3699,
+     -20.8691
+    ],
+    [
+     -7.2977,
+     -20.897
+    ],
+    [
+     -7.2244,
+     -20.922
+    ],
+    [
+     -7.1873,
+     -20.9346
+    ],
+    [
+     -7.1131,
+     -20.9568
+    ],
+    [
+     -7.0381,
+     -20.9761
+    ],
+    [
+     -6.9624,
+     -20.9924
+    ],
+    [
+     -6.9239,
+     -21.0001
+    ],
+    [
+     -6.8477,
+     -21.0135
+    ],
+    [
+     -6.7709,
+     -21.024
+    ],
+    [
+     -6.6939,
+     -21.0314
+    ],
+    [
+     -6.6547,
+     -21.034
+    ],
+    [
+     -6.5774,
+     -21.0385
+    ],
+    [
+     -6.5,
+     -21.04
+    ],
+    [
+     6.5,
+     -21.04
+    ],
+    [
+     6.5774,
+     -21.0385
+    ],
+    [
+     6.6547,
+     -21.034
+    ],
+    [
+     6.6939,
+     -21.0314
+    ],
+    [
+     6.7709,
+     -21.024
+    ],
+    [
+     6.8477,
+     -21.0135
+    ],
+    [
+     6.9239,
+     -21.0001
+    ],
+    [
+     6.9624,
+     -20.9924
+    ],
+    [
+     7.0381,
+     -20.9761
+    ],
+    [
+     7.1131,
+     -20.9568
+    ],
+    [
+     7.1873,
+     -20.9346
+    ],
+    [
+     7.2244,
+     -20.922
+    ],
+    [
+     7.2977,
+     -20.897
+    ],
+    [
+     7.3699,
+     -20.8691
+    ],
+    [
+     7.4411,
+     -20.8385
+    ],
+    [
+     7.5109,
+     -20.8052
+    ],
+    [
+     7.5461,
+     -20.7878
+    ],
+    [
+     7.6147,
+     -20.7518
+    ],
+    [
+     7.6818,
+     -20.7131
+    ],
+    [
+     7.7473,
+     -20.6719
+    ],
+    [
+     7.7799,
+     -20.6501
+    ],
+    [
+     7.8438,
+     -20.6064
+    ],
+    [
+     7.906,
+     -20.5602
+    ],
+    [
+     7.9663,
+     -20.5117
+    ],
+    [
+     8.0247,
+     -20.4608
+    ],
+    [
+     8.0542,
+     -20.435
+    ],
+    [
+     8.1106,
+     -20.3819
+    ],
+    [
+     8.1649,
+     -20.3267
+    ],
+    [
+     8.217,
+     -20.2694
+    ],
+    [
+     8.2429,
+     -20.2399
+    ],
+    [
+     8.2928,
+     -20.1807
+    ],
+    [
+     8.3403,
+     -20.1196
+    ],
+    [
+     13.498,
+     -13.3126
+    ],
+    [
+     13.5198,
+     -13.28
+    ],
+    [
+     13.5372,
+     -13.2448
+    ],
+    [
+     13.5498,
+     -13.2076
+    ],
+    [
+     13.5574,
+     -13.1692
+    ],
+    [
+     13.56,
+     -13.13
+    ],
+    [
+     13.5574,
+     -13.0908
+    ],
+    [
+     13.5498,
+     -13.0524
+    ],
+    [
+     13.5372,
+     -13.0152
+    ],
+    [
+     13.5198,
+     -12.98
+    ],
+    [
+     12.8998,
+     -11.85
+    ],
+    [
+     12.878,
+     -11.8174
+    ],
+    [
+     12.8521,
+     -11.7879
+    ],
+    [
+     12.8226,
+     -11.762
+    ],
+    [
+     12.79,
+     -11.7402
+    ],
+    [
+     12.7548,
+     -11.7228
+    ],
+    [
+     12.7176,
+     -11.7102
+    ],
+    [
+     12.6792,
+     -11.7026
+    ],
+    [
+     12.64,
+     -11.7
+    ],
+    [
+     -12.64,
+     -11.7
+    ],
+    [
+     -12.6792,
+     -11.7026
+    ],
+    [
+     -12.7176,
+     -11.7102
+    ],
+    [
+     -12.7548,
+     -11.7228
+    ],
+    [
+     -12.79,
+     -11.7402
+    ],
+    [
+     -12.8226,
+     -11.762
+    ],
+    [
+     -12.8521,
+     -11.7879
+    ],
+    [
+     -12.878,
+     -11.8174
+    ],
+    [
+     -12.8998,
+     -11.85
+    ],
+    [
+     -13.5198,
+     -12.98
+    ],
+    [
+     -13.5372,
+     -13.0152
+    ],
+    [
+     -13.5498,
+     -13.0524
+    ],
+    [
+     -13.5574,
+     -13.0908
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "14.13 mm",
+   "operation": "cut",
+   "name": "BezelTabPocket",
+   "targets": [
+    "DESK-0017_bezel-deep-back"
+   ]
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "component.create",
+  "params": {
+   "name": "DESK-0018_back-cover-deep-lead-hole",
+   "activate": true
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-16.28 mm",
+   "name": "CoverPlate_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -15.6181,
+     11.3472
+    ],
+    [
+     -16.1395,
+     10.5925
+    ],
+    [
+     -16.6244,
+     9.8138
+    ],
+    [
+     -17.0719,
+     9.013
+    ],
+    [
+     -17.4807,
+     8.1919
+    ],
+    [
+     -17.8501,
+     7.3522
+    ],
+    [
+     -18.1793,
+     6.496
+    ],
+    [
+     -18.4673,
+     5.6251
+    ],
+    [
+     -18.7137,
+     4.7415
+    ],
+    [
+     -18.9178,
+     3.8471
+    ],
+    [
+     -17.7419,
+     3.608
+    ],
+    [
+     -17.5504,
+     4.4467
+    ],
+    [
+     -17.3194,
+     5.2754
+    ],
+    [
+     -17.0492,
+     6.0922
+    ],
+    [
+     -16.7406,
+     6.8952
+    ],
+    [
+     -16.3941,
+     7.6827
+    ],
+    [
+     -16.0107,
+     8.4528
+    ],
+    [
+     -15.5911,
+     9.2038
+    ],
+    [
+     -15.1362,
+     9.934
+    ],
+    [
+     -14.6473,
+     10.6419
+    ],
+    [
+     -14.1618,
+     10.2892
+    ],
+    [
+     -14.6677,
+     9.5542
+    ],
+    [
+     -15.1355,
+     8.7945
+    ],
+    [
+     -15.5639,
+     8.0118
+    ],
+    [
+     -15.9519,
+     7.2084
+    ],
+    [
+     -16.2985,
+     6.3863
+    ],
+    [
+     -16.6027,
+     5.5475
+    ],
+    [
+     -16.8638,
+     4.6943
+    ],
+    [
+     -17.0811,
+     3.829
+    ],
+    [
+     -17.254,
+     2.9537
+    ],
+    [
+     -19.0282,
+     3.2574
+    ],
+    [
+     -19.1491,
+     2.4482
+    ],
+    [
+     -19.2357,
+     1.6346
+    ],
+    [
+     -19.2877,
+     0.818
+    ],
+    [
+     -19.305,
+     0.0
+    ],
+    [
+     -19.2832,
+     -0.9171
+    ],
+    [
+     -19.2179,
+     -1.832
+    ],
+    [
+     -19.1091,
+     -2.7429
+    ],
+    [
+     -18.9573,
+     -3.6475
+    ],
+    [
+     -18.7626,
+     -4.544
+    ],
+    [
+     -18.5256,
+     -5.4301
+    ],
+    [
+     -18.2467,
+     -6.304
+    ],
+    [
+     -17.9266,
+     -7.1637
+    ],
+    [
+     -17.5661,
+     -8.0072
+    ],
+    [
+     -16.4742,
+     -7.5095
+    ],
+    [
+     -16.8123,
+     -6.7184
+    ],
+    [
+     -17.1125,
+     -5.9122
+    ],
+    [
+     -17.374,
+     -5.0926
+    ],
+    [
+     -17.5963,
+     -4.2615
+    ],
+    [
+     -17.7789,
+     -3.4208
+    ],
+    [
+     -17.9213,
+     -2.5724
+    ],
+    [
+     -18.0233,
+     -1.7182
+    ],
+    [
+     -18.0846,
+     -0.8601
+    ],
+    [
+     -18.105,
+     0.0
+    ],
+    [
+     -17.505,
+     0.0
+    ],
+    [
+     -17.4823,
+     -0.8919
+    ],
+    [
+     -17.4141,
+     -1.7815
+    ],
+    [
+     -17.3007,
+     -2.6665
+    ],
+    [
+     -17.1424,
+     -3.5446
+    ],
+    [
+     -16.9395,
+     -4.4134
+    ],
+    [
+     -16.6926,
+     -5.2708
+    ],
+    [
+     -16.4024,
+     -6.1145
+    ],
+    [
+     -16.0695,
+     -6.9423
+    ],
+    [
+     -15.6949,
+     -7.7521
+    ],
+    [
+     -17.3088,
+     -8.5492
+    ],
+    [
+     -16.8424,
+     -9.4349
+    ],
+    [
+     -16.3306,
+     -10.2953
+    ],
+    [
+     -15.775,
+     -11.128
+    ],
+    [
+     -15.1769,
+     -11.9308
+    ],
+    [
+     -14.538,
+     -12.7015
+    ],
+    [
+     -13.8601,
+     -13.4381
+    ],
+    [
+     -13.1448,
+     -14.1385
+    ],
+    [
+     -12.3942,
+     -14.8009
+    ],
+    [
+     -11.6103,
+     -15.4235
+    ],
+    [
+     -10.7952,
+     -16.0046
+    ],
+    [
+     -9.951,
+     -16.5427
+    ],
+    [
+     -9.0801,
+     -17.0363
+    ],
+    [
+     -8.1848,
+     -17.4841
+    ],
+    [
+     -7.2675,
+     -17.8848
+    ],
+    [
+     -6.3306,
+     -18.2375
+    ],
+    [
+     -5.3767,
+     -18.5412
+    ],
+    [
+     -4.4083,
+     -18.7949
+    ],
+    [
+     -3.4281,
+     -18.9982
+    ],
+    [
+     -2.4386,
+     -19.1504
+    ],
+    [
+     -1.4427,
+     -19.251
+    ],
+    [
+     -0.4428,
+     -19.2999
+    ],
+    [
+     0.5583,
+     -19.2969
+    ],
+    [
+     1.5578,
+     -19.242
+    ],
+    [
+     2.5532,
+     -19.1354
+    ],
+    [
+     3.5417,
+     -18.9773
+    ],
+    [
+     4.5207,
+     -18.7682
+    ],
+    [
+     5.4875,
+     -18.5086
+    ],
+    [
+     6.4396,
+     -18.1993
+    ],
+    [
+     7.3744,
+     -17.841
+    ],
+    [
+     8.2893,
+     -17.4348
+    ],
+    [
+     9.1819,
+     -16.9816
+    ],
+    [
+     10.0499,
+     -16.4828
+    ],
+    [
+     10.8908,
+     -15.9397
+    ],
+    [
+     11.7024,
+     -15.3537
+    ],
+    [
+     12.4826,
+     -14.7264
+    ],
+    [
+     13.2292,
+     -14.0596
+    ],
+    [
+     13.9402,
+     -13.3549
+    ],
+    [
+     14.6138,
+     -12.6143
+    ],
+    [
+     15.248,
+     -11.8398
+    ],
+    [
+     15.8413,
+     -11.0334
+    ],
+    [
+     16.3919,
+     -10.1974
+    ],
+    [
+     16.8985,
+     -9.334
+    ],
+    [
+     17.3597,
+     -8.4454
+    ],
+    [
+     17.7741,
+     -7.5342
+    ],
+    [
+     18.1408,
+     -6.6027
+    ],
+    [
+     18.4339,
+     -5.7335
+    ],
+    [
+     18.6855,
+     -4.8513
+    ],
+    [
+     18.8949,
+     -3.9582
+    ],
+    [
+     19.0615,
+     -3.0562
+    ],
+    [
+     19.1852,
+     -2.1473
+    ],
+    [
+     19.2656,
+     -1.2335
+    ],
+    [
+     19.3024,
+     -0.3169
+    ],
+    [
+     19.2957,
+     0.6004
+    ],
+    [
+     19.2454,
+     1.5163
+    ],
+    [
+     18.0491,
+     1.4221
+    ],
+    [
+     18.0962,
+     0.5631
+    ],
+    [
+     18.1026,
+     -0.2972
+    ],
+    [
+     18.068,
+     -1.1568
+    ],
+    [
+     17.9927,
+     -2.0138
+    ],
+    [
+     17.8767,
+     -2.8662
+    ],
+    [
+     17.7203,
+     -3.7122
+    ],
+    [
+     17.524,
+     -4.5498
+    ],
+    [
+     17.2881,
+     -5.3771
+    ],
+    [
+     17.0131,
+     -6.1923
+    ],
+    [
+     16.4493,
+     -5.9871
+    ],
+    [
+     16.733,
+     -5.1411
+    ],
+    [
+     16.9732,
+     -4.2819
+    ],
+    [
+     17.1694,
+     -3.4115
+    ],
+    [
+     17.3209,
+     -2.5322
+    ],
+    [
+     17.4274,
+     -1.6464
+    ],
+    [
+     17.4887,
+     -0.7563
+    ],
+    [
+     17.5045,
+     0.1358
+    ],
+    [
+     17.4748,
+     1.0275
+    ],
+    [
+     17.3998,
+     1.9166
+    ],
+    [
+     19.1889,
+     2.1137
+    ],
+    [
+     19.0524,
+     3.113
+    ],
+    [
+     18.8638,
+     4.1038
+    ],
+    [
+     18.6237,
+     5.0834
+    ],
+    [
+     18.3328,
+     6.0491
+    ],
+    [
+     17.9918,
+     6.9983
+    ],
+    [
+     17.6018,
+     7.9285
+    ],
+    [
+     17.1637,
+     8.8369
+    ],
+    [
+     16.6787,
+     9.7213
+    ],
+    [
+     16.1482,
+     10.5791
+    ],
+    [
+     15.5737,
+     11.4081
+    ],
+    [
+     14.9566,
+     12.2059
+    ],
+    [
+     14.2987,
+     12.9704
+    ],
+    [
+     13.6018,
+     13.6995
+    ],
+    [
+     12.8677,
+     14.3911
+    ],
+    [
+     12.0985,
+     15.0436
+    ],
+    [
+     11.2963,
+     15.6549
+    ],
+    [
+     10.4633,
+     16.2235
+    ],
+    [
+     9.6017,
+     16.7478
+    ],
+    [
+     8.7139,
+     17.2265
+    ],
+    [
+     7.8023,
+     17.6581
+    ],
+    [
+     6.8694,
+     18.0415
+    ],
+    [
+     5.9178,
+     18.3756
+    ],
+    [
+     4.95,
+     18.6596
+    ],
+    [
+     3.9687,
+     18.8927
+    ],
+    [
+     2.9765,
+     19.0742
+    ],
+    [
+     1.9763,
+     19.2036
+    ],
+    [
+     0.9706,
+     19.2806
+    ],
+    [
+     -0.0377,
+     19.305
+    ],
+    [
+     -1.0459,
+     19.2766
+    ],
+    [
+     -2.0512,
+     19.1957
+    ],
+    [
+     -3.051,
+     19.0624
+    ],
+    [
+     -4.0424,
+     18.877
+    ],
+    [
+     -5.0228,
+     18.6401
+    ],
+    [
+     -5.9895,
+     18.3524
+    ],
+    [
+     -6.9398,
+     18.0145
+    ],
+    [
+     -7.8712,
+     17.6275
+    ],
+    [
+     -8.7811,
+     17.1923
+    ],
+    [
+     -9.667,
+     16.7102
+    ],
+    [
+     -10.5265,
+     16.1826
+    ],
+    [
+     -11.3574,
+     15.6107
+    ],
+    [
+     -12.1572,
+     14.9962
+    ],
+    [
+     -12.9238,
+     14.3408
+    ],
+    [
+     -13.6551,
+     13.6463
+    ],
+    [
+     -14.3492,
+     12.9145
+    ],
+    [
+     -15.0041,
+     12.1474
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "2.0 mm",
+   "operation": "new",
+   "name": "CoverPlate",
+   "body_name": "DESK-0018_back-cover-deep-lead-hole"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": {
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "x_dir": [
+     -0.964072717,
+     0.265638469,
+     0
+    ],
+    "y_dir": [
+     0,
+     0,
+     1
+    ]
+   },
+   "name": "CoverBarbA1_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     19.005,
+     -15.93
+    ],
+    [
+     20.005,
+     -15.93
+    ],
+    [
+     20.005,
+     -15.33
+    ],
+    [
+     19.405,
+     -14.73
+    ],
+    [
+     19.005,
+     -14.73
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.revolve",
+  "params": {
+   "axis": "y",
+   "angle": "7.0198 deg",
+   "direction": "symmetric",
+   "operation": "join",
+   "name": "CoverBarbA1",
+   "targets": [
+    "DESK-0018_back-cover-deep-lead-hole"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": {
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "x_dir": [
+     -0.936089586,
+     -0.35176169,
+     0
+    ],
+    "y_dir": [
+     0,
+     0,
+     1
+    ]
+   },
+   "name": "CoverBarbA2_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     19.005,
+     -15.93
+    ],
+    [
+     20.005,
+     -15.93
+    ],
+    [
+     20.005,
+     -15.33
+    ],
+    [
+     19.405,
+     -14.73
+    ],
+    [
+     19.005,
+     -14.73
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.revolve",
+  "params": {
+   "axis": "y",
+   "angle": "7.0198 deg",
+   "direction": "symmetric",
+   "operation": "join",
+   "name": "CoverBarbA2",
+   "targets": [
+    "DESK-0018_back-cover-deep-lead-hole"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": {
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "x_dir": [
+     0.99994606,
+     0.01038637,
+     0
+    ],
+    "y_dir": [
+     0,
+     0,
+     1
+    ]
+   },
+   "name": "CoverBarbA3_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     19.005,
+     -15.93
+    ],
+    [
+     20.005,
+     -15.93
+    ],
+    [
+     20.005,
+     -15.33
+    ],
+    [
+     19.405,
+     -14.73
+    ],
+    [
+     19.005,
+     -14.73
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.revolve",
+  "params": {
+   "axis": "y",
+   "angle": "7.0198 deg",
+   "direction": "symmetric",
+   "operation": "join",
+   "name": "CoverBarbA3",
+   "targets": [
+    "DESK-0018_back-cover-deep-lead-hole"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-16.38 mm",
+   "name": "CoverTongueSlotT62_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     6.3432,
+     7.6698
+    ],
+    [
+     10.4042,
+     15.3073
+    ],
+    [
+     6.8724,
+     17.1852
+    ],
+    [
+     2.8115,
+     9.5477
+    ],
+    [
+     3.2529,
+     9.3129
+    ],
+    [
+     7.0791,
+     16.509
+    ],
+    [
+     9.728,
+     15.1006
+    ],
+    [
+     5.9018,
+     7.9045
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "2.2 mm",
+   "operation": "cut",
+   "name": "CoverTongueSlotT62",
+   "targets": [
+    "DESK-0018_back-cover-deep-lead-hole"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-15.38 mm",
+   "name": "CoverTongueThinT62_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     6.531,
+     8.023
+    ],
+    [
+     10.4042,
+     15.3073
+    ],
+    [
+     6.8724,
+     17.1852
+    ],
+    [
+     2.9992,
+     9.9009
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "1.2 mm",
+   "operation": "cut",
+   "name": "CoverTongueThinT62",
+   "targets": [
+    "DESK-0018_back-cover-deep-lead-hole"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-16.38 mm",
+   "name": "CoverTongueSlotT118_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -2.8115,
+     9.5477
+    ],
+    [
+     -6.8724,
+     17.1852
+    ],
+    [
+     -10.4042,
+     15.3073
+    ],
+    [
+     -6.3432,
+     7.6698
+    ],
+    [
+     -5.9018,
+     7.9045
+    ],
+    [
+     -9.728,
+     15.1006
+    ],
+    [
+     -7.0791,
+     16.509
+    ],
+    [
+     -3.2529,
+     9.3129
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "2.2 mm",
+   "operation": "cut",
+   "name": "CoverTongueSlotT118",
+   "targets": [
+    "DESK-0018_back-cover-deep-lead-hole"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-15.38 mm",
+   "name": "CoverTongueThinT118_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -2.9992,
+     9.9009
+    ],
+    [
+     -6.8724,
+     17.1852
+    ],
+    [
+     -10.4042,
+     15.3073
+    ],
+    [
+     -6.531,
+     8.023
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "1.2 mm",
+   "operation": "cut",
+   "name": "CoverTongueThinT118",
+   "targets": [
+    "DESK-0018_back-cover-deep-lead-hole"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-16.38 mm",
+   "name": "CoverTongueSlotT228_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -8.0103,
+     -5.9074
+    ],
+    [
+     -13.7983,
+     -12.3356
+    ],
+    [
+     -10.8257,
+     -15.0121
+    ],
+    [
+     -5.0377,
+     -8.5839
+    ],
+    [
+     -5.4093,
+     -8.2494
+    ],
+    [
+     -10.8627,
+     -14.306
+    ],
+    [
+     -13.0922,
+     -12.2986
+    ],
+    [
+     -7.6387,
+     -6.242
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "2.2 mm",
+   "operation": "cut",
+   "name": "CoverTongueSlotT228",
+   "targets": [
+    "DESK-0018_back-cover-deep-lead-hole"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-15.38 mm",
+   "name": "CoverTongueThinT228_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -8.278,
+     -6.2047
+    ],
+    [
+     -13.7983,
+     -12.3356
+    ],
+    [
+     -10.8257,
+     -15.0121
+    ],
+    [
+     -5.3054,
+     -8.8812
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "1.2 mm",
+   "operation": "cut",
+   "name": "CoverTongueThinT228",
+   "targets": [
+    "DESK-0018_back-cover-deep-lead-hole"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-16.38 mm",
+   "name": "CoverTongueSlotT326_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     6.9647,
+     -7.1102
+    ],
+    [
+     14.1359,
+     -11.9472
+    ],
+    [
+     16.3727,
+     -8.6311
+    ],
+    [
+     9.2015,
+     -3.7941
+    ],
+    [
+     8.9219,
+     -4.2086
+    ],
+    [
+     15.6786,
+     -8.766
+    ],
+    [
+     14.001,
+     -11.2531
+    ],
+    [
+     7.2443,
+     -6.6957
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "2.2 mm",
+   "operation": "cut",
+   "name": "CoverTongueSlotT326",
+   "targets": [
+    "DESK-0018_back-cover-deep-lead-hole"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-15.38 mm",
+   "name": "CoverTongueThinT326_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     7.2963,
+     -7.3339
+    ],
+    [
+     14.1359,
+     -11.9472
+    ],
+    [
+     16.3727,
+     -8.6311
+    ],
+    [
+     9.5331,
+     -4.0177
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "1.2 mm",
+   "operation": "cut",
+   "name": "CoverTongueThinT326",
+   "targets": [
+    "DESK-0018_back-cover-deep-lead-hole"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "4.0 mm",
+   "height": "5.855 mm",
+   "base": [
+    10.96,
+    10.733,
+    -14.58
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CoverTubeBOOT",
+   "targets": [
+    "DESK-0018_back-cover-deep-lead-hole"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "4.0 mm",
+   "height": "5.855 mm",
+   "base": [
+    -10.94,
+    10.733,
+    -14.58
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CoverTubeRESET",
+   "targets": [
+    "DESK-0018_back-cover-deep-lead-hole"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-15.68 mm",
+   "name": "CoverPostT62_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     9.0238,
+     13.7761
+    ],
+    [
+     9.728,
+     15.1006
+    ],
+    [
+     7.0791,
+     16.509
+    ],
+    [
+     6.3749,
+     15.1845
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "5.9 mm",
+   "operation": "join",
+   "name": "CoverPostT62",
+   "targets": [
+    "DESK-0018_back-cover-deep-lead-hole"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.5 mm",
+   "height": "4.955 mm",
+   "base": [
+    8.0514,
+    15.1426,
+    -10.08
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CoverNubT62",
+   "targets": [
+    "DESK-0018_back-cover-deep-lead-hole"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-15.68 mm",
+   "name": "CoverPostT118_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -6.3749,
+     15.1845
+    ],
+    [
+     -7.0791,
+     16.509
+    ],
+    [
+     -9.728,
+     15.1006
+    ],
+    [
+     -9.0238,
+     13.7761
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "5.9 mm",
+   "operation": "join",
+   "name": "CoverPostT118",
+   "targets": [
+    "DESK-0018_back-cover-deep-lead-hole"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.5 mm",
+   "height": "4.955 mm",
+   "base": [
+    -8.0514,
+    15.1426,
+    -10.08
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CoverNubT118",
+   "targets": [
+    "DESK-0018_back-cover-deep-lead-hole"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-15.68 mm",
+   "name": "CoverPostT228_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -12.0885,
+     -11.1839
+    ],
+    [
+     -13.0922,
+     -12.2986
+    ],
+    [
+     -10.8627,
+     -14.306
+    ],
+    [
+     -9.859,
+     -13.1913
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "5.9 mm",
+   "operation": "join",
+   "name": "CoverPostT228",
+   "targets": [
+    "DESK-0018_back-cover-deep-lead-hole"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.5 mm",
+   "height": "4.955 mm",
+   "base": [
+    -11.4756,
+    -12.7449,
+    -10.08
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CoverNubT228",
+   "targets": [
+    "DESK-0018_back-cover-deep-lead-hole"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-15.68 mm",
+   "name": "CoverPostT326_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     12.7574,
+     -10.4143
+    ],
+    [
+     14.001,
+     -11.2531
+    ],
+    [
+     15.6786,
+     -8.766
+    ],
+    [
+     14.435,
+     -7.9272
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "5.9 mm",
+   "operation": "join",
+   "name": "CoverPostT326",
+   "targets": [
+    "DESK-0018_back-cover-deep-lead-hole"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.5 mm",
+   "height": "4.955 mm",
+   "base": [
+    14.218,
+    -9.5902,
+    -10.08
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "CoverNubT326",
+   "targets": [
+    "DESK-0018_back-cover-deep-lead-hole"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.8 mm",
+   "height": "16.28 mm",
+   "base": [
+    10.96,
+    10.733,
+    -16.38
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "CoverPinBOOT",
+   "targets": [
+    "DESK-0018_back-cover-deep-lead-hole"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "1.8 mm",
+   "height": "16.28 mm",
+   "base": [
+    -10.94,
+    10.733,
+    -16.38
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "CoverPinRESET",
+   "targets": [
+    "DESK-0018_back-cover-deep-lead-hole"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "-16.38 mm",
+   "name": "CoverLeadHole_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     2.5,
+     1.45
+    ],
+    [
+     3.3412,
+     1.5607
+    ],
+    [
+     4.125,
+     1.8854
+    ],
+    [
+     4.7981,
+     2.4019
+    ],
+    [
+     5.3146,
+     3.075
+    ],
+    [
+     5.6393,
+     3.8588
+    ],
+    [
+     5.75,
+     4.7
+    ],
+    [
+     5.6393,
+     5.5412
+    ],
+    [
+     5.3146,
+     6.325
+    ],
+    [
+     4.7981,
+     6.9981
+    ],
+    [
+     4.125,
+     7.5146
+    ],
+    [
+     3.3412,
+     7.8393
+    ],
+    [
+     2.5,
+     7.95
+    ],
+    [
+     -2.5,
+     7.95
+    ],
+    [
+     -3.3412,
+     7.8393
+    ],
+    [
+     -4.125,
+     7.5146
+    ],
+    [
+     -4.7981,
+     6.9981
+    ],
+    [
+     -5.3146,
+     6.325
+    ],
+    [
+     -5.6393,
+     5.5412
+    ],
+    [
+     -5.75,
+     4.7
+    ],
+    [
+     -5.6393,
+     3.8588
+    ],
+    [
+     -5.3146,
+     3.075
+    ],
+    [
+     -4.7981,
+     2.4019
+    ],
+    [
+     -4.125,
+     1.8854
+    ],
+    [
+     -3.3412,
+     1.5607
+    ],
+    [
+     -2.5,
+     1.45
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "2.2 mm",
+   "operation": "cut",
+   "name": "CoverLeadHole",
+   "targets": [
+    "DESK-0018_back-cover-deep-lead-hole"
+   ]
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "component.create",
+  "params": {
+   "name": "DESK-0008_button-module-stop",
+   "activate": true
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "28.0 mm",
+   "name": "ModPod_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -23.7817,
+     0.0
+    ],
+    [
+     0.0422,
+     51.0904
+    ],
+    [
+     12.0422,
+     51.0904
+    ],
+    [
+     45.7,
+     17.4326
+    ],
+    [
+     45.7,
+     0.0
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "38.8 mm",
+   "operation": "new",
+   "name": "ModPod",
+   "body_name": "DESK-0008_button-module-stop"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "10.0 mm",
+   "width": "42.6 mm",
+   "height": "9.0 mm",
+   "center": [
+    33.0,
+    66.0,
+    4.5
+   ],
+   "operation": "join",
+   "name": "ModArm",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "79.8 mm",
+   "width": "11.0 mm",
+   "height": "9.0 mm",
+   "center": [
+    26.9,
+    91.8,
+    4.5
+   ],
+   "operation": "join",
+   "name": "ModBar",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "offset": "5.0 mm",
+   "name": "ModRail_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -8.8,
+     -0.0
+    ],
+    [
+     8.8,
+     -0.0
+    ],
+    [
+     11.62,
+     -4.7
+    ],
+    [
+     -11.62,
+     -4.7
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "82.3 mm",
+   "operation": "join",
+   "name": "ModRail",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "-10.82 mm",
+   "name": "ModLatchBarb_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     5.5,
+     4.4
+    ],
+    [
+     5.5,
+     4.7
+    ],
+    [
+     7.5785,
+     5.9
+    ],
+    [
+     8.5785,
+     5.9
+    ],
+    [
+     9.7785,
+     4.7
+    ],
+    [
+     9.7785,
+     4.4
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "6.22 mm",
+   "operation": "join",
+   "name": "ModLatchBarb",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "30.4 mm",
+   "name": "ModPodCavity_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -21.7006,
+     -0.1
+    ],
+    [
+     1.0508,
+     48.6904
+    ],
+    [
+     11.0481,
+     48.6904
+    ],
+    [
+     43.3,
+     16.4385
+    ],
+    [
+     43.3,
+     -0.1
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "34.0 mm",
+   "operation": "cut",
+   "name": "ModPodCavity",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "11.1 mm",
+   "width": "11.5 mm",
+   "height": "3.0 mm",
+   "center": [
+    35.85,
+    -16.404,
+    1.5
+   ],
+   "operation": "join",
+   "name": "ModBlockFL",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "11.1 mm",
+   "width": "11.5 mm",
+   "height": "3.0 mm",
+   "center": [
+    58.95,
+    -16.404,
+    1.5
+   ],
+   "operation": "join",
+   "name": "ModBlockFR",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "11.1 mm",
+   "width": "11.1 mm",
+   "height": "3.0 mm",
+   "center": [
+    58.95,
+    37.85,
+    1.5
+   ],
+   "operation": "join",
+   "name": "ModBlockBR",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "11.1 mm",
+   "width": "11.1 mm",
+   "height": "3.0 mm",
+   "center": [
+    43.45,
+    37.85,
+    1.5
+   ],
+   "operation": "join",
+   "name": "ModBlockBL",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": {
+    "origin": [
+     0.0,
+     2.8096,
+     49.6899
+    ],
+    "x_dir": [
+     1,
+     0,
+     0
+    ],
+    "y_dir": [
+     0.0,
+     0.422618262,
+     0.906307787
+    ]
+   },
+   "name": "ModButtonHole_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     41.6371,
+     -13.2371
+    ],
+    [
+     41.2027,
+     -13.707
+    ],
+    [
+     40.8065,
+     -14.2096
+    ],
+    [
+     40.451,
+     -14.7416
+    ],
+    [
+     40.1383,
+     -15.3
+    ],
+    [
+     39.8704,
+     -15.8811
+    ],
+    [
+     39.6489,
+     -16.4815
+    ],
+    [
+     39.4752,
+     -17.0974
+    ],
+    [
+     39.3503,
+     -17.7251
+    ],
+    [
+     39.2751,
+     -18.3606
+    ],
+    [
+     39.25,
+     -19.0
+    ],
+    [
+     39.2751,
+     -19.6394
+    ],
+    [
+     39.3503,
+     -20.2749
+    ],
+    [
+     39.4752,
+     -20.9026
+    ],
+    [
+     39.6489,
+     -21.5185
+    ],
+    [
+     39.8704,
+     -22.1189
+    ],
+    [
+     40.1383,
+     -22.7
+    ],
+    [
+     40.451,
+     -23.2584
+    ],
+    [
+     40.8065,
+     -23.7904
+    ],
+    [
+     41.2027,
+     -24.293
+    ],
+    [
+     41.6371,
+     -24.7629
+    ],
+    [
+     42.107,
+     -25.1973
+    ],
+    [
+     42.6096,
+     -25.5935
+    ],
+    [
+     43.1416,
+     -25.949
+    ],
+    [
+     43.7,
+     -26.2617
+    ],
+    [
+     44.2811,
+     -26.5296
+    ],
+    [
+     44.8815,
+     -26.7511
+    ],
+    [
+     45.4974,
+     -26.9248
+    ],
+    [
+     46.1251,
+     -27.0497
+    ],
+    [
+     46.7606,
+     -27.1249
+    ],
+    [
+     47.4,
+     -27.15
+    ],
+    [
+     48.0394,
+     -27.1249
+    ],
+    [
+     48.6749,
+     -27.0497
+    ],
+    [
+     49.3026,
+     -26.9248
+    ],
+    [
+     49.9185,
+     -26.7511
+    ],
+    [
+     50.5189,
+     -26.5296
+    ],
+    [
+     51.1,
+     -26.2617
+    ],
+    [
+     51.6584,
+     -25.949
+    ],
+    [
+     52.1904,
+     -25.5935
+    ],
+    [
+     52.693,
+     -25.1973
+    ],
+    [
+     53.1629,
+     -24.7629
+    ],
+    [
+     53.5973,
+     -24.293
+    ],
+    [
+     53.9935,
+     -23.7904
+    ],
+    [
+     54.349,
+     -23.2584
+    ],
+    [
+     54.6617,
+     -22.7
+    ],
+    [
+     54.9296,
+     -22.1189
+    ],
+    [
+     55.1511,
+     -21.5185
+    ],
+    [
+     55.3248,
+     -20.9026
+    ],
+    [
+     55.4497,
+     -20.2749
+    ],
+    [
+     55.5249,
+     -19.6394
+    ],
+    [
+     55.55,
+     -19.0
+    ],
+    [
+     55.5249,
+     -18.3606
+    ],
+    [
+     55.4497,
+     -17.7251
+    ],
+    [
+     55.3248,
+     -17.0974
+    ],
+    [
+     55.1511,
+     -16.4815
+    ],
+    [
+     54.9296,
+     -15.8811
+    ],
+    [
+     54.6617,
+     -15.3
+    ],
+    [
+     54.349,
+     -14.7416
+    ],
+    [
+     53.9935,
+     -14.2096
+    ],
+    [
+     53.5973,
+     -13.707
+    ],
+    [
+     53.1629,
+     -13.2371
+    ],
+    [
+     49.7758,
+     -9.85
+    ],
+    [
+     45.0242,
+     -9.85
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "3.2 mm",
+   "operation": "cut",
+   "name": "ModButtonHole",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "4.6 mm",
+   "width": "92.5 mm",
+   "height": "3.1 mm",
+   "center": [
+    0.0,
+    51.15,
+    1.45
+   ],
+   "operation": "cut",
+   "name": "ModUsbGroove",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "0.6 mm",
+   "width": "24.1 mm",
+   "height": "4.9 mm",
+   "center": [
+    -3.8,
+    16.95,
+    2.35
+   ],
+   "operation": "cut",
+   "name": "ModTongueSlot",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "6.0 mm",
+   "width": "2.6 mm",
+   "height": "4.1 mm",
+   "center": [
+    33.0,
+    44.5,
+    1.95
+   ],
+   "operation": "cut",
+   "name": "ModCableNotch",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "6.0 mm",
+   "width": "58.5 mm",
+   "height": "4.1 mm",
+   "center": [
+    33.0,
+    65.55,
+    1.95
+   ],
+   "operation": "cut",
+   "name": "ModCableGroove1",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "27.0 mm",
+   "width": "6.0 mm",
+   "height": "4.1 mm",
+   "center": [
+    22.5,
+    91.8,
+    1.95
+   ],
+   "operation": "cut",
+   "name": "ModCableGroove2",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "6.0 mm",
+   "width": "14.5 mm",
+   "height": "4.1 mm",
+   "center": [
+    12.0,
+    96.05,
+    1.95
+   ],
+   "operation": "cut",
+   "name": "ModCableGroove3",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "8.4 mm",
+   "height": "0.9 mm",
+   "base": [
+    34.2,
+    -17.7817,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "ModFoot1",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "8.4 mm",
+   "height": "0.9 mm",
+   "base": [
+    60.6,
+    -17.7817,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "ModFoot2",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "8.4 mm",
+   "height": "0.9 mm",
+   "base": [
+    60.6,
+    39.5,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "ModFoot3",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "8.4 mm",
+   "height": "0.9 mm",
+   "base": [
+    44.2,
+    39.5,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "ModFoot4",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "8.4 mm",
+   "height": "0.9 mm",
+   "base": [
+    -7.5,
+    91.8,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "ModFoot5",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "8.4 mm",
+   "height": "0.9 mm",
+   "base": [
+    61.3,
+    91.8,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "ModFoot6",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": {
+    "origin": [
+     0.0,
+     0.5438,
+     50.7464
+    ],
+    "x_dir": [
+     1,
+     0,
+     0
+    ],
+    "y_dir": [
+     0.0,
+     0.422618262,
+     0.906307787
+    ]
+   },
+   "name": "ModLabelStop_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text": "STOP",
+   "at": [
+    47.4,
+    -33.65
+   ],
+   "height": "6.0 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "ModLabelStop",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": {
+    "origin": [
+     0.0,
+     0.5438,
+     50.7464
+    ],
+    "x_dir": [
+     1,
+     0,
+     0
+    ],
+    "y_dir": [
+     0.0,
+     0.422618262,
+     0.906307787
+    ]
+   },
+   "name": "ModLabelReset_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text": "HOLD 2 s: RESET",
+   "at": [
+    47.4,
+    -41.15
+   ],
+   "height": "3.0 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.7 mm",
+   "operation": "cut",
+   "name": "ModLabelReset",
+   "targets": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "component.create",
+  "params": {
+   "name": "DESK-0020_button-foot-ballast",
+   "activate": true
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "68.5 mm",
+   "width": "84.0 mm",
+   "height": "7.5 mm",
+   "center": [
+    -7.25,
+    44.0,
+    3.75
+   ],
+   "operation": "new",
+   "name": "FootPlate",
+   "body_name": "DESK-0020_button-foot-ballast"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "28.8 mm",
+   "height": "46.2 mm",
+   "base": [
+    -26.7,
+    16.4,
+    0.0
+   ],
+   "axis": "Z",
+   "operation": "join",
+   "name": "FootTower",
+   "targets": [
+    "DESK-0020_button-foot-ballast"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "offset": "1.5 mm",
+   "name": "FootDovetail_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -9.0,
+     0.1
+    ],
+    [
+     9.0,
+     0.1
+    ],
+    [
+     12.0,
+     -5.0
+    ],
+    [
+     -12.0,
+     -5.0
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "85.0 mm",
+   "operation": "cut",
+   "name": "FootDovetail",
+   "targets": [
+    "DESK-0020_button-foot-ballast"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "24.6 mm",
+   "width": "4.7785 mm",
+   "height": "1.3 mm",
+   "center": [
+    0.0,
+    7.3892,
+    5.55
+   ],
+   "operation": "cut",
+   "name": "FootLatchPocket",
+   "targets": [
+    "DESK-0020_button-foot-ballast"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "26.4 mm",
+   "height": "46.2 mm",
+   "base": [
+    -26.7,
+    16.4,
+    1.2
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "FootCoinBore",
+   "targets": [
+    "DESK-0020_button-foot-ballast"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "8.4 mm",
+   "height": "0.9 mm",
+   "base": [
+    -35.8,
+    35.8,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "FootFoot1",
+   "targets": [
+    "DESK-0020_button-foot-ballast"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "8.4 mm",
+   "height": "0.9 mm",
+   "base": [
+    -35.8,
+    80.0,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "FootFoot2",
+   "targets": [
+    "DESK-0020_button-foot-ballast"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "8.4 mm",
+   "height": "0.9 mm",
+   "base": [
+    21.3,
+    8.0,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "FootFoot3",
+   "targets": [
+    "DESK-0020_button-foot-ballast"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "8.4 mm",
+   "height": "0.9 mm",
+   "base": [
+    21.3,
+    80.0,
+    -0.1
+   ],
+   "axis": "Z",
+   "operation": "cut",
+   "name": "FootFoot4",
+   "targets": [
+    "DESK-0020_button-foot-ballast"
+   ]
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "base/waveshare_rp2350-touch-lcd-1-28/LIB-0031_rp2350-touch-lcd-1-28.step",
+   "name": "LIB-0031_rp2350-touch-lcd-1-28"
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "base/waveshare_1-28inch-touch-lcd/LIB-0037_touch-lcd-1-28-module.step",
+   "name": "LIB-0037_touch-lcd-1-28-module"
+  }
+ },
+ {
+  "command": "solid.remove",
+  "params": {
+   "bodies": [
+    "1_28INCH-240X240-TFT",
+    "1_28INCH_TOUCH_LCD-PCBA",
+    "1_28INCH_TOUCH_LCD-PCBA (2)",
+    "STUDS-M2XH2_5",
+    "STUDS-M2XH2_5 (LIB-0037_touch-lcd-1-28-module:1/STUDS-M2XH2_5:2)",
+    "STUDS-M2XH2_5 (LIB-0037_touch-lcd-1-28-module:1/STUDS-M2XH2_5:3)",
+    "STUDS-M2XH2_5 (LIB-0037_touch-lcd-1-28-module:1/STUDS-M2XH2_5:4)"
+   ]
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "DESK-0021_stand-block-25-open-slot",
+   "part_number": "DESK-0021",
+   "description": "STAND, PLAIN BLOCK WITH ONE 25 DEG SLOPED FACE, PUCK SOCKET, DISPLAY CENTRE 71 HIGH, USB-C PLUG SLOT + STRAIGHT OPEN CABLE SLOT UNDERNEATH TO THE BACK, 3 COIN BORES",
+   "revision": "X1",
+   "bom_type": "normal"
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "DESK-0017_bezel-deep-back",
+   "part_number": "DESK-0017",
+   "description": "BEZEL, ROUND PUCK, DESK-0013 FRONT (LENS SEAT, CRUSH RIBS 0, USB TAB POCKET) 4.5 MM DEEPER AT THE BACK: SNAP GROOVE MOVED BACK, ROOM FOR THE STOP BUTTON LEAD",
+   "revision": "X1",
+   "bom_type": "normal"
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "DESK-0018_back-cover-deep-lead-hole",
+   "part_number": "DESK-0018",
+   "description": "COVER, BACK, PUCK, DESK-0005 SNAP ARMS AND SPRING TONGUES 4.5 MM FURTHER BACK, NUB POSTS, LONGER BOOT/RESET TUBES, LEAD HOLE 11.5 X 6.5",
+   "revision": "X1",
+   "bom_type": "normal"
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "DESK-0008_button-module-stop",
+   "part_number": "DESK-0008",
+   "description": "MODULE, STOP BUTTON, 16 MM BUTTON POD TILTED WITH THE DISPLAY, DOVETAIL RAIL + SNAP LATCH INTO THE BASE, CABLE GROOVES",
+   "revision": "X1",
+   "bom_type": "normal"
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "DESK-0020_button-foot-ballast",
+   "part_number": "DESK-0020",
+   "description": "FOOT, STOP BUTTON MODULE, DOCK PLATE (V2 DOVETAIL CHANNEL + LATCH POCKET FOR THE DESK-0008 RAIL) + COIN TOWER, BUTTON STANDS ALONE ON THE DESK",
+   "revision": "X1",
+   "bom_type": "normal"
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "LIB-0031_rp2350-touch-lcd-1-28",
+   "part_number": "LIB-0031",
+   "description": "BOARD, WAVESHARE RP2350-TOUCH-LCD-1.28, ROUND 240X240 TOUCH LCD, IMU, USB-C (VENDOR STEP)",
+   "bom_type": "purchased"
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "LIB-0037_touch-lcd-1-28-module",
+   "part_number": "LIB-0037",
+   "description": "DISPLAY MODULE, WAVESHARE 1.28IN TOUCH LCD SKU 24155, LENS D38.51 (VENDOR STEP; PANEL OF THE RP2350-TOUCH-LCD-1.28)",
+   "bom_type": "purchased"
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "desk_display/v2g_simple-stand/exports/DESK-0017_bezel-deep-back_X1.step",
+   "bodies": [
+    "DESK-0017_bezel-deep-back"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "desk_display/v2g_simple-stand/exports/DESK-0017_bezel-deep-back_X1.stl",
+   "bodies": [
+    "DESK-0017_bezel-deep-back"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_3mf",
+  "params": {
+   "path": "desk_display/v2g_simple-stand/exports/DESK-0017_bezel-deep-back_X1.3mf",
+   "bodies": [
+    "DESK-0017_bezel-deep-back"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "desk_display/v2g_simple-stand/exports/DESK-0018_back-cover-deep-lead-hole_X1.step",
+   "bodies": [
+    "DESK-0018_back-cover-deep-lead-hole"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "desk_display/v2g_simple-stand/exports/DESK-0018_back-cover-deep-lead-hole_X1.stl",
+   "bodies": [
+    "DESK-0018_back-cover-deep-lead-hole"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_3mf",
+  "params": {
+   "path": "desk_display/v2g_simple-stand/exports/DESK-0018_back-cover-deep-lead-hole_X1.3mf",
+   "bodies": [
+    "DESK-0018_back-cover-deep-lead-hole"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "desk_display/v2g_simple-stand/exports/DESK-0021_stand-block-25-open-slot_X1.step",
+   "bodies": [
+    "DESK-0021_stand-block-25-open-slot"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "desk_display/v2g_simple-stand/exports/DESK-0021_stand-block-25-open-slot_X1.stl",
+   "bodies": [
+    "DESK-0021_stand-block-25-open-slot"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_3mf",
+  "params": {
+   "path": "desk_display/v2g_simple-stand/exports/DESK-0021_stand-block-25-open-slot_X1.3mf",
+   "bodies": [
+    "DESK-0021_stand-block-25-open-slot"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "desk_display/v2g_simple-stand/exports/DESK-0008_button-module-stop_X1.step",
+   "bodies": [
+    "DESK-0008_button-module-stop"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "desk_display/v2g_simple-stand/exports/DESK-0008_button-module-stop_X1.stl",
+   "bodies": [
+    "DESK-0008_button-module-stop"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_3mf",
+  "params": {
+   "path": "desk_display/v2g_simple-stand/exports/DESK-0008_button-module-stop_X1.3mf",
+   "bodies": [
+    "DESK-0008_button-module-stop"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "desk_display/v2g_simple-stand/exports/DESK-0020_button-foot-ballast_X1.step",
+   "bodies": [
+    "DESK-0020_button-foot-ballast"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "desk_display/v2g_simple-stand/exports/DESK-0020_button-foot-ballast_X1.stl",
+   "bodies": [
+    "DESK-0020_button-foot-ballast"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_3mf",
+  "params": {
+   "path": "desk_display/v2g_simple-stand/exports/DESK-0020_button-foot-ballast_X1.3mf",
+   "bodies": [
+    "DESK-0020_button-foot-ballast"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "DESK-0017_bezel-deep-back:1",
+   "space": "world",
+   "matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.422618261741,
+     -0.906307787037,
+     0.0
+    ],
+    [
+     0.0,
+     0.906307787037,
+     0.422618261741,
+     71.0
+    ]
+   ],
+   "move_grounded": true
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "DESK-0018_back-cover-deep-lead-hole:1",
+   "space": "world",
+   "matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.422618261741,
+     -0.906307787037,
+     0.0
+    ],
+    [
+     0.0,
+     0.906307787037,
+     0.422618261741,
+     71.0
+    ]
+   ],
+   "move_grounded": true
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "LIB-0031_rp2350-touch-lcd-1-28:1",
+   "space": "world",
+   "matrix": [
+    [
+     -1.0,
+     0.0,
+     0.0,
+     18.76
+    ],
+    [
+     0.0,
+     0.422618261741,
+     0.906307787037,
+     -3.618192963405
+    ],
+    [
+     0.0,
+     0.906307787037,
+     -0.422618261741,
+     50.049186324165
+    ]
+   ],
+   "move_grounded": true
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "LIB-0037_touch-lcd-1-28-module:1",
+   "space": "world",
+   "matrix": [
+    [
+     -1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -0.422618261741,
+     -0.906307787037,
+     2.197796383564
+    ],
+    [
+     0.0,
+     -0.906307787037,
+     0.422618261741,
+     69.975150715279
+    ]
+   ],
+   "move_grounded": true
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "DESK-0008_button-module-stop:1",
+   "space": "world",
+   "matrix": [
+    [
+     1,
+     0,
+     0,
+     75.0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ]
+   ],
+   "move_grounded": true
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "DESK-0020_button-foot-ballast:1",
+   "space": "world",
+   "matrix": [
+    [
+     1,
+     0,
+     0,
+     75.0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ]
+   ],
+   "move_grounded": true
+  }
+ }
+]

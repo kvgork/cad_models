@@ -1,0 +1,23 @@
+{
+ "_note": "model direction that faces the bed (tools/plates.py, tools/sortsheet.py). DESK-0014 bezel (DESK-0013 + the jumper exit through the bottom wall; open toward the back, so it adds no overhang): front face down (+Z in its puck-frame export): smooth front, lip printed first, crush ribs and FPC notch vertical, no supports; snap barbs and ribs load the wall radially (in the layer plane). DESK-0005 back cover: back face down (-Z): the snap arms flex in the layer plane, the spring tongues are the bottom 0.9 mm of the disc and bend across the layers' stack only as a whole plate (bending, not peeling), nubs and tubes grow up. DESK-0016 base: bottom down (-Z): dovetail channel, ballast teardrop and the lead side slot (open on the bed face, its roof one 11.6 bridge flush with the channel roof) print without supports; the lead window into the ballast bore has a flat roof at z 23 = one 25.8 wide bridge held on both long sides by the near-vertical bore walls (checked by verify_v2e and the slicer). DESK-0008 bottom down, rail up: the dovetail flanks are 59 deg from horizontal, the pod panel bridges its open-bottom cavity (0.4 membrane closes the button hole, cut out after printing).",
+ "DESK-0014": [
+  0,
+  0,
+  1
+ ],
+ "DESK-0005": [
+  0,
+  0,
+  -1
+ ],
+ "DESK-0016": [
+  0,
+  0,
+  -1
+ ],
+ "DESK-0008": [
+  0,
+  0,
+  -1
+ ]
+}

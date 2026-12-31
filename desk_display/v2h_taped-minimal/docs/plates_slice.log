@@ -1,0 +1,6 @@
+# tools/plates.py desk_display/v2h_taped-minimal (default materials), 2026-12-30T19:02:22+01:00
+desk_display/v2h_taped-minimal/exports/plates/DESK-9009_assy-desk-display-puck-v2h_plate1-petg_X1.3mf: 5 parts, PETG, Bambu project (Bambu Lab X2D 0.4 nozzle, Bambu PETG HF @BBL X2D 0.4 nozzle, Textured PEI Plate): ~91 g, ~153 min
+desk_display/v2h_taped-minimal: 5 parts on 1 plate(s), printable area [20.5, 0.0, 256.0, 256.0]
+# tools/plates.py desk_display/v2h_taped-minimal --tag build --material PLA, 2026-12-30T19:02:27+01:00
+desk_display/v2h_taped-minimal/exports/plates/DESK-9009_assy-desk-display-puck-v2h_build_plate1-pla_X1.3mf: 5 parts, PLA, Bambu project (Bambu Lab X2D 0.4 nozzle, Bambu PLA Basic @BBL X2D 0.4 nozzle, Textured PEI Plate): ~92 g, ~143 min
+desk_display/v2h_taped-minimal: 5 parts on 1 plate(s), printable area [20.5, 0.0, 256.0, 256.0]

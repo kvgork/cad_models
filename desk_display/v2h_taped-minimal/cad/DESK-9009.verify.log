@@ -1,0 +1,86 @@
+# DESK-9009 verify, solidcraft-cli 0.70.0
+# script sha 4eee9548c60d1372, sc sha 83d51069ce7d624d
+PASS  timeline: 120 features, no errors, no feature warnings (vendor imports excepted) []
+PASS  measure DESK-0017_bezel-deep-back: closed, V 5550.6 mm3, bbox [-23.0, -9.3, 44.94] .. [23.0, 24.47, 91.42]
+PASS  measure DESK-0018_back-cover-deep-lead-hole: closed, V 2232.6 mm3, bbox [-19.58, -1.06, 46.63] .. [20.01, 22.91, 83.24]
+PASS  measure DESK-0022_stand-block-25-taped-plate: closed, V 83502.3 mm3, bbox [-35.0, -30.0, -1.0] .. [35.0, 30.0, 64.1]
+PASS  measure DESK-0008_button-module-stop: closed, V 37975.6 mm3, bbox [62.0, -23.78, -0.0] .. [141.8, 97.3, 51.09]
+PASS  measure DESK-0023_button-plate-taped: closed, V 17628.0 mm3, bbox [38.0, 2.0, 0.0] .. [101.0, 86.0, 7.5]
+PASS  5 printed parts: ['DESK-0008_button-module-stop', 'DESK-0017_bezel-deep-back', 'DESK-0018_back-cover-deep-lead-hole', 'DESK-0022_stand-block-25-taped-plate', 'DESK-0023_button-plate-taped']
+PASS  stand envelope (foot plate + block): x -35.00 .. 35.00, y -30.00 .. 30.00, z -1.00 .. 64.10 (plate 70.0 x 60.0 x 2.5 on the table z -1.0, block top 64.099); display centre 72.0 above the table (v2g: 72.7 above the desk)
+PASS  stand block: one 5-point prism (rectangle + one sloped socket face), no rounds or ribs; the only join is the foot plate: profile [(-19.0, 0.0), (18.0, 0.0), (18.0, 64.1), (-3.22, 64.1), (-19.0, 30.25)] (area 2104.6 mm2 x width 49.2 = 103.55 cm3, CAD 103.55); 7 faces, types ['plane']; fillets/chamfers [], joins ['StandFootPlate']; sloped face from z 30.254 to the flat top at y -3.218 (25 deg, the display plane)
+INFO  stand size vs v2g: block 49.2 wide x 37.0 deep x 64.1 high (v2g DESK-0021 49.2 x 93.0 x 64.1); footprint with the plate 70 x 60 (v2g 49.2 x 93.0); stand volume 83.5 cm3 (v2g 176.3)
+PASS  stand bottom = the foot plate minus the cable channel (tape area): bottom faces at z -1.000: 3485 mm2 = rounded plate 4178 - channel 14 x 49.5 (3485)
+PASS  button plate bottom = its outline minus the dovetail channel mouth (tape area): bottom faces at z 0.000: 3748 mm2 = rounded plate 5270 - channel mouth 18.118 (at z 0) x 84 (3748)
+INFO  taped to the table: tape area 3485 mm2 under DESK-0022 (two lands 28 wide beside the channel + the front land), 3748 mm2 under DESK-0023 (left land 28, right land 17 wide); no tipping, sliding or ballast requirement (user decision)
+INFO  tape bond estimate (assumption: generic foam tape 0.1 MPa, rigid plate): about the back edge (push into the glass): load 0.69 N m, tape 7.41 N m (x 10.8); about the front edge (pull the puck out): load 0.94 N m, tape 6.69 N m (x 7.1); 10 N normal to the glass at the top of the image (z 87 above the table)
+PASS  DESK-0017 unchanged from v2g (same PN): 35 script commands identical to DESK-9008's; STL byte-identical (sha 2db444a2e399836e); v2g's log proves them = v2f's (and DESK-0017 / 0018 against DESK-0013 / 0005, DESK-0008 = v2e's)
+PASS  DESK-0018 unchanged from v2g (same PN): 77 script commands identical to DESK-9008's; STL byte-identical (sha d2d4e2a44fefee84); v2g's log proves them = v2f's (and DESK-0017 / 0018 against DESK-0013 / 0005, DESK-0008 = v2e's)
+PASS  DESK-0008 unchanged from v2g (same PN): 47 script commands identical to DESK-9008's; STL byte-identical (sha 58811e56072ade76); v2g's log proves them = v2f's (and DESK-0017 / 0018 against DESK-0013 / 0005, DESK-0008 = v2e's)
+PASS  DESK-0023 dock = the v2 base dock = the v2f foot dock (DESK-0008 docks as in v2 / v2f): dovetail profile [[-9.0, 0.1], [9.0, 0.1], [12.0, -5.0], [-12.0, -5.0]] = BaseDovetail's = FootDovetail's, same y range (from y 1.5 mm, 85.0 mm) as DESK-0020; latch pocket box [0.0, 7.3892, 5.55] 24.6 mm x 4.7785 mm x 1.3 mm = BaseLatchPocket's = FootLatchPocket's; dock bar 7.5 mm thick = v2 tail_t (channel roof 2.5); module W frame, same HC 51; rear face y 86.0 = the bar stop as v2 / v2f
+PASS  crush ribs on the nom lens (Ø38.51, crush 0 as DESK-0013): overlap 0.0000 mm3 = 6 ribs x lens/rib circle overlap x 1.05 = 0.0000 (rib tip r 19.255); bore r 19.505
+PASS  crush ribs on the min lens (Ø38.46, crush 0 as DESK-0013): overlap 0.0000 mm3 = 6 ribs x lens/rib circle overlap x 1.05 = 0.0000 (rib tip r 19.255); bore r 19.505
+PASS  crush ribs on the max lens (Ø38.56, crush 0 as DESK-0013): overlap 0.0325 mm3 = 6 ribs x lens/rib circle overlap x 1.05 = 0.0325 (rib tip r 19.255); bore r 19.505
+PASS  vendor lens body: only the crush ribs may touch it: LIB-0037 lens / bezel 0.0000 mm3 (<= 0.0418, ribs on a +tol lens over the shoulder), other pairs []
+PASS  lens shoulder seats on the lip: LIB-0037 lens / bezel distance 0.0
+PASS  lens step free in the window: gap 0.300 (spec 0.3)
+PASS  FPC fold envelope in its notch and on its way in from the (deeper) back: gap 0.293 at the seat, 0.293 along the path from the back face z_P -16.28 (spec 0.3)
+PASS  [nominal] nub preload on the PCB back: PCB shifted +0.00: cover/Board overlap 3.1809 = 4 x pi x 0.75^2 x 0.450 = 3.1809 (nubs at the v2 height on 1.5 x 3 posts)
+PASS  [nominal] no other overlap with the board / keep-outs: overlaps [], exact [], unchecked 0 of 429
+PASS  [nominal] cover >= 0.35 from every component and keep-out: min 0.673 to ts-1185ec-a-e-a-1
+PASS  [nominal] printed parts >= 0.18 from every board part and keep-out: under 0.18: []
+PASS  [nominal] paperclip path free to BOOT and RESET: Ø1.0 clip from the back: overlaps []; nearest {'clip_Key3': [(0.05, 'ts-1185ec-a-e-a-1 (LIB-0'), (0.4, 'DESK-0018_back-cover-dee'), (2.55, 'Board')], 'clip_Key4': [(0.05, 'ts-1185ec-a-e-a-1'), (0.4, 'DESK-0018_back-cover-dee'), (2.55, 'Board')]}; depth from the cover back 8.21 (v2 3.71: a paperclip reaches ~30)
+PASS  [nominal] guide tube end behind the plunger: gap 0.650
+PASS  [thin] nub preload on the PCB back: PCB shifted +0.15: cover/Board overlap 2.1206 = 4 x pi x 0.75^2 x 0.300 = 2.1206 (nubs at the v2 height on 1.5 x 3 posts)
+PASS  [thin] no other overlap with the board / keep-outs: overlaps [], exact [], unchecked 0 of 428
+PASS  [thin] cover >= 0.35 from every component and keep-out: min 0.819 to ts-1185ec-a-e-a-1
+PASS  [thin] printed parts >= 0.18 from every board part and keep-out: under 0.18: []
+PASS  [thin] paperclip path free to BOOT and RESET: Ø1.0 clip from the back: overlaps []; nearest {'clip_Key3': [(0.05, 'ts-1185ec-a-e-a-1 (LIB-0'), (0.4, 'DESK-0018_back-cover-dee'), (2.55, 'Board')], 'clip_Key4': [(0.05, 'ts-1185ec-a-e-a-1'), (0.4, 'DESK-0018_back-cover-dee'), (2.55, 'Board')]}; depth from the cover back 8.36 (v2 3.86: a paperclip reaches ~30)
+PASS  [thin] guide tube end behind the plunger: gap 0.800
+PASS  [thick] nub preload on the PCB back: PCB shifted -0.25: cover/Board overlap 4.9480 = 4 x pi x 0.75^2 x 0.700 = 4.9480 (nubs at the v2 height on 1.5 x 3 posts)
+PASS  [thick] no other overlap with the board / keep-outs: overlaps [], exact [], unchecked 0 of 431
+PASS  [thick] cover >= 0.35 from every component and keep-out: min 0.434 to ts-1185ec-a-e-a-1
+PASS  [thick] printed parts >= 0.18 from every board part and keep-out: under 0.18: []
+PASS  [thick] paperclip path free to BOOT and RESET: Ø1.0 clip from the back: overlaps []; nearest {'clip_Key3': [(0.05, 'ts-1185ec-a-e-a-1 (LIB-0'), (0.4, 'DESK-0018_back-cover-dee'), (2.55, 'Board')], 'clip_Key4': [(0.05, 'ts-1185ec-a-e-a-1'), (0.4, 'DESK-0018_back-cover-dee'), (2.55, 'Board')]}; depth from the cover back 7.96 (v2 3.46: a paperclip reaches ~30)
+PASS  [thick] guide tube end behind the plunger: gap 0.400
+PASS  printed parts do not overlap: overlaps []
+PASS  puck rests in the socket (drawn gap): bezel / stand 0.050012914420339234
+PASS  cover tongues clear the socket floor (recess): cover / stand 0.050
+PASS  cover barbs on the groove catch face: bezel / cover 0.0 (barb back faces on z_P -15.93)
+INFO  module + button plate beside the stand: module / stand 28.6, button plate / stand 3.0 mm (parked 75.0 to +X; where it stands on the desk is the user's choice)
+PASS  USB-C plug + overmould envelope 12 x 7 x 28.0 in the stand slot, gap >= 0.25: overlaps []; gaps to printed parts {'DESK-0017_be': 0.3} (slot 14.0 wide, 0.8 over/under the 7 mm body)
+PASS  BOOT paperclip hole over its plunger: hole axis to plunger centre 0.0002 mm
+PASS  RESET paperclip hole over its plunger: hole axis to plunger centre 0.0002 mm
+PASS  2 paperclip holes: 2 Ø1.8 holes in the cover
+PASS  snap arm strain <= 2.5 % (PLA, arms as v2): eps 1.98 %
+PASS  spring tongue strain <= 2.5 % at the thickest stack (nub tip at the v2 height): eps 1.93 % (d 0.70)
+INFO  nub posts on the tongue tips: 1.5 x 3.0 x 5.90 each (0.033 g): the tongue spring (length, thickness) is v2's; the post only carries the nub to the v2 height (stiff: 5.9 / 1.5 = 3.9:1 along the tongue, the tongue width 3.0 across)
+PASS  walls >= 0.9 (tongue a 0.9 layer stack); stand socket side wall >= 1.2: bezel at the groove 2.895, bezel at the FPC notch 1.060, lip 0.900, cover 2.000, tongue 0.900, stand socket side wall 1.300
+PASS  USB-C cable Ø4.0 bent at R15 (minimum) and at R15.46 (largest that reaches the table) free in the stand: plug slot, cable slot, out of the back through block and plate: overlaps [], unchecked 0; min gap R15 bend 2.265, its run in the slot 5.000; R15.5 bend 2.265, its run on the table 5.000 (roof z 20.5 sized for 1.0 above the cable where it leaves the plug slot: needs 19.871; any bend between the two lies between them: circles tangent at the overmould end E (-14.39, 22.99))
+PASS  cable slot: one straight box through the block and the foot plate, open at the bottom (table) and out of the back of the plate: StandCableSlot 14.0 wide (Ø4.0 cable: 5.0 each side), z -1.5 .. 20.5 (through the plate bottom), y -19.5 .. 30.5 (from in front of the block face -19.0 out through the plate's rear edge 30.0); the volume it removes is checked in the stand section
+PASS  table plane: the cable reaches the table without being forced (R15 bend above it, largest bend on it): table z -1.0 (plate bottom, tape ignored: it only raises the stand); R15 cable bottom z -0.35 (0.65 above the table, drops onto it in the channel / behind the stand); R15.46 cable bottom z -1.00 (on the table); display centre 72.0 above the table = exact fit 71.35 + margin 0.65; 71.0 (the brief) would leave the R15 bend 0.35 below the table
+PASS  USB-C plug in and out from the FRONT with the stand stuck down (puck with the plug in, or the plug alone pulled 6.6 off the receptacle): 12 x 7 envelope from the seat to z_P +20 (in front of the display plane), P y -22.1 .. -56.2: min gap 0.800 (slot sides 1.0, behind the plug 0.80); nothing of the stand in front of the plug (slot opened to z_P 10.0)
+INFO  plug path from below (v2f / v2g way in): blocked by the front tape land: plug envelope down the axis to z -3.0 overlaps the plate 231.7 mm3 (and the table is there); with the stand stuck down the plug goes in from the front (check above)
+INFO  cable route choice: out of the BACK, through the plate (open channel): the plug points 25 deg forward of straight down, so the cable turns 115 deg to run back (as v2f / v2g; my assumption)
+PASS  STOP lead: 12-wire bundle Ø4.4 behind the PCB (thick panel stack), out of the cover hole, over the stand top and down its back: free with the cover on and the board in: overlaps [], exact [], unchecked 0; nearest per segment {'lead_0': (0.3, 'DESK-0018_back-cover-deep-le'), 'lead_1': (1.05, 'DESK-0018_back-cover-deep-le'), 'lead_2': (0.977, 'DESK-0022_stand-block-25-tap'), 'lead_3': (0.774, 'DESK-0022_stand-block-25-tap'), 'lead_4': (0.774, 'DESK-0022_stand-block-25-tap'), 'lead_5': (0.774, 'DESK-0022_stand-block-25-tap'), 'lead_6': (0.774, 'DESK-0022_stand-block-25-tap'), 'lead_7': (0.774, 'DESK-0022_stand-block-25-tap'), 'lead_8': (0.774, 'DESK-0022_stand-block-25-tap'), 'lead_9': (0.8, 'DESK-0022_stand-block-25-tap'), 'lead_10': (5.267, 'DESK-0022_stand-block-25-tap')}; layer z_P -13.98 .. -9.58; start at P (-8.0, -1.5) (header position unknown: NEEDS CHECK)
+PASS  room behind the PCB for a standing SH1.0 plug and its wire bend (thick stack): PCB back to the cover inner face 8.46 (v2 3.96) >= plug 4.25 standing on its header + 2 x Ø1.0 wires bending over its top + 0.3 = 6.55 (the header's own height under the plug is not in the STEP: NEEDS CHECK)
+PASS  cover lead hole walls >= 1.2 (to the tongue slots, tube bases, rim): hole 11.5 x 6.5 at P (0.0, 4.7): to the nearest tongue slot 1.43, tube 5.14, rim 10.73
+PASS  cover lead hole above the stand top (the lead leaves into free air): lowest hole edge on the back face z_W 65.43 vs stand top 64.099 (1.33 above)
+PASS  threading: Dupont ends (singly or 2 x 2) and the SH1.0 plug (end first) pass the hole: hole 11.5 x 6.5; one Dupont housing 2.6 square + 0.4 = 3.0, a 2 x 2 block 5.6 square; SH1.0 plug end-first section 2.9 x 4.25 + play: diagonal 5.70 < 6.5 (only needed if the lead is threaded plug first)
+INFO  lead length (estimate): header (assumed P (-8.0, -1.5); worst case far edge of the board +~20) to the stand back on the desk ~83 mm; then free air to the button module beside the stand (NEEDS CHECK)
+PASS  stand = block + plate (volume = profile area x width + plate - overlap); every cut removes material; the cable slot box cuts the block AND the plate from in front of the block out through the plate rear edge: block + plate 111259.4 mm3 (expected 111259.4); cable slot inside them 11574.5 = 14.0 x (37.0 x 20.5 block + 49.5 x 2.5 plate - 37.0 x 1.5 overlap) = 11574.5 (so it is open through the plate bottom and its rear edge); removed per cut {'StandSocket': 11054.78, 'StandSocketRecess': 745.26, 'StandPlugSlot': 6358.01, 'StandCableSlot': 11574.5}
+PASS  stand walls >= 1.2: behind the socket recess / socket (back face), cable slot roof to the socket, beside the plug / cable slot, foot plate: recess to the back face 2.10 (perpendicular to the recess floor at the top-back edge 1.9), socket to the back face 3.20; cable slot roof to the recess 25.96, to the socket 22.48; side legs beside the slot 17.6; plate 2.5; socket side wall 1.30 (puck section)
+PASS  stands by itself on the table before taping (CoM over the foot plate): stand + puck + board + plug 62 g (slicer grams), CoM y 1.7 between the plate edges y -30.0 .. 30.0
+INFO  untaped, a 2 N tap tips it (why the tape): tipping factor 0.13 about the plate's rear edge for the v2 2 N tap at the top of the image (v2g needed 1.5 with 38 coins); taped: no tipping requirement
+PASS  module docked on the button plate: no overlap (latch engaged): interferences []; nearest module / plate 0.175 (the rail in the channel)
+PASS  module rail in the plate channel: play as v2: rail / channel min gap 0.175 = 0.171 (v2 base value)
+PASS  button plate clear of the module outside the dock: pod / arm to the plate edge, rear bar stop play as v2: plate right edge x 26.0 vs pod / arm x 28.0: 2.0; plate rear face y 86.0 vs bar front 86.3: 0.30 (= lat_play: the bar stop as on the v2 base); CAD nearest module / plate 0.175
+PASS  button plate walls >= 1.2: dock bar beside the latch pocket / channel, roofs, plate: latch pocket to the dock bar side 3.70, channel roof flank 4.00, latch pocket roof 1.30 and channel roof 2.50 (as the v2 base tail), plate 2.5
+INFO  tape thickness under the button plate: the plate's channel flanks lean 31.0 deg: lifting the plate 0.33 mm above the surface the module stands on closes the 0.2 rail play (rail binds). Thin tape (<= 0.3) under the plate, or the same tape (liner left on) under the module
+INFO  button press: a press pushes the module back (+Y) onto the latch barb's 45 deg back face (v2 design); the plate is taped, so the latch, not friction, holds the module; the latch release force is not modelled (NEEDS PRINT TEST)
+PASS  islands DESK-0017 (bed-facing [0, 0, 1]): 0 islands [] (cached for this STL sha, stl sha 2db444a2e399836e)
+PASS  islands DESK-0018 (bed-facing [0, 0, -1]): 0 islands [] (cached for this STL sha, stl sha d2d4e2a44fefee84)
+PASS  islands DESK-0022 (bed-facing [0, 0, -1]): 0 islands [] (cached for this STL sha, stl sha 363a2a641c511d9a)
+PASS  islands DESK-0008 (bed-facing [0, 0, -1]): 0 islands [] (cached for this STL sha, stl sha 58811e56072ade76)
+PASS  islands DESK-0023 (bed-facing [0, 0, -1]): 0 islands [] (cached for this STL sha, stl sha 8021d63a041f95b9)
+72/72 PASS

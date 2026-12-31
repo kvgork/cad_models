@@ -1,0 +1,28 @@
+{
+ "_note": "model direction that faces the bed (tools/plates.py, tools/sortsheet.py). DESK-0017 bezel, DESK-0018 back cover, DESK-0008 module and DESK-0020 foot: as v2f (unchanged parts; bezel front face down, cover back face down, module and foot bottom down). DESK-0021 stand: bottom down (-Z), REQUIRED (without this entry the lay-flat guess picks another face, because the open cable slot takes area out of the bottom, and Bambu then warns 'floating cantilever'): the side coin bores and the rear bore are teardrops (horizontal axes, points up), the plug slot leans 25 deg from vertical, the cable slot is open on the bed face and its roof is a 14 mm bridge across X; the sloped socket face faces up. Main load (tapping the display, the puck's weight): bending of the block in the YZ plane, carried along the layers; the socket side walls (1.3) are loaded in the layer plane.",
+ "DESK-0017": [
+  0,
+  0,
+  1
+ ],
+ "DESK-0018": [
+  0,
+  0,
+  -1
+ ],
+ "DESK-0008": [
+  0,
+  0,
+  -1
+ ],
+ "DESK-0020": [
+  0,
+  0,
+  -1
+ ],
+ "DESK-0021": [
+  0,
+  0,
+  -1
+ ]
+}
