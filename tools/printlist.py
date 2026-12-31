@@ -8,7 +8,9 @@ product README.
 
 Quantities:
 - Folder with an assembly script (cad/<PROJ>-9NNN_*.json with component.create):
-  count the components per part number, skipping bom_type "purchased" (lib/ parts).
+  count the components per part number, skipping bom_type "purchased" (lib/ parts) and "reference"
+  (parts of another version placed for the joints and checks, e.g. the base a finger kit mounts on; SolidCraft's
+  own BOM counts reference placements nowhere either).
 - Folder without one (single parts): 1 of each exported STL.
 Every exported STL must be in the count and every counted part must have an STL,
 otherwise the script fails.
@@ -60,7 +62,7 @@ def assembly_counts(cad):
             m = meta.get(comp)
             if m is None:
                 raise SystemExit(f'{path}: component {comp} has no component.metadata.set')
-            if m.get('bom_type') != 'purchased':
+            if m.get('bom_type') not in ('purchased', 'reference'):   # reference: another version's part, shown, not in this kit
                 n[m['part_number']] += 1
         return os.path.basename(path), n
     return None
