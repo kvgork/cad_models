@@ -1,0 +1,8 @@
+{
+ "_note": "model direction that faces the bed (tools/plates.py, tools/sortsheet.py). Jaws GRIP-0341 / GRIP-0342 on their BACK face (finger 1: +Y, finger 2: -Y): the pad pocket opens upward, its 30 deg dovetail end flanks overhang 30 deg from vertical, the ledge and the dimples are on the floor; the jaw lies on a long side as v9b's GRIP-0197 already does (lay-flat guess there), so the pin A hole and pin B slot print horizontal as before. Main load (clamp force bending the jaw about Z): bending stress along X lies in every layer. Pads GRIP-0343 ... 0345 grip face DOWN (-Y; every pad export is in the finger-1 pose): ribs / dimple pits form on the bed, the end flanks overhang 30 deg, the snap bumps are on top; the lattice pad needs exactly this pose (no bottom shell = open gyroid grip face, as coupon GRIP-0251).",
+ "GRIP-0341": [0, 1, 0],
+ "GRIP-0342": [0, -1, 0],
+ "GRIP-0343": [0, -1, 0],
+ "GRIP-0344": [0, -1, 0],
+ "GRIP-0345": [0, -1, 0]
+}

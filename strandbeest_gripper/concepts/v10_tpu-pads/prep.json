@@ -1,0 +1,34 @@
+{
+ "assembly": "GRIP-9042",
+ "before": "| Step | Picture",
+ "intro": "Do this to the new jaws and the pads before step 1, so the built v9b is apart for as short a time as possible and a pad that does not slide or click shows up first. **NEEDS PRINT TEST** (every fit).",
+ "tools": [
+  {"tool": "Flush cutter and a deburring knife", "for": "brims, strings, bed-edge lips"},
+  {"tool": "Needle file (flat)", "for": "a first-layer lip on the jaw's dovetail flanks or the pad's end flanks"},
+  {"tool": "2.5 mm hex key and 5.5 mm nut driver or pliers", "for": "the 2 M3x14 tab screws and nuts of the v9b module (reused)"},
+  {"tool": "Small flat screwdriver", "for": "squeezing the 7 top-plate snap barbs and levering the P press pins out"},
+  {"tool": "Digital calipers", "for": "checks"},
+  {"tool": "The sorting sheet printed at 100 %", "for": "laying the parts out"}
+ ],
+ "parts": [
+  {"pn": "GRIP-0341", "items": [
+   {"action": "supports", "feature": "brim off; deburr the back face (bed side) edges and the bed-side ends of the pin A hole and pin B slot", "tool": "flush cutter, deburring knife", "check": "the jaw lies flat on its sort-sheet outline; no lip inside the hole or slot"},
+   {"action": "deburr", "feature": "the pocket's two 30 deg end flanks and the ledge: strings and blobs off (they print as overhangs)", "tool": "deburring knife, flat needle file", "check": "the pocket floor is clean and the 2 dimples are open"},
+   {"action": "test-fit", "feature": "a v9b P pin GRIP-0122 into the pin A hole and the pin B slot (a spare, or one of the built v9b's after step 1)", "tool": "fingers", "check": "the shank enters the hole and slides the length of the slot as in the v9b jaw GRIP-0197"}]},
+  {"pn": "GRIP-0342", "items": [
+   {"action": "supports", "feature": "as GRIP-0341 (the mirror part, \"2\" on top)", "tool": "flush cutter, deburring knife", "check": "lies flat on its outline; hole and slot clean"},
+   {"action": "deburr", "feature": "the pocket flanks and the ledge, as GRIP-0341", "tool": "deburring knife, flat needle file", "check": "the pocket floor is clean and the 2 dimples are open"}]},
+  {"pn": "GRIP-0343", "items": [
+   {"action": "supports", "feature": "peel the pad off the bed (grip face down); trim strings between the ribs", "tool": "flush cutter", "check": "8 grooves open along their full height"},
+   {"action": "test-fit", "feature": "slide a pad down into each jaw pocket from the top (either way up), then push it out again from below with a fingertip on the ledge side", "tool": "fingers", "check": "it slides in by hand, clicks once at the bottom (2 bumps in the floor dimples), sits on the ledge with its face level with or proud of the PETG by up to 0.6, and does not drop out with the jaw upside down"}]},
+  {"pn": "GRIP-0344", "items": [
+   {"action": "check", "feature": "grip face (bed side): the gyroid lattice is open, no bottom skin; the back is a closed skin", "tool": "eyes", "check": "lattice cells visible over the whole face; if it printed with a skin, the per-object setting was lost: use the project file, not the STL"},
+   {"action": "test-fit", "feature": "slide and click test as GRIP-0343", "tool": "fingers", "check": "as GRIP-0343"}]},
+  {"pn": "GRIP-0345", "items": [
+   {"action": "check", "feature": "grip face (bed side): 23 pits open", "tool": "eyes", "check": "every pit is a dent, none closed by stringing"},
+   {"action": "test-fit", "feature": "slide and click test as GRIP-0343", "tool": "fingers", "check": "as GRIP-0343"}]},
+  {"label": "Reused from the built v9b (nothing bought)", "items": [
+   {"action": "layout", "feature": "the 4 P press pins GRIP-0122 and the 2 M3x14 tab screws + nuts come out of the v9b in step 1 and 2 and go back in; print a spare set of P pins from the v9b exports in case one breaks when pressed out", "tool": "", "check": "4 P pins (+ spares), 2 screws, 2 nuts on the sheet after step 2"}]}
+ ],
+ "picture": {"mode": "render", "highlight": ["GRIP-0341", "GRIP-0342", "GRIP-0343", "GRIP-0344", "GRIP-0345"]}
+}

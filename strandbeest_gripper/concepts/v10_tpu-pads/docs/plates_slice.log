@@ -1,0 +1,5 @@
+strandbeest_gripper/concepts/v10_tpu-pads/exports/plates/GRIP-9042_assy-strandbeest-tpu-pad-test_plate1-petg_X1.3mf: 2 parts, PETG, Bambu project (Bambu Lab X2D 0.4 nozzle, Bambu PETG HF @BBL X2D 0.4 nozzle, Textured PEI Plate): ~5 g, ~13 min
+strandbeest_gripper/concepts/v10_tpu-pads/exports/plates/GRIP-9042_assy-strandbeest-tpu-pad-test_plate2-tpu-90a_X1.3mf: 6 parts, TPU 90A, Bambu project (Bambu Lab X2D 0.4 nozzle, Bambu TPU 90A @BBL X2D 0.4 nozzle, Textured PEI Plate): ~2 g, ~14 min
+strandbeest_gripper/concepts/v10_tpu-pads: 8 parts on 2 plate(s), printable area [20.5, 0.0, 256.0, 256.0]
+strandbeest_gripper/concepts/v10_tpu-pads/exports/plates/GRIP-9042_assy-strandbeest-tpu-pad-test_plate2-tpu-90a_X1.3mf: 6 pads; per-object settings in the project: 2 lattice GRIP-0344 {'sparse_infill_pattern': 'gyroid', 'sparse_infill_density': '15%', 'wall_loops': '2', 'bottom_shell_layers': '0', 'bottom_shell_thickness': '0', 'top_shell_layers': '5', 'top_shell_thickness': '1'}, the other 4 {'sparse_infill_density': '100%'}; sliced ~2.3 g, ~14 min (plate defaults ~2.3 g, ~14 min)
+slicer warnings: none
