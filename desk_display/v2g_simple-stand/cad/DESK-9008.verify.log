@@ -1,0 +1,94 @@
+# DESK-9008 verify, solidcraft-cli 0.70.0
+# script sha a18e8faa1eb1948d, sc sha 179bef406ba76755
+PASS  timeline: 132 features, no errors, no feature warnings (vendor imports excepted) []
+PASS  measure DESK-0017_bezel-deep-back: closed, V 5550.6 mm3, bbox [-23.0, -9.3, 44.94] .. [23.0, 24.47, 91.42]
+PASS  measure DESK-0018_back-cover-deep-lead-hole: closed, V 2232.6 mm3, bbox [-19.58, -1.06, 46.63] .. [20.01, 22.91, 83.24]
+PASS  measure DESK-0021_stand-block-25-open-slot: closed, V 176325.6 mm3, bbox [-24.6, -25.0, 0.0] .. [24.6, 68.0, 64.1]
+PASS  measure DESK-0008_button-module-stop: closed, V 37975.6 mm3, bbox [62.0, -23.78, -0.0] .. [141.8, 97.3, 51.09]
+PASS  measure DESK-0020_button-foot-ballast: closed, V 34569.7 mm3, bbox [33.5, 2.0, 0.0] .. [102.0, 86.0, 46.2]
+PASS  5 printed parts: ['DESK-0008_button-module-stop', 'DESK-0017_bezel-deep-back', 'DESK-0018_back-cover-deep-lead-hole', 'DESK-0020_button-foot-ballast', 'DESK-0021_stand-block-25-open-slot']
+PASS  stand envelope: W 49.20 (spec 49.2), y -25.00 .. 68.00 (footprint 49.2 x 93.0), top 64.10 (spec H_TOP 64.099); display centre 71 above the stand bottom (72.7 above the desk)
+PASS  stand is a plain block: one 5-point prism (rectangle + one sloped socket face), no rounds, ribs or joins: profile [(-25.0, 0.0), (68.0, 0.0), (68.0, 64.1), (-3.22, 64.1), (-25.0, 17.39)] (area 5452.5 mm2 x width 49.2 = 268.26 cm3 before cuts); 7 faces, types ['plane']; fillets/chamfers [], joins []; sloped face from z 17.387 to the flat top at y -3.218 (25 deg, the display plane)
+PASS  DESK-0017 unchanged from v2f (same PN): 35 script commands identical to DESK-9007's; STL byte-identical (sha 2db444a2e399836e)
+PASS  DESK-0018 unchanged from v2f (same PN): 77 script commands identical to DESK-9007's; STL byte-identical (sha d2d4e2a44fefee84)
+PASS  DESK-0008 unchanged from v2f (same PN): 47 script commands identical to DESK-9007's; STL byte-identical (sha 58811e56072ade76)
+PASS  DESK-0020 unchanged from v2f (same PN): 13 script commands identical to DESK-9007's; STL byte-identical (sha ab17e706b33fe9fb)
+PASS  DESK-0008 unchanged from v2e: 47 script commands identical to DESK-9006's; STL byte-identical (sha 58811e56072ade76)
+PASS  DESK-0020 dock = the v2 base dock (DESK-0008 fits as in v2): dovetail profile [[-9.0, 0.1], [9.0, 0.1], [12.0, -5.0], [-12.0, -5.0]] = BaseDovetail's; latch pocket box [0.0, 7.3892, 5.55] 24.6 mm x 4.7785 mm x 1.3 mm = BaseLatchPocket's (module W frame, same HC 51)
+PASS  DESK-0017 = DESK-0013 with a deeper back (front, lens seat, ribs, tab pocket untouched): DESK-0013 material missing in DESK-0017 0.0000 mm3; in front of z_P -9.78 (the old cover face) DESK-0017 3495.181 = DESK-0013 3495.181 = their overlap 3495.181 mm3 (same solid); added behind it 1478.8 mm3 (old groove filled, shell, groove, release holes and notches continued 4.5 back)
+PASS  DESK-0018 = DESK-0005 moved back 4.5 - the lead hole + nub posts, nub tips and longer tubes (plate, snap arms, barbs, tongues as v2): DESK-0005 (moved) material missing in DESK-0018 130.612 mm3 = lead hole 65.305 mm2 x plate 2.0 = 130.611; added 183.224 = 4 posts x 15.304 + 4 nub tips x 7.952 + 2 tubes x 45.098 = 183.220 (nothing else differs)
+PASS  crush ribs on the nom lens (Ø38.51, crush 0 as DESK-0013): overlap 0.0000 mm3 = 6 ribs x lens/rib circle overlap x 1.05 = 0.0000 (rib tip r 19.255); bore r 19.505
+PASS  crush ribs on the min lens (Ø38.46, crush 0 as DESK-0013): overlap 0.0000 mm3 = 6 ribs x lens/rib circle overlap x 1.05 = 0.0000 (rib tip r 19.255); bore r 19.505
+PASS  crush ribs on the max lens (Ø38.56, crush 0 as DESK-0013): overlap 0.0325 mm3 = 6 ribs x lens/rib circle overlap x 1.05 = 0.0325 (rib tip r 19.255); bore r 19.505
+PASS  vendor lens body: only the crush ribs may touch it: LIB-0037 lens / bezel 0.0000 mm3 (<= 0.0418, ribs on a +tol lens over the shoulder), other pairs []
+PASS  lens shoulder seats on the lip: LIB-0037 lens / bezel distance 0.0
+PASS  lens step free in the window: gap 0.300 (spec 0.3)
+PASS  FPC fold envelope in its notch and on its way in from the (deeper) back: gap 0.293 at the seat, 0.293 along the path from the back face z_P -16.28 (spec 0.3)
+PASS  [nominal] nub preload on the PCB back: PCB shifted +0.00: cover/Board overlap 3.1809 = 4 x pi x 0.75^2 x 0.450 = 3.1809 (nubs at the v2 height on 1.5 x 3 posts)
+PASS  [nominal] no other overlap with the board / keep-outs: overlaps [], exact [], unchecked 0 of 429
+PASS  [nominal] cover >= 0.35 from every component and keep-out: min 0.673 to ts-1185ec-a-e-a-1
+PASS  [nominal] printed parts >= 0.18 from every board part and keep-out: under 0.18: []
+PASS  [nominal] paperclip path free to BOOT and RESET: Ø1.0 clip from the back: overlaps []; nearest {'clip_Key3': [(0.05, 'ts-1185ec-a-e-a-1 (LIB-0'), (0.4, 'DESK-0018_back-cover-dee'), (2.55, 'Board')], 'clip_Key4': [(0.05, 'ts-1185ec-a-e-a-1'), (0.4, 'DESK-0018_back-cover-dee'), (2.55, 'Board')]}; depth from the cover back 8.21 (v2 3.71: a paperclip reaches ~30)
+PASS  [nominal] guide tube end behind the plunger: gap 0.650
+PASS  [thin] nub preload on the PCB back: PCB shifted +0.15: cover/Board overlap 2.1206 = 4 x pi x 0.75^2 x 0.300 = 2.1206 (nubs at the v2 height on 1.5 x 3 posts)
+PASS  [thin] no other overlap with the board / keep-outs: overlaps [], exact [], unchecked 0 of 428
+PASS  [thin] cover >= 0.35 from every component and keep-out: min 0.819 to ts-1185ec-a-e-a-1
+PASS  [thin] printed parts >= 0.18 from every board part and keep-out: under 0.18: []
+PASS  [thin] paperclip path free to BOOT and RESET: Ø1.0 clip from the back: overlaps []; nearest {'clip_Key3': [(0.05, 'ts-1185ec-a-e-a-1 (LIB-0'), (0.4, 'DESK-0018_back-cover-dee'), (2.55, 'Board')], 'clip_Key4': [(0.05, 'ts-1185ec-a-e-a-1'), (0.4, 'DESK-0018_back-cover-dee'), (2.55, 'Board')]}; depth from the cover back 8.36 (v2 3.86: a paperclip reaches ~30)
+PASS  [thin] guide tube end behind the plunger: gap 0.800
+PASS  [thick] nub preload on the PCB back: PCB shifted -0.25: cover/Board overlap 4.9480 = 4 x pi x 0.75^2 x 0.700 = 4.9480 (nubs at the v2 height on 1.5 x 3 posts)
+PASS  [thick] no other overlap with the board / keep-outs: overlaps [], exact [], unchecked 0 of 431
+PASS  [thick] cover >= 0.35 from every component and keep-out: min 0.434 to ts-1185ec-a-e-a-1
+PASS  [thick] printed parts >= 0.18 from every board part and keep-out: under 0.18: []
+PASS  [thick] paperclip path free to BOOT and RESET: Ø1.0 clip from the back: overlaps []; nearest {'clip_Key3': [(0.05, 'ts-1185ec-a-e-a-1 (LIB-0'), (0.4, 'DESK-0018_back-cover-dee'), (2.55, 'Board')], 'clip_Key4': [(0.05, 'ts-1185ec-a-e-a-1'), (0.4, 'DESK-0018_back-cover-dee'), (2.55, 'Board')]}; depth from the cover back 7.96 (v2 3.46: a paperclip reaches ~30)
+PASS  [thick] guide tube end behind the plunger: gap 0.400
+PASS  printed parts do not overlap: overlaps []
+PASS  puck rests in the socket (drawn gap): bezel / stand 0.050012914420339234
+PASS  cover tongues clear the socket floor (recess): cover / stand 0.050
+PASS  cover barbs on the groove catch face: bezel / cover 0.0 (barb back faces on z_P -15.93)
+INFO  module + foot beside the stand: module / stand 38.8, foot / stand 8.9 mm (parked 75.0 to +X; where it stands on the desk is the user's choice)
+PASS  USB-C plug + overmould envelope 12 x 7 x 28.0 in the stand slot, gap >= 0.25: overlaps []; gaps to printed parts {'DESK-0017_be': 0.3} (slot 14.0 wide, 0.8 over/under the 7 mm body)
+PASS  BOOT paperclip hole over its plunger: hole axis to plunger centre 0.0002 mm
+PASS  RESET paperclip hole over its plunger: hole axis to plunger centre 0.0002 mm
+PASS  2 paperclip holes: 2 Ø1.8 holes in the cover
+PASS  snap arm strain <= 2.5 % (PLA, arms as v2): eps 1.98 %
+PASS  spring tongue strain <= 2.5 % at the thickest stack (nub tip at the v2 height): eps 1.93 % (d 0.70)
+INFO  nub posts on the tongue tips: 1.5 x 3.0 x 5.90 each (0.033 g): the tongue spring (length, thickness) is v2's; the post only carries the nub to the v2 height (stiff: 5.9 / 1.5 = 3.9:1 along the tongue, the tongue width 3.0 across)
+PASS  walls >= 0.9 (tongue a 0.9 layer stack); stand socket side wall >= 1.2: bezel at the groove 2.895, bezel at the FPC notch 1.060, lip 0.900, cover 2.000, tongue 0.900, stand socket side wall 1.300
+PASS  USB-C cable Ø4.0 bent at R15 (minimum) and at R15.95 (largest that reaches the desk) free in the stand: plug slot, open cable slot, out of the back: overlaps [], unchecked 0; min gap R15 bend 2.265, its run in the slot 5.000; R15.9 bend 2.265, its run on the desk 5.000 (roof z 20.5 sized for 1.0 above the cable where it leaves the plug slot: needs 19.871; any bend between the two lies between them: circles tangent at the overmould end E (-14.39, 22.99))
+PASS  cable slot: one straight box, open at the bottom over its whole length and out of the back face; the cable drops in from below: StandCableSlot 14.0 wide (Ø4.0 cable: 5.0 each side), z -0.5 .. 20.5 (through the bed face), y -20.419 .. 68.5 (from the plug slot's rear edge on the bed, -20.369, through the back face 68.0); same width as the plug slot (one opening, no step); its volume inside the block is checked in the stand section
+PASS  desk plane: the cable reaches the desk without being forced (R15 bend above it, largest bend on it): desk z -1.7 (under 2.5 bump-ons); R15 cable bottom z -0.35 (1.35 above the desk, runs out of the back of the slot and drops onto the desk behind the stand); R15.95 cable bottom z -1.70 (on the desk); overmould end E z 22.99; display centre HC 71 = exact fit 69.65 + margin 1.35
+PASS  USB-C plug goes in from below: path up the slot free: 12 x 7 envelope from z_W -3 (under the stand) up the plug axis to the receptacle: min gap 0.800 (the slot opens through the front face and the bottom); then the cable bends back and drops into the 14 wide cable slot (open at the bottom)
+INFO  cable route choice: out of the BACK (open slot under the stand, as v2f): the plug points 25 deg forward of straight down, so the cable turns 115 deg to run back (needs HC 69.7); a side exit (90 deg turn) would need HC ~62 and a forward exit ~57, but those leave the cable on the desk beside or in front of the display. Back keeps it out of the way, toward the computer (my assumption, not a user decision)
+PASS  STOP lead: 12-wire bundle Ø4.4 behind the PCB (thick panel stack), out of the cover hole, over the stand top and down its back: free with the cover on and the board in: overlaps [], exact [], unchecked 0; nearest per segment {'lead_0': (0.3, 'DESK-0018_back-cover-deep-le'), 'lead_1': (1.05, 'DESK-0018_back-cover-deep-le'), 'lead_2': (0.8, 'DESK-0021_stand-block-25-ope'), 'lead_3': (0.774, 'DESK-0021_stand-block-25-ope'), 'lead_4': (0.774, 'DESK-0021_stand-block-25-ope'), 'lead_5': (0.774, 'DESK-0021_stand-block-25-ope'), 'lead_6': (0.774, 'DESK-0021_stand-block-25-ope'), 'lead_7': (0.774, 'DESK-0021_stand-block-25-ope'), 'lead_8': (0.774, 'DESK-0021_stand-block-25-ope'), 'lead_9': (0.8, 'DESK-0021_stand-block-25-ope'), 'lead_10': (5.66, 'DESK-0021_stand-block-25-ope')}; layer z_P -13.98 .. -9.58; start at P (-8.0, -1.5) (header position unknown: NEEDS CHECK)
+PASS  room behind the PCB for a standing SH1.0 plug and its wire bend (thick stack): PCB back to the cover inner face 8.46 (v2 3.96) >= plug 4.25 standing on its header + 2 x Ø1.0 wires bending over its top + 0.3 = 6.55 (the header's own height under the plug is not in the STEP: NEEDS CHECK)
+PASS  cover lead hole walls >= 1.2 (to the tongue slots, tube bases, rim): hole 11.5 x 6.5 at P (0.0, 4.7): to the nearest tongue slot 1.43, tube 5.14, rim 10.73
+PASS  cover lead hole above the stand top (the lead leaves into free air): lowest hole edge on the back face z_W 65.43 vs stand top 64.099 (1.33 above)
+PASS  threading: Dupont ends (singly or 2 x 2) and the SH1.0 plug (end first) pass the hole: hole 11.5 x 6.5; one Dupont housing 2.6 square + 0.4 = 3.0, a 2 x 2 block 5.6 square; SH1.0 plug end-first section 2.9 x 4.25 + play: diagonal 5.70 < 6.5 (only needed if the lead is threaded plug first)
+INFO  lead length (estimate): header (assumed P (-8.0, -1.5); worst case far edge of the board +~20) to the stand back on the desk ~134 mm; then free air to the button module beside the stand (NEEDS CHECK)
+PASS  stand block volume = profile area x width; every cut removes material; the cable slot box lies wholly in the block (open through its bed face and back face): block 268261.4 mm3 (profile x width 268261.4); cable slot inside the block 25376.2 = 14.0 x 88.419 x 20.5 = 25376.3; removed per cut {'StandSocket': 11054.78, 'StandSocketRecess': 745.26, 'StandPlugSlot': 6503.84, 'StandCableSlot': 25376.25, 'StandCoinBoreR': 9286.93, 'StandCoinBoreL': 9286.93, 'StandCoinBoreBack': 31654.85, 'StandFoot1': 44.33, 'StandFoot2': 44.33, 'StandFoot3': 44.33, 'StandFoot4': 44.33}
+PASS  stand walls between the coin bores and every other cut, and plug / cable slot to the bump-on pockets >= 1.2: min 1.20: CoinBoreR/PlugSlot 1.2, CoinBoreR/CableSlot 1.2, CoinBoreL/PlugSlot 1.2, CoinBoreL/CableSlot 1.2, CoinBoreBack/CableSlot 1.2, CoinBoreBack/SocketRecess 1.21, CoinBoreR/Foot2 1.96, CoinBoreL/Foot1 1.96 ... (cuts as the script draws them, clipped to the uncut block)
+PASS  coin bores: walls to the front faces, over the bump-on pockets, rear bore over the cable slot roof, to the sides and to the top >= 1.2: side bores (axis y -10.445, z 15.0) to the front faces 1.20, over the bump-on pockets 1.20; rear bore (axis z 34.7, y 12.1 .. 68.0) over the cable slot roof 1.20, to the sides 11.60, teardrop tip to the top 11.01 (to the socket: CAD pairs above)
+PASS  coins fit (EUR 2 Ø25.75 x 2.2 in Ø26 teardrop bores) with tape room: side bores 16.40 long: 7 coins each (15.4); rear bore 55.90: 24 coins; 38 in all (323 g); 1.0 left at each mouth for tape
+INFO  tipping, 2 N tap at the top of the image, no coins: mass 95 g (slicer grams: [67, 5, 3, 12.0, 8.0]), CoM y 20.9; factor 0.34, mu 1.02
+PASS  tipping with full ballast (factor >= 1.5), 38 coins, display centre 71 high: mass 418 g, CoM y 20.6, rear feet y 62.3: factor 1.52 (tap 2.0 N normal to the glass at the top of the image, 2.5 bump-ons, verify_v2 model)
+PASS  no sliding with full ballast (mu needed <= 0.75): mu needed 0.37 (NEEDS CHECK)
+PASS  ballast: side bores full + the fewest rear coins for factor >= 1.5: 14 side + 19 rear coins (the rear bore holds 24)
+PASS  static: CoM between the front and rear bump-ons with and without coins: CoM y 20.9 (no coins) / 20.6 (full) between feet y -19.3 .. 62.3
+INFO  footprint vs v2f: stand 49.2 x 93.0 = 4576 mm2; v2f DESK-0019 49.2 x 93.0 = 4576 mm2 (block to y 48.0 + 20 mm tail); rear bump-ons y 62.3 (v2f 62.0)
+PASS  module docked in the foot: no overlap (latch engaged): interferences []; nearest module / foot 0.175
+PASS  module rail in the foot channel: play as v2: rail / channel min gap 0.175 = 0.171 (v2 base value)
+PASS  foot bump-ons clear of the module; coin stack free in the tower: overlaps []; bump-on envelopes (2.5 under the foot pockets) nearest {'ffoot1': 0.0, 'ffoot2': 0.0, 'ffoot3': 0.0, 'ffoot4': 0.0}; 20 coins Ø25.75 nearest 0.325 (radial, stack lifted 0.5 off the floor) in the Ø26.4 bore, top coin 45.2 of 46.2 (tape room 1.0)
+PASS  bump-on pockets >= 1.2 from the plate edges and the dovetail channel (foot) / the outer faces (stand): foot 1.50, stand 1.50 (pocket Ø8.4)
+PASS  foot walls: tower bore to the latch pocket / channel, tower wall, bore floor >= 1.2: bore to the latch pocket side 1.20, tower wall 1.2, floor 1.2; plate 7.5 with the v2 channel (roof 2.5, as the v2 base tail)
+INFO  DESK-0008 alone on the desk (why the foot): along the axis: tips never, slides at 0.4 N; 30 deg toward +X: tips at 0.7 N, slides at 0.4 N; 30 deg toward -X: tips never, slides at 0.4 N; 30 deg downward: tips never, slides never; 30 deg upward: tips at 0.4 N, slides at 0.2 N (module 35 g printed)
+PASS  module + foot: button press 2.5 N x 1.5 and 10 N along the axis, 30 deg to the sides and 30 deg downward: no tipping (30 deg upward reported): along the axis: tips never, slides at 2.9 N; 30 deg toward +X: tips at 12.7 N, slides at 2.6 N; 30 deg toward -X: tips never, slides at 2.6 N; 30 deg downward: tips never, slides never; 30 deg upward: tips at 3.1 N, slides at 1.6 N; mass 229 g (module 35, foot 24, 20 coins 170)
+PASS  button press 2.5 N along the axis: no sliding (mu 0.75): slides at 2.86 N (NEEDS CHECK: mu of the bump-ons)
+PASS  press along the axis: its line meets the desk inside the feet (cannot tip, any force): meets the desk at y 68.1, 13.7 mm inside the hull
+INFO  10 N press along the axis: sliding NOT MET: the unit slides from 2.9 N; 10 N needs ~801 g on mu 0.75, or the foot stuck down (double-sided tape / mounting putty under the bump-ons: recommendation, user decision); tipping at 10 N: see the check above
+PASS  islands DESK-0017 (bed-facing [0, 0, 1]): 0 islands [] (cached for this STL sha, stl sha 2db444a2e399836e)
+PASS  islands DESK-0018 (bed-facing [0, 0, -1]): 0 islands [] (cached for this STL sha, stl sha d2d4e2a44fefee84)
+PASS  islands DESK-0021 (bed-facing [0, 0, -1]): 0 islands [] (run now, stl sha 15d2fcef79e5a52f)
+PASS  islands DESK-0008 (bed-facing [0, 0, -1]): 0 islands [] (cached for this STL sha, stl sha 58811e56072ade76)
+PASS  islands DESK-0020 (bed-facing [0, 0, -1]): 0 islands [] (cached for this STL sha, stl sha ab17e706b33fe9fb)
+83/83 PASS

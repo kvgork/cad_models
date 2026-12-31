@@ -135,6 +135,8 @@ Directions: the bezel lies face down on the table, so −Z is down into the beze
 
 ## Results: what they mean for the bezel fix
 
+**Test result (user, 2026-12-26):** "Tested the desktop display envelopes and 0 was best". So rib crush **0** (DESK-0010) is the value for the next bezel, kept with the tab pocket.
+
 | Result | Meaning | Fix in the next bezel version |
 |---|---|---|
 | +05 goes fully in, seated, no rattle | the tab was the whole problem | keep rib_crush 0.05, add the tab pocket |

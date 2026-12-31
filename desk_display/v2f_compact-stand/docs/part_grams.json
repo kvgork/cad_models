@@ -1,0 +1,7 @@
+{
+ "_note": "Bambu Studio CLI 2026-12-30, each part alone on an X2D Textured PEI plate, Bambu PLA Basic, default 0.20 profile (tools/plates.py --only <PN> --material PLA; those single-part plates were deleted after reading). Used by verify_v2f.py for the tipping / button-foot masses. PLA build plate total ~124 g incl. DESK-0008 (~35 g).",
+ "DESK-0017": 5,
+ "DESK-0018": 3,
+ "DESK-0019": 57,
+ "DESK-0020": 24
+}

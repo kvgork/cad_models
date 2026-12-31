@@ -1,0 +1,182 @@
+{
+  "assembly": "DESK-9007",
+  "before": "1. **Bump-ons under the stand.**",
+  "intro": "Do this list to the loose parts before step 1, so the build never stops for a knife or a missing part, and a part that fails its check shows up now. v2f (user 2026-12-30: \"give the puck more room in the back for the jumpercables. Let the jumpercables come out of the back. make the puck holder smaller and taller so that the usb c cable can actually make the bend\"): a puck 4.5 mm deeper (bezel DESK-0017, cover DESK-0018 with a lead hole), a compact stand DESK-0019 that holds only the puck (display centre 71 mm high so a straight USB-C plug can bend R15 under it), and the STOP button module DESK-0008 (unchanged) on its own foot DESK-0020. The lens seat is DESK-0013's (rib crush 0, from the v2b fit kit: user \"0 was best\"); everything else is drawn, not printed: **NEEDS PRINT TEST**.",
+  "tools": [
+    {
+      "tool": "Flush cutter and a sharp deburring knife",
+      "for": "brims, strings, first-layer lips and bridged slots"
+    },
+    {
+      "tool": "Needle files",
+      "for": "bed-edge lips on the foot's dovetail channel and the module rail (light: 0.2 per side is the slide play)"
+    },
+    {
+      "tool": "A straightened paperclip (Ø0.9 … 1.2, about 30 mm long)",
+      "for": "the BOOT / RESET holes (8.2 mm deep now)"
+    },
+    {
+      "tool": "The real parts: board, STOP button with its nut and cable (TinyTronics ABS16CP11EB3V), one €2 coin, one bump-on foot, the USB-C data cable, the SH1.0 to Dupont lead",
+      "ref": "not in the base/README.md stock list (bought for this build)",
+      "for": "test fits before the build"
+    },
+    {
+      "tool": "53 × €2 coins (33 stand + 20 foot), 14 bump-on feet 8 mm, tape",
+      "for": "feet (steps 1, 8), ballast (steps 6, 8)"
+    },
+    {
+      "tool": "Digital calipers",
+      "for": "checks"
+    },
+    {
+      "tool": "The sorting sheet printed at 100 %",
+      "for": "laying the parts out"
+    }
+  ],
+  "parts": [
+    {
+      "pn": "DESK-0017",
+      "items": [
+        {
+          "action": "supports",
+          "feature": "brim off; deburr ONLY the outer bed edge and the inner edge of the lip's window on the front (bed) face (elephant foot, ~0.2, would hold the glass high) and the bed edges of the FPC notch. Do not file, scrape or trim the bore, the 6 crush ribs or the USB tab pocket",
+          "tool": "flush cutter, deburring knife",
+          "check": "the snap groove (now 4.5 mm further back than on DESK-0013) is clean all round; the FPC notch is open from the back face to its full depth"
+        },
+        {
+          "action": "check",
+          "feature": "across two opposite rib tips (0°/180°, 40°/220°, 140°/320°)",
+          "tool": "calipers",
+          "check": "about Ø38.51 as drawn (rib crush 0, as DESK-0013); the bore wall between the ribs Ø39.01. Do not file the ribs"
+        },
+        {
+          "action": "test-fit",
+          "feature": "the board display-down into the bezel, USB-C tab into the tab pocket, then out again (no cover)",
+          "tool": "the board",
+          "check": "the glass goes fully onto the lip and the ribs hold it without rattling (NEEDS PRINT TEST)"
+        }
+      ]
+    },
+    {
+      "pn": "DESK-0018",
+      "items": [
+        {
+          "action": "supports",
+          "feature": "brim off; deburr the back (bed) face edges and the edge of the lead hole (11.5 × 6.5)",
+          "tool": "flush cutter, deburring knife",
+          "check": "the cover lies flat; the 3 snap arms and barbs and the 4 nub posts (1.5 × 3, 5.9 tall, on the tongue tips) are whole"
+        },
+        {
+          "action": "cut",
+          "feature": "the first layer free round each of the 4 spring tongues wherever elephant foot bridged its 0.5 slot",
+          "tool": "sharp knife from the back face",
+          "check": "each tongue (with its post and nub) moves on its own when pressed and springs back"
+        },
+        {
+          "action": "check",
+          "feature": "the 2 BOOT / RESET paperclip holes (Ø1.8, in the guide tubes)",
+          "tool": "straightened paperclip",
+          "check": "it passes right through each tube with no catch (in the build it goes 8.2 mm in to the button)"
+        },
+        {
+          "action": "test-fit",
+          "feature": "the lead's Dupont ends through the lead hole, singly or as a 2 × 2 block, then back out",
+          "tool": "the SH1.0 to Dupont lead",
+          "check": "they pass without forcing (hole 6.5 high vs a 5.6 mm 2 × 2 block, NEEDS PRINT TEST)"
+        }
+      ]
+    },
+    {
+      "pn": "DESK-0019",
+      "items": [
+        {
+          "action": "supports",
+          "feature": "brim off; deburr the bottom (bed) face edges, above all the plug slot's mouth at the front bottom, the cable tunnel (8 wide, open on the bed face) and the 4 bump-on pockets; look up the slot and into the cable chamber: take off any sagging strand from the chamber roof / tunnel bridge",
+          "tool": "flush cutter, deburring knife",
+          "check": "the slot, chamber and tunnel are open end to end (look through from the front bottom to the back)"
+        },
+        {
+          "action": "test-fit",
+          "feature": "one €2 coin into each of the 3 coin bores (left, right, back), pushed to the end, then out; one bump-on into a pocket (backing paper still on)",
+          "tool": "a coin, a bump-on",
+          "check": "the coin slides in flat; the bump-on sits in the pocket"
+        },
+        {
+          "action": "test-fit",
+          "feature": "the USB-C plug up the slot from the front bottom (no puck yet), then its cable bent back into the chamber and pressed up into the tunnel",
+          "tool": "the USB-C cable",
+          "check": "the overmould fits (drawn for ≤ 12 × 7 × 28) and the cable lies in the tunnel without being forced (bend radius ≥ 15 assumed: NEEDS CHECK)"
+        }
+      ]
+    },
+    {
+      "pn": "DESK-0020",
+      "items": [
+        {
+          "action": "supports",
+          "feature": "brim off; deburr the bottom (bed) face edges, above all the dovetail channel's mouth and the 4 bump-on pockets; the latch pocket roof and the channel roof (24 mm bridges) should be clean",
+          "tool": "flush cutter, deburring knife, needle file (lightly)",
+          "check": "no lip at the channel mouth; no strings in the latch pocket"
+        },
+        {
+          "action": "test-fit",
+          "feature": "one €2 coin into the tower, then out (turn the foot over)",
+          "tool": "a coin",
+          "check": "it drops in flat and falls out again (Ø26.4 drawn for Ø25.75 coins: NEEDS PRINT TEST)"
+        }
+      ]
+    },
+    {
+      "pn": "DESK-0008",
+      "items": [
+        {
+          "action": "supports",
+          "feature": "brim off; deburr the bottom (bed) face edges, the 6 bump-on pockets and the cable grooves",
+          "tool": "flush cutter, deburring knife",
+          "check": "the cable notch and grooves are open along their whole run"
+        },
+        {
+          "action": "cut",
+          "feature": "the latch tongue free: its 0.6 slot must be open over the whole 24 mm length",
+          "tool": "sharp knife",
+          "check": "the tongue bends down by hand about 1 mm and springs back (NEEDS PRINT TEST)"
+        },
+        {
+          "action": "test-fit",
+          "feature": "the real STOP button in the Ø16.3 teardrop hole, nut on from behind, then out again",
+          "tool": "the button + nut, knife",
+          "check": "the M16 thread passes (Ø16 NEEDS CHECK on the real button), the nut turns on by hand"
+        },
+        {
+          "action": "test-fit",
+          "feature": "the rail into the foot channel (DESK-0020) from behind, about 10 mm only (not to the click), then pull it out",
+          "tool": "fingers",
+          "check": "it slides with no binding (0.2 per side drawn); file only a bed-edge lip, never the flanks"
+        }
+      ]
+    },
+    {
+      "label": "Bought parts count",
+      "items": [
+        {
+          "action": "check",
+          "feature": "53 × €2 coins, 14 bump-on feet (4 stand + 6 module + 4 foot), tape, the USB-C data cable with a straight plug, the STOP button with nut and cable, the SH1.0 to Dupont lead and a 1 kΩ resistor, the board",
+          "tool": "the sorting sheet",
+          "check": "all on the bench"
+        }
+      ]
+    }
+  ],
+  "layout": "Lay every printed part on its outline on the sorting sheet ([PDF](docs/DESK-9007_assy-desk-display-puck-v2f_sort-sheet_A4.pdf), print at 100 %), the prepared ones with their checks done, the bought parts beside them. Check: no outline is left empty.",
+  "picture": {
+    "mode": "render",
+    "highlight": [
+      "DESK-0008",
+      "DESK-0017",
+      "DESK-0018",
+      "DESK-0019",
+      "DESK-0020"
+    ],
+    "distance_scale": 1.18
+  }
+}

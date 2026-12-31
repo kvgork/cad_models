@@ -1,0 +1,28 @@
+{
+ "_note": "model direction that faces the bed (tools/plates.py, tools/sortsheet.py). DESK-0017 bezel, DESK-0018 back cover, DESK-0008 module: as v2g (unchanged parts; bezel front face down, cover back face down, module bottom down). DESK-0022 stand: foot plate down (-Z), REQUIRED (the plate is the bed face; the lay-flat guess could also pick the block's back face): the block stands on the plate, the cable slot through block and plate is open on the bed face and its roof is a 14 mm bridge across X, the plug slot rear face leans 25 deg back (faces up-forward), the sloped socket face faces up. Main load (tapping the display, the puck's weight, the tape pulling the plate): bending of the block in the YZ plane and of the plate in XY, both along the layers. DESK-0023 button plate: bottom down (-Z), as the v2f foot: the dovetail channel is open on the bed face, its roof and the latch pocket roof are 24 / 24.6 mm bridges; main load (the module rail pulling on the channel flanks, the tape) in the layer plane.",
+ "DESK-0017": [
+  0,
+  0,
+  1
+ ],
+ "DESK-0018": [
+  0,
+  0,
+  -1
+ ],
+ "DESK-0008": [
+  0,
+  0,
+  -1
+ ],
+ "DESK-0022": [
+  0,
+  0,
+  -1
+ ],
+ "DESK-0023": [
+  0,
+  0,
+  -1
+ ]
+}
