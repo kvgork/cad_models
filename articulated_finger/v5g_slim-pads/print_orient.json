@@ -1,0 +1,103 @@
+{
+ "_note": "model direction that faces the bed (tools/plates.py, tools/sortsheet.py, verify_v5g islands check). Main load and why (user rule 2026-12-11: build Z perpendicular to the load where possible). Kept from v5d (same parts, same files): dorsal link GRIP-0272 flat on +Y, crank plates GRIP-0273 / 0274 on their outer faces (+Y / -Y), fork GRIP-0275 on its +Z face, cap GRIP-0204 flat (+X). Slim phalanges as the slim concept's islands scan found them island-free (my choice of the island-free options, not a user decision): proximal GRIP-0326 on its back (+X) WITH tree support from the build plate under the x +6 back face (per-object setting, tools/plate_settings_v5g.py): the back face starts 2 mm above the R 8 PIP humps and the MCP heels (sliced 2026-12-27: Bambu 'floating regions' without support in all four of +-X / +-Y; palm down the ridge between the two slot mouths and the x -8 band below the palm step start as islands; on a side the MCP arm's recessed outer face, a running face on the fork cheek, starts 2.7 above the bed); grip load across the layers in compression, phalanx bending along the layers. Middle GRIP-0327 on its palm (-X, Bambu clean). Distal GRIP-0328 on its -Y side (Bambu clean on either side; on its back the x +6 face starts 2 mm above the DIP hump: Bambu 'floating cantilever'): build Z along the joint axis, the grip load and the bending in the layer plane, the tip slot's dovetail and the dowel holes print upright. DIP link GRIP-0329 flat on +Y (link tension in the layer plane, as v5d's GRIP-0271). TPU pads: the fin-ray and hollow pillows (GRIP-0333 .. 0340) stand on their -Y end face (every layer is the whole section: ribs, cells and crown print as upright walls with no bridges; the grip load lies in the layer plane). The lattice pads GRIP-0330 / 0331 print grip face down (-X) like the coupon GRIP-0251 (no bottom shell, so the gyroid is the open grip face; grip load across the layers, compression); GRIP-0332 (distal tip wrap, a curved grip face that cannot lie flat) stands on its -Y end face like the pillows (my assumption).",
+ "GRIP-0272": [
+  0,
+  1,
+  0
+ ],
+ "GRIP-0273": [
+  0,
+  1,
+  0
+ ],
+ "GRIP-0274": [
+  0,
+  -1,
+  0
+ ],
+ "GRIP-0275": [
+  0,
+  0,
+  1
+ ],
+ "GRIP-0204": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0326": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0327": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0328": [
+  0,
+  -1,
+  0
+ ],
+ "GRIP-0329": [
+  0,
+  1,
+  0
+ ],
+ "GRIP-0330": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0331": [
+  -1,
+  0,
+  0
+ ],
+ "GRIP-0332": [
+  0,
+  -1,
+  0
+ ],
+ "GRIP-0333": [
+  0,
+  -1,
+  0
+ ],
+ "GRIP-0334": [
+  0,
+  -1,
+  0
+ ],
+ "GRIP-0335": [
+  0,
+  -1,
+  0
+ ],
+ "GRIP-0336": [
+  0,
+  -1,
+  0
+ ],
+ "GRIP-0337": [
+  0,
+  -1,
+  0
+ ],
+ "GRIP-0338": [
+  0,
+  -1,
+  0
+ ],
+ "GRIP-0339": [
+  0,
+  -1,
+  0
+ ],
+ "GRIP-0340": [
+  0,
+  -1,
+  0
+ ]
+}
