@@ -479,5 +479,7 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | LIB-0035 | threaded-rod-m2x300 | — | ROD, THREADED, M2 X 300, STOCK LENGTH | base/m2_threaded-rod | steel, purchased 300 mm stock, cut per design (in stock 2026-12-18) |
 | LIB-0036 | threaded-rod-m3x300 | — | ROD, THREADED, M3 X 300, STOCK LENGTH | base/m3_threaded-rod | steel, purchased 300 mm stock, cut per design (in stock 2026-12-18) |
 | LIB-0037 | touch-lcd-1-28-module | — | DISPLAY MODULE, WAVESHARE 1.28IN TOUCH LCD SKU 24155, LENS D38.51 (VENDOR STEP; PANEL OF THE RP2350-TOUCH-LCD-1.28) | base/waveshare_1-28inch-touch-lcd | purchased/vendor (reference model only) |
+| PHON-0001 | holder-se2-tripod | X1 | HOLDER, PHONE, IPHONE SE 2ND GEN, SNAP-IN, 2X 1/4-20 UNC PRINTED THREAD | phone_holder/v1_se2-clamp | PETG, FDM |
+| PHON-9001 | assy-phone-holder-se2 | X1 | ASSEMBLY, PHONE HOLDER, IPHONE SE 2ND GEN, TRIPOD MOUNT | phone_holder/v1_se2-clamp | — |
 
-Next free: GRIP-0323, GRIP-9041, SO101-0005, JTNK-0002, JTNK-9002, LIB-0038, STOR-0006, DESK-0013, DESK-9004, STOR-9003.
+Next free: GRIP-0346, GRIP-9043, SO101-0005, JTNK-0002, JTNK-9002, LIB-0038, STOR-0006, DESK-0024, DESK-9010, STOR-9003, PHON-0002, PHON-9002.

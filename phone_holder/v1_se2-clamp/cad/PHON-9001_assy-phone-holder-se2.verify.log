@@ -1,0 +1,54 @@
+# PHON-9001 verify  script d2d6268334b76127  sc 62181ab72f848c5f  stl 9d4b1cc93a81c56c
+PASS  build timeline: 163 features, errors/warnings: none
+PASS  build bodies: ['PHON-0001_holder-se2-tripod', 'PHONE_SE2_ENVELOPE']
+PASS  build holder bbox: min [-35.685, -71.32, -29.4] max [35.685, 71.32, 8.11] (expected [-35.685, -71.32, -29.4] .. [35.685, 71.32, 8.11], dev 0.00000)
+INFO  build holder volume: 49177.2 mm3 solid = 62.9 g PETG at 100 % (the print is lighter: infill, see plate grams)
+PASS  exports present: missing none
+PASS  exports STL = body: STL bbox dev 0.0000 mm, volume 49178.0 vs 49177.2 (0.002 %), 544652 triangles, sha 9d4b1cc93a81c56c
+PASS  fit2d left lip gap: min normal gap lip underside to the phone edge section 0.200 (design 0.2)
+PASS  fit2d left wall gap: wall to phone below the mid-plane 0.308 >= 0.25
+PASS  fit2d left lip overlap: lip reaches 1.200 in from the phone outline over the front edge (brief 1..1.5); lip underside at the tip z 6.709, active area starts 4.38 in
+PASS  fit2d right lip gap: min normal gap lip underside to the phone edge section 0.200 (design 0.2)
+PASS  fit2d right wall gap: wall to phone below the mid-plane 0.308 >= 0.25
+PASS  fit2d right lip overlap: lip reaches 1.200 in from the phone outline over the front edge (brief 1..1.5); lip underside at the tip z 6.709, active area starts 4.38 in
+PASS  fit2d plate seat: phone back on the plate: gap 0.0000 (designed contact; z play = lip gap 0.2)
+PASS  fit3d no overlap: holder vs envelope (lifted 0.05): 0 interferences, 0.0000 mm3, unchecked 0
+PASS  fit3d clearance: min clearance 0.05 (seat 0.05 by the lift; lips 0.2 minus the envelope's <= 0.05 step), overlaps 0, unchecked 0
+PASS  ends cups R 9.0 (est.): min gap phone corner to cups 0.250, total y play 1.261 (end clearance 0.3 x 2 + corner mismatch)
+PASS  ends cups R 8.0 (squarer): min gap phone corner to cups 0.250, total y play 0.649 (end clearance 0.3 x 2 + corner mismatch)
+PASS  insertion rail spread: largest snap-rail spread while the phone rotates in 1.007 mm (lip overlap 1.2); entry tilt 10.5 deg, seated at 0 deg with 0.000
+PASS  insertion slide-in path: left edge slides 5 mm in under the rigid lip at 10.5 deg tilt: clear (extra lift 0.00)
+PASS  spring PETG strain: PETG: U-spring strain 0.46 % vs allow 2.0 %, wall-only cantilever (tools/checks.snap_check) 1.46 % FOS 1.37; spread force 19.8 N over 61.3 mm
+INFO  spring push force: press-in force at the 30 deg lead-in, mu 0.3: ~21 N (estimate; NEEDS PRINT TEST)
+INFO  spring PLA: PLA: U-spring strain 0.46 % vs allow 1.0 %, wall-only cantilever (tools/checks.snap_check) 1.46 % FOS 0.69; spread force 26.6 N over 61.3 mm (PLA: U-spring OK, conservative check fails: print PETG)
+PASS  keep-out CamApple: holder overlap 0.0000 mm3
+PASS  keep-out Cam75: holder overlap 0.0000 mm3
+PASS  keep-out FlashNear: holder overlap 0.0000 mm3
+PASS  keep-out Flash75: holder overlap 0.0000 mm3
+PASS  keep-out KeyRing: holder overlap 0.0000 mm3
+PASS  keep-out KeyVolUp: holder overlap 0.0000 mm3
+PASS  keep-out KeyVolDn: holder overlap 0.0000 mm3
+PASS  keep-out KeySideBtn: holder overlap 0.0000 mm3
+PASS  keep-out Lightning: holder overlap 0.0000 mm3
+PASS  keep-out BottomHoles: holder overlap 0.0000 mm3
+PASS  keep-out Display: holder overlap 0.0000 mm3
+PASS  keep-out Home: holder overlap 0.0000 mm3
+PASS  keep-out FrontCam: holder overlap 0.0000 mm3
+INFO  keep-out FlashFar158: Apple's 158 deg flash cone beyond 1.44 mm (half angle 79 deg, nearly the back plane) overlaps the holder 7032.3 mm3 behind the back glass: the back-plate strip edge (x 3.0) is 7.8 beside the flash centre, the mount blocks further; the 75 deg and 114 deg flash cones are clear
+PASS  threads count: 2 modelled 2B threads: [22, 24]
+PASS  thread Portrait: 1/4-20 UNC-2B pitch 1.27 major 6.35 right, axis [0.0, 1.0, 0.0] off-axis 0.0000, starts +0.0000 from the face, length 11.00 (>= 8; stud 4.5..6.5 does not bottom out: 4.5 spare)
+PASS  thread Portrait STL radii: STL hole radius 2.709 .. 3.356 (minor/2 + clr 2.638+, major/2 + clr 3.325)
+INFO  thread Portrait mouth: radius at the face 3.984 (lead-in 0.5 radial from the minor: full thread from <= 0.5 mm below the face)
+PASS  thread Landscape: 1/4-20 UNC-2B pitch 1.27 major 6.35 right, axis [1.0, 0.0, 0.0] off-axis 0.0000, starts -0.0000 from the face, length 11.00 (>= 8; stud 4.5..6.5 does not bottom out: 4.5 spare)
+PASS  thread Landscape STL radii: STL hole radius 2.709 .. 3.356 (minor/2 + clr 2.638+, major/2 + clr 3.325)
+INFO  thread Landscape mouth: radius at the face 3.998 (lead-in 0.5 radial from the minor: full thread from <= 0.5 mm below the face)
+PASS  bearing Portrait: D25 face ring r 3.97..12.5 on the plane y = -71.320: 100.0 % covered by 1617 flat triangles; nothing beyond the plane (+0.0000); face 27.0 x 27.0
+PASS  bearing Landscape: D25 face ring r 3.97..12.5 on the plane x = -35.685: 100.0 % covered by 1077 flat triangles; nothing beyond the plane (-0.0000); face 27.0 x 27.0
+PASS  print orient: PHON-0001: [0, -1, 0] (bottom end on the bed: portrait thread vertical, snap-rail bending in the layer plane)
+PASS  print bed plane: lowest y -71.3200 = portrait face -71.32
+PASS  print islands: tools/audit.geometry (bed -Y): islands [], slender [] (STL 9d4b1cc93a81c56c)
+INFO  com Portrait: holder 36.0 g (slicer plate grams) + phone 148 g: CoM 67.4 mm above the thread face, 17.5 mm beside the screw axis (holder CoM [-10.0132, -19.8482, -7.4807], combined [-1.9591, -3.8833, 1.4763])
+INFO  com Landscape: holder 36.0 g (slicer plate grams) + phone 148 g: CoM 33.7 mm above the thread face, 17.4 mm beside the screw axis (holder CoM [-10.0132, -19.8482, -7.4807], combined [-1.9591, -3.8833, 1.4763])
+PASS  com centred on axes: combined CoM x -1.96 (portrait axis x 0.0), y -3.88 (landscape axis y -4.5); the remaining offset is behind/in front of the phone (z), set by the D25 faces lying behind the phone
+PASS  range rebuilds: {'clr_side': 0.2}: ok V 49121; {'clr_side': 0.4}: ok V 49346; {'lip_over': 1.0}: ok V 49126; {'lip_over': 1.5}: ok V 49241; {'thread_len': 8.0}: ok V 49346; {'wall_t': 1.35}: ok V 47706
+44/44 PASS
