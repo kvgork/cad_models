@@ -1,0 +1,28 @@
+{
+ "_note": "model direction that faces the bed (tools/plates.py, tools/sortsheet.py). GRIP-0321 prints like GRIP-0280: flange back (+X face, x 37.3) on the bed, so the sway axis is build Z and both R2D leaves are upright walls 20.8 tall standing on the bed (each a stack of full layers bending in its own plane: the v3d rule, rotation axis = build Z). The MCP side then loads across the layers as in GRIP-0280 (its side walls are kept unchanged; interlayer stress not computed for GRIP-0321, see README Not checked). GRIP-0322 prints on its foot plate (-Z down): slot open upward, pads on top, scale faces vertical with debossed ticks, the 2 pilots horizontal with a teardrop point +Z. (GRIP-0279 itself prints on its back: its foot slot fit in this base is printed in another direction, see Not checked.) GRIP-0323 (R1a) and GRIP-0324 (R2) print like GRIP-0321: flange back down, sway axis = build Z, every leaf an upright wall (R1a's columns over the leaves are cut back by a 45 deg cone, R2's inner blocks by a 45 deg gable, so nothing hangs flat over the moving parts). GRIP-0325 prints like GRIP-0322 on its foot plate.",
+ "GRIP-0321": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0322": [
+  0,
+  0,
+  -1
+ ],
+ "GRIP-0323": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0324": [
+  1,
+  0,
+  0
+ ],
+ "GRIP-0325": [
+  0,
+  0,
+  -1
+ ]
+}

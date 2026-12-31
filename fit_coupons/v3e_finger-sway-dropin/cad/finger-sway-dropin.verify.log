@@ -1,0 +1,112 @@
+
+== model
+PASS  fit_coupons/tools/dropinflex_results.json newer than its 6 sources
+PASS  R2D strain at 20 deg 1.73 % <= PETG limit 2.0 % and <= v3d's printed R1a / R2 {'R1a': 1.77, 'R2': 1.9} % (user: "PLA also fine"); PLA design limit 1.0 % missed, as v3d's (25 deg, past the stop: 2.18 %)
+PASS  torque at 20 deg (design E, tools/materials.py: PLA 2750 / PETG 2050 MPa) PLA 77.0 / PETG 57.4 N mm < v5e brake hold 121 N mm (legacy E 97.9 / 56.0, as v3d was predicted; XSC design PLA 51.7)
+PASS  loaded FE paths converge (design E): PLA Fz14 0.056, Fz60 0.093, Fy5 0.048; PETG Fz14 0.059, Fz60 0.114, Fy5 0.050
+PASS  Fz14 below the buckling load with the sway held by the rods or rigidly (design E): PLA rods 5000 N mm/rad crit 180 N ratio 0.08; PLA sway held rigidly crit 180 N ratio 0.08; PETG rods 5000 N mm/rad crit 134 N ratio 0.10; PETG sway held rigidly crit 134 N ratio 0.10
+INFO  leaves only (fork free to sway: brakes released, rods slack), design E: R2D crit PLA 15.9 N (Fz14 ratio 0.88), PETG 11.8 N (Fz14 ratio 1.18); XSC the same way 14.2 / 10.6 N. Fz60 buckles in every case except held (PETG ratio 0.45 with rods), as XSC (user: "accept for now but note it")
+PASS  FE-deformed leaves (unloaded) at ['-25', '-20', '-15', '-10', '-5', '+0', '+5', '+10', '+15', '+20', '+25']: min gap to the fork 0.350, to the foot / frame 0.820 (>= 0.2), nodes outside the leaf zone box 0.0
+INFO  R2D (unloaded) past the stops (+-25, where the stop pads hold the fork at +-20.0): to the fork -0.097, to the foot / frame 0.817 (GRIP-0280's inner blocks x 16.5 .. 17.99 in the gap model)
+PASS  FE-deformed leaves (Fz14) at ['-25', '-20', '-15', '-10', '-5', '+0', '+5', '+10', '+15', '+20', '+25']: min gap to the fork 0.351, to the foot / frame 0.820 (>= 0.2), nodes outside the leaf zone box 0.0
+INFO  R2D (Fz14) past the stops (+-25, where the stop pads hold the fork at +-20.0): to the fork -0.096, to the foot / frame 0.816 (GRIP-0280's inner blocks x 16.5 .. 17.99 in the gap model)
+PASS  stop (2D, R2D shift, arms trimmed 0.28): first contact [20.02, -20.02] deg, 0.359 clear at 18; untrimmed it would be [18.45, -18.45]
+PASS  stop method on XSC's own curve and untrimmed arms: [20.0, -20.0] deg (GRIP-0279 drawn for 20)
+PASS  at rest: leaves 0.603 from the frame, 2.79 from the arms; slot top z 10.30 under the fork top 12.66; leaf roots in the foot at |y| <= 5.52 (foot 6.019615242270662)
+PASS  FE self-tests: Euler column 1.000001; 3D frame rotation per N mm at the pivot == at the MCP
+INFO  MCP deflection R2D: Fz14 0.116 mm, Fz60 0.495 mm, Fx5 0.002 mm, Fy5 0.035 mm, Mz100 0.022 mm
+INFO  shift change vs XSC up to 0.279 mm over +-20: the v5e scan is rerun (scan section)
+
+== script
+PASS  fit_coupons/v3e_finger-sway-dropin/cad/GRIP-9040_assy-finger-sway-dropin-coupons.json == regenerated
+PASS  first command document.metadata.set
+PASS  component.metadata.set on all 5 parts and the 4 screws (9)
+PASS  15 export steps (STEP / STL / 3MF of 5 PNs)
+PASS  every export comes before the first occurrence.move: parts exported in the v5e assembly frame
+PASS  every export exists and is newer than the script
+PASS  eval GRIP-9040_assy-finger-sway-dropin-coupons.sc: bodies ['GRIP-0321_fork-flexure-r2-dropin', 'GRIP-0322_flex-test-base-v5e-slot', 'GRIP-0323_fork-flexure-r1a-wide', 'GRIP-0324_fork-flexure-r2-wide', 'GRIP-0325_flex-test-base-r12', 'LIB-0028_screw-pt-k25x8_Fn', 'LIB-0028_screw-pt-k25x8_Fp', 'LIB-0028_screw-pt-k25x8_Wn', 'LIB-0028_screw-pt-k25x8_Wp'], timeline flags []
+INFO  volumes: GRIP-0321 6398.64, GRIP-0322 13356.27, GRIP-0323 13006.30, GRIP-0324 9352.39, GRIP-0325 14133.22 mm3 (GRIP-0280 6414.364)
+
+== shape (GRIP-0321 vs GRIP-0280)
+PASS  bbox equal to GRIP-0280's: [[-2.8, -12.0, 47.5], [37.3, 12.0, 73.16]] (max diff 0.0000)
+PASS  82 sections (x -2.6 .. 37.25, grid 0.05, slivers < 0.1 opened away): material added outside the leaf zone box (|y| <= 6.9, z -8.66 .. 10.4) max 0.000 mm2 at x 37.25; removed outside the leaf zone / arm trims / label max 0.000 mm2 at x 37.25: fork, MCP side, foot, flange and screw holes are GRIP-0280's
+PASS  R2D leaves at x [18.0, 26.9, 35.8], 4 points each: thickness 0.498 .. 0.500 (drawn 0.5), centre line off by <= 0.001
+
+== mount (GRIP-0322 vs GRIP-0279)
+PASS  mount window (|y| <= 11.4, z -13.5 .. 0) of GRIP-0322 == GRIP-0279 (XOR area per x [(17.0, 0.0), (26.9, 0.0), (34.0, 0.0)]; the 2 pilot teardrops left out): pads, foot slot and its floor are the frame's
+PASS  foot slot width at x 30, z -12.5: 12.238 (foot 12.039 + 2 x 0.1)
+PASS  2 pilots D1.9 on GRIP-0279's screw axes [(-7.97, -10.83), (7.97, -10.83)] at x 32.8: no material within r 0.85 of the axis, wall at r 1.1 below the teardrop point ([47, 47] of 36 points)
+
+== motion (3D, STL)
+PASS  GRIP-0321 rigid part (split, sha 20969402c9702b97) turned with the R2D shift vs GRIP-0279: first contact {1: 20.025, -1: -20.025} deg, clear at 18: {1: 0.31, -1: 0.311}
+INFO  GRIP-0279: rigid part at rest 2.998 from it
+PASS  GRIP-0321 rigid part (split, sha 20969402c9702b97) turned with the R2D shift vs GRIP-0322: first contact {1: 20.025, -1: -20.025} deg, clear at 18: {1: 0.31, -1: 0.311}
+INFO  GRIP-0322: rigid part at rest 2.998 from it
+PASS  insertion from above into GRIP-0279 (dz 25 -> 0, step 0.25): min gap -0.000 at dz 6.75 (the flange slides on the back face x 35.8: touch, as GRIP-0280; no overlap deeper than 0.02)
+PASS  insertion from above into GRIP-0322 (dz 25 -> 0, step 0.25): min gap -0.000 at dz 6.75 (the flange slides on the back face x 35.8: touch, as GRIP-0280; no overlap deeper than 0.02)
+INFO  flange screws: placed as gen_v5e (same pilots / flange); the v5e scan rerun covers them against every moving part
+
+== rod (M3 test rod through the MCP holes)
+PASS  rod (D3.0 at x 0, turns about X so x stays) to the base's front-most face x 3.00: 1.50 at every angle
+PASS  pointer end r 30.0, ticks from r 31.0 every 5 deg to +-25 (stops +-20); weights at r 24.0
+PASS  22 ticks debossed 0.6 into the scale faces (x 3.0 .. 3.6): air at r 32.0 on every tick line
+
+== model R1a / R2 (wideflex: v3d leaves, base-only test base GRIP-0325)
+PASS  fit_coupons/tools/wideflex_results.json newer than its 7 sources
+PASS  R1a: leaf parameters == v3d's GRIP-0307; legacy-E PLA T20 136.1 N mm, strain 1.77 %, shift 0.0578, PETG T20 77.8 == v3d (printed, user: "PLA also fine")
+INFO  R1a design E (tools/materials.py): T20 PLA 107.0 / PETG 79.7 N mm (v5e brake hold 121: a coupon on GRIP-0325, no brake); weight at r 24.0 for 10 / 20 deg PLA 232 / 483 g, PETG 173 / 360 g
+PASS  R1a FE-deformed (unloaded) every 5 deg within +-20, v3d leaves + GRIP-0323/0324's rigid parts + GRIP-0325's pads: min gaps leaf_leaf 1.617, leaf_body 0.278, body_body 0.489 (>= 0.2); fork vs pads 0.000 (0 = on the stop at 20)
+PASS  R1a FE-deformed (Fz14) every 5 deg within +-20, v3d leaves + GRIP-0323/0324's rigid parts + GRIP-0325's pads: min gaps leaf_leaf 1.618, leaf_body 0.293, body_body 0.494 (>= 0.2); fork vs pads 0.000 (0 = on the stop at 20)
+INFO  R1a past the stops (+-25, held at +-20 by the pads): leaf_leaf 1.594, leaf_body 0.207, body_body 0.447, arm_base 0.000; v3d alone (recomputed): leaf_leaf 1.594, leaf_body 0.207, body_body 0.447
+PASS  R1a stop on GRIP-0325's pads (2D, R1a's own shift, its arms' underside dz -0.056): first contact [-20.001, 20.001] deg, 0.445 clear at 18; pads drawn for the mean shift: without dz [-20.21, 20.21]
+PASS  R1a Fz14 below buckling with rods (design E): PLA crit 294 N ratio 0.05, PETG crit 219 N ratio 0.06
+INFO  R1a leaves only (free sway): PLA crit 42.6 N, PETG crit 31.8 N; MCP deflection PLA Fz14 0.211, Fz60 0.906, Fx5 0.003, Fy5 0.056, Mz100 0.028
+PASS  R2: leaf parameters == v3d's GRIP-0309; legacy-E PLA T20 159.4 N mm, strain 1.90 %, shift 0.0565, PETG T20 91.1 == v3d (printed, user: "PLA also fine")
+INFO  R2 design E (tools/materials.py): T20 PLA 125.3 / PETG 93.4 N mm (v5e brake hold 121: a coupon on GRIP-0325, no brake); weight at r 24.0 for 10 / 20 deg PLA 271 / 566 g, PETG 202 / 422 g
+PASS  R2 FE-deformed (unloaded) every 5 deg within +-20, v3d leaves + GRIP-0323/0324's rigid parts + GRIP-0325's pads: min gaps leaf_leaf 3.514, leaf_body 1.225 (>= 0.2); fork vs pads 0.000 (0 = on the stop at 20)
+PASS  R2 FE-deformed (Fz14) every 5 deg within +-20, v3d leaves + GRIP-0323/0324's rigid parts + GRIP-0325's pads: min gaps leaf_leaf 3.514, leaf_body 1.224 (>= 0.2); fork vs pads 0.000 (0 = on the stop at 20)
+INFO  R2 past the stops (+-25, held at +-20 by the pads): leaf_leaf 3.501, leaf_body 0.985, arm_base 0.000; v3d alone (recomputed): leaf_leaf 3.501, leaf_body 1.831
+PASS  R2 stop on GRIP-0325's pads (2D, R2's own shift, its arms' underside dz +0.056): first contact [-19.999, 19.999] deg, 0.466 clear at 18; pads drawn for the mean shift: without dz [-19.76, 19.76]
+PASS  R2 Fz14 below buckling with rods (design E): PLA crit 245 N ratio 0.06, PETG crit 183 N ratio 0.08
+INFO  R2 leaves only (free sway): PLA crit 22.7 N, PETG crit 16.9 N; MCP deflection PLA Fz14 0.131, Fz60 0.562, Fx5 0.002, Fy5 0.019, Mz100 0.012
+PASS  geometry: R1a roof over the disc 2.00, moving bodies to r 12.00 (disc 12.6); R2 fixed roots |y| <= 7.94, z >= -9.39 inside the head (|y| 8.6, z -10.3); pilot wall to the head pocket 0.95
+
+== shape (GRIP-0323 R1a, GRIP-0324 R2 vs GRIP-0280)
+PASS  GRIP-0323 bbox x -2.800 .. 37.300, z min -13.000 == GRIP-0280's; |y| 15.50 (stop arms to 15.5), z max 14.60 (GRIP-0280 12.66)
+PASS  GRIP-0323: 83 sections x -2.6 .. 37.25: added outside the allowed regions max 0.000 mm2 at x 37.25, removed max 0.000 mm2 at x 37.25 (allowed: disc R 12.6 (x >= 16.0) + 45 deg cone in front, top block raised to 14.6, stop arms, flange widened / re-holed, label); MCP side, cheeks, foot and the rest are GRIP-0280's
+PASS  GRIP-0323 R1a leaves (8 drawn rects) at x [18.0, 26.9, 35.8]: thickness 0.450 .. 0.502 (drawn [0.45, 0.5]), centre line off <= 0.001
+PASS  GRIP-0324 bbox x -2.800 .. 37.300, z min -13.000 == GRIP-0280's; |y| 15.50 (stop arms to 15.5), z max 12.66 (GRIP-0280 12.66)
+PASS  GRIP-0324: 83 sections x -2.6 .. 37.25: added outside the allowed regions max 0.000 mm2 at x 37.25, removed max 0.000 mm2 at x 37.25 (allowed: XSC leaf zone, R 7 .. 12.2 (R2 leaf roots, root slots), inner blocks (45 deg gable), foot head, stop arms, flange widened / re-holed, label); MCP side, cheeks, foot and the rest are GRIP-0280's
+PASS  GRIP-0324 R2 leaves (2 drawn rects) at x [18.0, 26.9, 35.8]: thickness 0.602 .. 0.602 (drawn [0.6]), centre line off <= 0.000
+
+== mount (GRIP-0325: foot slot, R2 head pocket, pilots, disc)
+PASS  at x 30: foot slot width (z -12.5) 12.238 (foot 12.039 + 2 x 0.1), R2 head pocket (z -10.2) 17.398 (head 17.2 + 2 x 0.1)
+PASS  2 pilots D1.9 on GRIP-0323 / 0324's new flange holes [(-10.6, -10.83), (10.6, -10.83)] at x 32.8: no material within r 0.85, wall at r 1.1 on [67, 67] of 72 points (teardrop top open)
+PASS  no base material inside R 12.549999999999999 above the foot (z > -8.61) at x 16.8 / 26.9 / 35.5 (0 hits): the disc is clear for R1a / R2
+
+== motion (3D, STL): GRIP-0323 / 0324 on GRIP-0325
+PASS  GRIP-0323 (R1a) moving rigid part (front x < 16.2 + arms |y| >= 12.0, 22018 triangles) turned with R1a's shift vs GRIP-0325: first contact {1: 19.97, -1: -19.97} deg, clear at 18 {1: 0.441, -1: 0.441}, at rest 4.326
+PASS  GRIP-0323 insertion from above into GRIP-0325 (dz 25 -> 0, step 0.25): min gap 0.000 at dz 0.0 (flange on the back face x 35.8: touch)
+PASS  GRIP-0324 (R2) moving rigid part (front x < 16.2 + arms |y| >= 9.9, 51953 triangles) turned with R2's shift vs GRIP-0325: first contact {1: 19.97, -1: -19.97} deg, clear at 18 {1: 0.462, -1: 0.462}, at rest 4.253
+PASS  GRIP-0324 insertion from above into GRIP-0325 (dz 25 -> 0, step 0.25): min gap 0.000 at dz 0.0 (flange on the back face x 35.8: touch)
+INFO  no v5e scan for GRIP-0323 / 0324: they are base-only (their R 12.6 clearance needs a new finger frame); GRIP-0279 and the v5e finger were not checked with them
+
+== rod on GRIP-0325
+PASS  rod D3.0 at x 0 to GRIP-0325's front-most face x 3.00: 1.50
+PASS  GRIP-0325: 22 ticks debossed into the scale faces
+
+== v5e scan with GRIP-0321
+PASS  fit_coupons/v3e_finger-sway-dropin/cad/GRIP-9040_assy-finger-sway-dropin-coupons.v5e-scan.verify.log: 6/6 PASS, current (# scan_dropin_flex.py: v5e kit (GRIP-9032) with GRIP-0321 (R2D drop-in) in place of GRIP-0280; v3e script sha 891fa56235f829c5, .sc sha 8a9dfa43033b3b65; work f)
+INFO  closest scanned: 0.000 depth 0.002 case 1 at (-8.1, 89.5, 59.0)  LIB-0023_nut-m2_2a|GRIP-0268_phalanx-proximal-dowel_P
+
+== print
+PASS  print_orient.json as generated: forks (flange back down, leaves upright, sway axis = build Z) GRIP-0321 [1, 0, 0], GRIP-0322 [0, 0, -1], GRIP-0323 [1, 0, 0], GRIP-0324 [1, 0, 0], GRIP-0325 [0, 0, -1]
+PASS  fasteners.json as generated: 4 PT 2.5 x 8 (LIB-0028, 2 per base), 1 M3 rod
+PASS  GRIP-0321: tools/islands.py, bed face [1, 0, 0]: no island 
+PASS  GRIP-0322: tools/islands.py, bed face [0, 0, -1]: no island 
+PASS  GRIP-0323: tools/islands.py, bed face [1, 0, 0]: no island 
+PASS  GRIP-0324: tools/islands.py, bed face [1, 0, 0]: no island 
+PASS  GRIP-0325: tools/islands.py, bed face [0, 0, -1]: no island 
+PASS  printlist --check fit_coupons/v3e_finger-sway-dropin (ok      fit_coupons/v3e_finger-sway-dropin)
+
+67/67 PASS
