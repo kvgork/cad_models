@@ -1,0 +1,7751 @@
+[
+ {
+  "command": "document.metadata.set",
+  "params": {
+   "values": {
+    "part_number": "GRIP-9040",
+    "description": "ASSY, FIT COUPONS V3E, SWAY FLEXURES FOR THE V5E FINGER: DROP-IN R2D (GRIP-0321) ON A GRIP-0279 MOUNT BASE (GRIP-0322) + FULL R1A / R2 FORKS (GRIP-0323 / GRIP-0324) ON A WIDE TEST BASE (GRIP-0325), PLA AND PETG SETS",
+    "revision": "X1",
+    "project": "fit_coupons"
+   }
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "leaf_t",
+   "expression": "0.5 mm",
+   "comment": "R2D leaf thickness (v3d R2: 0.6; 0.5 keeps the strain at 20 deg under the 1.9 % the user printed in PLA)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "leaf_beta",
+   "expression": "30.0 deg",
+   "comment": "R2D leaf angle from the fork axis (v3d R2: 40; 30 lets the fixed roots land on the foot inside the frame slot)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "leaf_fixed_L",
+   "expression": "10.0 mm",
+   "comment": "fixed half: axis to the foot top (z -8.66 = -10 cos 30)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "leaf_fork_L",
+   "expression": "11.4 mm",
+   "comment": "fork half: axis to the slot end in the fork top block (as v3d R2)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "slot_gap",
+   "expression": "0.6 mm",
+   "comment": "leaf face to slot wall (v3c / v3d drawn gap)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "arm_trim",
+   "expression": "0.28 mm",
+   "comment": "arm undersides raised: the unchanged GRIP-0279 pads were drawn for XSC's pivot shift; R2D lands at 18.5 deg without it"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "foot_clearance",
+   "expression": "0.1 mm",
+   "comment": "foot in the slot per side, as GRIP-0279 (NEEDS PRINT TEST)"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "rod_tip_r",
+   "expression": "30.0 mm",
+   "comment": "M3 rod end (pointer) radius from the sway axis; ticks start 1 mm further out"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "load_r",
+   "expression": "24.0 mm",
+   "comment": "thread loop on the rod: weights hang here (as v3d's load slot)"
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "component.create",
+  "params": {
+   "name": "GRIP-0322_flex-test-base-v5e-slot",
+   "activate": true,
+   "grounded": true
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "21.4 mm",
+   "width": "23.0 mm",
+   "height": "8.0 mm",
+   "center": [
+    25.1,
+    0.0,
+    47.5
+   ],
+   "operation": "new",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_block",
+   "body_name": "GRIP-0322_flex-test-base-v5e-slot"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.4 mm",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_frame_section_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -10.2224,
+     51.2
+    ],
+    [
+     -10.2224,
+     53.6185
+    ],
+    [
+     -8.343,
+     54.3025
+    ],
+    [
+     -5.7196,
+     51.8397
+    ],
+    [
+     5.7196,
+     51.8397
+    ],
+    [
+     8.343,
+     54.3025
+    ],
+    [
+     10.2224,
+     53.6185
+    ],
+    [
+     10.2224,
+     51.2
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "19.4 mm",
+   "operation": "join",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_frame_section",
+   "targets": [
+    "GRIP-0322_flex-test-base-v5e-slot"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "32.8 mm",
+   "width": "71.0 mm",
+   "height": "2.5 mm",
+   "center": [
+    19.4,
+    0.0,
+    44.75
+   ],
+   "operation": "join",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_foot_plate",
+   "targets": [
+    "GRIP-0322_flex-test-base-v5e-slot"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "offset": "-35.5 mm",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_scale_n_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     3.0,
+     -45.7
+    ],
+    [
+     14.0,
+     -45.7
+    ],
+    [
+     7.0,
+     -77.0
+    ],
+    [
+     3.0,
+     -77.0
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "12.0 mm",
+   "operation": "join",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_scale_n",
+   "targets": [
+    "GRIP-0322_flex-test-base-v5e-slot"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "offset": "23.5 mm",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_scale_p_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     3.0,
+     -45.7
+    ],
+    [
+     14.0,
+     -45.7
+    ],
+    [
+     7.0,
+     -77.0
+    ],
+    [
+     3.0,
+     -77.0
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "12.0 mm",
+   "operation": "join",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_scale_p",
+   "targets": [
+    "GRIP-0322_flex-test-base-v5e-slot"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "19.9 mm",
+   "width": "12.2392 mm",
+   "height": "5.4397 mm",
+   "center": [
+    26.35,
+    0.0,
+    50.1199
+   ],
+   "operation": "cut",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_foot_slot",
+   "targets": [
+    "GRIP-0322_flex-test-base-v5e-slot"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "28.3 mm",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_flange_screw_pilot_n_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -8.6414,
+     50.3416
+    ],
+    [
+     -8.7514,
+     50.2095
+    ],
+    [
+     -8.8359,
+     50.0598
+    ],
+    [
+     -8.892,
+     49.8972
+    ],
+    [
+     -8.9179,
+     49.7272
+    ],
+    [
+     -8.9127,
+     49.5554
+    ],
+    [
+     -8.8766,
+     49.3872
+    ],
+    [
+     -8.8108,
+     49.2284
+    ],
+    [
+     -8.7174,
+     49.084
+    ],
+    [
+     -8.5996,
+     48.9588
+    ],
+    [
+     -8.4611,
+     48.8569
+    ],
+    [
+     -8.3065,
+     48.7816
+    ],
+    [
+     -8.1409,
+     48.7354
+    ],
+    [
+     -7.9696,
+     48.7199
+    ],
+    [
+     -7.7984,
+     48.7354
+    ],
+    [
+     -7.6327,
+     48.7816
+    ],
+    [
+     -7.4781,
+     48.8569
+    ],
+    [
+     -7.3396,
+     48.9588
+    ],
+    [
+     -7.2218,
+     49.084
+    ],
+    [
+     -7.1284,
+     49.2284
+    ],
+    [
+     -7.0626,
+     49.3872
+    ],
+    [
+     -7.0265,
+     49.5554
+    ],
+    [
+     -7.0213,
+     49.7272
+    ],
+    [
+     -7.0472,
+     49.8972
+    ],
+    [
+     -7.1033,
+     50.0598
+    ],
+    [
+     -7.1878,
+     50.2095
+    ],
+    [
+     -7.2979,
+     50.3416
+    ],
+    [
+     -7.9696,
+     51.0134
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "8.0 mm",
+   "operation": "cut",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_flange_screw_pilot_n",
+   "targets": [
+    "GRIP-0322_flex-test-base-v5e-slot"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "28.3 mm",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_flange_screw_pilot_p_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     7.2979,
+     50.3416
+    ],
+    [
+     7.1878,
+     50.2095
+    ],
+    [
+     7.1033,
+     50.0598
+    ],
+    [
+     7.0472,
+     49.8972
+    ],
+    [
+     7.0213,
+     49.7272
+    ],
+    [
+     7.0265,
+     49.5554
+    ],
+    [
+     7.0626,
+     49.3872
+    ],
+    [
+     7.1284,
+     49.2284
+    ],
+    [
+     7.2218,
+     49.084
+    ],
+    [
+     7.3396,
+     48.9588
+    ],
+    [
+     7.4781,
+     48.8569
+    ],
+    [
+     7.6327,
+     48.7816
+    ],
+    [
+     7.7984,
+     48.7354
+    ],
+    [
+     7.9696,
+     48.7199
+    ],
+    [
+     8.1409,
+     48.7354
+    ],
+    [
+     8.3065,
+     48.7816
+    ],
+    [
+     8.4611,
+     48.8569
+    ],
+    [
+     8.5996,
+     48.9588
+    ],
+    [
+     8.7174,
+     49.084
+    ],
+    [
+     8.8108,
+     49.2284
+    ],
+    [
+     8.8766,
+     49.3872
+    ],
+    [
+     8.9127,
+     49.5554
+    ],
+    [
+     8.9179,
+     49.7272
+    ],
+    [
+     8.892,
+     49.8972
+    ],
+    [
+     8.8359,
+     50.0598
+    ],
+    [
+     8.7514,
+     50.2095
+    ],
+    [
+     8.6414,
+     50.3416
+    ],
+    [
+     7.9696,
+     51.0134
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "8.0 mm",
+   "operation": "cut",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_flange_screw_pilot_p",
+   "targets": [
+    "GRIP-0322_flex-test-base-v5e-slot"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_n_m25_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -27.9688,
+     47.1269
+    ],
+    [
+     -29.7814,
+     46.2817
+    ],
+    [
+     -30.0349,
+     46.8255
+    ],
+    [
+     -28.2223,
+     47.6707
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_n_m25",
+   "targets": [
+    "GRIP-0322_flex-test-base-v5e-slot"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_n_m20_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -29.0279,
+     49.6155
+    ],
+    [
+     -32.3168,
+     48.4184
+    ],
+    [
+     -32.522,
+     48.9822
+    ],
+    [
+     -29.2331,
+     50.1793
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_n_m20",
+   "targets": [
+    "GRIP-0322_flex-test-base-v5e-slot"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_n_m15_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -29.8661,
+     52.1868
+    ],
+    [
+     -31.7979,
+     51.6692
+    ],
+    [
+     -31.9532,
+     52.2487
+    ],
+    [
+     -30.0213,
+     52.7664
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_n_m15",
+   "targets": [
+    "GRIP-0322_flex-test-base-v5e-slot"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_n_m10_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -30.4769,
+     54.8215
+    ],
+    [
+     -33.9238,
+     54.2137
+    ],
+    [
+     -34.028,
+     54.8046
+    ],
+    [
+     -30.5811,
+     55.4123
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_n_m10",
+   "targets": [
+    "GRIP-0322_flex-test-base-v5e-slot"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_n_m05_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -30.8559,
+     57.4993
+    ],
+    [
+     -32.8483,
+     57.325
+    ],
+    [
+     -32.9006,
+     57.9227
+    ],
+    [
+     -30.9082,
+     58.097
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_n_m05",
+   "targets": [
+    "GRIP-0322_flex-test-base-v5e-slot"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_n_p00_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -31.0,
+     60.2
+    ],
+    [
+     -35.0,
+     60.2
+    ],
+    [
+     -35.0,
+     60.8
+    ],
+    [
+     -31.0,
+     60.8
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_n_p00",
+   "targets": [
+    "GRIP-0322_flex-test-base-v5e-slot"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_n_p05_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -30.9082,
+     62.903
+    ],
+    [
+     -32.9006,
+     63.0773
+    ],
+    [
+     -32.8483,
+     63.675
+    ],
+    [
+     -30.8559,
+     63.5007
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_n_p05",
+   "targets": [
+    "GRIP-0322_flex-test-base-v5e-slot"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_n_p10_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -30.5811,
+     65.5877
+    ],
+    [
+     -34.028,
+     66.1954
+    ],
+    [
+     -33.9238,
+     66.7863
+    ],
+    [
+     -30.4769,
+     66.1785
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_n_p10",
+   "targets": [
+    "GRIP-0322_flex-test-base-v5e-slot"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_n_p15_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -30.0213,
+     68.2336
+    ],
+    [
+     -31.9532,
+     68.7513
+    ],
+    [
+     -31.7979,
+     69.3308
+    ],
+    [
+     -29.8661,
+     68.8132
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_n_p15",
+   "targets": [
+    "GRIP-0322_flex-test-base-v5e-slot"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_n_p20_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -29.2331,
+     70.8207
+    ],
+    [
+     -32.522,
+     72.0178
+    ],
+    [
+     -32.3168,
+     72.5816
+    ],
+    [
+     -29.0279,
+     71.3845
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_n_p20",
+   "targets": [
+    "GRIP-0322_flex-test-base-v5e-slot"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_n_p25_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -28.2223,
+     73.3293
+    ],
+    [
+     -30.0349,
+     74.1745
+    ],
+    [
+     -29.7814,
+     74.7183
+    ],
+    [
+     -27.9688,
+     73.8731
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_n_p25",
+   "targets": [
+    "GRIP-0322_flex-test-base-v5e-slot"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_p_m25_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     28.2223,
+     47.6707
+    ],
+    [
+     30.0349,
+     46.8255
+    ],
+    [
+     29.7814,
+     46.2817
+    ],
+    [
+     27.9688,
+     47.1269
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_p_m25",
+   "targets": [
+    "GRIP-0322_flex-test-base-v5e-slot"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_p_m20_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     29.2331,
+     50.1793
+    ],
+    [
+     32.522,
+     48.9822
+    ],
+    [
+     32.3168,
+     48.4184
+    ],
+    [
+     29.0279,
+     49.6155
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_p_m20",
+   "targets": [
+    "GRIP-0322_flex-test-base-v5e-slot"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_p_m15_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     30.0213,
+     52.7664
+    ],
+    [
+     31.9532,
+     52.2487
+    ],
+    [
+     31.7979,
+     51.6692
+    ],
+    [
+     29.8661,
+     52.1868
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_p_m15",
+   "targets": [
+    "GRIP-0322_flex-test-base-v5e-slot"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_p_m10_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     30.5811,
+     55.4123
+    ],
+    [
+     34.028,
+     54.8046
+    ],
+    [
+     33.9238,
+     54.2137
+    ],
+    [
+     30.4769,
+     54.8215
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_p_m10",
+   "targets": [
+    "GRIP-0322_flex-test-base-v5e-slot"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_p_m05_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     30.9082,
+     58.097
+    ],
+    [
+     32.9006,
+     57.9227
+    ],
+    [
+     32.8483,
+     57.325
+    ],
+    [
+     30.8559,
+     57.4993
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_p_m05",
+   "targets": [
+    "GRIP-0322_flex-test-base-v5e-slot"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_p_p00_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     31.0,
+     60.8
+    ],
+    [
+     35.0,
+     60.8
+    ],
+    [
+     35.0,
+     60.2
+    ],
+    [
+     31.0,
+     60.2
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_p_p00",
+   "targets": [
+    "GRIP-0322_flex-test-base-v5e-slot"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_p_p05_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     30.8559,
+     63.5007
+    ],
+    [
+     32.8483,
+     63.675
+    ],
+    [
+     32.9006,
+     63.0773
+    ],
+    [
+     30.9082,
+     62.903
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_p_p05",
+   "targets": [
+    "GRIP-0322_flex-test-base-v5e-slot"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_p_p10_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     30.4769,
+     66.1785
+    ],
+    [
+     33.9238,
+     66.7863
+    ],
+    [
+     34.028,
+     66.1954
+    ],
+    [
+     30.5811,
+     65.5877
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_p_p10",
+   "targets": [
+    "GRIP-0322_flex-test-base-v5e-slot"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_p_p15_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     29.8661,
+     68.8132
+    ],
+    [
+     31.7979,
+     69.3308
+    ],
+    [
+     31.9532,
+     68.7513
+    ],
+    [
+     30.0213,
+     68.2336
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_p_p15",
+   "targets": [
+    "GRIP-0322_flex-test-base-v5e-slot"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_p_p20_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     29.0279,
+     71.3845
+    ],
+    [
+     32.3168,
+     72.5816
+    ],
+    [
+     32.522,
+     72.0178
+    ],
+    [
+     29.2331,
+     70.8207
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_p_p20",
+   "targets": [
+    "GRIP-0322_flex-test-base-v5e-slot"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_p_p25_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     27.9688,
+     73.8731
+    ],
+    [
+     29.7814,
+     74.7183
+    ],
+    [
+     30.0349,
+     74.1745
+    ],
+    [
+     28.2223,
+     73.3293
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_tick_p_p25",
+   "targets": [
+    "GRIP-0322_flex-test-base-v5e-slot"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "45.4 mm",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_label_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text": "V3E",
+   "at": [
+    26.0,
+    26.0
+   ],
+   "height": "5 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "targets": [
+    "GRIP-0322_flex-test-base-v5e-slot"
+   ],
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0322_flex-test-base-v5e-slot_label"
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "fit_coupons/v3e_finger-sway-dropin/exports/GRIP-0322_flex-test-base-v5e-slot_X1.step",
+   "bodies": [
+    "GRIP-0322_flex-test-base-v5e-slot"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "fit_coupons/v3e_finger-sway-dropin/exports/GRIP-0322_flex-test-base-v5e-slot_X1.stl",
+   "bodies": [
+    "GRIP-0322_flex-test-base-v5e-slot"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_3mf",
+  "params": {
+   "path": "fit_coupons/v3e_finger-sway-dropin/exports/GRIP-0322_flex-test-base-v5e-slot_X1.3mf",
+   "bodies": [
+    "GRIP-0322_flex-test-base-v5e-slot"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "component.create",
+  "params": {
+   "name": "GRIP-0321_fork-flexure-r2-dropin",
+   "activate": true,
+   "grounded": false
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "articulated_finger/v5e_flex-sway/exports/GRIP-0280_fork-flexure-xsc_X1.step",
+   "name": "GRIP-0321_fork-flexure-r2-dropin_src"
+  }
+ },
+ {
+  "command": "body.rename",
+  "params": {
+   "body": "GRIP-0280_fork-flexure-xsc_U",
+   "name": "GRIP-0321_fork-flexure-r2-dropin"
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": "GRIP-0321_fork-flexure-r2-dropin_src"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.5 mm",
+   "name": "GRIP-0321_fork-flexure-r2-dropin_leaf_A_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -5.5165,
+     51.4451
+    ],
+    [
+     5.7835,
+     71.0173
+    ],
+    [
+     6.2165,
+     70.7673
+    ],
+    [
+     -5.0835,
+     51.1951
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "20.8 mm",
+   "operation": "new",
+   "name": "GRIP-0321_fork-flexure-r2-dropin_leaf_A",
+   "body_name": "GRIP-0321_fork-flexure-r2-dropin_r2d_leaves"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.5 mm",
+   "name": "GRIP-0321_fork-flexure-r2-dropin_leaf_B_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     5.0835,
+     51.1951
+    ],
+    [
+     -6.2165,
+     70.7673
+    ],
+    [
+     -5.7835,
+     71.0173
+    ],
+    [
+     5.5165,
+     51.4451
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "20.8 mm",
+   "operation": "join",
+   "name": "GRIP-0321_fork-flexure-r2-dropin_leaf_B",
+   "targets": [
+    "GRIP-0321_fork-flexure-r2-dropin_r2d_leaves"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.4 mm",
+   "name": "GRIP-0321_fork-flexure-r2-dropin_xsc_leaf_low_0_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     4.4226,
+     51.8397
+    ],
+    [
+     5.5774,
+     51.8397
+    ],
+    [
+     2.3094,
+     57.5
+    ],
+    [
+     1.1547,
+     57.5
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "21.0 mm",
+   "operation": "cut",
+   "name": "GRIP-0321_fork-flexure-r2-dropin_xsc_leaf_low_0",
+   "targets": [
+    "GRIP-0321_fork-flexure-r2-dropin"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.4 mm",
+   "name": "GRIP-0321_fork-flexure-r2-dropin_xsc_leaf_low_1_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -5.5774,
+     51.8397
+    ],
+    [
+     -4.4226,
+     51.8397
+    ],
+    [
+     -1.1547,
+     57.5
+    ],
+    [
+     -2.3094,
+     57.5
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "21.0 mm",
+   "operation": "cut",
+   "name": "GRIP-0321_fork-flexure-r2-dropin_xsc_leaf_low_1",
+   "targets": [
+    "GRIP-0321_fork-flexure-r2-dropin"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "21.0 mm",
+   "width": "6.0 mm",
+   "height": "6.02 mm",
+   "center": [
+    26.9,
+    0.0,
+    60.5
+   ],
+   "operation": "cut",
+   "name": "GRIP-0321_fork-flexure-r2-dropin_xsc_leaf_band",
+   "targets": [
+    "GRIP-0321_fork-flexure-r2-dropin"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.4 mm",
+   "name": "GRIP-0321_fork-flexure-r2-dropin_xsc_leaf_high_0_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -2.3094,
+     63.5
+    ],
+    [
+     -1.1547,
+     63.5
+    ],
+    [
+     -4.4226,
+     69.1603
+    ],
+    [
+     -5.5774,
+     69.1603
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "21.0 mm",
+   "operation": "cut",
+   "name": "GRIP-0321_fork-flexure-r2-dropin_xsc_leaf_high_0",
+   "targets": [
+    "GRIP-0321_fork-flexure-r2-dropin"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.4 mm",
+   "name": "GRIP-0321_fork-flexure-r2-dropin_xsc_leaf_high_1_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     1.1547,
+     63.5
+    ],
+    [
+     2.3094,
+     63.5
+    ],
+    [
+     5.5774,
+     69.1603
+    ],
+    [
+     4.4226,
+     69.1603
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "21.0 mm",
+   "operation": "cut",
+   "name": "GRIP-0321_fork-flexure-r2-dropin_xsc_leaf_high_1",
+   "targets": [
+    "GRIP-0321_fork-flexure-r2-dropin"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.4 mm",
+   "name": "GRIP-0321_fork-flexure-r2-dropin_slot_p_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     3.2639,
+     67.8532
+    ],
+    [
+     4.9639,
+     70.7977
+    ],
+    [
+     6.4361,
+     69.9477
+    ],
+    [
+     4.7361,
+     67.0032
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "21.0 mm",
+   "operation": "cut",
+   "name": "GRIP-0321_fork-flexure-r2-dropin_slot_p",
+   "targets": [
+    "GRIP-0321_fork-flexure-r2-dropin"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.4 mm",
+   "name": "GRIP-0321_fork-flexure-r2-dropin_slot_n_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -4.7361,
+     67.0032
+    ],
+    [
+     -6.4361,
+     69.9477
+    ],
+    [
+     -4.9639,
+     70.7977
+    ],
+    [
+     -3.2639,
+     67.8532
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "21.0 mm",
+   "operation": "cut",
+   "name": "GRIP-0321_fork-flexure-r2-dropin_slot_n",
+   "targets": [
+    "GRIP-0321_fork-flexure-r2-dropin"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "21.3 mm",
+   "width": "3.61 mm",
+   "height": "0.58 mm",
+   "center": [
+    26.75,
+    -10.205,
+    57.29
+   ],
+   "operation": "cut",
+   "name": "GRIP-0321_fork-flexure-r2-dropin_arm_trim_n",
+   "targets": [
+    "GRIP-0321_fork-flexure-r2-dropin"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "21.3 mm",
+   "width": "3.61 mm",
+   "height": "0.58 mm",
+   "center": [
+    26.75,
+    10.205,
+    57.29
+   ],
+   "operation": "cut",
+   "name": "GRIP-0321_fork-flexure-r2-dropin_arm_trim_p",
+   "targets": [
+    "GRIP-0321_fork-flexure-r2-dropin"
+   ]
+  }
+ },
+ {
+  "command": "solid.combine",
+  "params": {
+   "target": "GRIP-0321_fork-flexure-r2-dropin",
+   "tools": [
+    "GRIP-0321_fork-flexure-r2-dropin_r2d_leaves",
+    "GRIP-0321_fork-flexure-r2-dropin (1)"
+   ],
+   "operation": "join",
+   "name": "GRIP-0321_fork-flexure-r2-dropin_join_leaves"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "72.5603 mm",
+   "name": "GRIP-0321_fork-flexure-r2-dropin_label_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text": "R2D",
+   "at": [
+    26.9,
+    0.0
+   ],
+   "height": "4.0 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "targets": [
+    "GRIP-0321_fork-flexure-r2-dropin"
+   ],
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0321_fork-flexure-r2-dropin_label"
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "fit_coupons/v3e_finger-sway-dropin/exports/GRIP-0321_fork-flexure-r2-dropin_X1.step",
+   "bodies": [
+    "GRIP-0321_fork-flexure-r2-dropin"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "fit_coupons/v3e_finger-sway-dropin/exports/GRIP-0321_fork-flexure-r2-dropin_X1.stl",
+   "bodies": [
+    "GRIP-0321_fork-flexure-r2-dropin"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_3mf",
+  "params": {
+   "path": "fit_coupons/v3e_finger-sway-dropin/exports/GRIP-0321_fork-flexure-r2-dropin_X1.3mf",
+   "bodies": [
+    "GRIP-0321_fork-flexure-r2-dropin"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "component.create",
+  "params": {
+   "name": "GRIP-0325_flex-test-base-r12",
+   "activate": true,
+   "grounded": true
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "21.4 mm",
+   "width": "33.0 mm",
+   "height": "8.0 mm",
+   "center": [
+    25.1,
+    0.0,
+    47.5
+   ],
+   "operation": "new",
+   "name": "GRIP-0325_flex-test-base-r12_block",
+   "body_name": "GRIP-0325_flex-test-base-r12"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.6 mm",
+   "name": "GRIP-0325_flex-test-base-r12_stop_pad_p_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     11.1217,
+     51.2
+    ],
+    [
+     13.4709,
+     51.2
+    ],
+    [
+     13.4709,
+     52.1923
+    ],
+    [
+     11.1217,
+     53.0474
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "19.2 mm",
+   "operation": "join",
+   "name": "GRIP-0325_flex-test-base-r12_stop_pad_p",
+   "targets": [
+    "GRIP-0325_flex-test-base-r12"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.6 mm",
+   "name": "GRIP-0325_flex-test-base-r12_stop_pad_n_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -11.1217,
+     53.0474
+    ],
+    [
+     -13.4709,
+     52.1923
+    ],
+    [
+     -13.4709,
+     51.2
+    ],
+    [
+     -11.1217,
+     51.2
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "19.2 mm",
+   "operation": "join",
+   "name": "GRIP-0325_flex-test-base-r12_stop_pad_n",
+   "targets": [
+    "GRIP-0325_flex-test-base-r12"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "32.8 mm",
+   "width": "71.0 mm",
+   "height": "2.5 mm",
+   "center": [
+    19.4,
+    0.0,
+    44.75
+   ],
+   "operation": "join",
+   "name": "GRIP-0325_flex-test-base-r12_foot_plate",
+   "targets": [
+    "GRIP-0325_flex-test-base-r12"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "offset": "-35.5 mm",
+   "name": "GRIP-0325_flex-test-base-r12_scale_n_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     3.0,
+     -45.7
+    ],
+    [
+     14.0,
+     -45.7
+    ],
+    [
+     7.0,
+     -77.0
+    ],
+    [
+     3.0,
+     -77.0
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "12.0 mm",
+   "operation": "join",
+   "name": "GRIP-0325_flex-test-base-r12_scale_n",
+   "targets": [
+    "GRIP-0325_flex-test-base-r12"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "offset": "23.5 mm",
+   "name": "GRIP-0325_flex-test-base-r12_scale_p_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     3.0,
+     -45.7
+    ],
+    [
+     14.0,
+     -45.7
+    ],
+    [
+     7.0,
+     -77.0
+    ],
+    [
+     3.0,
+     -77.0
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "12.0 mm",
+   "operation": "join",
+   "name": "GRIP-0325_flex-test-base-r12_scale_p",
+   "targets": [
+    "GRIP-0325_flex-test-base-r12"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "19.9 mm",
+   "width": "12.2392 mm",
+   "height": "5.4397 mm",
+   "center": [
+    26.35,
+    0.0,
+    50.1199
+   ],
+   "operation": "cut",
+   "name": "GRIP-0325_flex-test-base-r12_foot_slot",
+   "targets": [
+    "GRIP-0325_flex-test-base-r12"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "19.9 mm",
+   "width": "17.4 mm",
+   "height": "2.7397 mm",
+   "center": [
+    26.35,
+    0.0,
+    51.4699
+   ],
+   "operation": "cut",
+   "name": "GRIP-0325_flex-test-base-r12_head_pocket",
+   "targets": [
+    "GRIP-0325_flex-test-base-r12"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "25.2 mm",
+   "height": "19.9 mm",
+   "base": [
+    16.0,
+    0.0,
+    60.5
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "operation": "cut",
+   "name": "GRIP-0325_flex-test-base-r12_clear_disc",
+   "targets": [
+    "GRIP-0325_flex-test-base-r12"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "28.3 mm",
+   "name": "GRIP-0325_flex-test-base-r12_flange_screw_pilot_n_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -11.2718,
+     50.3416
+    ],
+    [
+     -11.3818,
+     50.2095
+    ],
+    [
+     -11.4663,
+     50.0598
+    ],
+    [
+     -11.5224,
+     49.8972
+    ],
+    [
+     -11.5483,
+     49.7272
+    ],
+    [
+     -11.5431,
+     49.5554
+    ],
+    [
+     -11.507,
+     49.3872
+    ],
+    [
+     -11.4412,
+     49.2284
+    ],
+    [
+     -11.3478,
+     49.084
+    ],
+    [
+     -11.23,
+     48.9588
+    ],
+    [
+     -11.0915,
+     48.8569
+    ],
+    [
+     -10.9369,
+     48.7816
+    ],
+    [
+     -10.7712,
+     48.7354
+    ],
+    [
+     -10.6,
+     48.7199
+    ],
+    [
+     -10.4288,
+     48.7354
+    ],
+    [
+     -10.2631,
+     48.7816
+    ],
+    [
+     -10.1085,
+     48.8569
+    ],
+    [
+     -9.97,
+     48.9588
+    ],
+    [
+     -9.8522,
+     49.084
+    ],
+    [
+     -9.7588,
+     49.2284
+    ],
+    [
+     -9.693,
+     49.3872
+    ],
+    [
+     -9.6569,
+     49.5554
+    ],
+    [
+     -9.6517,
+     49.7272
+    ],
+    [
+     -9.6776,
+     49.8972
+    ],
+    [
+     -9.7337,
+     50.0598
+    ],
+    [
+     -9.8182,
+     50.2095
+    ],
+    [
+     -9.9282,
+     50.3416
+    ],
+    [
+     -10.6,
+     51.0134
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "8.0 mm",
+   "operation": "cut",
+   "name": "GRIP-0325_flex-test-base-r12_flange_screw_pilot_n",
+   "targets": [
+    "GRIP-0325_flex-test-base-r12"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "28.3 mm",
+   "name": "GRIP-0325_flex-test-base-r12_flange_screw_pilot_p_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     9.9282,
+     50.3416
+    ],
+    [
+     9.8182,
+     50.2095
+    ],
+    [
+     9.7337,
+     50.0598
+    ],
+    [
+     9.6776,
+     49.8972
+    ],
+    [
+     9.6517,
+     49.7272
+    ],
+    [
+     9.6569,
+     49.5554
+    ],
+    [
+     9.693,
+     49.3872
+    ],
+    [
+     9.7588,
+     49.2284
+    ],
+    [
+     9.8522,
+     49.084
+    ],
+    [
+     9.97,
+     48.9588
+    ],
+    [
+     10.1085,
+     48.8569
+    ],
+    [
+     10.2631,
+     48.7816
+    ],
+    [
+     10.4288,
+     48.7354
+    ],
+    [
+     10.6,
+     48.7199
+    ],
+    [
+     10.7712,
+     48.7354
+    ],
+    [
+     10.9369,
+     48.7816
+    ],
+    [
+     11.0915,
+     48.8569
+    ],
+    [
+     11.23,
+     48.9588
+    ],
+    [
+     11.3478,
+     49.084
+    ],
+    [
+     11.4412,
+     49.2284
+    ],
+    [
+     11.507,
+     49.3872
+    ],
+    [
+     11.5431,
+     49.5554
+    ],
+    [
+     11.5483,
+     49.7272
+    ],
+    [
+     11.5224,
+     49.8972
+    ],
+    [
+     11.4663,
+     50.0598
+    ],
+    [
+     11.3818,
+     50.2095
+    ],
+    [
+     11.2718,
+     50.3416
+    ],
+    [
+     10.6,
+     51.0134
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "8.0 mm",
+   "operation": "cut",
+   "name": "GRIP-0325_flex-test-base-r12_flange_screw_pilot_p",
+   "targets": [
+    "GRIP-0325_flex-test-base-r12"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0325_flex-test-base-r12_tick_n_m25_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -27.9688,
+     47.1269
+    ],
+    [
+     -29.7814,
+     46.2817
+    ],
+    [
+     -30.0349,
+     46.8255
+    ],
+    [
+     -28.2223,
+     47.6707
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0325_flex-test-base-r12_tick_n_m25",
+   "targets": [
+    "GRIP-0325_flex-test-base-r12"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0325_flex-test-base-r12_tick_n_m20_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -29.0279,
+     49.6155
+    ],
+    [
+     -32.3168,
+     48.4184
+    ],
+    [
+     -32.522,
+     48.9822
+    ],
+    [
+     -29.2331,
+     50.1793
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0325_flex-test-base-r12_tick_n_m20",
+   "targets": [
+    "GRIP-0325_flex-test-base-r12"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0325_flex-test-base-r12_tick_n_m15_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -29.8661,
+     52.1868
+    ],
+    [
+     -31.7979,
+     51.6692
+    ],
+    [
+     -31.9532,
+     52.2487
+    ],
+    [
+     -30.0213,
+     52.7664
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0325_flex-test-base-r12_tick_n_m15",
+   "targets": [
+    "GRIP-0325_flex-test-base-r12"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0325_flex-test-base-r12_tick_n_m10_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -30.4769,
+     54.8215
+    ],
+    [
+     -33.9238,
+     54.2137
+    ],
+    [
+     -34.028,
+     54.8046
+    ],
+    [
+     -30.5811,
+     55.4123
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0325_flex-test-base-r12_tick_n_m10",
+   "targets": [
+    "GRIP-0325_flex-test-base-r12"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0325_flex-test-base-r12_tick_n_m05_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -30.8559,
+     57.4993
+    ],
+    [
+     -32.8483,
+     57.325
+    ],
+    [
+     -32.9006,
+     57.9227
+    ],
+    [
+     -30.9082,
+     58.097
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0325_flex-test-base-r12_tick_n_m05",
+   "targets": [
+    "GRIP-0325_flex-test-base-r12"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0325_flex-test-base-r12_tick_n_p00_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -31.0,
+     60.2
+    ],
+    [
+     -35.0,
+     60.2
+    ],
+    [
+     -35.0,
+     60.8
+    ],
+    [
+     -31.0,
+     60.8
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0325_flex-test-base-r12_tick_n_p00",
+   "targets": [
+    "GRIP-0325_flex-test-base-r12"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0325_flex-test-base-r12_tick_n_p05_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -30.9082,
+     62.903
+    ],
+    [
+     -32.9006,
+     63.0773
+    ],
+    [
+     -32.8483,
+     63.675
+    ],
+    [
+     -30.8559,
+     63.5007
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0325_flex-test-base-r12_tick_n_p05",
+   "targets": [
+    "GRIP-0325_flex-test-base-r12"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0325_flex-test-base-r12_tick_n_p10_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -30.5811,
+     65.5877
+    ],
+    [
+     -34.028,
+     66.1954
+    ],
+    [
+     -33.9238,
+     66.7863
+    ],
+    [
+     -30.4769,
+     66.1785
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0325_flex-test-base-r12_tick_n_p10",
+   "targets": [
+    "GRIP-0325_flex-test-base-r12"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0325_flex-test-base-r12_tick_n_p15_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -30.0213,
+     68.2336
+    ],
+    [
+     -31.9532,
+     68.7513
+    ],
+    [
+     -31.7979,
+     69.3308
+    ],
+    [
+     -29.8661,
+     68.8132
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0325_flex-test-base-r12_tick_n_p15",
+   "targets": [
+    "GRIP-0325_flex-test-base-r12"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0325_flex-test-base-r12_tick_n_p20_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -29.2331,
+     70.8207
+    ],
+    [
+     -32.522,
+     72.0178
+    ],
+    [
+     -32.3168,
+     72.5816
+    ],
+    [
+     -29.0279,
+     71.3845
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0325_flex-test-base-r12_tick_n_p20",
+   "targets": [
+    "GRIP-0325_flex-test-base-r12"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0325_flex-test-base-r12_tick_n_p25_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -28.2223,
+     73.3293
+    ],
+    [
+     -30.0349,
+     74.1745
+    ],
+    [
+     -29.7814,
+     74.7183
+    ],
+    [
+     -27.9688,
+     73.8731
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0325_flex-test-base-r12_tick_n_p25",
+   "targets": [
+    "GRIP-0325_flex-test-base-r12"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0325_flex-test-base-r12_tick_p_m25_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     28.2223,
+     47.6707
+    ],
+    [
+     30.0349,
+     46.8255
+    ],
+    [
+     29.7814,
+     46.2817
+    ],
+    [
+     27.9688,
+     47.1269
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0325_flex-test-base-r12_tick_p_m25",
+   "targets": [
+    "GRIP-0325_flex-test-base-r12"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0325_flex-test-base-r12_tick_p_m20_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     29.2331,
+     50.1793
+    ],
+    [
+     32.522,
+     48.9822
+    ],
+    [
+     32.3168,
+     48.4184
+    ],
+    [
+     29.0279,
+     49.6155
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0325_flex-test-base-r12_tick_p_m20",
+   "targets": [
+    "GRIP-0325_flex-test-base-r12"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0325_flex-test-base-r12_tick_p_m15_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     30.0213,
+     52.7664
+    ],
+    [
+     31.9532,
+     52.2487
+    ],
+    [
+     31.7979,
+     51.6692
+    ],
+    [
+     29.8661,
+     52.1868
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0325_flex-test-base-r12_tick_p_m15",
+   "targets": [
+    "GRIP-0325_flex-test-base-r12"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0325_flex-test-base-r12_tick_p_m10_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     30.5811,
+     55.4123
+    ],
+    [
+     34.028,
+     54.8046
+    ],
+    [
+     33.9238,
+     54.2137
+    ],
+    [
+     30.4769,
+     54.8215
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0325_flex-test-base-r12_tick_p_m10",
+   "targets": [
+    "GRIP-0325_flex-test-base-r12"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0325_flex-test-base-r12_tick_p_m05_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     30.9082,
+     58.097
+    ],
+    [
+     32.9006,
+     57.9227
+    ],
+    [
+     32.8483,
+     57.325
+    ],
+    [
+     30.8559,
+     57.4993
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0325_flex-test-base-r12_tick_p_m05",
+   "targets": [
+    "GRIP-0325_flex-test-base-r12"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0325_flex-test-base-r12_tick_p_p00_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     31.0,
+     60.8
+    ],
+    [
+     35.0,
+     60.8
+    ],
+    [
+     35.0,
+     60.2
+    ],
+    [
+     31.0,
+     60.2
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0325_flex-test-base-r12_tick_p_p00",
+   "targets": [
+    "GRIP-0325_flex-test-base-r12"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0325_flex-test-base-r12_tick_p_p05_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     30.8559,
+     63.5007
+    ],
+    [
+     32.8483,
+     63.675
+    ],
+    [
+     32.9006,
+     63.0773
+    ],
+    [
+     30.9082,
+     62.903
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0325_flex-test-base-r12_tick_p_p05",
+   "targets": [
+    "GRIP-0325_flex-test-base-r12"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0325_flex-test-base-r12_tick_p_p10_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     30.4769,
+     66.1785
+    ],
+    [
+     33.9238,
+     66.7863
+    ],
+    [
+     34.028,
+     66.1954
+    ],
+    [
+     30.5811,
+     65.5877
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0325_flex-test-base-r12_tick_p_p10",
+   "targets": [
+    "GRIP-0325_flex-test-base-r12"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0325_flex-test-base-r12_tick_p_p15_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     29.8661,
+     68.8132
+    ],
+    [
+     31.7979,
+     69.3308
+    ],
+    [
+     31.9532,
+     68.7513
+    ],
+    [
+     30.0213,
+     68.2336
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0325_flex-test-base-r12_tick_p_p15",
+   "targets": [
+    "GRIP-0325_flex-test-base-r12"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0325_flex-test-base-r12_tick_p_p20_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     29.0279,
+     71.3845
+    ],
+    [
+     32.3168,
+     72.5816
+    ],
+    [
+     32.522,
+     72.0178
+    ],
+    [
+     29.2331,
+     70.8207
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0325_flex-test-base-r12_tick_p_p20",
+   "targets": [
+    "GRIP-0325_flex-test-base-r12"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "2.99 mm",
+   "name": "GRIP-0325_flex-test-base-r12_tick_p_p25_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     27.9688,
+     73.8731
+    ],
+    [
+     29.7814,
+     74.7183
+    ],
+    [
+     30.0349,
+     74.1745
+    ],
+    [
+     28.2223,
+     73.3293
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0325_flex-test-base-r12_tick_p_p25",
+   "targets": [
+    "GRIP-0325_flex-test-base-r12"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "45.4 mm",
+   "name": "GRIP-0325_flex-test-base-r12_label_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text": "R12",
+   "at": [
+    26.0,
+    26.0
+   ],
+   "height": "5 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "targets": [
+    "GRIP-0325_flex-test-base-r12"
+   ],
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0325_flex-test-base-r12_label"
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "fit_coupons/v3e_finger-sway-dropin/exports/GRIP-0325_flex-test-base-r12_X1.step",
+   "bodies": [
+    "GRIP-0325_flex-test-base-r12"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "fit_coupons/v3e_finger-sway-dropin/exports/GRIP-0325_flex-test-base-r12_X1.stl",
+   "bodies": [
+    "GRIP-0325_flex-test-base-r12"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_3mf",
+  "params": {
+   "path": "fit_coupons/v3e_finger-sway-dropin/exports/GRIP-0325_flex-test-base-r12_X1.3mf",
+   "bodies": [
+    "GRIP-0325_flex-test-base-r12"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "component.create",
+  "params": {
+   "name": "GRIP-0323_fork-flexure-r1a-wide",
+   "activate": true,
+   "grounded": false
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "articulated_finger/v5e_flex-sway/exports/GRIP-0280_fork-flexure-xsc_X1.step",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_src"
+  }
+ },
+ {
+  "command": "body.rename",
+  "params": {
+   "body": "GRIP-0280_fork-flexure-xsc_U",
+   "name": "GRIP-0323_fork-flexure-r1a-wide"
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": "GRIP-0323_fork-flexure-r1a-wide_src"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.5 mm",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_B20_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -8.4,
+     59.7
+    ],
+    [
+     8.4,
+     59.7
+    ],
+    [
+     8.4,
+     61.3
+    ],
+    [
+     -8.4,
+     61.3
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "20.8 mm",
+   "operation": "new",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_B20",
+   "body_name": "GRIP-0323_fork-flexure-r1a-wide_r1a_moving"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.5 mm",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_B21_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -9.0472,
+     52.6195
+    ],
+    [
+     -9.1022,
+     52.6801
+    ],
+    [
+     -9.5096,
+     53.181
+    ],
+    [
+     -9.8895,
+     53.7031
+    ],
+    [
+     -10.2408,
+     54.2449
+    ],
+    [
+     -10.5624,
+     54.8048
+    ],
+    [
+     -10.8535,
+     55.3812
+    ],
+    [
+     -11.1131,
+     55.9724
+    ],
+    [
+     -11.3405,
+     56.5767
+    ],
+    [
+     -11.5351,
+     57.1924
+    ],
+    [
+     -11.6964,
+     57.8176
+    ],
+    [
+     -11.8237,
+     58.4506
+    ],
+    [
+     -11.9168,
+     59.0896
+    ],
+    [
+     -11.9754,
+     59.7326
+    ],
+    [
+     -11.9994,
+     60.3778
+    ],
+    [
+     -11.9886,
+     61.0234
+    ],
+    [
+     -3.4767,
+     60.6518
+    ],
+    [
+     -3.4798,
+     60.4646
+    ],
+    [
+     -3.4729,
+     60.2774
+    ],
+    [
+     -3.4559,
+     60.091
+    ],
+    [
+     -3.4289,
+     59.9057
+    ],
+    [
+     -3.3919,
+     59.7221
+    ],
+    [
+     -3.3452,
+     59.5408
+    ],
+    [
+     -3.2888,
+     59.3622
+    ],
+    [
+     -3.2228,
+     59.187
+    ],
+    [
+     -3.1475,
+     59.0155
+    ],
+    [
+     -3.0631,
+     58.8484
+    ],
+    [
+     -2.9738,
+     58.6929
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "20.8 mm",
+   "operation": "join",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_B21",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide_r1a_moving"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.5 mm",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_B22_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -2.9738,
+     62.3071
+    ],
+    [
+     -3.0631,
+     62.1516
+    ],
+    [
+     -3.1475,
+     61.9845
+    ],
+    [
+     -3.2228,
+     61.813
+    ],
+    [
+     -3.2888,
+     61.6378
+    ],
+    [
+     -3.3452,
+     61.4592
+    ],
+    [
+     -3.3919,
+     61.2779
+    ],
+    [
+     -3.4289,
+     61.0943
+    ],
+    [
+     -3.4559,
+     60.909
+    ],
+    [
+     -3.4729,
+     60.7226
+    ],
+    [
+     -3.4798,
+     60.5354
+    ],
+    [
+     -3.4767,
+     60.3482
+    ],
+    [
+     -11.9886,
+     59.9766
+    ],
+    [
+     -11.9994,
+     60.6222
+    ],
+    [
+     -11.9754,
+     61.2674
+    ],
+    [
+     -11.9168,
+     61.9104
+    ],
+    [
+     -11.8237,
+     62.5494
+    ],
+    [
+     -11.6964,
+     63.1824
+    ],
+    [
+     -11.5351,
+     63.8076
+    ],
+    [
+     -11.3405,
+     64.4233
+    ],
+    [
+     -11.1131,
+     65.0276
+    ],
+    [
+     -10.8535,
+     65.6188
+    ],
+    [
+     -10.5624,
+     66.1952
+    ],
+    [
+     -10.2408,
+     66.7551
+    ],
+    [
+     -9.8895,
+     67.2969
+    ],
+    [
+     -9.5096,
+     67.819
+    ],
+    [
+     -9.1022,
+     68.3199
+    ],
+    [
+     -9.0472,
+     68.3805
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "20.8 mm",
+   "operation": "join",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_B22",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide_r1a_moving"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.5 mm",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_B23_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -7.4153,
+     51.0695
+    ],
+    [
+     -7.5518,
+     51.1742
+    ],
+    [
+     -8.0296,
+     51.5823
+    ],
+    [
+     -8.4853,
+     52.0147
+    ],
+    [
+     -8.9177,
+     52.4704
+    ],
+    [
+     -9.2415,
+     52.8495
+    ],
+    [
+     -8.3906,
+     53.7004
+    ],
+    [
+     -8.026,
+     53.2734
+    ],
+    [
+     -7.6368,
+     52.8632
+    ],
+    [
+     -7.2266,
+     52.474
+    ],
+    [
+     -6.7967,
+     52.1068
+    ],
+    [
+     -6.5597,
+     51.925
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "20.8 mm",
+   "operation": "join",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_B23",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide_r1a_moving"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.5 mm",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_B24_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -6.5597,
+     69.075
+    ],
+    [
+     -6.7967,
+     68.8932
+    ],
+    [
+     -7.2266,
+     68.526
+    ],
+    [
+     -7.6368,
+     68.1368
+    ],
+    [
+     -8.026,
+     67.7266
+    ],
+    [
+     -8.3906,
+     67.2996
+    ],
+    [
+     -9.2415,
+     68.1505
+    ],
+    [
+     -8.9177,
+     68.5296
+    ],
+    [
+     -8.4853,
+     68.9853
+    ],
+    [
+     -8.0296,
+     69.4177
+    ],
+    [
+     -7.5518,
+     69.8258
+    ],
+    [
+     -7.4153,
+     69.9305
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "20.8 mm",
+   "operation": "join",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_B24",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide_r1a_moving"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.5 mm",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_B25_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     2.9738,
+     58.6929
+    ],
+    [
+     3.0631,
+     58.8484
+    ],
+    [
+     3.1475,
+     59.0155
+    ],
+    [
+     3.2228,
+     59.187
+    ],
+    [
+     3.2888,
+     59.3622
+    ],
+    [
+     3.3452,
+     59.5408
+    ],
+    [
+     3.3919,
+     59.7221
+    ],
+    [
+     3.4289,
+     59.9057
+    ],
+    [
+     3.4559,
+     60.091
+    ],
+    [
+     3.4729,
+     60.2774
+    ],
+    [
+     3.4798,
+     60.4646
+    ],
+    [
+     3.4767,
+     60.6518
+    ],
+    [
+     11.9886,
+     61.0234
+    ],
+    [
+     11.9994,
+     60.3778
+    ],
+    [
+     11.9754,
+     59.7326
+    ],
+    [
+     11.9168,
+     59.0896
+    ],
+    [
+     11.8237,
+     58.4506
+    ],
+    [
+     11.6964,
+     57.8176
+    ],
+    [
+     11.5351,
+     57.1924
+    ],
+    [
+     11.3405,
+     56.5767
+    ],
+    [
+     11.1131,
+     55.9724
+    ],
+    [
+     10.8535,
+     55.3812
+    ],
+    [
+     10.5624,
+     54.8048
+    ],
+    [
+     10.2408,
+     54.2449
+    ],
+    [
+     9.8895,
+     53.7031
+    ],
+    [
+     9.5096,
+     53.181
+    ],
+    [
+     9.1022,
+     52.6801
+    ],
+    [
+     9.0472,
+     52.6195
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "20.8 mm",
+   "operation": "join",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_B25",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide_r1a_moving"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.5 mm",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_B26_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     9.0472,
+     68.3805
+    ],
+    [
+     9.1022,
+     68.3199
+    ],
+    [
+     9.5096,
+     67.819
+    ],
+    [
+     9.8895,
+     67.2969
+    ],
+    [
+     10.2408,
+     66.7551
+    ],
+    [
+     10.5624,
+     66.1952
+    ],
+    [
+     10.8535,
+     65.6188
+    ],
+    [
+     11.1131,
+     65.0276
+    ],
+    [
+     11.3405,
+     64.4233
+    ],
+    [
+     11.5351,
+     63.8076
+    ],
+    [
+     11.6964,
+     63.1824
+    ],
+    [
+     11.8237,
+     62.5494
+    ],
+    [
+     11.9168,
+     61.9104
+    ],
+    [
+     11.9754,
+     61.2674
+    ],
+    [
+     11.9994,
+     60.6222
+    ],
+    [
+     11.9886,
+     59.9766
+    ],
+    [
+     3.4767,
+     60.3482
+    ],
+    [
+     3.4798,
+     60.5354
+    ],
+    [
+     3.4729,
+     60.7226
+    ],
+    [
+     3.4559,
+     60.909
+    ],
+    [
+     3.4289,
+     61.0943
+    ],
+    [
+     3.3919,
+     61.2779
+    ],
+    [
+     3.3452,
+     61.4592
+    ],
+    [
+     3.2888,
+     61.6378
+    ],
+    [
+     3.2228,
+     61.813
+    ],
+    [
+     3.1475,
+     61.9845
+    ],
+    [
+     3.0631,
+     62.1516
+    ],
+    [
+     2.9738,
+     62.3071
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "20.8 mm",
+   "operation": "join",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_B26",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide_r1a_moving"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.5 mm",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_B27_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     6.5597,
+     51.925
+    ],
+    [
+     6.7967,
+     52.1068
+    ],
+    [
+     7.2266,
+     52.474
+    ],
+    [
+     7.6368,
+     52.8632
+    ],
+    [
+     8.026,
+     53.2734
+    ],
+    [
+     8.3906,
+     53.7004
+    ],
+    [
+     9.2415,
+     52.8495
+    ],
+    [
+     8.9177,
+     52.4704
+    ],
+    [
+     8.4853,
+     52.0147
+    ],
+    [
+     8.0296,
+     51.5823
+    ],
+    [
+     7.5518,
+     51.1742
+    ],
+    [
+     7.4153,
+     51.0695
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "20.8 mm",
+   "operation": "join",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_B27",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide_r1a_moving"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.5 mm",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_B28_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     7.4153,
+     69.9305
+    ],
+    [
+     7.5518,
+     69.8258
+    ],
+    [
+     8.0296,
+     69.4177
+    ],
+    [
+     8.4853,
+     68.9853
+    ],
+    [
+     8.9177,
+     68.5296
+    ],
+    [
+     9.2415,
+     68.1505
+    ],
+    [
+     8.3906,
+     67.2996
+    ],
+    [
+     8.026,
+     67.7266
+    ],
+    [
+     7.6368,
+     68.1368
+    ],
+    [
+     7.2266,
+     68.526
+    ],
+    [
+     6.7967,
+     68.8932
+    ],
+    [
+     6.5597,
+     69.075
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "20.8 mm",
+   "operation": "join",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_B28",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide_r1a_moving"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.5 mm",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_leaf_P2l_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -1.4531,
+     58.7287
+    ],
+    [
+     -7.9019,
+     52.2799
+    ],
+    [
+     -8.2201,
+     52.5981
+    ],
+    [
+     -1.7713,
+     59.0469
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "20.8 mm",
+   "operation": "join",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_leaf_P2l",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide_r1a_moving"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.5 mm",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_I10_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     2.4574,
+     59.0
+    ],
+    [
+     2.4154,
+     58.9314
+    ],
+    [
+     2.33,
+     58.8072
+    ],
+    [
+     2.2382,
+     58.6876
+    ],
+    [
+     2.1403,
+     58.5729
+    ],
+    [
+     2.0365,
+     58.4635
+    ],
+    [
+     1.9271,
+     58.3597
+    ],
+    [
+     1.8124,
+     58.2618
+    ],
+    [
+     1.6928,
+     58.17
+    ],
+    [
+     1.5686,
+     58.0846
+    ],
+    [
+     1.44,
+     58.0058
+    ],
+    [
+     1.3075,
+     57.9339
+    ],
+    [
+     1.1714,
+     57.869
+    ],
+    [
+     1.0321,
+     57.8113
+    ],
+    [
+     0.89,
+     57.761
+    ],
+    [
+     0.7454,
+     57.7181
+    ],
+    [
+     0.5988,
+     57.6829
+    ],
+    [
+     0.4505,
+     57.6555
+    ],
+    [
+     0.301,
+     57.6358
+    ],
+    [
+     0.1507,
+     57.6239
+    ],
+    [
+     0.0,
+     57.62
+    ],
+    [
+     -0.1507,
+     57.6239
+    ],
+    [
+     -0.301,
+     57.6358
+    ],
+    [
+     -0.4505,
+     57.6555
+    ],
+    [
+     -0.5988,
+     57.6829
+    ],
+    [
+     -0.7454,
+     57.7181
+    ],
+    [
+     -0.89,
+     57.761
+    ],
+    [
+     -1.0321,
+     57.8113
+    ],
+    [
+     -1.1714,
+     57.869
+    ],
+    [
+     -1.3075,
+     57.9339
+    ],
+    [
+     -1.44,
+     58.0058
+    ],
+    [
+     -1.5686,
+     58.0846
+    ],
+    [
+     -1.6928,
+     58.17
+    ],
+    [
+     -1.8124,
+     58.2618
+    ],
+    [
+     -1.9271,
+     58.3597
+    ],
+    [
+     -2.0365,
+     58.4635
+    ],
+    [
+     -2.1403,
+     58.5729
+    ],
+    [
+     -2.2382,
+     58.6876
+    ],
+    [
+     -2.33,
+     58.8072
+    ],
+    [
+     -2.4154,
+     58.9314
+    ],
+    [
+     -2.4574,
+     59.0
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "20.8 mm",
+   "operation": "join",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_I10",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide_r1a_moving"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.5 mm",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_leaf_P1l_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -0.3486,
+     58.233
+    ],
+    [
+     -2.7091,
+     49.4237
+    ],
+    [
+     -3.192,
+     49.5532
+    ],
+    [
+     -0.8316,
+     58.3624
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "20.8 mm",
+   "operation": "join",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_leaf_P1l",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide_r1a_moving"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.5 mm",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_leaf_P3l_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -1.7713,
+     61.9531
+    ],
+    [
+     -8.2201,
+     68.4019
+    ],
+    [
+     -7.9019,
+     68.7201
+    ],
+    [
+     -1.4531,
+     62.2713
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "20.8 mm",
+   "operation": "join",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_leaf_P3l",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide_r1a_moving"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.5 mm",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_I30_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -2.4574,
+     62.0
+    ],
+    [
+     -2.4154,
+     62.0686
+    ],
+    [
+     -2.33,
+     62.1928
+    ],
+    [
+     -2.2382,
+     62.3124
+    ],
+    [
+     -2.1403,
+     62.4271
+    ],
+    [
+     -2.0365,
+     62.5365
+    ],
+    [
+     -1.9271,
+     62.6403
+    ],
+    [
+     -1.8124,
+     62.7382
+    ],
+    [
+     -1.6928,
+     62.83
+    ],
+    [
+     -1.5686,
+     62.9154
+    ],
+    [
+     -1.44,
+     62.9942
+    ],
+    [
+     -1.3075,
+     63.0661
+    ],
+    [
+     -1.1714,
+     63.131
+    ],
+    [
+     -1.0321,
+     63.1887
+    ],
+    [
+     -0.89,
+     63.239
+    ],
+    [
+     -0.7454,
+     63.2819
+    ],
+    [
+     -0.5988,
+     63.3171
+    ],
+    [
+     -0.4505,
+     63.3445
+    ],
+    [
+     -0.301,
+     63.3642
+    ],
+    [
+     -0.1507,
+     63.3761
+    ],
+    [
+     0.0,
+     63.38
+    ],
+    [
+     0.1507,
+     63.3761
+    ],
+    [
+     0.301,
+     63.3642
+    ],
+    [
+     0.4505,
+     63.3445
+    ],
+    [
+     0.5988,
+     63.3171
+    ],
+    [
+     0.7454,
+     63.2819
+    ],
+    [
+     0.89,
+     63.239
+    ],
+    [
+     1.0321,
+     63.1887
+    ],
+    [
+     1.1714,
+     63.131
+    ],
+    [
+     1.3075,
+     63.0661
+    ],
+    [
+     1.44,
+     62.9942
+    ],
+    [
+     1.5686,
+     62.9154
+    ],
+    [
+     1.6928,
+     62.83
+    ],
+    [
+     1.8124,
+     62.7382
+    ],
+    [
+     1.9271,
+     62.6403
+    ],
+    [
+     2.0365,
+     62.5365
+    ],
+    [
+     2.1403,
+     62.4271
+    ],
+    [
+     2.2382,
+     62.3124
+    ],
+    [
+     2.33,
+     62.1928
+    ],
+    [
+     2.4154,
+     62.0686
+    ],
+    [
+     2.4574,
+     62.0
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "20.8 mm",
+   "operation": "join",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_I30",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide_r1a_moving"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.5 mm",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_leaf_P4l_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -0.8316,
+     62.6376
+    ],
+    [
+     -3.192,
+     71.4468
+    ],
+    [
+     -2.7091,
+     71.5763
+    ],
+    [
+     -0.3486,
+     62.767
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "20.8 mm",
+   "operation": "join",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_leaf_P4l",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide_r1a_moving"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.5 mm",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_leaf_P1r_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     0.8316,
+     58.3624
+    ],
+    [
+     3.192,
+     49.5532
+    ],
+    [
+     2.7091,
+     49.4237
+    ],
+    [
+     0.3486,
+     58.233
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "20.8 mm",
+   "operation": "join",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_leaf_P1r",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide_r1a_moving"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.5 mm",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_leaf_P2r_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     1.7713,
+     59.0469
+    ],
+    [
+     8.2201,
+     52.5981
+    ],
+    [
+     7.9019,
+     52.2799
+    ],
+    [
+     1.4531,
+     58.7287
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "20.8 mm",
+   "operation": "join",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_leaf_P2r",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide_r1a_moving"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.5 mm",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_leaf_P3r_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     1.4531,
+     62.2713
+    ],
+    [
+     7.9019,
+     68.7201
+    ],
+    [
+     8.2201,
+     68.4019
+    ],
+    [
+     1.7713,
+     61.9531
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "20.8 mm",
+   "operation": "join",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_leaf_P3r",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide_r1a_moving"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.5 mm",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_leaf_P4r_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     0.3486,
+     62.767
+    ],
+    [
+     2.7091,
+     71.5763
+    ],
+    [
+     3.192,
+     71.4468
+    ],
+    [
+     0.8316,
+     62.6376
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "20.8 mm",
+   "operation": "join",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_leaf_P4r",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide_r1a_moving"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "2.9 mm",
+   "height": "1.5 mm",
+   "base": [
+    35.8,
+    -7.9696,
+    49.6699
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "operation": "join",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_old_screw_fill_n",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "2.9 mm",
+   "height": "1.5 mm",
+   "base": [
+    35.8,
+    7.9696,
+    49.6699
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "operation": "join",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_old_screw_fill_p",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "1.5 mm",
+   "width": "25.2 mm",
+   "height": "4.3397 mm",
+   "center": [
+    36.55,
+    0.0,
+    49.6699
+   ],
+   "operation": "join",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_flange_wide",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "2.7 mm",
+   "height": "1.7 mm",
+   "base": [
+    35.7,
+    -10.6,
+    49.6699
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "operation": "cut",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_flange_screw_n",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "2.7 mm",
+   "height": "1.7 mm",
+   "base": [
+    35.7,
+    10.6,
+    49.6699
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "operation": "cut",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_flange_screw_p",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "25.3 mm",
+   "width": "3.5 mm",
+   "height": "17.856 mm",
+   "center": [
+    24.65,
+    -13.75,
+    66.172
+   ],
+   "operation": "join",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_stop_arm_n",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "25.3 mm",
+   "width": "3.5 mm",
+   "height": "17.856 mm",
+   "center": [
+    24.65,
+    13.75,
+    66.172
+   ],
+   "operation": "join",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_stop_arm_p",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "20.8 mm",
+   "width": "24.0 mm",
+   "height": "2.2397 mm",
+   "center": [
+    26.9,
+    0.0,
+    73.9801
+   ],
+   "operation": "join",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_top_raise",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "25.2 mm",
+   "height": "21.4 mm",
+   "base": [
+    16.0,
+    0.0,
+    60.5
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "operation": "cut",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_clear_disc",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "radius": "12.6 mm",
+   "height": "-12.6 mm",
+   "base": [
+    16.0,
+    0.0,
+    60.5
+   ],
+   "axis": "X",
+   "operation": "cut",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide"
+   ],
+   "name": "GRIP-0323_fork-flexure-r1a-wide_front_cone"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.5 mm",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_M0_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     0.0,
+     65.634
+    ],
+    [
+     -2.7119,
+     73.2138
+    ],
+    [
+     -2.7029,
+     73.2159
+    ],
+    [
+     -2.0336,
+     73.3399
+    ],
+    [
+     -1.3589,
+     73.4288
+    ],
+    [
+     -0.6804,
+     73.4822
+    ],
+    [
+     0.0,
+     73.5
+    ],
+    [
+     0.6804,
+     73.4822
+    ],
+    [
+     1.3589,
+     73.4288
+    ],
+    [
+     2.0336,
+     73.3399
+    ],
+    [
+     2.7029,
+     73.2159
+    ],
+    [
+     2.7119,
+     73.2138
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "20.8 mm",
+   "operation": "join",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_M0",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.5 mm",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_M1_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -1.6684,
+     71.1698
+    ],
+    [
+     -1.6895,
+     71.167
+    ],
+    [
+     -2.2454,
+     71.064
+    ],
+    [
+     -2.7952,
+     70.932
+    ],
+    [
+     -3.3374,
+     70.7714
+    ],
+    [
+     -3.8704,
+     70.5827
+    ],
+    [
+     -4.1696,
+     70.4587
+    ],
+    [
+     -4.7437,
+     72.6014
+    ],
+    [
+     -4.6588,
+     72.6365
+    ],
+    [
+     -4.0172,
+     72.8637
+    ],
+    [
+     -3.3646,
+     73.057
+    ],
+    [
+     -2.7029,
+     73.2159
+    ],
+    [
+     -2.2397,
+     73.3018
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "20.8 mm",
+   "operation": "join",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_M1",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.5 mm",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_M2_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     2.2397,
+     73.3018
+    ],
+    [
+     2.7029,
+     73.2159
+    ],
+    [
+     3.3646,
+     73.057
+    ],
+    [
+     4.0172,
+     72.8637
+    ],
+    [
+     4.6588,
+     72.6365
+    ],
+    [
+     4.7437,
+     72.6014
+    ],
+    [
+     4.1696,
+     70.4587
+    ],
+    [
+     3.8704,
+     70.5827
+    ],
+    [
+     3.3374,
+     70.7714
+    ],
+    [
+     2.7952,
+     70.932
+    ],
+    [
+     2.2454,
+     71.064
+    ],
+    [
+     1.6895,
+     71.167
+    ],
+    [
+     1.6684,
+     71.1698
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "20.8 mm",
+   "operation": "join",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_M2",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.5 mm",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_F0_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     2.7119,
+     47.7862
+    ],
+    [
+     2.7029,
+     47.7841
+    ],
+    [
+     2.0336,
+     47.6601
+    ],
+    [
+     1.3589,
+     47.5712
+    ],
+    [
+     0.6804,
+     47.5178
+    ],
+    [
+     0.0,
+     47.5
+    ],
+    [
+     -0.6804,
+     47.5178
+    ],
+    [
+     -1.3589,
+     47.5712
+    ],
+    [
+     -2.0336,
+     47.6601
+    ],
+    [
+     -2.7029,
+     47.7841
+    ],
+    [
+     -2.7119,
+     47.7862
+    ],
+    [
+     0.0,
+     55.366
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "20.8 mm",
+   "operation": "join",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_F0",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide (1)"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.5 mm",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_F1_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -2.2397,
+     47.6982
+    ],
+    [
+     -2.7029,
+     47.7841
+    ],
+    [
+     -3.3646,
+     47.943
+    ],
+    [
+     -4.0172,
+     48.1363
+    ],
+    [
+     -4.6588,
+     48.3635
+    ],
+    [
+     -4.7437,
+     48.3986
+    ],
+    [
+     -4.1696,
+     50.5413
+    ],
+    [
+     -3.8704,
+     50.4173
+    ],
+    [
+     -3.3374,
+     50.2286
+    ],
+    [
+     -2.7952,
+     50.068
+    ],
+    [
+     -2.2454,
+     49.936
+    ],
+    [
+     -1.6895,
+     49.833
+    ],
+    [
+     -1.6684,
+     49.8302
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "20.8 mm",
+   "operation": "join",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_F1",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide (1)"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.5 mm",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_F2_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     1.6684,
+     49.8302
+    ],
+    [
+     1.6895,
+     49.833
+    ],
+    [
+     2.2454,
+     49.936
+    ],
+    [
+     2.7952,
+     50.068
+    ],
+    [
+     3.3374,
+     50.2286
+    ],
+    [
+     3.8704,
+     50.4173
+    ],
+    [
+     4.1696,
+     50.5413
+    ],
+    [
+     4.7437,
+     48.3986
+    ],
+    [
+     4.6588,
+     48.3635
+    ],
+    [
+     4.0172,
+     48.1363
+    ],
+    [
+     3.3646,
+     47.943
+    ],
+    [
+     2.7029,
+     47.7841
+    ],
+    [
+     2.2397,
+     47.6982
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "20.8 mm",
+   "operation": "join",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_F2",
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide (1)"
+   ]
+  }
+ },
+ {
+  "command": "solid.combine",
+  "params": {
+   "target": "GRIP-0323_fork-flexure-r1a-wide",
+   "tools": [
+    "GRIP-0323_fork-flexure-r1a-wide_r1a_moving",
+    "GRIP-0323_fork-flexure-r1a-wide (1)"
+   ],
+   "operation": "join",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_join_leaves"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "74.5 mm",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_label_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text": "R1A",
+   "at": [
+    26.9,
+    0.0
+   ],
+   "height": "4.0 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "targets": [
+    "GRIP-0323_fork-flexure-r1a-wide"
+   ],
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0323_fork-flexure-r1a-wide_label"
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "fit_coupons/v3e_finger-sway-dropin/exports/GRIP-0323_fork-flexure-r1a-wide_X1.step",
+   "bodies": [
+    "GRIP-0323_fork-flexure-r1a-wide"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "fit_coupons/v3e_finger-sway-dropin/exports/GRIP-0323_fork-flexure-r1a-wide_X1.stl",
+   "bodies": [
+    "GRIP-0323_fork-flexure-r1a-wide"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_3mf",
+  "params": {
+   "path": "fit_coupons/v3e_finger-sway-dropin/exports/GRIP-0323_fork-flexure-r1a-wide_X1.3mf",
+   "bodies": [
+    "GRIP-0323_fork-flexure-r1a-wide"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "component.create",
+  "params": {
+   "name": "GRIP-0324_fork-flexure-r2-wide",
+   "activate": true,
+   "grounded": false
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "articulated_finger/v5e_flex-sway/exports/GRIP-0280_fork-flexure-xsc_X1.step",
+   "name": "GRIP-0324_fork-flexure-r2-wide_src"
+  }
+ },
+ {
+  "command": "body.rename",
+  "params": {
+   "body": "GRIP-0280_fork-flexure-xsc_U",
+   "name": "GRIP-0324_fork-flexure-r2-wide"
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": "GRIP-0324_fork-flexure-r2-wide_src"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.5 mm",
+   "name": "GRIP-0324_fork-flexure-r2-wide_leaf_A_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -7.9433,
+     51.5003
+    ],
+    [
+     7.4836,
+     69.8854
+    ],
+    [
+     7.9433,
+     69.4997
+    ],
+    [
+     -7.4836,
+     51.1146
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "20.8 mm",
+   "operation": "new",
+   "name": "GRIP-0324_fork-flexure-r2-wide_leaf_A",
+   "body_name": "GRIP-0324_fork-flexure-r2-wide_r2_leaves"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.5 mm",
+   "name": "GRIP-0324_fork-flexure-r2-wide_leaf_B_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     7.4836,
+     51.1146
+    ],
+    [
+     -7.9433,
+     69.4997
+    ],
+    [
+     -7.4836,
+     69.8854
+    ],
+    [
+     7.9433,
+     51.5003
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "20.8 mm",
+   "operation": "join",
+   "name": "GRIP-0324_fork-flexure-r2-wide_leaf_B",
+   "targets": [
+    "GRIP-0324_fork-flexure-r2-wide_r2_leaves"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.4 mm",
+   "name": "GRIP-0324_fork-flexure-r2-wide_xsc_leaf_low_0_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     4.4226,
+     51.8397
+    ],
+    [
+     5.5774,
+     51.8397
+    ],
+    [
+     2.3094,
+     57.5
+    ],
+    [
+     1.1547,
+     57.5
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "21.0 mm",
+   "operation": "cut",
+   "name": "GRIP-0324_fork-flexure-r2-wide_xsc_leaf_low_0",
+   "targets": [
+    "GRIP-0324_fork-flexure-r2-wide"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.4 mm",
+   "name": "GRIP-0324_fork-flexure-r2-wide_xsc_leaf_low_1_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -5.5774,
+     51.8397
+    ],
+    [
+     -4.4226,
+     51.8397
+    ],
+    [
+     -1.1547,
+     57.5
+    ],
+    [
+     -2.3094,
+     57.5
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "21.0 mm",
+   "operation": "cut",
+   "name": "GRIP-0324_fork-flexure-r2-wide_xsc_leaf_low_1",
+   "targets": [
+    "GRIP-0324_fork-flexure-r2-wide"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "21.0 mm",
+   "width": "6.0 mm",
+   "height": "6.02 mm",
+   "center": [
+    26.9,
+    0.0,
+    60.5
+   ],
+   "operation": "cut",
+   "name": "GRIP-0324_fork-flexure-r2-wide_xsc_leaf_band",
+   "targets": [
+    "GRIP-0324_fork-flexure-r2-wide"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.4 mm",
+   "name": "GRIP-0324_fork-flexure-r2-wide_xsc_leaf_high_0_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -2.3094,
+     63.5
+    ],
+    [
+     -1.1547,
+     63.5
+    ],
+    [
+     -4.4226,
+     69.1603
+    ],
+    [
+     -5.5774,
+     69.1603
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "21.0 mm",
+   "operation": "cut",
+   "name": "GRIP-0324_fork-flexure-r2-wide_xsc_leaf_high_0",
+   "targets": [
+    "GRIP-0324_fork-flexure-r2-wide"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.4 mm",
+   "name": "GRIP-0324_fork-flexure-r2-wide_xsc_leaf_high_1_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     1.1547,
+     63.5
+    ],
+    [
+     2.3094,
+     63.5
+    ],
+    [
+     5.5774,
+     69.1603
+    ],
+    [
+     4.4226,
+     69.1603
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "21.0 mm",
+   "operation": "cut",
+   "name": "GRIP-0324_fork-flexure-r2-wide_xsc_leaf_high_1",
+   "targets": [
+    "GRIP-0324_fork-flexure-r2-wide"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "offset": "-10.0 mm",
+   "name": "GRIP-0324_fork-flexure-r2-wide_inner_block_n_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     18.0,
+     -57.2
+    ],
+    [
+     18.0,
+     -63.8
+    ],
+    [
+     16.0,
+     -63.8
+    ],
+    [
+     12.7,
+     -60.5
+    ],
+    [
+     16.0,
+     -57.2
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "5.6 mm",
+   "operation": "cut",
+   "name": "GRIP-0324_fork-flexure-r2-wide_inner_block_n",
+   "targets": [
+    "GRIP-0324_fork-flexure-r2-wide"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XZ",
+   "offset": "4.4 mm",
+   "name": "GRIP-0324_fork-flexure-r2-wide_inner_block_p_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     18.0,
+     -57.2
+    ],
+    [
+     18.0,
+     -63.8
+    ],
+    [
+     16.0,
+     -63.8
+    ],
+    [
+     12.7,
+     -60.5
+    ],
+    [
+     16.0,
+     -57.2
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "5.6 mm",
+   "operation": "cut",
+   "name": "GRIP-0324_fork-flexure-r2-wide_inner_block_p",
+   "targets": [
+    "GRIP-0324_fork-flexure-r2-wide"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "25.3 mm",
+   "width": "3.5 mm",
+   "height": "15.8043 mm",
+   "center": [
+    24.65,
+    -13.75,
+    65.2581
+   ],
+   "operation": "join",
+   "name": "GRIP-0324_fork-flexure-r2-wide_stop_arm_n",
+   "targets": [
+    "GRIP-0324_fork-flexure-r2-wide"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "25.3 mm",
+   "width": "3.5 mm",
+   "height": "15.8043 mm",
+   "center": [
+    24.65,
+    13.75,
+    65.2581
+   ],
+   "operation": "join",
+   "name": "GRIP-0324_fork-flexure-r2-wide_stop_arm_p",
+   "targets": [
+    "GRIP-0324_fork-flexure-r2-wide"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.4 mm",
+   "name": "GRIP-0324_fork-flexure-r2-wide_root_slot_fork_p_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     4.4529,
+     67.2069
+    ],
+    [
+     6.6383,
+     69.8114
+    ],
+    [
+     8.0172,
+     68.6544
+    ],
+    [
+     5.8317,
+     66.0498
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "21.0 mm",
+   "operation": "cut",
+   "name": "GRIP-0324_fork-flexure-r2-wide_root_slot_fork_p",
+   "targets": [
+    "GRIP-0324_fork-flexure-r2-wide"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.4 mm",
+   "name": "GRIP-0324_fork-flexure-r2-wide_root_slot_fork_n_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -5.8317,
+     66.0498
+    ],
+    [
+     -8.0172,
+     68.6544
+    ],
+    [
+     -6.6383,
+     69.8114
+    ],
+    [
+     -4.4529,
+     67.2069
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "21.0 mm",
+   "operation": "cut",
+   "name": "GRIP-0324_fork-flexure-r2-wide_root_slot_fork_n",
+   "targets": [
+    "GRIP-0324_fork-flexure-r2-wide"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "19.3 mm",
+   "width": "17.2 mm",
+   "height": "1.6397 mm",
+   "center": [
+    26.15,
+    0.0,
+    51.0199
+   ],
+   "operation": "join",
+   "name": "GRIP-0324_fork-flexure-r2-wide_foot_head",
+   "targets": [
+    "GRIP-0324_fork-flexure-r2-wide (1)"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "2.9 mm",
+   "height": "1.5 mm",
+   "base": [
+    35.8,
+    -7.9696,
+    49.6699
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "operation": "join",
+   "name": "GRIP-0324_fork-flexure-r2-wide_old_screw_fill_n",
+   "targets": [
+    "GRIP-0324_fork-flexure-r2-wide (1)"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "2.9 mm",
+   "height": "1.5 mm",
+   "base": [
+    35.8,
+    7.9696,
+    49.6699
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "operation": "join",
+   "name": "GRIP-0324_fork-flexure-r2-wide_old_screw_fill_p",
+   "targets": [
+    "GRIP-0324_fork-flexure-r2-wide (1)"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": "1.5 mm",
+   "width": "25.2 mm",
+   "height": "4.3397 mm",
+   "center": [
+    36.55,
+    0.0,
+    49.6699
+   ],
+   "operation": "join",
+   "name": "GRIP-0324_fork-flexure-r2-wide_flange_wide",
+   "targets": [
+    "GRIP-0324_fork-flexure-r2-wide (1)"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "2.7 mm",
+   "height": "1.7 mm",
+   "base": [
+    35.7,
+    -10.6,
+    49.6699
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "operation": "cut",
+   "name": "GRIP-0324_fork-flexure-r2-wide_flange_screw_n",
+   "targets": [
+    "GRIP-0324_fork-flexure-r2-wide (1)"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": "2.7 mm",
+   "height": "1.7 mm",
+   "base": [
+    35.7,
+    10.6,
+    49.6699
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "operation": "cut",
+   "name": "GRIP-0324_fork-flexure-r2-wide_flange_screw_p",
+   "targets": [
+    "GRIP-0324_fork-flexure-r2-wide (1)"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.4 mm",
+   "name": "GRIP-0324_fork-flexure-r2-wide_root_slot_foot_p_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     5.8317,
+     54.9502
+    ],
+    [
+     8.0172,
+     52.3456
+    ],
+    [
+     6.6383,
+     51.1886
+    ],
+    [
+     4.4529,
+     53.7931
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "21.0 mm",
+   "operation": "cut",
+   "name": "GRIP-0324_fork-flexure-r2-wide_root_slot_foot_p",
+   "targets": [
+    "GRIP-0324_fork-flexure-r2-wide (1)"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": "16.4 mm",
+   "name": "GRIP-0324_fork-flexure-r2-wide_root_slot_foot_n_sk"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "points": [
+    [
+     -4.4529,
+     53.7931
+    ],
+    [
+     -6.6383,
+     51.1886
+    ],
+    [
+     -8.0172,
+     52.3456
+    ],
+    [
+     -5.8317,
+     54.9502
+    ]
+   ],
+   "closed": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "distance": "21.0 mm",
+   "operation": "cut",
+   "name": "GRIP-0324_fork-flexure-r2-wide_root_slot_foot_n",
+   "targets": [
+    "GRIP-0324_fork-flexure-r2-wide (1)"
+   ]
+  }
+ },
+ {
+  "command": "solid.combine",
+  "params": {
+   "target": "GRIP-0324_fork-flexure-r2-wide",
+   "tools": [
+    "GRIP-0324_fork-flexure-r2-wide_r2_leaves",
+    "GRIP-0324_fork-flexure-r2-wide (1)"
+   ],
+   "operation": "join",
+   "name": "GRIP-0324_fork-flexure-r2-wide_join_leaves"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": "72.5603 mm",
+   "name": "GRIP-0324_fork-flexure-r2-wide_label_sk"
+  }
+ },
+ {
+  "command": "sketch.text",
+  "params": {
+   "text": "R2",
+   "at": [
+    26.9,
+    0.0
+   ],
+   "height": "4.0 mm",
+   "align": "center",
+   "vertical_align": "middle",
+   "font": "Liberation Sans",
+   "bold": true
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "targets": [
+    "GRIP-0324_fork-flexure-r2-wide"
+   ],
+   "distance": "0.61 mm",
+   "operation": "cut",
+   "name": "GRIP-0324_fork-flexure-r2-wide_label"
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "fit_coupons/v3e_finger-sway-dropin/exports/GRIP-0324_fork-flexure-r2-wide_X1.step",
+   "bodies": [
+    "GRIP-0324_fork-flexure-r2-wide"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "fit_coupons/v3e_finger-sway-dropin/exports/GRIP-0324_fork-flexure-r2-wide_X1.stl",
+   "bodies": [
+    "GRIP-0324_fork-flexure-r2-wide"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "file.export_3mf",
+  "params": {
+   "path": "fit_coupons/v3e_finger-sway-dropin/exports/GRIP-0324_fork-flexure-r2-wide_X1.3mf",
+   "bodies": [
+    "GRIP-0324_fork-flexure-r2-wide"
+   ],
+   "quality": "fine"
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "GRIP-0325_flex-test-base-r12:1",
+   "translate": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "move_grounded": true
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "GRIP-0323_fork-flexure-r1a-wide:1",
+   "translate": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "move_grounded": true
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "GRIP-0324_fork-flexure-r2-wide:1",
+   "translate": [
+    0.0,
+    160.0,
+    0.0
+   ],
+   "move_grounded": true
+  }
+ },
+ {
+  "command": "joint.as_built",
+  "params": {
+   "type": "revolute",
+   "a": "GRIP-0322_flex-test-base-v5e-slot:1",
+   "b": "GRIP-0321_fork-flexure-r2-dropin:1",
+   "at": {
+    "point": [
+     26.9,
+     0.0,
+     60.5
+    ],
+    "z": [
+     1,
+     0,
+     0
+    ],
+    "x": [
+     0,
+     1,
+     0
+    ]
+   },
+   "name": "sway",
+   "limits": [
+    [
+     -20.0,
+     20.0
+    ]
+   ]
+  }
+ },
+ {
+  "command": "joint.as_built",
+  "params": {
+   "type": "revolute",
+   "a": "GRIP-0325_flex-test-base-r12:1",
+   "b": "GRIP-0323_fork-flexure-r1a-wide:1",
+   "at": {
+    "point": [
+     26.9,
+     90.0,
+     60.5
+    ],
+    "z": [
+     1,
+     0,
+     0
+    ],
+    "x": [
+     0,
+     1,
+     0
+    ]
+   },
+   "name": "sway_r1a",
+   "limits": [
+    [
+     -20.0,
+     20.0
+    ]
+   ]
+  }
+ },
+ {
+  "command": "joint.as_built",
+  "params": {
+   "type": "rigid",
+   "a": "GRIP-0325_flex-test-base-r12:1",
+   "b": "GRIP-0324_fork-flexure-r2-wide:1",
+   "name": "fix_GRIP-0324_fork-flexure-r2-wide"
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "base/ejot_pt-screw-k25/LIB-0028_screw-pt-k25x8.step",
+   "name": "LIB-0028_screw-pt-k25x8_Wn"
+  }
+ },
+ {
+  "command": "body.rename",
+  "params": {
+   "body": "LIB-0028_screw-pt-k25x8",
+   "name": "LIB-0028_screw-pt-k25x8_Wn"
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "LIB-0028_screw-pt-k25x8_Wn:1",
+   "move_grounded": true,
+   "matrix": [
+    [
+     0.0,
+     0.0,
+     1.0,
+     37.3
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     79.4
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     49.669873
+    ]
+   ]
+  }
+ },
+ {
+  "command": "joint.as_built",
+  "params": {
+   "type": "rigid",
+   "a": "GRIP-0325_flex-test-base-r12:1",
+   "b": "LIB-0028_screw-pt-k25x8_Wn:1",
+   "name": "fix_LIB-0028_screw-pt-k25x8_Wn"
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "LIB-0028_screw-pt-k25x8_Wn",
+   "part_number": "LIB-0028",
+   "description": "SCREW, THERMOPLASTICS, 2.5 X 8, PAN WASHER HEAD, WN 1411",
+   "revision": "-",
+   "bom_type": "purchased"
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "base/ejot_pt-screw-k25/LIB-0028_screw-pt-k25x8.step",
+   "name": "LIB-0028_screw-pt-k25x8_Wp"
+  }
+ },
+ {
+  "command": "body.rename",
+  "params": {
+   "body": "LIB-0028_screw-pt-k25x8",
+   "name": "LIB-0028_screw-pt-k25x8_Wp"
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "LIB-0028_screw-pt-k25x8_Wp:1",
+   "move_grounded": true,
+   "matrix": [
+    [
+     0.0,
+     0.0,
+     1.0,
+     37.3
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     100.6
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     49.669873
+    ]
+   ]
+  }
+ },
+ {
+  "command": "joint.as_built",
+  "params": {
+   "type": "rigid",
+   "a": "GRIP-0325_flex-test-base-r12:1",
+   "b": "LIB-0028_screw-pt-k25x8_Wp:1",
+   "name": "fix_LIB-0028_screw-pt-k25x8_Wp"
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "LIB-0028_screw-pt-k25x8_Wp",
+   "part_number": "LIB-0028",
+   "description": "SCREW, THERMOPLASTICS, 2.5 X 8, PAN WASHER HEAD, WN 1411",
+   "revision": "-",
+   "bom_type": "purchased"
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "base/ejot_pt-screw-k25/LIB-0028_screw-pt-k25x8.step",
+   "name": "LIB-0028_screw-pt-k25x8_Fn"
+  }
+ },
+ {
+  "command": "body.rename",
+  "params": {
+   "body": "LIB-0028_screw-pt-k25x8",
+   "name": "LIB-0028_screw-pt-k25x8_Fn"
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "LIB-0028_screw-pt-k25x8_Fn:1",
+   "move_grounded": true,
+   "matrix": [
+    [
+     0.0,
+     0.0,
+     1.0,
+     37.3
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     -7.969615
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     49.669873
+    ]
+   ]
+  }
+ },
+ {
+  "command": "joint.as_built",
+  "params": {
+   "type": "rigid",
+   "a": "GRIP-0322_flex-test-base-v5e-slot:1",
+   "b": "LIB-0028_screw-pt-k25x8_Fn:1",
+   "name": "fix_LIB-0028_screw-pt-k25x8_Fn"
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "LIB-0028_screw-pt-k25x8_Fn",
+   "part_number": "LIB-0028",
+   "description": "SCREW, THERMOPLASTICS, 2.5 X 8, PAN WASHER HEAD, WN 1411",
+   "revision": "-",
+   "bom_type": "purchased"
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "file.insert_step",
+  "params": {
+   "path": "base/ejot_pt-screw-k25/LIB-0028_screw-pt-k25x8.step",
+   "name": "LIB-0028_screw-pt-k25x8_Fp"
+  }
+ },
+ {
+  "command": "body.rename",
+  "params": {
+   "body": "LIB-0028_screw-pt-k25x8",
+   "name": "LIB-0028_screw-pt-k25x8_Fp"
+  }
+ },
+ {
+  "command": "occurrence.move",
+  "params": {
+   "occurrence": "LIB-0028_screw-pt-k25x8_Fp:1",
+   "move_grounded": true,
+   "matrix": [
+    [
+     0.0,
+     0.0,
+     1.0,
+     37.3
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     7.969615
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     49.669873
+    ]
+   ]
+  }
+ },
+ {
+  "command": "joint.as_built",
+  "params": {
+   "type": "rigid",
+   "a": "GRIP-0322_flex-test-base-v5e-slot:1",
+   "b": "LIB-0028_screw-pt-k25x8_Fp:1",
+   "name": "fix_LIB-0028_screw-pt-k25x8_Fp"
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "LIB-0028_screw-pt-k25x8_Fp",
+   "part_number": "LIB-0028",
+   "description": "SCREW, THERMOPLASTICS, 2.5 X 8, PAN WASHER HEAD, WN 1411",
+   "revision": "-",
+   "bom_type": "purchased"
+  }
+ },
+ {
+  "command": "component.activate",
+  "params": {
+   "component": 0
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "GRIP-0322_flex-test-base-v5e-slot",
+   "part_number": "GRIP-0322",
+   "description": "BASE, FLEXURE TEST, GRIP-0279 MOUNT PORTION (FOOT SLOT 0.1 PER SIDE, STOP PADS, 2 PT 2.5 PILOTS) ON A FOOT PLATE, 2 ANGLE SCALES FOR AN M3 ROD POINTER AT R 30",
+   "revision": "X1",
+   "bom_type": "normal"
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "GRIP-0321_fork-flexure-r2-dropin",
+   "part_number": "GRIP-0321",
+   "description": "FORK, SWAY FLEXURE, DROP-IN FOR GRIP-0280: SAME FORK / FOOT / FLANGE, LEAVES = R2D CARTWHEEL (2 LEAVES T 0.5 AT +-30 DEG JOINED ON THE AXIS, 10.0 + 11.4 LONG), 2 TOP-BLOCK SLOTS, ARM UNDERSIDES -0.28, ARTICULATED FINGER V5E",
+   "revision": "X1",
+   "bom_type": "normal"
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "GRIP-0325_flex-test-base-r12",
+   "part_number": "GRIP-0325",
+   "description": "BASE, FLEXURE TEST FOR R1A / R2 FORKS: FOOT SLOT 0.1 PER SIDE + R2 HEAD POCKET, NOTHING INSIDE R 12.6 IN THE LEAF ZONE, STOP PADS IN FRONT OF THE LEAF ZONE, 2 PT 2.5 PILOTS AT Y 10.6, 2 ANGLE SCALES (NOT THE V5E FRAME)",
+   "revision": "X1",
+   "bom_type": "normal"
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "GRIP-0323_fork-flexure-r1a-wide",
+   "part_number": "GRIP-0323",
+   "description": "FORK, SWAY FLEXURE R1A (V3D GRIP-0307 BUTTERFLY LEAVES AND BODIES), GRIP-0280 FORK / FOOT WITH NOTHING RIGID INSIDE R 12.6 OF THE SWAY AXIS, TOP BLOCK RAISED, FLANGE SCREWS AT Y 10.6, TEST BASE GRIP-0325 ONLY (NEEDS A NEW FINGER FRAME)",
+   "revision": "X1",
+   "bom_type": "normal"
+  }
+ },
+ {
+  "command": "component.metadata.set",
+  "params": {
+   "component": "GRIP-0324_fork-flexure-r2-wide",
+   "part_number": "GRIP-0324",
+   "description": "FORK, SWAY FLEXURE R2 (V3D GRIP-0309 CARTWHEEL: 2 LEAVES T 0.6 AT +-40 DEG, 11.4 + 11.4), GRIP-0280 FORK WITH A FOOT HEAD FOR THE FIXED ROOTS, INNER BLOCKS CUT, FLANGE SCREWS AT Y 10.6, TEST BASE GRIP-0325 ONLY (NEEDS A NEW FINGER FRAME)",
+   "revision": "X1",
+   "bom_type": "normal"
+  }
+ }
+]

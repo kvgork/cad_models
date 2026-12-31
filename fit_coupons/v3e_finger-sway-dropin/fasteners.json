@@ -1,0 +1,19 @@
+{
+ "note": "GRIP-0321 is held in the test base GRIP-0322 (and later in the v5e frame GRIP-0279) like GRIP-0280: 2 PT screws through the flange into the D1.9 x 7.5 pilots (6.5 mm engagement). GRIP-0323 (R1a) and GRIP-0324 (R2) go one at a time into the second base GRIP-0325 with 2 more PT screws (base only, no finger frame for them). Test hardware: one M3 threaded rod cut to 44 mm from the 300 mm stock, pushed through the fork's two MCP press holes (D3.1) as the pointer and load bar. No nuts (none in stock): the rod is held by the snug holes. Fits not printed yet: NEEDS PRINT TEST. One set per material: a PLA and a PETG set need this twice (the rod can move from set to set).",
+ "lines": [
+  {
+   "qty": 4,
+   "where": "2 per test base: flange of GRIP-0321 to GRIP-0322 (D2.7 through the flange into the D1.9 x 7.5 pilots at y +-7.97; the same 2 screws hold it in GRIP-0279 when it replaces GRIP-0280 in a v5e finger), and flange of GRIP-0323 or GRIP-0324 to GRIP-0325 (new holes at y +-10.6, same pilot size); the parked fork needs none",
+   "items": [
+    "PT screw 2.5 x 8, pan washer head, WN 1411 (LIB-0028)"
+   ]
+  },
+  {
+   "qty": 1,
+   "where": "test rod: through both MCP press holes of GRIP-0321 (x 0, along Y), sticking out 30 mm (from the axis) on the side under test, about 14 mm on the other; weights hang from a thread loop at r 24",
+   "items": [
+    "Threaded rod M3, cut 44 mm from the 300 mm stock (LIB-0036)"
+   ]
+  }
+ ]
+}

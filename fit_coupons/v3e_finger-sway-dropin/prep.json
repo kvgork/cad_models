@@ -1,0 +1,148 @@
+{
+ "assembly": "GRIP-9040",
+ "intro": "Do this before step 1, so the test never stops for a knife or a screwdriver. One set per material: do every item for the PLA set and again for the PETG set. Every fit here is drawn, not printed: **NEEDS PRINT TEST**.",
+ "tools": [
+  {
+   "tool": "Flush cutter and a sharp deburring knife",
+   "for": "brims, elephant foot at the leaf roots, slot and foot edges"
+  },
+  {
+   "tool": "4 × PT screw 2.5 × 8 (LIB-0028) and a matching screwdriver",
+   "ref": "base/README.md (EJOT PT K25)",
+   "for": "the flange screws, 2 per base (steps 2 and 5)"
+  },
+  {
+   "tool": "M3 threaded rod, 300 mm stock (LIB-0036), a hacksaw or cutter and a file",
+   "ref": "base/README.md In stock: yes",
+   "for": "the 44 mm test rod (pointer and load bar)"
+  },
+  {
+   "tool": "Digital calipers",
+   "for": "rod length, the 30 / 14 mm stick-out"
+  },
+  {
+   "tool": "A G-clamp or quick clamp, test weights 100 … 750 g with a thread loop",
+   "ref": "not in the base/README.md stock list",
+   "for": "the test (base clamped on a table edge, weights hung at r 24)"
+  },
+  {
+   "tool": "The sorting sheet printed at 100 %",
+   "for": "laying the parts out"
+  }
+ ],
+ "parts": [
+  {
+   "pn": "GRIP-0321",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off with a knife only near the two leaves; deburr the flange back (bed face) edges, the foot and the 2 flange holes. Never file, bend or scrape a leaf (a nick changes the spring)",
+     "tool": "flush cutter, deburring knife",
+     "check": "both leaves are one continuous wall over their full 20.8 height; the label R2D reads on the top"
+    },
+    {
+     "action": "cut",
+     "feature": "the first layer free with a knife where elephant foot (~0.2) joined a leaf to a slot wall (drawn gap 0.6) or the two leaves where they cross",
+     "tool": "sharp knife (from the flange back)",
+     "check": "holding the foot, the fork turns by hand to about ±20° and springs back to straight"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0322",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off; deburr the slot edges and the slot floor corners (the foot sits on the floor), and the 2 pilot mouths on the back face",
+     "tool": "flush cutter, deburring knife",
+     "check": "no first-layer lip in the slot; the scale ticks are clean"
+    },
+    {
+     "action": "test-fit",
+     "feature": "the foot of GRIP-0321 into the slot from above (0.1 per side drawn), then out again",
+     "tool": "fingers",
+     "check": "it slides down without force and does not rock sideways"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0323",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off with a knife only near the bow-tie and its 4 short leaves; deburr the flange back (bed face) edges, the foot and the 2 flange holes. Never file, bend or scrape a leaf",
+     "tool": "flush cutter, deburring knife",
+     "check": "all 4 leaves and the 2 inner bands are continuous walls over the full 20.8 height; the label R1A reads on the top"
+    },
+    {
+     "action": "cut",
+     "feature": "the first layer free with a knife where elephant foot (~0.2) joined the bow-tie to a wedge or cap (drawn gaps from 0.21)",
+     "tool": "sharp knife (from the flange back)",
+     "check": "holding the foot, the fork turns by hand to about ±20° and springs back to straight"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0324",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off with a knife only near the two leaves; deburr the flange back edges, the foot head and the 2 flange holes. Never file, bend or scrape a leaf",
+     "tool": "flush cutter, deburring knife",
+     "check": "both leaves are one continuous wall over their full 20.8 height; the label R2 reads on the top"
+    },
+    {
+     "action": "cut",
+     "feature": "the first layer free with a knife where elephant foot joined a leaf to a root slot wall (drawn gap 0.6) or the two leaves where they cross",
+     "tool": "sharp knife (from the flange back)",
+     "check": "holding the foot, the fork turns by hand to about ±20° and springs back"
+    }
+   ]
+  },
+  {
+   "pn": "GRIP-0325",
+   "items": [
+    {
+     "action": "supports",
+     "feature": "brim off; deburr the slot and head-pocket edges and floor corners, the 2 pads and the 2 pilot mouths on the back face",
+     "tool": "flush cutter, deburring knife",
+     "check": "no first-layer lip in the slot or pocket; the scale ticks are clean"
+    },
+    {
+     "action": "test-fit",
+     "feature": "the foot of GRIP-0323 and then of GRIP-0324 into the slot from above (0.1 per side drawn), then out again",
+     "tool": "fingers",
+     "check": "each slides down without force and does not rock sideways; GRIP-0324's head sits in the pocket"
+    }
+   ]
+  },
+  {
+   "items": [
+    {
+     "action": "cut",
+     "feature": "the M3 rod to 44 mm; file the ends and the first thread at each end",
+     "tool": "hacksaw or cutter, file, calipers",
+     "check": "44 ±0.5; it goes into an MCP hole of GRIP-0321 (Ø3.1) by hand with a twist"
+    }
+   ],
+   "label": "Test rod: M3 threaded rod (LIB-0036 stock) ×1"
+  }
+ ],
+ "before": "**Step 1: fork into the base.**",
+ "picture": {
+  "mode": "render",
+  "highlight": [
+   "GRIP-0321",
+   "GRIP-0322",
+   "GRIP-0323",
+   "GRIP-0324",
+   "GRIP-0325"
+  ]
+ },
+ "later_ok": [
+  {
+   "match": "**Test 6 (optional): in the finger.**",
+   "why": "the optional finger swap follows the v5e README's own steps 7-12, whose dowels, CA and threads are prepared in v5e's step 0; not a task of this coupon kit"
+  }
+ ]
+}

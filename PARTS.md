@@ -2,7 +2,7 @@
 
 Scheme: `<PROJ>-<NNNN>`. Parts take 0001–8999 and assemblies 9000–9999. A number is never reused or renumbered. Change that breaks fit or function with the old part → new number. Change that keeps fit → next revision.
 
-Codes: `SO101` (SO-101 arm accessories), `JTNK` (JeTank), `GRIP` (gripper R&D), `STOR` (workshop storage), `DESK` (desk gadgets: desk display), `LIB` (vendor/library parts, read-only).
+Codes: `SO101` (SO-101 arm accessories), `JTNK` (JeTank), `GRIP` (gripper R&D), `STOR` (workshop storage), `DESK` (desk gadgets: desk display), `PHON` (phone holders, 2026-12-25), `LIB` (vendor/library parts, read-only).
 
 Names: every part also has a short lower-case **name** (`a-z 0-9 -`). File and component names are `<PN>_<name>`, for example `GRIP-0015_link-j-hub.json`; exports are `<PN>_<name>_<REV>.<ext>`. This table is the single source of truth: the generators read the Name column.
 
@@ -332,6 +332,9 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | GRIP-0320 | gripper-adapter-self-tap | X1 | ADAPTER, GRIPPER, DOVETAIL, M3 SELF-TAP PILOT HOLES (NO INSERTS) | gripper_tester/v2b_self-tap-adapter | PETG, FDM |
 | GRIP-0321 | fork-flexure-r2-dropin | X1 | FORK, SWAY FLEXURE, DROP-IN FOR GRIP-0280: SAME FORK / FOOT / FLANGE, LEAVES = R2D CARTWHEEL (2 LEAVES T 0.5 AT +-30 DEG JOINED ON THE AXIS, 10.0 + 11.4 LONG), 2 TOP-BLOCK SLOTS, ARM UNDERSIDES -0.28, ARTICULATED FINGER V5E | fit_coupons/v3e_finger-sway-dropin | PLA/PETG, FDM |
 | GRIP-0322 | flex-test-base-v5e-slot | X1 | BASE, FLEXURE TEST, GRIP-0279 MOUNT PORTION (FOOT SLOT 0.1 PER SIDE, STOP PADS, 2 PT 2.5 PILOTS) ON A FOOT PLATE, 2 ANGLE SCALES FOR AN M3 ROD POINTER AT R 30 | fit_coupons/v3e_finger-sway-dropin | PLA/PETG, FDM |
+| GRIP-0323 | fork-flexure-r1a-wide | X1 | FORK, SWAY FLEXURE R1A (V3D GRIP-0307 BUTTERFLY LEAVES AND BODIES), GRIP-0280 FORK / FOOT WITH NOTHING RIGID INSIDE R 12.6 OF THE SWAY AXIS, TOP BLOCK RAISED, FLANGE SCREWS AT Y 10.6, TEST BASE GRIP-0325 ONLY (NEEDS A NEW FINGER FRAME) | fit_coupons/v3e_finger-sway-dropin | PLA/PETG, FDM |
+| GRIP-0324 | fork-flexure-r2-wide | X1 | FORK, SWAY FLEXURE R2 (V3D GRIP-0309 CARTWHEEL: 2 LEAVES T 0.6 AT +-40 DEG, 11.4 + 11.4), GRIP-0280 FORK WITH A FOOT HEAD FOR THE FIXED ROOTS, INNER BLOCKS CUT, FLANGE SCREWS AT Y 10.6, TEST BASE GRIP-0325 ONLY (NEEDS A NEW FINGER FRAME) | fit_coupons/v3e_finger-sway-dropin | PLA/PETG, FDM |
+| GRIP-0325 | flex-test-base-r12 | X1 | BASE, FLEXURE TEST FOR R1A / R2 FORKS: FOOT SLOT 0.1 PER SIDE + R2 HEAD POCKET, NOTHING INSIDE R 12.6 IN THE LEAF ZONE, STOP PADS IN FRONT OF THE LEAF ZONE, 2 PT 2.5 PILOTS AT Y 10.6, 2 ANGLE SCALES (NOT THE V5E FRAME) | fit_coupons/v3e_finger-sway-dropin | PLA/PETG, FDM |
 | GRIP-9001 | assy-tester-fit-check | X1 | ASSY, GRIPPER TESTER, FIT CHECK | gripper_tester | — |
 | GRIP-9002 | assy-single-finger | X1 | ASSY, FINGER, STRANDBEEST (v1: single finger + anvil) | strandbeest_gripper/v1_single-finger | — |
 | GRIP-9003 | assy-dual-finger | X1 | ASSY, GRIPPER, DUAL FINGER, STRANDBEEST V2 (feeder) | strandbeest_gripper/v2_dual-finger | — |
@@ -371,7 +374,7 @@ Revisions: unreleased print iterations are `X1`, `X2`, … (X2 of GRIP-0013…00
 | GRIP-9037 | assy-finger-size-flex-coupons | X1 | ASSY, FIT COUPONS V3D, FINGER-SIZE FLEXURE TEST COUPONS (V5E ENVELOPE R 12 X 20.8) ON A COMPACT BODY: R1A / R1B BUTTERFLY, R2 CARTWHEEL, R3 DRUM + D3 PIN + YOKE, XSC REFERENCE | fit_coupons/v3d_finger-size-flex | — |
 | GRIP-9038 | assy-strandbeest-so101-housing | X1 | ASSY, STRANDBEEST V9B, V9 FOUR-BAR ON A PRINTED HOUSING THAT REPLACES THE SO-101 GRIPPER BODY, DRIVEN BY ITS STS3215, ON THE WRIST ROLL HORN OR THE TESTER ADAPTER GRIP-0002 | strandbeest_gripper/v9b_so101-housing | — |
 | GRIP-9039 | assy-strength-coupons | X1 | ASSY, FIT COUPONS V4, STRENGTH COUPONS: STRIPS FLAT / ON EDGE, UPRIGHT STUB, SNAP STRAIN LADDER, COIN CUP AND V3D SLOT HOOK, PLA AND PETG SETS | fit_coupons/v4_strength-coupons | — |
-| GRIP-9040 | assy-finger-sway-dropin-coupons | X1 | ASSY, FIT COUPONS V3E, DROP-IN SWAY FLEXURE R2D FOR THE V5E FINGER (GRIP-0321) ON A TEST BASE WITH THE GRIP-0279 MOUNT (GRIP-0322), PLA AND PETG SETS | fit_coupons/v3e_finger-sway-dropin | — |
+| GRIP-9040 | assy-finger-sway-dropin-coupons | X1 | ASSY, FIT COUPONS V3E, SWAY FLEXURES FOR THE V5E FINGER: DROP-IN R2D (GRIP-0321) ON A GRIP-0279 MOUNT BASE (GRIP-0322) + FULL R1A / R2 FORKS (GRIP-0323 / GRIP-0324) ON A WIDE TEST BASE (GRIP-0325), PLA AND PETG SETS | fit_coupons/v3e_finger-sway-dropin | — |
 | SO101-0001 | tip-moving-jaw | X1 | TIP, JAW, MOVING, CALIBRATION | gripper_tips/v1_full-cap | red PLA/PETG, FDM |
 | SO101-0002 | tip-fixed-jaw | X1 | TIP, JAW, FIXED, CALIBRATION | gripper_tips/v1_full-cap | red PLA/PETG, FDM |
 | SO101-0003 | tip-moving-jaw-open | X1 | TIP, JAW, MOVING, CALIBRATION, OPEN GRIP FACE | gripper_tips/v2_open-inside | red PLA/PETG, FDM |
